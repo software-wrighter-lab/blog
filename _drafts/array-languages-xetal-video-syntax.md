@@ -279,6 +279,32 @@ The second way uses the Combinators library. Its Starling, `S x y z = x z (y z)`
 'n̲eg '− ᶜS̲ 3                                       ⍝ 6, that is 3 − (n̲eg 3)
 ```
 
+A third hook shows the types at work. J's `(= <.)` asks which items are whole numbers: each one compared with its floor. Written the same way, X_eTaL refuses it before it runs:
+
+```
+(= <.) 2.5 3 4.25                                    J: 0 1 0
+```
+
+```xetal
+[i̲d = f̲loor] 2.5 3 4.25
+```
+
+```
+error[type-mismatch]: expected Int, found Float
+  = help: Int and Float do not mix: `f_loat n` makes a Float of an Int,
+          `f_loor x` or `c_eiling x` an Int of a Float
+```
+
+`f̲loor`{:.language-xetal} gives an integer, and an integer is never compared with a float without saying so. As the help says, `f̲loat`{:.language-xetal} turns the floor back into a float; an inner atop, `[f̲loat f̲loor]`{:.language-xetal}, applies it after the floor:
+
+```xetal
+ᵘw̲hole? ← [i̲d = [f̲loat f̲loor]]
+ᵘw̲hole? 2.5 3 4.25                                 ⍝ 0 1 0
+```
+
+The inner brackets matter: without them the four functions group as a longer train, and X_eTaL refuses that too, pointing at the function that would be given two arguments.
+
+
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
