@@ -100,6 +100,7 @@ limit ← 100
 x ← 3
 ᵘs̲quare x                                          ⍝ 9
 x = 3                                              ⍝ 1
+3 = 3 4                                            ⍝ 1 0, one comparison per item
 ```
 
 A function's prefix says where it lives: `ᵘs̲quare`{:.language-xetal} is the program's own, `ˡm̲ean`{:.language-xetal} a library's export, `ʰj̲oin`{:.language-xetal} a helper private to its file, and `ᵐw̲hen<`{:.language-xetal} a macro library's export. A variable takes no prefix.
@@ -146,7 +147,17 @@ A subscript attaches an axis to the function it changes. Reduce works along the 
 '+ r̲/₂ A                                           ⍝ 6 15
 ```
 
-Transpose with no axes reverses all of them; with two, it swaps just those:
+The same subscript works for rotate: along axis 2, every row shifts by one. Transpose turns the rows into columns:
+
+```xetal
+1 o̲-₂ A                                            ⍝ 2 3 1
+                                                   ⍝ 5 6 4
+o̲\ A                                               ⍝ 1 4
+                                                   ⍝ 2 5
+                                                   ⍝ 3 6
+```
+
+On more axes, transpose with no subscript reverses all of them; with two, it swaps just those:
 
 ```xetal
 B ← 2 3 4 r̲eshape r̲ange 24
@@ -158,6 +169,8 @@ A superscript is a power. On a value it is an exponent; on a function it means a
 
 ```xetal
 x²                                                 ⍝ 9
+ᵘd̲ouble ← { 2 × ⍵ }
+ᵘd̲ouble³ 1                                         ⍝ 8, doubled three times
 ᵘl̲ife⁴ board                                       ⍝ life, four generations on
 ```
 
