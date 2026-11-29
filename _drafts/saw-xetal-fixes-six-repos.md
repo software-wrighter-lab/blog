@@ -43,6 +43,9 @@ books:
      Morrison and Richardson named, and Worth Reading #4 linked, at Mike's request (2026-11-29). Graphics figure: X_eTaL-graphics images/demo-triangle-metal.png, converted.
      Lead image: Mike's block-see-saw.jpg (Dropbox, 2026-11-29), no-invert.
      g̲lyphs paragraph and f̲irst row added 2026-11-29 (X_eTaL ab2933c8, scratch build): every line run, both café spellings.
+     Gutter figures: Mike's six block prints (Dropbox Screenshots, 2026-11-29 3:26-3:27 PM), paper made transparent, a
+     black-ink and a light-ink (dark theme) webp each; FBP and microservices, data structures and algorithms split into
+     their own sections so each print has an open side.
      Mike: closing; date.  -->
 
 <img src="{{ '/assets/images/posts/block-see-saw.webp' | relative_url }}" class="post-marker no-invert" alt="A block print of a wooden see-saw on a playground, a handle at each end of its plank, on a post set in a worn dirt path among grass and wildflowers, with a fence and bare trees behind" style="width: 205px;">
@@ -138,10 +141,28 @@ They also test each other: the algorithms repository depends on the data structu
 <img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
 </div>
 
-## Flow-based programming and microservices
+## Flow-based programming
 {: .pos-left}
 
+<figure class="zoomable outdent-right" style="width: 40%; margin-top: -2.9em;">
+<img src="{{ '/assets/images/posts/saw21-block-fbp.webp' | relative_url }}" class="theme-light-only no-invert" alt="A block print titled PIPES: pipes with elbows, couplings and a valve, crossing and joining, with arrows showing the flow.">
+<img src="{{ '/assets/images/posts/saw21-block-fbp-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="A block print titled PIPES: pipes with elbows, couplings and a valve, crossing and joining, with arrows showing the flow.">
+</figure>
+
 [X_eTaL-FBP](https://github.com/softwarewrighter/X_eTaL-FBP) is classical flow-based programming as J. Paul Morrison designed it, and described it in *Flow-Based Programming* (1994), written in X_eTaL. An application is a network of independently running processes that pass information packets through bounded connections between named ports. The network is defined apart from its components, so a component never names its neighbors, and a full connection holds its producer back. Four libraries are done: bounded connections with four overflow policies (block, drop the oldest, drop the newest, reject); packets with an identity and an owner checked on every move; networks as data, validated and analyzed for loops, sources and sinks; and a scheduler that runs a network tick by tick, every packet accounted for and every event traced. It is deterministic, so every run is repeatable and a run is a test.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Microservices
+{: .pos-right}
+
+<figure class="zoomable outdent-left" style="width: 40%; margin-top: -2.9em;">
+<img src="{{ '/assets/images/posts/saw21-block-microservices.webp' | relative_url }}" class="theme-light-only no-invert" alt="A block print titled MICROSERVICES: small boxes, each marked with gears, lists or charts, joined by dashed arrows in both directions.">
+<img src="{{ '/assets/images/posts/saw21-block-microservices-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="A block print titled MICROSERVICES: small boxes, each marked with gears, lists or charts, joined by dashed arrows in both directions.">
+</figure>
 
 [X_eTaL-microservices](https://github.com/softwarewrighter/X_eTaL-microservices) builds the service level on top, following the patterns Chris Richardson catalogs in *Microservices Patterns* (2018): contracts, topologies, routing and load balancing, progressive deployment (A/B, canary, shadow, rollback), resilience, sagas, event sourcing and tracing, written as X_eTaL specifications and run first as simulations. The policies are pure X_eTaL functions over arrays, where a transaction goes, when a version is rolled back, when a breaker opens; the mechanisms, networking and processes, will come from Rust. So far: service topologies as data, and instance selection by six load-balancing algorithms.
 
@@ -152,10 +173,28 @@ Both books shaped these two repositories. I wrote about them, and how they have 
 <img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
 </div>
 
-## Data structures and algorithms
-{: .pos-right}
+## Data structures
+{: .pos-left}
+
+<figure class="zoomable outdent-right" style="width: 40%; margin-top: -2.9em;">
+<img src="{{ '/assets/images/posts/saw21-block-data-structures.webp' | relative_url }}" class="theme-light-only no-invert" alt="A block print titled DATA STRUCTURES: two trees, arrays of cells, and lists linked by arrows.">
+<img src="{{ '/assets/images/posts/saw21-block-data-structures-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="A block print titled DATA STRUCTURES: two trees, arrays of cells, and lists linked by arrows.">
+</figure>
 
 [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures) asks what the classic structures become in a language with immutable values and no pointers. Every structure is persistent, since an operation returns a new one and undo is keeping the old value. Links are indices: a linked list is a vector of values and a vector of next positions. And many structures turn into whole-array expressions: a set is a membership mask, a graph a matrix. Stacks, queues, deques, rings and a heap are done, each library saying what carries over unchanged, what changes shape, and what does not fit yet. Its [live demo](https://softwarewrighter.github.io/X_eTaL-data-structures/) runs every library's examples in the browser.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Algorithms
+{: .pos-right}
+
+<figure class="zoomable outdent-left" style="width: 40%; margin-top: -2.9em;">
+<img src="{{ '/assets/images/posts/saw21-block-algorithms.webp' | relative_url }}" class="theme-light-only no-invert" alt="A block print titled ALGORITHMS: a flowchart of decisions and loops, beside plotted curves and a sorted table.">
+<img src="{{ '/assets/images/posts/saw21-block-algorithms-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="A block print titled ALGORITHMS: a flowchart of decisions and loops, beside plotted curves and a sorted table.">
+</figure>
 
 [X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms) writes each classic algorithm three ways side by side: the textbook loop, recursion over immutable values, and the whole array at once. Each is checked against its laws (a sort's output is ordered, and a permutation of its input) and against the other two, and a traced variant returns every state it passed through and what it counted, so a run can be replayed and drawn. So far: factorial and Fibonacci as computational processes, and the running total, with a [live explorer](https://softwarewrighter.github.io/X_eTaL-algorithms/).
 
@@ -165,7 +204,12 @@ Both books shaped these two repositories. I wrote about them, and how they have 
 </div>
 
 ## Tensors
-{: .pos-center}
+{: .pos-left}
+
+<figure class="zoomable outdent-right" style="width: 40%; margin-top: -2.9em;">
+<img src="{{ '/assets/images/posts/saw21-block-tensors.webp' | relative_url }}" class="theme-light-only no-invert" alt="A block print titled TENSORS: a matrix of numbers and cubes of numbered cells, with arrows along their axes.">
+<img src="{{ '/assets/images/posts/saw21-block-tensors-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="A block print titled TENSORS: a matrix of numbers and cubes of numbered cells, with arrows along their axes.">
+</figure>
 
 [X_eTaL-tensors](https://github.com/softwarewrighter/X_eTaL-tensors) builds tensors from what X_eTaL already has. A tensor is an array, so a number is a rank-0 tensor and a batch of color images rank 4; the type says Int or Float, and the shape is data, checked when the program runs. A single number extends over an array, but two arrays of different shapes are an error, never silently broadcast: broadcasting is asked for by name. The libraries so far cover tensor creation and checks, shapes and explicit broadcasting, flat and strided views without copying, contractions and products, and einsum, whose spec is checked when the program is compiled. Neural layers, convolution and quantization are next, and later a tensor inspector, a live site, and Rust-backed and GPU execution.
 
@@ -178,6 +222,11 @@ Both books shaped these two repositories. I wrote about them, and how they have 
 {: .pos-right}
 
 <figure class="zoomable outdent-left" style="width: 40%; margin-top: -2.9em;">
+<img src="{{ '/assets/images/posts/saw21-block-graphics.webp' | relative_url }}" class="theme-light-only no-invert" alt="A block print titled GRAPHICS: wireframe polyhedra and triangles turning into a mesh, and pixels stepping across it.">
+<img src="{{ '/assets/images/posts/saw21-block-graphics-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="A block print titled GRAPHICS: wireframe polyhedra and triangles turning into a mesh, and pixels stepping across it.">
+</figure>
+
+<figure class="zoomable outdent-left" style="width: 40%; clear: left;">
 <img src="{{ '/assets/images/posts/saw21-graphics-triangle.webp' | relative_url }}" class="no-invert" alt="The X_eTaL-graphics triangle demo on Metal: a triangle shading from red at the top to green and blue at the base, on a dark background">
 <figcaption>The triangle demo on Metal, captured from its window. Click to enlarge.</figcaption>
 </figure>
@@ -192,6 +241,6 @@ So far it probes each GPU and classifies it into a capability profile, renders o
 </div>
 
 ## Closing
-{: .pos-left}
+{: .pos-center}
 
 Mike: TODO, a closing in your words.
