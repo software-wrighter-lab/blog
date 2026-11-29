@@ -251,6 +251,8 @@ The program is the ASCII; the drawing is a view of it. The browser editor shows 
 <img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
 </div>
 
+<hr class="stagger-break">
+
 <div class="clearfix" style="clear: both;" markdown="1">
 
 ## Every way to write a name
@@ -268,6 +270,7 @@ The decorations combine. Here is each form a name can take, typed and drawn, wit
 | `_ ← p̲rint! "hi"`{:.language-xetal} | `_ := p_rint! "hi"` | the discard: run for its effect, bound to nothing, never read | prints `hi` |
 | `(w, _, _, k) ← (1, 2, 3, 4)`{:.language-xetal} | `(w, _, _, k) := (1, 2, 3, 4)` | a pattern binds two immutable variables, `w` and `k`; each `_` skips a part, and may repeat | `w + k` gives `5` |
 | `ᵘpi ← 3.14`{:.language-xetal} | `u:pi := 3.14` | refused: a variable in your program takes no prefix, immutable or mutable (`u:acc! := u:acc! + 1` likewise); constants shared across files come from a library, which exports them with `l:` | `error[bad-binding]` |
+{: .names-table}
 
 ### Variable power
 
@@ -285,6 +288,7 @@ With `x ← 5`, `y!` now 5, `n ← 3` and `r ← 2.25`:
 | `x⁰·⁵`{:.language-xetal} | `x^0.5` | refused: x is an Int, and the result would be a Float | `error[type-mismatch]` |
 | `(f̲loat x)⁻¹`{:.language-xetal} | `(f_loat x)^-1` | the Int converted first, so a negative exponent is allowed | `0.2` |
 | `x ^ n`{:.language-xetal} | `x ^ n` | a computed exponent: the spaced `^` is the power function | `125` |
+{: .names-table}
 
 ### Function definitions
 
@@ -301,6 +305,7 @@ With `x ← 5`, `y!` now 5, `n ← 3` and `r ← 2.25`:
 | `ᵘi̲gnore ← { ~▁ → 42 }`{:.language-xetal} | `u:i_gnore := { ~_u -> 42 }` | ignored and lazy: the argument is never evaluated, so `ᵘi̲gnore p̲rint! "never"`{:.language-xetal} prints nothing and gives 42 |
 | `ᵘn̲ow! ← { @ → p̲rint! "tick"◆ 0 }`{:.language-xetal} | `u:n_ow! := { @ -> p_rint! "tick"; 0 }` | a function of no argument: `@` takes only the unit value, so it is called as `ᵘn̲ow! @`{:.language-xetal} |
 | `ᵘw̲hole? ← [i̲d = [f̲loat f̲loor]]`{:.language-xetal} | `u:w_hole? := [i_d = [f_loat f_loor]]` | a `?` at the end is part of the name: by custom, a yes-or-no test |
+{: .names-table}
 
 ### Function applications
 
@@ -324,6 +329,7 @@ With the definitions above, `M ← 2 4 r̲eshape r̲ange 8`{:.language-xetal} (r
 | `(0.1 + 0.2) e̲q~ 0.3`{:.language-xetal} | `(0.1 + 0.2) e_q~ 0.3` | a `~` at the end of a name is part of it: tolerant equality, where `=` is exact and gives `0` | `1` |
 | `r̲ev 1 2 3`{:.language-xetal} | `r_ev 1 2 3` | a built-in: no prefix | `3 2 1` |
 | `42 ᶜK̲ 17`{:.language-xetal} | `42 c:K_ 17` | a function from a library imported as `c:` | `42` |
+{: .names-table}
 
 A superscript power goes only on a name, written as a literal whole number (`p̲ower` takes any count). It repeats a one-argument function, so `+⁴` is refused: `+` takes two. On your own function a single axis always works; two axes, as `ᵘf̲₁₂`, are refused.
 
@@ -340,6 +346,7 @@ A macro lives in a macro library, a `.xtlm` file, where its name wears `ᵐ`. Ze
 | Drawn | Typed | Meaning |
 |---|---|---|
 | `ᵐf̲oo< ← { a b → … }`{:.language-xetal} | `m:f_oo< := { a b -> ... }` | a macro: the trailing `<` marks it; it takes text on each side and gives code |
+{: .names-table}
 
 A program cannot yet define a macro of its own, as `ᵘf̲oo<`; that design is deferred.
 
@@ -351,6 +358,7 @@ A program cannot yet define a macro of its own, as `ᵘf̲oo<`; that design is d
 | `"1 2 3" ᶻf̲oo< "1 + 1"`{:.language-xetal} | `"1 2 3" z:f_oo< "1 + 1"` | call its macro with plain strings; the code it writes runs in its place | `3 4 5` |
 | `c"1 2 3" ᶻf̲oo< c"1 + 1"`{:.language-xetal} | `c"1 2 3" z:f_oo< c"1 + 1"` | the same with code strings, which are checked before the program runs | `3 4 5` |
 | `c"x > 3" i̲f< c"1◆ 0"`{:.language-xetal} | `c"x > 3" i_f< c"1; 0"` | a system macro: no prefix (`u̲se<` is one too) | `1` |
+{: .names-table}
 
 </div>
 
