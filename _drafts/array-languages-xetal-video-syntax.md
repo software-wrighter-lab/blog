@@ -320,6 +320,8 @@ With the definitions above, `M ← 2 4 r̲eshape r̲ange 8`{:.language-xetal} (r
 | `ᵘf̲³ 1 2 3 4`{:.language-xetal} | `u:f_^3 1 2 3 4` | applied three times | `4 1 2 3` |
 | `ᵘf̲!₂³ M`{:.language-xetal} | `u:f_!_2^3 M` | the effect function, along axis 2, three times | prints `step` three times; rows `4 1 2 3`, `8 5 6 7` |
 | `ᵘw̲hole? 2.5 3`{:.language-xetal} | `u:w_hole? 2.5 3` | a test, applied | `0 1` |
+| `ᵘi̲gnore 1 ÷ 0`{:.language-xetal} | `u:i_gnore 1 / 0` | a lazy, ignored argument is never evaluated, so the division by zero never happens | `42` |
+| `ᵘc̲onst 1 ÷ 0`{:.language-xetal} | `u:c_onst 1 / 0` | the same with a strict parameter: the argument is evaluated first, though nothing reads it | `error[division-by-zero]` |
 | `'ᵘi̲nc e̲ach 1 2 3`{:.language-xetal} | `'u:i_nc e_ach 1 2 3` | quoted: the function itself, passed as a value | `2 3 4` |
 | `'ᵘi̲nc³ e̲ach 1 2 3`{:.language-xetal} | `'u:i_nc^3 e_ach 1 2 3` | a quoted power: three times, on each item | `4 5 6` |
 | `(̲k)̲ 10`{:.language-xetal} | `(k)_ 10` | apply the function a variable holds | `13` |
