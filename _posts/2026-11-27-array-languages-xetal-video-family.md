@@ -176,8 +176,9 @@ A function can name its argument (explicit), or leave it out and just combine fu
 
 ```xetal
 ᵘs̲pread ← { ('m̲ax r̲/ ⍵) − 'm̲in r̲/ ⍵ }             ⍝ explicit
-ᵘs̲pread ← ['m̲ax r̲/ − 'm̲in r̲/]                    ⍝ tacit
+ᵘs̲preadTacit ← ['m̲ax r̲/ − 'm̲in r̲/]               ⍝ tacit
 ᵘs̲pread 3 1 4 1 5 9                                ⍝ 8
+ᵘs̲preadTacit 3 1 4 1 5 9                           ⍝ 8
 ```
 
 All four give 8 for `3 1 4 1 5 9`. X_eTaL infers the same type for both forms, `Num a => a -> a`: any kind of number in, the same kind out.
@@ -366,3 +367,7 @@ Before the next episode, try this: find the mean of 3 1 4 1 5 9 in two of these 
 {: .pos-left}
 
 There are several other array languages, and I plan to eventually compare X_eTaL to them too. But first, I will go into more detail about X_eTaL syntax and capabilities in upcoming videos and blog posts.
+
+---
+
+<p class="ed-note" style="font-size: 0.85em;"><em>[Ed. 2026/11/29: the spread example now gives its tacit form its own name, <code>ᵘs̲preadTacit</code>. Run as one program, two definitions of <code>ᵘs̲pread</code> were refused (<code>error[duplicate-definition]</code>); each form still gives 8, with the type <code>Num a =&gt; a -&gt; a</code>. <a href="https://github.com/software-wrighter-lab/blog/commits/main/_posts/2026-11-27-array-languages-xetal-video-family.md">Post history</a>.]</em></p>
