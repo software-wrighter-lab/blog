@@ -28,15 +28,21 @@ books:
     author: "Stephen R. Covey"
     year: 1989
     url: "https://en.wikipedia.org/wiki/The_7_Habits_of_Highly_Effective_People"
+  - title: "Flow-Based Programming"
+    author: "J. Paul Morrison"
+    year: 1994
+  - title: "Microservices Patterns"
+    author: "Chris Richardson"
+    year: 2018
+    url: "https://www.manning.com/books/microservices-patterns"
 ---
 
 <!-- DRAFT (2026-11-29), Mike: Saw for Sunday 11/29 (or 12/06) covering the week's X_eTaL fixes, found while preparing
      episode 7 and Array Languages #27, and six new repositories. Facts from X_eTaL commits 2026-11-21..29 and each new
      repository's README and log (research 2026-11-29); examples rendered and run with X_eTaL 0249529c (scratch build).
-     The READMEs credit the authors behind FBP and the microservices pattern catalog; the post leaves them unnamed
-     (third-party rule) until Mike says. Graphics figure: X_eTaL-graphics images/demo-triangle-metal.png, converted.
+     Morrison and Richardson named, and Worth Reading #4 linked, at Mike's request (2026-11-29). Graphics figure: X_eTaL-graphics images/demo-triangle-metal.png, converted.
      Lead image: Mike's block-see-saw.jpg (Dropbox, 2026-11-29), no-invert.
-     Mike: closing; date; whether to name the FBP and microservices authors. -->
+     Mike: closing; date.  -->
 
 <img src="{{ '/assets/images/posts/block-see-saw.webp' | relative_url }}" class="post-marker no-invert" alt="A block print of a wooden see-saw on a playground, a handle at each end of its plank, on a post set in a worn dirt path among grass and wildflowers, with a fence and bare trees behind" style="width: 205px;">
 
@@ -49,7 +55,7 @@ This week's saw is X_eTaL itself. Writing about how to read X_eTaL, for a video 
 | Resource | Link |
 |----------|------|
 | **Language** | [X_eTaL](https://github.com/softwarewrighter/X_eTaL), [playground](https://softwarewrighter.github.io/X_eTaL/) |
-| **Flow** | [X_eTaL-FBP](https://github.com/softwarewrighter/X_eTaL-FBP), [X_eTaL-microservices](https://github.com/softwarewrighter/X_eTaL-microservices) |
+| **Flow** | [X_eTaL-FBP](https://github.com/softwarewrighter/X_eTaL-FBP), [X_eTaL-microservices](https://github.com/softwarewrighter/X_eTaL-microservices), and the books behind them: [Worth Reading #4](/2026/11/25/worth-reading-loosely-coupled-crime-scene/) |
 | **Structures** | [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures), [live](https://softwarewrighter.github.io/X_eTaL-data-structures/) |
 | **Algorithms** | [X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms), [live](https://softwarewrighter.github.io/X_eTaL-algorithms/) |
 | **Tensors** | [X_eTaL-tensors](https://github.com/softwarewrighter/X_eTaL-tensors) |
@@ -121,9 +127,11 @@ They also test each other: the algorithms repository depends on the data structu
 ## Flow-based programming and microservices
 {: .pos-left}
 
-[X_eTaL-FBP](https://github.com/softwarewrighter/X_eTaL-FBP) is classical flow-based programming, written in X_eTaL. An application is a network of independently running processes that pass information packets through bounded connections between named ports. The network is defined apart from its components, so a component never names its neighbors, and a full connection holds its producer back. Four libraries are done: bounded connections with four overflow policies (block, drop the oldest, drop the newest, reject); packets with an identity and an owner checked on every move; networks as data, validated and analyzed for loops, sources and sinks; and a scheduler that runs a network tick by tick, every packet accounted for and every event traced. It is deterministic, so every run is repeatable and a run is a test.
+[X_eTaL-FBP](https://github.com/softwarewrighter/X_eTaL-FBP) is classical flow-based programming as J. Paul Morrison designed it, and described it in *Flow-Based Programming* (1994), written in X_eTaL. An application is a network of independently running processes that pass information packets through bounded connections between named ports. The network is defined apart from its components, so a component never names its neighbors, and a full connection holds its producer back. Four libraries are done: bounded connections with four overflow policies (block, drop the oldest, drop the newest, reject); packets with an identity and an owner checked on every move; networks as data, validated and analyzed for loops, sources and sinks; and a scheduler that runs a network tick by tick, every packet accounted for and every event traced. It is deterministic, so every run is repeatable and a run is a test.
 
-[X_eTaL-microservices](https://github.com/softwarewrighter/X_eTaL-microservices) builds the service level on top: contracts, topologies, routing and load balancing, progressive deployment (A/B, canary, shadow, rollback), resilience, sagas, event sourcing and tracing, written as X_eTaL specifications and run first as simulations. The policies are pure X_eTaL functions over arrays, where a transaction goes, when a version is rolled back, when a breaker opens; the mechanisms, networking and processes, will come from Rust. So far: service topologies as data, and instance selection by six load-balancing algorithms.
+[X_eTaL-microservices](https://github.com/softwarewrighter/X_eTaL-microservices) builds the service level on top, following the patterns Chris Richardson catalogs in *Microservices Patterns* (2018): contracts, topologies, routing and load balancing, progressive deployment (A/B, canary, shadow, rollback), resilience, sagas, event sourcing and tracing, written as X_eTaL specifications and run first as simulations. The policies are pure X_eTaL functions over arrays, where a transaction goes, when a version is rolled back, when a breaker opens; the mechanisms, networking and processes, will come from Rust. So far: service topologies as data, and instance selection by six load-balancing algorithms.
+
+Both books shaped these two repositories. I wrote about them, and how they have influenced my approach to platform development, in [Worth Reading #4](/2026/11/25/worth-reading-loosely-coupled-crime-scene/).
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
