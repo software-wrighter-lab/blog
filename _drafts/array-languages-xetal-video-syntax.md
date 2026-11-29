@@ -275,7 +275,7 @@ With `x ← 5` and `y!` now 5:
 | Drawn | Typed | Meaning | Gives |
 |---|---|---|---|
 | `x³`{:.language-xetal} | `x^3` | x cubed | `125` |
-| `y!²`{:.language-xetal} | `y!^2` | a mutable variable squared | `25` |
+| `y!²`{:.language-xetal} | `y!^2` | a mutable variable squared; this reads `y!` and does not change it: `y!` is still 5 afterward | `25` |
 
 ### Function definitions
 
