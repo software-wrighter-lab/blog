@@ -7,7 +7,7 @@ keywords: "X_eTaL syntax, reading array language code, name decorations, underli
 abstract: "Twenty-seventh in the Array Languages series: episode 7 of the video series that teaches array programming with X_eTaL, how to read and write it. The whole syntax fits on one poster: decorations that say what a name is and where it came from, imports and macros, definitions, immutable and mutable variables, applying a function or passing it as a value, axes as subscripts, power as a superscript, lambdas and tuple patterns, system names, the guard, strings, ASCII as typed against the drawn form, and trains. Then every way to write a name, in tables: variables, powers, function definitions and applications (lazy parameters with ~, ignored ones with _u), macro definitions and calls, and each job the underscore does. Every example as X_eTaL draws it, and run."
 series: "Array Languages"
 series_part: 27
-date: 2026-12-05 00:15:00 -0800
+date: 2026-11-29 00:30:00 -0800
 video_url: "https://www.youtube.com/watch?v=Ffj80qgA6WI"
 video_title: "Reading and Writing X_eTaL: the Syntax Poster, Panel by Panel: Array Languages #7"
 repo_urls:
@@ -501,4 +501,6 @@ The inner brackets matter: without them the four functions group as a longer tra
 ## Closing
 {: .pos-right}
 
-Mike: TODO, a closing in your words.
+The best way to learn to read X_eTaL is to type it. Open the [syntax poster](https://softwarewrighter.github.io/X_eTaL/poster/), pick three panels, and type each sample into [X_eTaL in your browser](https://softwarewrighter.github.io/X_eTaL/). Type the ASCII and watch it turn into the drawn form as you go. The tables above are there for when a name looks strange.
+
+Writing this post and making the video turned up several places where X_eTaL didn't do what the poster said, or gave an error message less helpful than it should have been. Those are fixed now, and every example here runs on the current X_eTaL. Explaining a language, one panel at a time, turned out to be a good way to test it.
