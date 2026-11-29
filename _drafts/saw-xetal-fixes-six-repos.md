@@ -50,7 +50,7 @@ books:
 
 <img src="{{ '/assets/images/posts/block-see-saw.webp' | relative_url }}" class="post-marker no-invert" alt="A block print of a wooden see-saw on a playground, a handle at each end of its plank, on a post set in a worn dirt path among grass and wildflowers, with a fence and bare trees behind" style="width: 205px;">
 
-This week's saw is X_eTaL itself. Writing about how to read X_eTaL, for a video and a blog post, meant running every example on the page, and several of them did not do what they should. Each became a fix. At the same time, six new repositories started putting the language to work, as building blocks for future experiments, demos, videos and posts.
+This week's saw is X_eTaL itself. Writing about how to read X_eTaL, for [episode 7 of my array languages videos](https://www.youtube.com/watch?v=Ffj80qgA6WI) and [Array Languages #27](/2026/11/29/array-languages-xetal-video-syntax/), meant running every example on the page, and several of them did not do what they should. Each became a fix. At the same time, six new repositories started putting the language to work, as building blocks for future experiments, demos, videos and posts.
 
 <!--more-->
 
@@ -59,6 +59,7 @@ This week's saw is X_eTaL itself. Writing about how to read X_eTaL, for a video 
 | Resource | Link |
 |----------|------|
 | **Language** | [X_eTaL](https://github.com/softwarewrighter/X_eTaL), [playground](https://softwarewrighter.github.io/X_eTaL/) |
+| **Found while writing** | [Array Languages #27](/2026/11/29/array-languages-xetal-video-syntax/), [episode 7](https://www.youtube.com/watch?v=Ffj80qgA6WI) |
 | **Flow** | [X_eTaL-FBP](https://github.com/softwarewrighter/X_eTaL-FBP), [X_eTaL-microservices](https://github.com/softwarewrighter/X_eTaL-microservices), and the books behind them: [Worth Reading #4](/2026/11/25/worth-reading-loosely-coupled-crime-scene/) |
 | **Structures** | [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures), [live](https://softwarewrighter.github.io/X_eTaL-data-structures/) |
 | **Algorithms** | [X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms), [live](https://softwarewrighter.github.io/X_eTaL-algorithms/) |
