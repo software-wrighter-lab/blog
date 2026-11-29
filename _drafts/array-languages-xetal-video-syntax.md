@@ -118,48 +118,6 @@ A function's prefix says where it lives: `ᵘs̲quare`{:.language-xetal} is the 
 <figcaption>Apply, or pass with a quote. Click to enlarge.</figcaption>
 </figure>
 
-<div class="aside-box outdent-left" style="width: 45%;" markdown="1">
-**Every way to write a name.** One letter, `x` or `f`, with each decoration it can carry:
-
-| Drawn | Meaning |
-|---|---|
-| `x`{:.language-xetal} | a value, bound once; binding it again is refused |
-| `y!`{:.language-xetal} | a variable: it may be bound again, but keeps its type |
-| `ᵘf̲`{:.language-xetal} | your function, pure unless it calls an effect (lint warns: `missing-bang`) |
-| `ᵘf̲!`{:.language-xetal} | your function that may have effects, such as printing |
-| `ᵘf̲₁ M`{:.language-xetal} | f along axis 1, the default |
-| `ᵘf̲₂ M`{:.language-xetal} | f along axis 2: that axis is moved to the front, f applied, and moved back |
-| `ᵘf̲³ x`{:.language-xetal} | f applied three times |
-| `x³`{:.language-xetal} | x cubed |
-| `y!²`{:.language-xetal} | the variable squared |
-| `ᵘf̲!₂³ M`{:.language-xetal} | the effect function along axis 2, three times |
-| `'ᵘf̲ e̲ach 1 2 3`{:.language-xetal} | quoted: the function itself, passed as a value |
-| `'ᵘf̲² e̲ach 1 2 3`{:.language-xetal} | a quoted power: f twice, on each item |
-| `f ← 'ᵘi̲nc³`{:.language-xetal} | a quoted function kept in a value; `f` has no underline, since it is a value |
-| `(̲f)̲ 10`{:.language-xetal} | apply the function a value holds; with `ᵘi̲nc ← { x → x + 1 }`, 13 |
-| `n 'ᵘi̲nc p̲ower 10`{:.language-xetal} | a count computed while the program runs; with `n ← 4`, 14 |
-| `'+ r̲/₂ M`{:.language-xetal} | an axis on a function that takes a function |
-| `o̲\₂₃ B`{:.language-xetal} | two axes, only where the function defines them, as transpose does |
-| `ᵘw̲hole?`{:.language-xetal} | a `?` at the end is part of the name: by custom, a yes-or-no test |
-| `r̲ev`{:.language-xetal} | a built-in: no prefix |
-| `ᶜK̲`{:.language-xetal} | a function from a library imported as `c:` |
-| `"z:" u̲se< "Zee"`{:.language-xetal} | import the macro library Zee as `z:` |
-| `"1 2 3" ᶻf̲oo< "1 + 1"`{:.language-xetal} | call its macro: a trailing `<` takes text and writes code; here `3 4 5` |
-| `c"1 2 3" ᶻf̲oo< c"1 + 1"`{:.language-xetal} | the same, with code strings, checked before the program runs |
-| `i̲f<`{:.language-xetal} | a system macro: no prefix |
-| `_`{:.language-xetal} | the discard: bound for its effect, never read |
-
-A superscript power goes only on a name, written as a literal whole number (`p̲ower` takes any count). It repeats a one-argument function, so `+⁴` is refused: `+` takes two. Zee is a one-macro library, the file `Zee.xtlm`. Inside it, its macros wear `ᵐ`; the program that imports it picks the prefix:
-
-```xetal
-⍝│ The list on the left plus the expression on the right.
-⍝│ takes: code code
-ᵐf̲oo< ← { a b → "(" c̲at a c̲at ") + (" c̲at b c̲at ")" }
-```
-
-Every row runs. Typed, the main ones are `x`, `y!`, `u:f_`, `u:f_!`, `u:f__1`, `u:f__2`, `u:f_^3`, `x^3`, `u:f_!_2^3` and `z:f_oo<`.
-</div>
-
 Writing a function before its argument applies it. Quoting it passes it as a value, to another function:
 
 ```xetal
@@ -287,6 +245,97 @@ Everything above is what you read. Here is what you type:
 | `:=`, `;` | `←`, `◆` | binding, and the statement separator |
 
 The program is the ASCII; the drawing is a view of it. The browser editor shows both side by side, as you type.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+<div class="clearfix" style="clear: both;" markdown="1">
+
+## Every way to write a name
+
+The decorations combine. Here is each form a name can take, typed and drawn, with what it gives. Every row was run; the setup each table assumes is above it.
+
+### Variables
+
+| Drawn | Typed | Meaning | Gives |
+|---|---|---|---|
+| `x ← 5`{:.language-xetal} | `x := 5` | an immutable variable: bound once; binding it again is refused, `error[rebind]` | |
+| `y! ← 4`{:.language-xetal} | `y! := 4` | a mutable variable: the `!` lets it be bound again | |
+| `y! ← y! + 1`{:.language-xetal} | `y! := y! + 1` | binding a mutable variable again; its type stays fixed, so text cannot replace a number | `5` |
+| `k ← 'ᵘi̲nc³`{:.language-xetal} | `k := 'u:i_nc^3` | an immutable variable that holds a function; no underline, since it is a value | |
+| `_ ← p̲rint! "hi"`{:.language-xetal} | `_ := p_rint! "hi"` | the discard: run for its effect, bound to nothing, never read | prints `hi` |
+| `ᵘpi ← 3.14`{:.language-xetal} | `u:pi := 3.14` | refused: a variable in your program takes no prefix, immutable or mutable (`u:acc! := u:acc! + 1` likewise); constants shared across files come from a library, which exports them with `l:` | `error[bad-binding]` |
+
+### Variable power
+
+With `x ← 5` and `y!` now 5:
+
+| Drawn | Typed | Meaning | Gives |
+|---|---|---|---|
+| `x³`{:.language-xetal} | `x^3` | x cubed | `125` |
+| `y!²`{:.language-xetal} | `y!^2` | a mutable variable squared | `25` |
+
+### Function definitions
+
+| Drawn | Typed | Meaning |
+|---|---|---|
+| `ᵘf̲ ← { 1 o̲- ⍵ }`{:.language-xetal} | `u:f_ := { 1 o_- _r }` | your function, rotate by one; pure unless it calls an effect, which `xetal lint` reports as `missing-bang` |
+| `ᵘf̲! ← { p̲rint! "step"◆ 1 o̲- ⍵ }`{:.language-xetal} | `u:f_! := { p_rint! "step"; 1 o_- _r }` | your function with an effect: the same rotate, printing as it goes |
+| `ᵘi̲nc ← { x → x + 1 }`{:.language-xetal} | `u:i_nc := { x -> x + 1 }` | a function that names its argument |
+| `ᵘw̲hole? ← [i̲d = [f̲loat f̲loor]]`{:.language-xetal} | `u:w_hole? := [i_d = [f_loat f_loor]]` | a `?` at the end is part of the name: by custom, a yes-or-no test |
+
+### Function applications
+
+With the definitions above, `M ← 2 4 r̲eshape r̲ange 8`{:.language-xetal} (rows `1 2 3 4` and `5 6 7 8`), and `B ← 2 3 4 r̲eshape r̲ange 24`{:.language-xetal}:
+
+| Drawn | Typed | Meaning | Gives |
+|---|---|---|---|
+| `ᵘf̲ 1 2 3 4`{:.language-xetal} | `u:f_ 1 2 3 4` | apply your function | `2 3 4 1` |
+| `ᵘf̲! 1 2 3 4`{:.language-xetal} | `u:f_! 1 2 3 4` | apply your effect function | prints `step`; `2 3 4 1` |
+| `ᵘf̲₁ M`{:.language-xetal} | `u:f__1 M` | along axis 1, the default | rows `5 6 7 8`, `1 2 3 4` |
+| `ᵘf̲₂ M`{:.language-xetal} | `u:f__2 M` | along axis 2: that axis is moved to the front, f applied, and moved back | rows `2 3 4 1`, `6 7 8 5` |
+| `ᵘf̲³ 1 2 3 4`{:.language-xetal} | `u:f_^3 1 2 3 4` | applied three times | `4 1 2 3` |
+| `ᵘf̲!₂³ M`{:.language-xetal} | `u:f_!_2^3 M` | the effect function, along axis 2, three times | prints `step` three times; rows `4 1 2 3`, `8 5 6 7` |
+| `ᵘw̲hole? 2.5 3`{:.language-xetal} | `u:w_hole? 2.5 3` | a test, applied | `0 1` |
+| `'ᵘi̲nc e̲ach 1 2 3`{:.language-xetal} | `'u:i_nc e_ach 1 2 3` | quoted: the function itself, passed as a value | `2 3 4` |
+| `'ᵘi̲nc³ e̲ach 1 2 3`{:.language-xetal} | `'u:i_nc^3 e_ach 1 2 3` | a quoted power: three times, on each item | `4 5 6` |
+| `(̲k)̲ 10`{:.language-xetal} | `(k)_ 10` | apply the function a variable holds | `13` |
+| `n 'ᵘi̲nc p̲ower 10`{:.language-xetal} | `n 'u:i_nc p_ower 10` | a count computed while the program runs, with `n ← 2 + 2` | `14` |
+| `'+ r̲/₂ M`{:.language-xetal} | `'+ r_/_2 M` | an axis on a function that takes a function | `10 26` |
+| `s̲hape o̲\₂₃ B`{:.language-xetal} | `s_hape o_\_23 B` | two axes, only where the function defines them, as transpose does | `2 4 3` |
+| `r̲ev 1 2 3`{:.language-xetal} | `r_ev 1 2 3` | a built-in: no prefix | `3 2 1` |
+| `42 ᶜK̲ 17`{:.language-xetal} | `42 c:K_ 17` | a function from a library imported as `c:` | `42` |
+
+A superscript power goes only on a name, written as a literal whole number (`p̲ower` takes any count). It repeats a one-argument function, so `+⁴` is refused: `+` takes two. On your own function a single axis always works; two axes, as `ᵘf̲₁₂`, are refused.
+
+### Macro definitions
+
+A macro lives in a macro library, a `.xtlm` file, where its name wears `ᵐ`. Zee, the file `Zee.xtlm`, holds one:
+
+```xetal
+⍝│ The list on the left plus the expression on the right.
+⍝│ takes: code code
+ᵐf̲oo< ← { a b → "(" c̲at a c̲at ") + (" c̲at b c̲at ")" }
+```
+
+| Drawn | Typed | Meaning |
+|---|---|---|
+| `ᵐf̲oo< ← { a b → … }`{:.language-xetal} | `m:f_oo< := { a b -> ... }` | a macro: the trailing `<` marks it; it takes text on each side and gives code |
+
+A program cannot yet define a macro of its own, as `ᵘf̲oo<`; that design is deferred.
+
+### Macro usage
+
+| Drawn | Typed | Meaning | Gives |
+|---|---|---|---|
+| `"z:" u̲se< "Zee"`{:.language-xetal} | `"z:" u_se< "Zee"` | import the macro library Zee, choosing the prefix `z:` | |
+| `"1 2 3" ᶻf̲oo< "1 + 1"`{:.language-xetal} | `"1 2 3" z:f_oo< "1 + 1"` | call its macro with plain strings; the code it writes runs in its place | `3 4 5` |
+| `c"1 2 3" ᶻf̲oo< c"1 + 1"`{:.language-xetal} | `c"1 2 3" z:f_oo< c"1 + 1"` | the same with code strings, which are checked before the program runs | `3 4 5` |
+| `c"x > 3" i̲f< c"1◆ 0"`{:.language-xetal} | `c"x > 3" i_f< c"1; 0"` | a system macro: no prefix (`u̲se<` is one too) | `1` |
+
+</div>
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
