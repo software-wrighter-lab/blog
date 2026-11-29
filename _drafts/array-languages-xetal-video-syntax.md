@@ -135,6 +135,9 @@ A function's prefix says where it lives: `ᵘs̲quare`{:.language-xetal} is the 
 | `ᵘf̲!₂³ M`{:.language-xetal} | the effect function along axis 2, three times |
 | `'ᵘf̲ e̲ach 1 2 3`{:.language-xetal} | quoted: the function itself, passed as a value |
 | `'ᵘf̲² e̲ach 1 2 3`{:.language-xetal} | a quoted power: f twice, on each item |
+| `f ← 'ᵘi̲nc³`{:.language-xetal} | a quoted function kept in a value; `f` has no underline, since it is a value |
+| `(̲f)̲ 10`{:.language-xetal} | apply the function a value holds; with `ᵘi̲nc ← { x → x + 1 }`, 13 |
+| `n 'ᵘi̲nc p̲ower 10`{:.language-xetal} | a count computed while the program runs; with `n ← 4`, 14 |
 | `'+ r̲/₂ M`{:.language-xetal} | an axis on a function that takes a function |
 | `o̲\₂₃ B`{:.language-xetal} | two axes, only where the function defines them, as transpose does |
 | `ᵘw̲hole?`{:.language-xetal} | a `?` at the end is part of the name: by custom, a yes-or-no test |
@@ -146,7 +149,7 @@ A function's prefix says where it lives: `ᵘs̲quare`{:.language-xetal} is the 
 | `i̲f<`{:.language-xetal} | a system macro: no prefix |
 | `_`{:.language-xetal} | the discard: bound for its effect, never read |
 
-A power goes only on a name, written as a literal whole number: `+⁴` is refused. Zee is a one-macro library, the file `Zee.xtlm`. Inside it, its macros wear `ᵐ`; the program that imports it picks the prefix:
+A superscript power goes only on a name, written as a literal whole number (`p̲ower` takes any count). It repeats a one-argument function, so `+⁴` is refused: `+` takes two. Zee is a one-macro library, the file `Zee.xtlm`. Inside it, its macros wear `ᵐ`; the program that imports it picks the prefix:
 
 ```xetal
 ⍝│ The list on the left plus the expression on the right.
