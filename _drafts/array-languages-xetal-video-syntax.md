@@ -281,9 +281,12 @@ With `x ← 5` and `y!` now 5:
 
 | Drawn | Typed | Meaning |
 |---|---|---|
-| `ᵘf̲ ← { 1 o̲- ⍵ }`{:.language-xetal} | `u:f_ := { 1 o_- _r }` | your function, rotate by one; pure unless it calls an effect, which `xetal lint` reports as `missing-bang` |
+| `ᵘf̲ ← { 1 o̲- ⍵ }`{:.language-xetal} | `u:f_ := { 1 o_- _r }` | your function, rotate by one; `⍵`, typed `_r`, is its argument; pure unless it calls an effect, which `xetal lint` reports as `missing-bang` |
 | `ᵘf̲! ← { p̲rint! "step"◆ 1 o̲- ⍵ }`{:.language-xetal} | `u:f_! := { p_rint! "step"; 1 o_- _r }` | your function with an effect: the same rotate, printing as it goes |
 | `ᵘi̲nc ← { x → x + 1 }`{:.language-xetal} | `u:i_nc := { x -> x + 1 }` | a function that names its argument |
+| `ᵘp̲lus ← { ⍺ + ⍵ }`{:.language-xetal} | `u:p_lus := { _l + _r }` | two arguments, unnamed: `⍺` (typed `_l`) on the left, `⍵` (typed `_r`) on the right; a lambda that uses `⍺` must use `⍵` too; `3 ᵘp̲lus 4`{:.language-xetal} gives 7 |
+| `ᵘa̲dd ← { a b → a + b }`{:.language-xetal} | `u:a_dd := { a b -> a + b }` | two arguments, named; `3 ᵘa̲dd 4`{:.language-xetal} gives 7 |
+| `ᵘf̲irst ← { (a, _) → a }`{:.language-xetal} | `u:f_irst := { (a, _) -> a }` | a tuple pattern takes a pair apart; `_` ignores its part, and is allowed only in a pattern (`{ _ → 1 }` is refused); `ᵘf̲irst (1, 2)`{:.language-xetal} gives 1 |
 | `ᵘw̲hole? ← [i̲d = [f̲loat f̲loor]]`{:.language-xetal} | `u:w_hole? := [i_d = [f_loat f_loor]]` | a `?` at the end is part of the name: by custom, a yes-or-no test |
 
 ### Function applications
