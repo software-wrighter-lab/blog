@@ -131,12 +131,30 @@ A function's prefix says where it lives: `ᵘs̲quare`{:.language-xetal} is the 
 | `ᵘf̲₂ M`{:.language-xetal} | f along axis 2: that axis is moved to the front, f applied, and moved back |
 | `ᵘf̲³ x`{:.language-xetal} | f applied three times |
 | `x³`{:.language-xetal} | x cubed |
+| `y!²`{:.language-xetal} | the variable squared |
 | `ᵘf̲!₂³ M`{:.language-xetal} | the effect function along axis 2, three times |
+| `'ᵘf̲ e̲ach 1 2 3`{:.language-xetal} | quoted: the function itself, passed as a value |
+| `'ᵘf̲² e̲ach 1 2 3`{:.language-xetal} | a quoted power: f twice, on each item |
+| `'+ r̲/₂ M`{:.language-xetal} | an axis on a function that takes a function |
+| `o̲\₂₃ B`{:.language-xetal} | two axes, only where the function defines them, as transpose does |
+| `ᵘw̲hole?`{:.language-xetal} | a `?` at the end is part of the name: by custom, a yes-or-no test |
+| `r̲ev`{:.language-xetal} | a built-in: no prefix |
+| `ᶜK̲`{:.language-xetal} | a function from a library imported as `c:` |
 | `"z:" u̲se< "Zee"`{:.language-xetal} | import the macro library Zee as `z:` |
-| `"1 2 3" ᶻf̲oo< "1 + 1"`{:.language-xetal} | call its macro: a trailing `<` takes text and writes code |
+| `"1 2 3" ᶻf̲oo< "1 + 1"`{:.language-xetal} | call its macro: a trailing `<` takes text and writes code; here `3 4 5` |
 | `c"1 2 3" ᶻf̲oo< c"1 + 1"`{:.language-xetal} | the same, with code strings, checked before the program runs |
+| `i̲f<`{:.language-xetal} | a system macro: no prefix |
+| `_`{:.language-xetal} | the discard: bound for its effect, never read |
 
-Every row runs. Typed, they are `x`, `y!`, `u:f_`, `u:f_!`, `u:f__1`, `u:f__2`, `u:f_^3`, `x^3`, `u:f_!_2^3` and `z:f_oo<`.
+A power goes only on a name, written as a literal whole number: `+⁴` is refused. Zee is a one-macro library, the file `Zee.xtlm`. Inside it, its macros wear `ᵐ`; the program that imports it picks the prefix:
+
+```xetal
+⍝│ The list on the left plus the expression on the right.
+⍝│ takes: code code
+ᵐf̲oo< ← { a b → "(" c̲at a c̲at ") + (" c̲at b c̲at ")" }
+```
+
+Every row runs. Typed, the main ones are `x`, `y!`, `u:f_`, `u:f_!`, `u:f__1`, `u:f__2`, `u:f_^3`, `x^3`, `u:f_!_2^3` and `z:f_oo<`.
 </div>
 
 Writing a function before its argument applies it. Quoting it passes it as a value, to another function:
