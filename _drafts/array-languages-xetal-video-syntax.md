@@ -274,7 +274,7 @@ The decorations combine. Here is each form a name can take, typed and drawn, wit
 
 ### Variable power
 
-The exponent is a number literal, typed right after the caret with no space: a whole number, a decimal or a negative one. It cannot be a name or an expression: `x^n` and `x^(1+1)` are refused, and a computed exponent takes the spaced function instead, `x ^ n`. An Int base with a whole exponent of 0 or more gives an Int; a decimal or negative exponent gives a Float.
+The exponent is a number literal, typed right after the caret with no space: a whole number, a decimal or a negative one. It cannot be a name or an expression: `x^n` and `x^(1+1)` are refused, and a computed exponent takes the spaced function instead, `x ^ n`. An Int base with a whole exponent of 0 or more gives an Int; a decimal or negative exponent gives a Float. Only the superscript converts the base: the spaced `^` is ordinary arithmetic, whose two sides must be the same number type, as with `+`.
 
 With `x ← 5`, `y!` now 5, `n ← 3` and `r ← 2.25`:
 
@@ -288,6 +288,10 @@ With `x ← 5`, `y!` now 5, `n ← 3` and `r ← 2.25`:
 | `x⁰·⁵`{:.language-xetal} | `x^0.5` | a decimal exponent on an Int gives a Float | `2.236…` |
 | `x⁻¹`{:.language-xetal} | `x^-1` | so does a negative one | `0.2` |
 | `x ^ n`{:.language-xetal} | `x ^ n` | a computed exponent: the spaced `^` is the power function | `125` |
+| `x ^ 0.5`{:.language-xetal} | `x ^ 0.5` | refused: an Int and a Float on the two sides of the spaced `^` | `error[type-mismatch]` |
+| `(f̲loat x) ^ 0.5`{:.language-xetal} | `(f_loat x) ^ 0.5` | convert the variable first; the parentheses matter | `2.236…` |
+| `f̲loat x ^ 0.5`{:.language-xetal} | `f_loat x ^ 0.5` | refused: read right to left, this is `f̲loat (x ^ 0.5)` | `error[type-mismatch]` |
+| `2 ^ 0.5`{:.language-xetal} | `2 ^ 0.5` | a whole-number literal is an Int or a Float, as its use needs, so `2` becomes a Float | `1.414…` |
 {: .names-table}
 
 ### Function definitions
