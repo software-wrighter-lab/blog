@@ -3,8 +3,8 @@ layout: post
 title: "Array Languages #27: Reading and Writing X_eTaL, the Whole Syntax on One Page"
 categories: [programming-languages, array-languages, video]
 tags: [array-languages, xetal, x-etal, syntax, notation, typography, video, teaching, lambdas, trains, tacit-programming, combinators, macros]
-keywords: "X_eTaL syntax, reading array language code, name decorations, underlined function names, superscript namespaces, subscript axes, superscript power, lambdas alpha omega, tuple patterns, guards, system names, ASCII source rendered typographically, trains fork hook atop, X_eTaL syntax poster, array languages video series"
-abstract: "Twenty-seventh in the Array Languages series: episode 7 of the video series that teaches array programming with X_eTaL, how to read and write it. The whole syntax fits on one poster: decorations that say what a name is and where it came from, imports, definitions and binding, applying a function or passing it as a value, axes as subscripts, power as a superscript, lambdas and tuple patterns, system names, the guard, ASCII as typed against the drawn form, and trains. Every example as X_eTaL draws it, and run."
+keywords: "X_eTaL syntax, reading array language code, name decorations, underlined function names, superscript namespaces, subscript axes, superscript power, lambdas alpha omega, tuple patterns, guards, system names, ASCII source rendered typographically, trains fork hook atop, immutable and mutable variables, lazy parameters, unused parameter _u, macros, code strings, raw strings, underscore in X_eTaL, X_eTaL syntax poster, array languages video series"
+abstract: "Twenty-seventh in the Array Languages series: episode 7 of the video series that teaches array programming with X_eTaL, how to read and write it. The whole syntax fits on one poster: decorations that say what a name is and where it came from, imports and macros, definitions, immutable and mutable variables, applying a function or passing it as a value, axes as subscripts, power as a superscript, lambdas and tuple patterns, system names, the guard, strings, ASCII as typed against the drawn form, and trains. Then every way to write a name, in tables: variables, powers, function definitions and applications (lazy parameters with ~, ignored ones with _u), macro definitions and calls, and each job the underscore does. Every example as X_eTaL draws it, and run."
 series: "Array Languages"
 series_part: 27
 date: 2026-12-05 00:15:00 -0800
@@ -18,17 +18,17 @@ repo_urls:
 ---
 
 <!-- DRAFT
-     Started 2026-11-28 ahead of the video: X_eTaL-video has no al-07 lesson yet (series plan: 07 "Reading and writing
-     X_eTaL", 12 min, later; planned sources intro-xetal, t-reading, t-names). Built on X_eTaL's syntax poster (the
-     README's syntax guide, pages/poster/index.html, drawn by xetal render --html), panel by panel, as episode 6's
-     preview of episode 7 walks it. Revise to the episode once its lesson exists.
-     Lead image: the README's syntax poster (X_eTaL images/xetal-syntax-poster.png, 1600x1916, with the trains panel),
-     Mike's choice 2026-11-28; AL #1 shows an older version (1681 tall) as a figure, not as its lead.
-     Figures: crops of the poster's panels from X_eTaL-video work/al-06-tour/poster/ (names, defs, apply, trains).
-     Every X_eTaL line drawn with X_eTaL-video's pinned bin/xetal render, and run with scripts/xt run (results in the ⍝
-     comments); types from bin/xetal type. Poster differences: its ᶜK̲ 42 17 gives a function (K applied to the strand
-     42 17); the post uses 42 ᶜK̲ 17, which gives 42. ᵘl̲ife⁴ board, f̲ x and the system names are shown drawn only, not run (no board or f defined; ⎕N̲GET needs a file).
-     Mike: video URL and frames once episode 7 exists; closing; date (2026-12-05 tentative).
+     Started 2026-11-28 from X_eTaL's syntax poster (the README's syntax guide, pages/poster/index.html), panel by panel.
+     Revised 2026-11-29 to X_eTaL-video lessons/al-07-reading (episode 7, "Reading and writing X_eTaL"): its macros,
+     bound-once, ! variables, state-as-a-tuple and strings scenes added; the reading challenge is the video's own.
+     Lead image: the README's syntax poster (X_eTaL images/xetal-syntax-poster.png, 1600x1916), Mike's choice 2026-11-28;
+     AL #1 shows an older version as a figure, not as its lead. Figures: crops of the poster's panels from X_eTaL-video
+     work/al-06-tour/poster/ (names, defs, apply, trains); swap or add episode 7 frames once it is rendered.
+     Verified 2026-11-29 against X_eTaL 0249529c (scratch build) and X_eTaL-video's pin 0854fb71: every code block and
+     table row rendered from its typed form (matching the drawn text) and run; every refusal and lint claim reproduced.
+     Not run: ᵘl̲ife⁴ board and ⎕N̲GET (drawn only), and the elided ᵐf̲oo< ← { a b → … } row. Poster difference: its
+     ᶜK̲ 42 17 gives a function; the post uses 42 ᶜK̲ 17 (42). Ships with the names-table CSS in assets/main.scss.
+     Mike: video URL and title (front matter and links box); closing; date (2026-12-05 tentative).
 -->
 
 <img src="{{ '/assets/images/posts/al27-syntax-poster-lead.webp' | relative_url }}" class="post-marker no-invert" alt="X_eTaL's syntax poster, Syntax you can see: eleven dark panels with colored code, from name decorations, imports and definitions through applying or passing, axes, power, lambdas, system names, the guard and ASCII input, to a row of train cards" style="width: 205px;">
@@ -92,6 +92,14 @@ Importing a library picks the prefix its names will wear:
 
 The raised `ᶜ` on `ᶜK̲`{:.language-xetal} tells the reader which import to look in. K, the constant combinator, keeps its left argument.
 
+`u̲se<`{:.language-xetal} ends in `<`, and that mark makes it a macro. A macro runs before the program is checked: it takes text on each side and writes code in its place. X_eTaL has no keywords; even `i̲f<`{:.language-xetal} is a macro, and `f̲ormat<`{:.language-xetal} fills values into text. Code on a macro's side goes in a code string, `c"…"`, so it is drawn and checked as code (`@`, the unit, stands for a side that takes nothing):
+
+```xetal
+x ← 5
+c"x > 3" i̲f< c"1◆ 0"                               ⍝ 1
+@ f̲ormat< "x = {x}"                                ⍝ x = 5
+```
+
 Definitions bind with an arrow, typed `:=`. A plain `=` compares:
 
 ```xetal
@@ -104,6 +112,21 @@ x = 3                                              ⍝ 1
 ```
 
 A function's prefix says where it lives: `ᵘs̲quare`{:.language-xetal} is the program's own, `ˡm̲ean`{:.language-xetal} a library's export, `ʰj̲oin`{:.language-xetal} a helper private to its file, and `ᵐw̲hen<`{:.language-xetal} a macro library's export. A variable takes no prefix.
+
+A plain name is bound once: binding `x` again is refused before the program runs, with `error[rebind]`. A name that ends in `!` is a variable. It may be bound again, but its type stays fixed, so text cannot replace a number. The same mark ends a function with an effect, such as `p̲rint!`{:.language-xetal}:
+
+```xetal
+count! ← 0
+count! ← count! + 1
+count!                                             ⍝ 1
+```
+
+Use variables sparingly. More often, pass the state through a pure function, as a tuple. Here a step takes a count and a running total and gives the next pair; four steps sum one to four, and nothing changes in place:
+
+```xetal
+ᵘs̲tep ← { (n, t) → (n + 1, t + n) }
+ᵘs̲tep⁴ (1, 0)                                      ⍝ (5, 10)
+```
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -246,6 +269,14 @@ Everything above is what you read. Here is what you type:
 
 The program is the ASCII; the drawing is a view of it. The browser editor shows both side by side, as you type.
 
+Strings come in three kinds, and each is a list of characters, so `t̲ally`{:.language-xetal} counts them. A plain string uses escapes, so a backslash is written twice. A raw string, `r"…"`, keeps each backslash as typed. A code string, `c"…"`, holds code: it is drawn as code and checked before the program runs, so `c"1 +"` is refused. Macros often take one:
+
+```xetal
+t̲ally "a\\b"                                       ⍝ 3
+t̲ally r"a\b"                                       ⍝ 3
+c"1 + 2" m̲atch "1 + 2"                             ⍝ 1: the same characters
+```
+
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
 <img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
@@ -268,7 +299,7 @@ The decorations combine. Here is each form a name can take, typed and drawn, wit
 | `y! ← y! + 1`{:.language-xetal} | `y! := y! + 1` | binding a mutable variable again; its type stays fixed, so text cannot replace a number | `5` |
 | `k ← 'ᵘi̲nc³`{:.language-xetal} | `k := 'u:i_nc^3` | an immutable variable that holds a function; no underline, since it is a value | |
 | `_ ← p̲rint! "hi"`{:.language-xetal} | `_ := p_rint! "hi"` | the discard: run for its effect, bound to nothing, never read | prints `hi` |
-| `(w, _, _, k) ← (1, 2, 3, 4)`{:.language-xetal} | `(w, _, _, k) := (1, 2, 3, 4)` | a pattern binds two immutable variables, `w` and `k`; each `_` skips a part, and may repeat | `w + k` gives `5` |
+| `(w, _, _, z) ← (1, 2, 3, 4)`{:.language-xetal} | `(w, _, _, z) := (1, 2, 3, 4)` | a pattern binds two immutable variables, `w` and `z`; each `_` skips a part, and may repeat | `w + z` gives `5` |
 | `ᵘpi ← 3.14`{:.language-xetal} | `u:pi := 3.14` | refused: a variable in your program takes no prefix, immutable or mutable (`u:acc! := u:acc! + 1` likewise); constants shared across files come from a library, which exports them with `l:` | `error[bad-binding]` |
 {: .names-table}
 
@@ -361,7 +392,7 @@ A program cannot yet define a macro of its own, as `ᵘf̲oo<`; that design is d
 | Drawn | Typed | Meaning | Gives |
 |---|---|---|---|
 | `"zee:" u̲se< "Zee"`{:.language-xetal} | `"zee:" u_se< "Zee"` | import the macro library Zee, choosing the prefix `zee:`; a prefix may be longer than one letter, and is drawn raised just the same | |
-| `"1 2 3" ᶻᵉᵉf̲oo< "1 + 1"`{:.language-xetal} | `"1 2 3" zee:f_oo< "1 + 1"` | call its macro with plain strings; the code it writes runs in its place | `3 4 5` |
+| `"1 2 3" ᶻᵉᵉf̲oo< "1 + 1"`{:.language-xetal} | `"1 2 3" zee:f_oo< "1 + 1"` | call its macro with plain strings; the code it writes runs in its place. It works, but since Zee declares `takes: code code`, lint suggests code strings (`string-kind`) | `3 4 5` |
 | `c"1 2 3" ᶻᵉᵉf̲oo< c"1 + 1"`{:.language-xetal} | `c"1 2 3" zee:f_oo< c"1 + 1"` | the same with code strings, which are checked before the program runs | `3 4 5` |
 | `c"x > 3" i̲f< c"1◆ 0"`{:.language-xetal} | `c"x > 3" i_f< c"1; 0"` | a system macro: no prefix (`u̲se<` is one too) | `1` |
 {: .names-table}
@@ -372,7 +403,7 @@ A keyboard has no key for an underline, a subscript or the APL glyphs, so X_eTaL
 
 | Typed | Drawn | Meaning |
 |---|---|---|
-| `r_ev` | `r̲ev`{:.language-xetal} | after a name's first letter, it underlines that letter: the name is a function. A function name has exactly one |
+| `r_ev` | `r̲ev`{:.language-xetal} | after a name's first letter, it underlines that letter: the name is a function. A function name has exactly one, on its first letter; a later letter, as in `u:ab_c`, still runs for now, but lint warns `underline-not-first`, and it is to become an error |
 | `[]R_EAD` | `⎕R̲EAD`{:.language-xetal} | the same underline, in a system name |
 | `u:f__2 M` | `ᵘf̲₂ M`{:.language-xetal} | a second underscore, then digits: an axis |
 | `'+ r_/_2 M` | `'+ r̲/₂ M`{:.language-xetal} | the same on a symbol: the first underscore underlines `r`, the second starts the axis |
@@ -381,7 +412,7 @@ A keyboard has no key for an underline, a subscript or the APL glyphs, so X_eTaL
 | `_l`, `_r` | `⍺`, `⍵` | a lambda's left and right arguments |
 | `{ _u -> 42 }` | `{ ▁ → 42 }`{:.language-xetal} | a parameter nothing reads, so lint stays quiet |
 | `_ := p_rint! "hi"` | `_ ← p̲rint! "hi"`{:.language-xetal} | the discard: a value computed for its effect and dropped |
-| `(w, _, _, k) := s` | `(w, _, _, k) ← s`{:.language-xetal} | in a pattern, it skips a part; it may repeat, and works in a lambda's pattern too |
+| `(w, _, _, z) := s` | `(w, _, _, z) ← s`{:.language-xetal} | in a pattern, it skips a part; it may repeat, and works in a lambda's pattern too |
 | `(k)_ 10` | `(̲k)̲ 10`{:.language-xetal} | after a closing parenthesis: apply the function the expression gives |
 | `_ + x` | | anywhere else, a bare underscore is refused: `_` is never read |
 {: .names-table}
