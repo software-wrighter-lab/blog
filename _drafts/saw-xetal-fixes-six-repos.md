@@ -244,4 +244,4 @@ So far it probes each GPU and classifies it into a capability profile, renders o
 ## Closing
 {: .pos-center}
 
-Mike: TODO, a closing in your words.
+Covey's seventh habit is taking time to sharpen the saw instead of only sawing. This week the saw was the language itself: every example I wanted to show became a test, and every failure became a fix. None of the six new repositories is finished, and that is the point of starting them now. The graphics one is the one I'm most curious about, since it may let me make future games with much better graphics and higher frame rates.
