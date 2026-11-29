@@ -356,9 +356,9 @@ A program cannot yet define a macro of its own, as `ᵘf̲oo<`; that design is d
 
 | Drawn | Typed | Meaning | Gives |
 |---|---|---|---|
-| `"z:" u̲se< "Zee"`{:.language-xetal} | `"z:" u_se< "Zee"` | import the macro library Zee, choosing the prefix `z:` | |
-| `"1 2 3" ᶻf̲oo< "1 + 1"`{:.language-xetal} | `"1 2 3" z:f_oo< "1 + 1"` | call its macro with plain strings; the code it writes runs in its place | `3 4 5` |
-| `c"1 2 3" ᶻf̲oo< c"1 + 1"`{:.language-xetal} | `c"1 2 3" z:f_oo< c"1 + 1"` | the same with code strings, which are checked before the program runs | `3 4 5` |
+| `"zee:" u̲se< "Zee"`{:.language-xetal} | `"zee:" u_se< "Zee"` | import the macro library Zee, choosing the prefix `zee:`; a prefix may be longer than one letter, and is drawn raised just the same | |
+| `"1 2 3" ᶻᵉᵉf̲oo< "1 + 1"`{:.language-xetal} | `"1 2 3" zee:f_oo< "1 + 1"` | call its macro with plain strings; the code it writes runs in its place | `3 4 5` |
+| `c"1 2 3" ᶻᵉᵉf̲oo< c"1 + 1"`{:.language-xetal} | `c"1 2 3" zee:f_oo< c"1 + 1"` | the same with code strings, which are checked before the program runs | `3 4 5` |
 | `c"x > 3" i̲f< c"1◆ 0"`{:.language-xetal} | `c"x > 3" i_f< c"1; 0"` | a system macro: no prefix (`u̲se<` is one too) | `1` |
 {: .names-table}
 
