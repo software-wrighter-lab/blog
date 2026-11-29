@@ -362,6 +362,26 @@ A program cannot yet define a macro of its own, as `ᵘf̲oo<`; that design is d
 | `c"x > 3" i̲f< c"1◆ 0"`{:.language-xetal} | `c"x > 3" i_f< c"1; 0"` | a system macro: no prefix (`u̲se<` is one too) | `1` |
 {: .names-table}
 
+### The underscore
+
+A keyboard has no key for an underline, a subscript or the APL glyphs, so X_eTaL's ASCII spells several of them with one key, `_`. Its meaning depends on where it stands. In the drawn form most underscores turn into a mark and disappear, so a reader of the drawing never sees them. You still type them, though, and the ASCII is what shows up wherever the drawing does not: a git diff, a plain terminal, a search with grep, the source an error message quotes. This table maps each place an underscore can stand to what it does:
+
+| Typed | Drawn | Meaning |
+|---|---|---|
+| `r_ev` | `r̲ev`{:.language-xetal} | after a name's first letter, it underlines that letter: the name is a function. A function name has exactly one |
+| `[]R_EAD` | `⎕R̲EAD`{:.language-xetal} | the same underline, in a system name |
+| `u:f__2 M` | `ᵘf̲₂ M`{:.language-xetal} | a second underscore, then digits: an axis |
+| `'+ r_/_2 M` | `'+ r̲/₂ M`{:.language-xetal} | the same on a symbol: the first underscore underlines `r`, the second starts the axis |
+| `u:l_og2 1 2 3` | `ᵘl̲og2 1 2 3`{:.language-xetal} | digits with no second underscore are part of the name, `log2`; gives `3 2 1` with `ᵘl̲og2 ← { r̲ev ⍵ }`{:.language-xetal} |
+| `u:l_og2_2 M` | `ᵘl̲og2₂ M`{:.language-xetal} | that name on axis 2; `u:l_og_2` would be a function named `log` on axis 2 |
+| `_l`, `_r` | `⍺`, `⍵` | a lambda's left and right arguments |
+| `{ _u -> 42 }` | `{ ▁ → 42 }`{:.language-xetal} | a parameter nothing reads, so lint stays quiet |
+| `_ := p_rint! "hi"` | `_ ← p̲rint! "hi"`{:.language-xetal} | the discard: a value computed for its effect and dropped |
+| `(w, _, _, k) := s` | `(w, _, _, k) ← s`{:.language-xetal} | in a pattern, it skips a part; it may repeat, and works in a lambda's pattern too |
+| `(k)_ 10` | `(̲k)̲ 10`{:.language-xetal} | after a closing parenthesis: apply the function the expression gives |
+| `_ + x` | | anywhere else, a bare underscore is refused: `_` is never read |
+{: .names-table}
+
 </div>
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
