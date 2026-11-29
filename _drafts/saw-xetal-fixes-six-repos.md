@@ -244,4 +244,4 @@ So far it probes each GPU and classifies it into a capability profile, renders o
 ## Closing
 {: .pos-center}
 
-Covey's seventh habit is taking time to sharpen the saw instead of only sawing. This week the saw was the language itself: every example I wanted to show became a test, and every failure became a fix. None of the six new repositories is finished, and that is the point of starting them now. The graphics one is the one I'm most curious about, since it may let me make future games with much better graphics and higher frame rates.
+Covey's seventh habit is taking time to sharpen the saw instead of only sawing. This week the saw was the language itself: every example I wanted to show became a test, and every failure became a fix. Each of the six new repositories is a building block I can reach for in a future experiment, demo, video or post: a flow network, a persistent structure, an einsum, a GPU that draws what X_eTaL computes. The graphics one is the one I'm most curious about, since it may let me make future games with much better graphics and higher frame rates.
