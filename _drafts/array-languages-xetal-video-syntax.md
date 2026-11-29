@@ -118,6 +118,27 @@ A function's prefix says where it lives: `ᵘs̲quare`{:.language-xetal} is the 
 <figcaption>Apply, or pass with a quote. Click to enlarge.</figcaption>
 </figure>
 
+<div class="aside-box outdent-left" style="width: 45%;" markdown="1">
+**Every way to write a name.** One letter, `x` or `f`, with each decoration it can carry:
+
+| Drawn | Meaning |
+|---|---|
+| `x`{:.language-xetal} | a value, bound once; binding it again is refused |
+| `y!`{:.language-xetal} | a variable: it may be bound again, but keeps its type |
+| `ᵘf̲`{:.language-xetal} | your function, pure unless it calls an effect (lint warns: `missing-bang`) |
+| `ᵘf̲!`{:.language-xetal} | your function that may have effects, such as printing |
+| `ᵘf̲₁ M`{:.language-xetal} | f along axis 1, the default |
+| `ᵘf̲₂ M`{:.language-xetal} | f along axis 2: that axis is moved to the front, f applied, and moved back |
+| `ᵘf̲³ x`{:.language-xetal} | f applied three times |
+| `x³`{:.language-xetal} | x cubed |
+| `ᵘf̲!₂³ M`{:.language-xetal} | the effect function along axis 2, three times |
+| `"z:" u̲se< "Zee"`{:.language-xetal} | import the macro library Zee as `z:` |
+| `"1 2 3" ᶻf̲oo< "1 + 1"`{:.language-xetal} | call its macro: a trailing `<` takes text and writes code |
+| `c"1 2 3" ᶻf̲oo< c"1 + 1"`{:.language-xetal} | the same, with code strings, checked before the program runs |
+
+Every row runs. Typed, they are `x`, `y!`, `u:f_`, `u:f_!`, `u:f__1`, `u:f__2`, `u:f_^3`, `x^3`, `u:f_!_2^3` and `z:f_oo<`.
+</div>
+
 Writing a function before its argument applies it. Quoting it passes it as a value, to another function:
 
 ```xetal
