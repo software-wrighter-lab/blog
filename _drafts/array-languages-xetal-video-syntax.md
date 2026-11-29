@@ -9,7 +9,7 @@ series: "Array Languages"
 series_part: 27
 date: 2026-12-05 00:15:00 -0800
 # video_url: "Mike: TODO, episode 7's YouTube URL once it is published"
-# video_title: "Mike: TODO, from X_eTaL-video lessons/al-07-*/title.txt (or oEmbed once public)"
+# video_title: "Reading and Writing X_eTaL: the Syntax Poster, Panel by Panel: Array Languages #7"
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL"
     title: "X_eTaL"
@@ -26,9 +26,10 @@ repo_urls:
      work/al-06-tour/poster/ (names, defs, apply, trains); swap or add episode 7 frames once it is rendered.
      Verified 2026-11-29 against X_eTaL 0249529c (scratch build) and X_eTaL-video's pin 0854fb71: every code block and
      table row rendered from its typed form (matching the drawn text) and run; every refusal and lint claim reproduced.
+     Rechecked 2026-11-29 on the new pin bcdd3530 (video 0aebc79): the 22 check files give identical output.
      Not run: ᵘl̲ife⁴ board and ⎕N̲GET (drawn only), and the elided ᵐf̲oo< ← { a b → … } row. Poster difference: its
      ᶜK̲ 42 17 gives a function; the post uses 42 ᶜK̲ 17 (42). Ships with the names-table CSS in assets/main.scss.
-     Mike: video URL and title (front matter and links box); closing; date (2026-12-05 tentative).
+     Video title from title.txt (8303026); uncomment it with the URL. Mike: video URL (front matter and links box); closing; date (2026-12-05 tentative).
 -->
 
 <img src="{{ '/assets/images/posts/al27-syntax-poster-lead.webp' | relative_url }}" class="post-marker no-invert" alt="X_eTaL's syntax poster, Syntax you can see: eleven dark panels with colored code, from name decorations, imports and definitions through applying or passing, axes, power, lambdas, system names, the guard and ASCII input, to a row of train cards" style="width: 205px;">
