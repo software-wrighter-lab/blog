@@ -8,8 +8,8 @@ abstract: "Twenty-seventh in the Array Languages series: episode 7 of the video 
 series: "Array Languages"
 series_part: 27
 date: 2026-12-05 00:15:00 -0800
-# video_url: "Mike: TODO, episode 7's YouTube URL once it is published"
-# video_title: "Reading and Writing X_eTaL: the Syntax Poster, Panel by Panel: Array Languages #7"
+video_url: "https://www.youtube.com/watch?v=Ffj80qgA6WI"
+video_title: "Reading and Writing X_eTaL: the Syntax Poster, Panel by Panel: Array Languages #7"
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL"
     title: "X_eTaL"
@@ -29,7 +29,7 @@ repo_urls:
      Rechecked 2026-11-29 on the new pin bcdd3530 (video 0aebc79): the 22 check files give identical output.
      Not run: ᵘl̲ife⁴ board and ⎕N̲GET (drawn only), and the elided ᵐf̲oo< ← { a b → … } row. Poster difference: its
      ᶜK̲ 42 17 gives a function; the post uses 42 ᶜK̲ 17 (42). Ships with the names-table CSS in assets/main.scss.
-     Video title from title.txt (8303026); uncomment it with the URL. Mike: video URL (front matter and links box); closing; date (2026-12-05 tentative).
+     Video published 2026-11-29 (Ffj80qgA6WI; title confirmed by oEmbed). Mike: closing; date (2026-12-05 tentative).
 -->
 
 <img src="{{ '/assets/images/posts/al27-syntax-poster-lead.webp' | relative_url }}" class="post-marker no-invert" alt="X_eTaL's syntax poster, Syntax you can see: eleven dark panels with colored code, from name decorations, imports and definitions through applying or passing, axes, power, lambdas, system names, the guard and ASCII input, to a row of train cards" style="width: 205px;">
@@ -42,7 +42,7 @@ Episode 7 of my video series on array programming is about reading and writing X
 
 | Resource | Link |
 |----------|------|
-| **Video** | Mike: TODO, episode 7 once published |
+| **Video** | [Reading and Writing X_eTaL: the Syntax Poster, Panel by Panel: Array Languages #7](https://www.youtube.com/watch?v=Ffj80qgA6WI)<br>[![Video](https://img.youtube.com/vi/Ffj80qgA6WI/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=Ffj80qgA6WI) |
 | **The poster** | [X_eTaL: syntax you can see](https://softwarewrighter.github.io/X_eTaL/poster/) |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Try X_eTaL** | [In your browser](https://softwarewrighter.github.io/X_eTaL/) |
