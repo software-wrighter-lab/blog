@@ -1,0 +1,175 @@
+---
+layout: post
+title: "Saw #21: A Flurry of X_eTaL Fixes, and Six New Building Blocks"
+categories: [tools]
+tags: [sharpen-the-saw, x-etal, xetal, array-languages, debugging, flow-based-programming, microservices, data-structures, algorithms, tensors, graphics, wgpu]
+keywords: "Sharpen the Saw, X_eTaL fixes, X_eTaL debugger, array viewer, X_eTaL-FBP, flow-based programming, X_eTaL-microservices, X_eTaL-data-structures, X_eTaL-algorithms, X_eTaL-tensors, einsum, X_eTaL-graphics, wgpu, Metal, Vulkan"
+abstract: "This week's saw is X_eTaL itself. Preparing a video and a blog post about reading X_eTaL turned up a flurry of bugs, each found by running an example that should have worked, and each fixed: code strings, powers, library globals, where a name's underline goes, and two error messages that gave bad advice. X_eTaL also gained a debugger that can step backward. And six new repositories put the language to work, as building blocks for future experiments, demos, videos and posts: flow-based programming, microservices, data structures, algorithms, tensors, and GPU graphics."
+series: "Sharpen the Saw Sundays"
+series_part: 21
+date: 2026-11-29 00:15:00 -0800
+repo_urls:
+  - url: "https://github.com/softwarewrighter/X_eTaL"
+    title: "X_eTaL"
+  - url: "https://github.com/softwarewrighter/X_eTaL-FBP"
+    title: "X_eTaL-FBP"
+  - url: "https://github.com/softwarewrighter/X_eTaL-microservices"
+    title: "X_eTaL-microservices"
+  - url: "https://github.com/softwarewrighter/X_eTaL-data-structures"
+    title: "X_eTaL-data-structures"
+  - url: "https://github.com/softwarewrighter/X_eTaL-algorithms"
+    title: "X_eTaL-algorithms"
+  - url: "https://github.com/softwarewrighter/X_eTaL-tensors"
+    title: "X_eTaL-tensors"
+  - url: "https://github.com/softwarewrighter/X_eTaL-graphics"
+    title: "X_eTaL-graphics"
+books:
+  - title: "The 7 Habits of Highly Effective People"
+    author: "Stephen R. Covey"
+    year: 1989
+    url: "https://en.wikipedia.org/wiki/The_7_Habits_of_Highly_Effective_People"
+---
+
+<!-- DRAFT (2026-11-29), Mike: Saw for Sunday 11/29 (or 12/06) covering the week's X_eTaL fixes, found while preparing
+     episode 7 and Array Languages #27, and six new repositories. Facts from X_eTaL commits 2026-11-21..29 and each new
+     repository's README and log (research 2026-11-29); examples rendered and run with X_eTaL 0249529c (scratch build).
+     The READMEs credit the authors behind FBP and the microservices pattern catalog; the post leaves them unnamed
+     (third-party rule) until Mike says. Graphics figure: X_eTaL-graphics images/demo-triangle-metal.png, converted.
+     Lead image: placeholder; Mike to supply a block print.
+     Mike: closing; date; whether to name the FBP and microservices authors. -->
+
+<img src="{{ '/assets/images/posts/placeholder-saw-xetal-fixes-six-repos.webp' | relative_url }}" class="post-marker no-invert" alt="" style="width: 205px;">
+
+This week's saw is X_eTaL itself. Writing about how to read X_eTaL, for a video and a blog post, meant running every example on the page, and several of them did not do what they should. Each became a fix. At the same time, six new repositories started putting the language to work, as building blocks for future experiments, demos, videos and posts.
+
+<!--more-->
+
+<div class="resource-box" markdown="1">
+
+| Resource | Link |
+|----------|------|
+| **Language** | [X_eTaL](https://github.com/softwarewrighter/X_eTaL), [playground](https://softwarewrighter.github.io/X_eTaL/) |
+| **Flow** | [X_eTaL-FBP](https://github.com/softwarewrighter/X_eTaL-FBP), [X_eTaL-microservices](https://github.com/softwarewrighter/X_eTaL-microservices) |
+| **Structures** | [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures), [live](https://softwarewrighter.github.io/X_eTaL-data-structures/) |
+| **Algorithms** | [X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms), [live](https://softwarewrighter.github.io/X_eTaL-algorithms/) |
+| **Tensors** | [X_eTaL-tensors](https://github.com/softwarewrighter/X_eTaL-tensors) |
+| **Graphics** | [X_eTaL-graphics](https://github.com/softwarewrighter/X_eTaL-graphics) |
+| **The series** | [Sharpen the Saw: every post](/series/#sharpen-the-saw-sundays) |
+| **"Sharpen the Saw"** | [The 7 Habits of Highly Effective People](https://en.wikipedia.org/wiki/The_7_Habits_of_Highly_Effective_People) (Stephen Covey) |
+| **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
+
+</div>
+
+## A flurry of fixes
+
+An example in a blog post or a video is a test with an audience. Each line is drawn by X_eTaL and run before it is shown, so when one gives an error it should not, or an error gives bad advice, the language gets fixed rather than the example quietly dropped. This week that happened again and again:
+
+| What went wrong | Now | Fix |
+|---|---|---|
+| A code string with broken code, as `x ← c"1 + (2"`{:.language-xetal}, was accepted unless a macro read it | every code string is parsed before any macro runs, and the error points inside the string | [a08bda1c](https://github.com/softwarewrighter/X_eTaL/commit/a08bda1c) |
+| `x⁰·⁵`{:.language-xetal} with an Int `x` was a type error | a decimal or negative superscript makes the base a Float first: with `x ← 4`, 2.0 | [bf2acc0f](https://github.com/softwarewrighter/X_eTaL/commit/bf2acc0f), [0854fb71](https://github.com/softwarewrighter/X_eTaL/commit/0854fb71) |
+| A library's variable, `ˡacc! ← 0`{:.language-xetal}, lost its `!`, and the library's own functions could not change it | the library's functions change it; a program reads it as `ᵃacc!`{:.language-xetal}, and writing it is refused (`error[imported-name]`) | [03d16ee4](https://github.com/softwarewrighter/X_eTaL/commit/03d16ee4) |
+| Inside a function, `ʰy! ← x`{:.language-xetal} with no such top-level name made a new local | a prefixed name never becomes a local: `error[bad-binding]`, naming the top level | [b36bfdc6](https://github.com/softwarewrighter/X_eTaL/commit/b36bfdc6) |
+| A function name could carry its underline on any letter, `ᵘab̲c`{:.language-xetal}, easy to misread as another name | the underline goes on the first letter; lint warns `underline-not-first` now, and it will become an error | [2dd88be0](https://github.com/softwarewrighter/X_eTaL/commit/2dd88be0) |
+| The error for `'+^4` suggested a fix that does not type-check | it explains that a power repeats a one-argument function, and shows a lambda repeated with `p̲ower`{:.language-xetal} | [0e26b435](https://github.com/softwarewrighter/X_eTaL/commit/0e26b435) |
+| The several-axes error left out transpose, which takes two, as `s̲hape o̲\₂₃ B`{:.language-xetal} | it lists rotate, transpose, reduce and scan | [84c3c033](https://github.com/softwarewrighter/X_eTaL/commit/84c3c033) |
+
+Some findings were decisions rather than bugs. The spaced power, `x ^ 0.5`{:.language-xetal}, still refuses an Int and a Float: only the superscript converts, because its exponent is written in the source, and ordinary arithmetic never mixes number types silently. And one led to a design change, planned but not yet made: a plain name bound inside a function will be the function's own local, and a function changes a global only through a prefixed name ([bd6064c5](https://github.com/softwarewrighter/X_eTaL/commit/bd6064c5)).
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Also new in X_eTaL
+
+- **A debugger that steps backward.** `xetal debug FILE` opens the program in the terminal with the stack, variables, watches and breakpoints beside it; it steps over, in and out, and also back, or runs in reverse ([259e7b73](https://github.com/softwarewrighter/X_eTaL/commit/259e7b73)). It can step through a macro's expanded code as a source of its own ([f4f8b6f4](https://github.com/softwarewrighter/X_eTaL/commit/f4f8b6f4)), and the same session runs on a page of the live demo ([bb7d8265](https://github.com/softwarewrighter/X_eTaL/commit/bb7d8265)).
+- **An array viewer.** A large array shown as a grid that pages and pans, a rank-3 array as slices side by side or a block of cubes, colored by magnitude on request, as text or SVG, in the debugger and in VS Code ([5a16e1d5](https://github.com/softwarewrighter/X_eTaL/commit/5a16e1d5)).
+- **Writing a library in the browser.** The live demo's Library view puts a library beside a program that uses it, both typed and drawn, with the program's types below ([f3f66c54](https://github.com/softwarewrighter/X_eTaL/commit/f3f66c54)).
+- **Two primitives from APL2.** `1 2 3 2 4 w̲ithout 2 4`{:.language-xetal} gives `1 3`; enlist flattens a nested array ([8ded54e0](https://github.com/softwarewrighter/X_eTaL/commit/8ded54e0)).
+- **Ranges stay ranges.** `r̲ange`{:.language-xetal} is kept as a start, a step and a count instead of every item, so `'+ r̲/ r̲ange 1000000`{:.language-xetal} is computed in closed form ([94d1be68](https://github.com/softwarewrighter/X_eTaL/commit/94d1be68)).
+- **Check or assert.** `c̲heck<`{:.language-xetal} reports a failed condition and goes on; `a̲ssert<`{:.language-xetal} now stops, as Rust's `assert!` does ([e5db8353](https://github.com/softwarewrighter/X_eTaL/commit/e5db8353)).
+
+Planned next: the live demo as a desktop application, with Open and Save on the disk.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Six new building blocks
+{: .pos-center}
+
+Each new repository asks one question of the language, and each answer is a set of libraries other X_eTaL programs can import. All six started this week:
+
+| Repository | The question | So far |
+|---|---|---|
+| [X_eTaL-FBP](https://github.com/softwarewrighter/X_eTaL-FBP) | can X_eTaL express classical flow-based programming? | connections, packets, networks and a scheduler: a network runs |
+| [X_eTaL-microservices](https://github.com/softwarewrighter/X_eTaL-microservices) | can a whole distributed system be executable, analyzable data? | the plan, a pattern coverage matrix, topologies, load balancing |
+| [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures) | what does a data structure become with no pointers and no mutation? | stacks, queues, deques, rings, a heap, and a live demo |
+| [X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms) | the textbook way, the functional way, the array way: when does each win? | processes and prefix sums, and a live explorer |
+| [X_eTaL-tensors](https://github.com/softwarewrighter/X_eTaL-tensors) | can tensors be built with no new type at all? | tensors, shapes, layouts, contractions and einsum |
+| [X_eTaL-graphics](https://github.com/softwarewrighter/X_eTaL-graphics) | can X_eTaL drive a modern GPU without graphics in the language? | a renderer on wgpu: a triangle and a lit, turning cube |
+
+They also test each other: the algorithms repository depends on the data structures through a written contract, and the microservices build on the flow-based programming.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Flow-based programming and microservices
+{: .pos-left}
+
+[X_eTaL-FBP](https://github.com/softwarewrighter/X_eTaL-FBP) is classical flow-based programming, written in X_eTaL. An application is a network of independently running processes that pass information packets through bounded connections between named ports. The network is defined apart from its components, so a component never names its neighbors, and a full connection holds its producer back. Four libraries are done: bounded connections with four overflow policies (block, drop the oldest, drop the newest, reject); packets with an identity and an owner checked on every move; networks as data, validated and analyzed for loops, sources and sinks; and a scheduler that runs a network tick by tick, every packet accounted for and every event traced. It is deterministic, so every run is repeatable and a run is a test.
+
+[X_eTaL-microservices](https://github.com/softwarewrighter/X_eTaL-microservices) builds the service level on top: contracts, topologies, routing and load balancing, progressive deployment (A/B, canary, shadow, rollback), resilience, sagas, event sourcing and tracing, written as X_eTaL specifications and run first as simulations. The policies are pure X_eTaL functions over arrays, where a transaction goes, when a version is rolled back, when a breaker opens; the mechanisms, networking and processes, will come from Rust. So far: service topologies as data, and instance selection by six load-balancing algorithms.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Data structures and algorithms
+{: .pos-right}
+
+[X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures) asks what the classic structures become in a language with immutable values and no pointers. Every structure is persistent, since an operation returns a new one and undo is keeping the old value. Links are indices: a linked list is a vector of values and a vector of next positions. And many structures turn into whole-array expressions: a set is a membership mask, a graph a matrix. Stacks, queues, deques, rings and a heap are done, each library saying what carries over unchanged, what changes shape, and what does not fit yet. Its [live demo](https://softwarewrighter.github.io/X_eTaL-data-structures/) runs every library's examples in the browser.
+
+[X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms) writes each classic algorithm three ways side by side: the textbook loop, recursion over immutable values, and the whole array at once. Each is checked against its laws (a sort's output is ordered, and a permutation of its input) and against the other two, and a traced variant returns every state it passed through and what it counted, so a run can be replayed and drawn. So far: factorial and Fibonacci as computational processes, and the running total, with a [live explorer](https://softwarewrighter.github.io/X_eTaL-algorithms/).
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Tensors
+{: .pos-center}
+
+[X_eTaL-tensors](https://github.com/softwarewrighter/X_eTaL-tensors) builds tensors from what X_eTaL already has. A tensor is an array, so a number is a rank-0 tensor and a batch of color images rank 4; the type says Int or Float, and the shape is data, checked when the program runs. A single number extends over an array, but two arrays of different shapes are an error, never silently broadcast: broadcasting is asked for by name. The libraries so far cover tensor creation and checks, shapes and explicit broadcasting, flat and strided views without copying, contractions and products, and einsum, whose spec is checked when the program is compiled. Neural layers, convolution and quantization are next, and later a tensor inspector, a live site, and Rust-backed and GPU execution.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Graphics
+{: .pos-right}
+
+<figure class="zoomable outdent-left" style="width: 40%; margin-top: -2.9em;">
+<img src="{{ '/assets/images/posts/saw21-graphics-triangle.webp' | relative_url }}" class="no-invert" alt="The X_eTaL-graphics triangle demo on Metal: a triangle shading from red at the top to green and blue at the base, on a dark background">
+<figcaption>The triangle demo on Metal, captured from its window. Click to enlarge.</figcaption>
+</figure>
+
+[X_eTaL-graphics](https://github.com/softwarewrighter/X_eTaL-graphics) is a small Rust renderer on [wgpu](https://wgpu.rs), with WGSL shaders, so one code base draws on Metal, Vulkan, Direct3D 12 or WebGPU. The idea is that X_eTaL computes the scene and Rust and the GPU draw it. An army of ten thousand soldiers is a few arrays (positions, angles, meshes) computed by X_eTaL and handed to the renderer, which draws each mesh once, instanced; the game stays in X_eTaL. Programs will reach the renderer through X_eTaL's native extensions, as typed operations over arrays, so the language itself gains no graphics types or syntax.
+
+So far it probes each GPU and classifies it into a capability profile, renders offscreen against golden images, and draws a triangle and a lit, turning cube in a window, reporting frame rate, frame-time percentiles, draws per frame and bytes uploaded per frame. This may be how I make future games with much better graphics and higher frame rates.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Closing
+{: .pos-left}
+
+Mike: TODO, a closing in your words.
