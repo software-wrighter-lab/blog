@@ -266,6 +266,7 @@ The decorations combine. Here is each form a name can take, typed and drawn, wit
 | `y! ← y! + 1`{:.language-xetal} | `y! := y! + 1` | binding a mutable variable again; its type stays fixed, so text cannot replace a number | `5` |
 | `k ← 'ᵘi̲nc³`{:.language-xetal} | `k := 'u:i_nc^3` | an immutable variable that holds a function; no underline, since it is a value | |
 | `_ ← p̲rint! "hi"`{:.language-xetal} | `_ := p_rint! "hi"` | the discard: run for its effect, bound to nothing, never read | prints `hi` |
+| `(w, _, _, k) ← (1, 2, 3, 4)`{:.language-xetal} | `(w, _, _, k) := (1, 2, 3, 4)` | a pattern binds two immutable variables, `w` and `k`; each `_` skips a part, and may repeat | `w + k` gives `5` |
 | `ᵘpi ← 3.14`{:.language-xetal} | `u:pi := 3.14` | refused: a variable in your program takes no prefix, immutable or mutable (`u:acc! := u:acc! + 1` likewise); constants shared across files come from a library, which exports them with `l:` | `error[bad-binding]` |
 
 ### Variable power
@@ -287,6 +288,10 @@ With `x ← 5` and `y!` now 5:
 | `ᵘp̲lus ← { ⍺ + ⍵ }`{:.language-xetal} | `u:p_lus := { _l + _r }` | two arguments, unnamed: `⍺` (typed `_l`) on the left, `⍵` (typed `_r`) on the right; a lambda that uses `⍺` must use `⍵` too; `3 ᵘp̲lus 4`{:.language-xetal} gives 7 |
 | `ᵘa̲dd ← { a b → a + b }`{:.language-xetal} | `u:a_dd := { a b -> a + b }` | two arguments, named; `3 ᵘa̲dd 4`{:.language-xetal} gives 7 |
 | `ᵘf̲irst ← { (a, _) → a }`{:.language-xetal} | `u:f_irst := { (a, _) -> a }` | a tuple pattern takes a pair apart; `_` ignores its part, and is allowed only in a pattern (`{ _ → 1 }` is refused); `ᵘf̲irst (1, 2)`{:.language-xetal} gives 1 |
+| `ᵘc̲onst ← { ▁ → 42 }`{:.language-xetal} | `u:c_onst := { _u -> 42 }` | a function that ignores its only argument: `_u`, drawn `▁`, marks a parameter nothing reads, so lint stays quiet (naming it `x` gets `unused-binding`), and reading it in the body is refused; `ᵘc̲onst 7`{:.language-xetal} gives 42 |
+| `ᵘo̲r ← { a ~b → a ? 1◆ b }`{:.language-xetal} | `u:o_r := { a ~b -> a ? 1; b }` | a `~` before a parameter makes it lazy: its argument is evaluated on first use, and never if unused. The call looks the same: `1 ᵘo̲r p̲rint! 0`{:.language-xetal} gives 1 and prints nothing; `0 ᵘo̲r p̲rint! 0`{:.language-xetal} prints 0, then gives it. Without the `~`, the first call prints too |
+| `ᵘi̲gnore ← { ~▁ → 42 }`{:.language-xetal} | `u:i_gnore := { ~_u -> 42 }` | ignored and lazy: the argument is never evaluated, so `ᵘi̲gnore p̲rint! "never"`{:.language-xetal} prints nothing and gives 42 |
+| `ᵘn̲ow! ← { @ → p̲rint! "tick"◆ 0 }`{:.language-xetal} | `u:n_ow! := { @ -> p_rint! "tick"; 0 }` | a function of no argument: `@` takes only the unit value, so it is called as `ᵘn̲ow! @`{:.language-xetal} |
 | `ᵘw̲hole? ← [i̲d = [f̲loat f̲loor]]`{:.language-xetal} | `u:w_hole? := [i_d = [f_loat f_loor]]` | a `?` at the end is part of the name: by custom, a yes-or-no test |
 
 ### Function applications
@@ -308,6 +313,7 @@ With the definitions above, `M ← 2 4 r̲eshape r̲ange 8`{:.language-xetal} (r
 | `n 'ᵘi̲nc p̲ower 10`{:.language-xetal} | `n 'u:i_nc p_ower 10` | a count computed while the program runs, with `n ← 2 + 2` | `14` |
 | `'+ r̲/₂ M`{:.language-xetal} | `'+ r_/_2 M` | an axis on a function that takes a function | `10 26` |
 | `s̲hape o̲\₂₃ B`{:.language-xetal} | `s_hape o_\_23 B` | two axes, only where the function defines them, as transpose does | `2 4 3` |
+| `(0.1 + 0.2) e̲q~ 0.3`{:.language-xetal} | `(0.1 + 0.2) e_q~ 0.3` | a `~` at the end of a name is part of it: tolerant equality, where `=` is exact and gives `0` | `1` |
 | `r̲ev 1 2 3`{:.language-xetal} | `r_ev 1 2 3` | a built-in: no prefix | `3 2 1` |
 | `42 ᶜK̲ 17`{:.language-xetal} | `42 c:K_ 17` | a function from a library imported as `c:` | `42` |
 
