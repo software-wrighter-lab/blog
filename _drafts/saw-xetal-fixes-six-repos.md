@@ -4,7 +4,7 @@ title: "Saw #21: A Flurry of X_eTaL Fixes, and Six New Building Blocks"
 categories: [tools]
 tags: [sharpen-the-saw, x-etal, xetal, array-languages, debugging, flow-based-programming, microservices, data-structures, algorithms, tensors, graphics, wgpu]
 keywords: "Sharpen the Saw, X_eTaL fixes, X_eTaL debugger, array viewer, X_eTaL-FBP, flow-based programming, X_eTaL-microservices, X_eTaL-data-structures, X_eTaL-algorithms, X_eTaL-tensors, einsum, X_eTaL-graphics, wgpu, Metal, Vulkan"
-abstract: "This week's saw is X_eTaL itself. Preparing a video and a blog post about reading X_eTaL turned up a flurry of bugs, each found by running an example that should have worked, and each fixed: code strings, powers, library globals, where a name's underline goes, and two error messages that gave bad advice. X_eTaL also gained a debugger that can step backward. And six new repositories put the language to work, as building blocks for future experiments, demos, videos and posts: flow-based programming, microservices, data structures, algorithms, tensors, and GPU graphics."
+abstract: "This week's saw is X_eTaL itself. Preparing a video and a blog post about reading X_eTaL turned up a flurry of bugs, each found by running an example that should have worked, and each fixed: code strings, powers, library globals, where a name's underline goes, error messages that gave bad advice, and how to count the characters a reader sees. X_eTaL also gained a debugger that can step backward. And six new repositories put the language to work, as building blocks for future experiments, demos, videos and posts: flow-based programming, microservices, data structures, algorithms, tensors, and GPU graphics."
 series: "Sharpen the Saw Sundays"
 series_part: 21
 date: 2026-11-29 00:15:00 -0800
@@ -42,6 +42,7 @@ books:
      repository's README and log (research 2026-11-29); examples rendered and run with X_eTaL 0249529c (scratch build).
      Morrison and Richardson named, and Worth Reading #4 linked, at Mike's request (2026-11-29). Graphics figure: X_eTaL-graphics images/demo-triangle-metal.png, converted.
      Lead image: Mike's block-see-saw.jpg (Dropbox, 2026-11-29), no-invert.
+     g̲lyphs paragraph and f̲irst row added 2026-11-29 (X_eTaL ab2933c8, scratch build): every line run, both café spellings.
      Mike: closing; date.  -->
 
 <img src="{{ '/assets/images/posts/block-see-saw.webp' | relative_url }}" class="post-marker no-invert" alt="A block print of a wooden see-saw on a playground, a handle at each end of its plank, on a post set in a worn dirt path among grass and wildflowers, with a fence and bare trees behind" style="width: 205px;">
@@ -79,6 +80,19 @@ An example in a blog post or a video is a test with an audience. Each line is dr
 | A function name could carry its underline on any letter, `ᵘab̲c`{:.language-xetal}, easy to misread as another name | the underline goes on the first letter; lint warns `underline-not-first` now, and it will become an error | [2dd88be0](https://github.com/softwarewrighter/X_eTaL/commit/2dd88be0) |
 | The error for `'+^4` suggested a fix that does not type-check | it explains that a power repeats a one-argument function, and shows a lambda repeated with `p̲ower`{:.language-xetal} | [0e26b435](https://github.com/softwarewrighter/X_eTaL/commit/0e26b435) |
 | The several-axes error left out transpose, which takes two, as `s̲hape o̲\₂₃ B`{:.language-xetal} | it lists rotate, transpose, reduce and scan | [84c3c033](https://github.com/softwarewrighter/X_eTaL/commit/84c3c033) |
+| `f̲irst`{:.language-xetal} of an empty array told you to join a fill first, which cannot help | it says the array is empty and has no first item to retrieve | [05c31743](https://github.com/softwarewrighter/X_eTaL/commit/05c31743) |
+
+One more turned up while I reviewed the finished video. The same visible word, `t̲ally "café"`{:.language-xetal}, counted 4 or 5 depending on how the accent was typed: as one character, é, or as an e followed by a combining accent. Both counts are right by the rules, since a string is an array of Unicode code points and `t̲ally`{:.language-xetal} counts items, but neither tells you what a reader sees. Rather than change what a character is, X_eTaL gained `g̲lyphs`{:.language-xetal} ([b624b06d](https://github.com/softwarewrighter/X_eTaL/commit/b624b06d)). It splits a text into the characters a person sees (Unicode's grapheme clusters), one box each, so every array function works by glyph and `e̲nlist`{:.language-xetal} joins them back:
+
+```xetal
+t̲ally "café"                                      ⍝ 4: é typed as one character
+t̲ally "café"                                      ⍝ 5: e, then a combining accent
+t̲ally g̲lyphs "café"                               ⍝ 4
+t̲ally g̲lyphs "café"                               ⍝ 4
+e̲nlist r̲ev g̲lyphs "café"                          ⍝ éfac
+```
+
+A reversed glyph keeps its accent on its letter; plain `r̲ev`{:.language-xetal} on the second spelling leaves the accent with nothing to sit on. A thumbs-up with a skin tone, a family joined into one emoji, or a flag is one glyph too. The two spellings still differ, so `m̲atch`{:.language-xetal} says 0; normalizing text literals, so that both spellings become the same, is planned next.
 
 Some findings were decisions rather than bugs. The spaced power, `x ^ 0.5`{:.language-xetal}, still refuses an Int and a Float: only the superscript converts, because its exponent is written in the source, and ordinary arithmetic never mixes number types silently. And one led to a design change, planned but not yet made: a plain name bound inside a function will be the function's own local, and a function changes a global only through a prefixed name ([bd6064c5](https://github.com/softwarewrighter/X_eTaL/commit/bd6064c5)).
 
