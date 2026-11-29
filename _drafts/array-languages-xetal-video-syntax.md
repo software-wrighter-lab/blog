@@ -274,7 +274,7 @@ The decorations combine. Here is each form a name can take, typed and drawn, wit
 
 ### Variable power
 
-The exponent is a number literal, typed right after the caret with no space: a whole number, a decimal or a negative one. It cannot be a name or an expression: `x^n` and `x^(1+1)` are refused, and a computed exponent takes the spaced function instead, `x ^ n`. An Int base takes only a whole exponent of 0 or more, since anything else would give a Float; for that, convert the base first.
+The exponent is a number literal, typed right after the caret with no space: a whole number, a decimal or a negative one. It cannot be a name or an expression: `x^n` and `x^(1+1)` are refused, and a computed exponent takes the spaced function instead, `x ^ n`. An Int base with a whole exponent of 0 or more gives an Int; a decimal or negative exponent gives a Float.
 
 With `x ← 5`, `y!` now 5, `n ← 3` and `r ← 2.25`:
 
@@ -285,8 +285,8 @@ With `x ← 5`, `y!` now 5, `n ← 3` and `r ← 2.25`:
 | `x⁰`{:.language-xetal} | `x^0` | any base to the power 0 | `1` |
 | `r⁰·⁵`{:.language-xetal} | `r^0.5` | a decimal exponent on a Float: the square root | `1.5` |
 | `r⁻¹`{:.language-xetal} | `r^-1` | a negative exponent on a Float: the reciprocal | `0.444…` |
-| `x⁰·⁵`{:.language-xetal} | `x^0.5` | refused: x is an Int, and the result would be a Float | `error[type-mismatch]` |
-| `(f̲loat x)⁻¹`{:.language-xetal} | `(f_loat x)^-1` | the Int converted first, so a negative exponent is allowed | `0.2` |
+| `x⁰·⁵`{:.language-xetal} | `x^0.5` | a decimal exponent on an Int gives a Float | `2.236…` |
+| `x⁻¹`{:.language-xetal} | `x^-1` | so does a negative one | `0.2` |
 | `x ^ n`{:.language-xetal} | `x ^ n` | a computed exponent: the spaced `^` is the power function | `125` |
 {: .names-table}
 
