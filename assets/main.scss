@@ -2123,3 +2123,23 @@ dialog.lightbox .lightbox-close {
 @media (max-width: 600px) {
   .post-content .grid-4 { grid-template-columns: 1fr; }
 }
+
+// Wide reference tables (Array Languages #27's names tables): full width,
+// code never wraps, and the Meaning column (the third) takes the slack and
+// wraps. Under 700px the table scrolls sideways rather than breaking code.
+.post-content table.names-table {
+  width: 100%;
+
+  code, th {
+    white-space: nowrap;
+  }
+
+  td:nth-child(3) {
+    width: 100%;
+  }
+
+  @media screen and (max-width: 700px) {
+    display: block;
+    overflow-x: auto;
+  }
+}
