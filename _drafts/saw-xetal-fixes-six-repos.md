@@ -226,12 +226,12 @@ Both books shaped these two repositories. I wrote about them, and how they have 
 <img src="{{ '/assets/images/posts/saw21-block-graphics-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="A block print titled GRAPHICS: wireframe polyhedra and triangles turning into a mesh, and pixels stepping across it.">
 </figure>
 
-<figure class="zoomable outdent-left" style="width: 40%; clear: left;">
+[X_eTaL-graphics](https://github.com/softwarewrighter/X_eTaL-graphics) is a small Rust renderer on [wgpu](https://wgpu.rs), with WGSL shaders, so one code base draws on Metal, Vulkan, Direct3D 12 or WebGPU. The idea is that X_eTaL computes the scene and Rust and the GPU draw it. An army of ten thousand soldiers is a few arrays (positions, angles, meshes) computed by X_eTaL and handed to the renderer, which draws each mesh once, instanced; the game stays in X_eTaL. Programs will reach the renderer through X_eTaL's native extensions, as typed operations over arrays, so the language itself gains no graphics types or syntax.
+
+<figure class="zoomable inline-right" style="margin-top: 0.3em;">
 <img src="{{ '/assets/images/posts/saw21-graphics-triangle.webp' | relative_url }}" class="no-invert" alt="The X_eTaL-graphics triangle demo on Metal: a triangle shading from red at the top to green and blue at the base, on a dark background">
 <figcaption>The triangle demo on Metal, captured from its window. Click to enlarge.</figcaption>
 </figure>
-
-[X_eTaL-graphics](https://github.com/softwarewrighter/X_eTaL-graphics) is a small Rust renderer on [wgpu](https://wgpu.rs), with WGSL shaders, so one code base draws on Metal, Vulkan, Direct3D 12 or WebGPU. The idea is that X_eTaL computes the scene and Rust and the GPU draw it. An army of ten thousand soldiers is a few arrays (positions, angles, meshes) computed by X_eTaL and handed to the renderer, which draws each mesh once, instanced; the game stays in X_eTaL. Programs will reach the renderer through X_eTaL's native extensions, as typed operations over arrays, so the language itself gains no graphics types or syntax.
 
 So far it probes each GPU and classifies it into a capability profile, renders offscreen against golden images, and draws a triangle and a lit, turning cube in a window, reporting frame rate, frame-time percentiles, draws per frame and bytes uploaded per frame. This may be how I make future games with much better graphics and higher frame rates.
 
