@@ -31,7 +31,7 @@ repo_urls:
      Agent runs: scripts/cell-agent.sh (claude -p, wall-clock duration_ms, num_turns); no USD (Mike, 2026-11-30: not relevant; the
      figure is the CLI's API-equivalent estimate, not his cost). The 95 minutes: 69% in the cell's tools, 96% of that rewinds
      replaying earlier rewinds (docs/plan.md row 35), fixed.
-     Mike: closing. -->
+     Closing: Mike's words (2026-11-30), "eventally" spelled eventually. -->
 
 <img src="{{ '/assets/images/posts/cellmv-lead.webp' | relative_url }}" class="post-marker no-invert" alt="The finished circuit on its tile in the simulated cell: a green and a red LED standing above two blue capacitors and two transistors, four resistors with color bands wired out to the posts, a pincer beside them, on the turntable's vise" style="width: 240px;">
 
@@ -238,4 +238,4 @@ A 2D mode has started: all the wiring in one plane, rigid wires as the traces of
 ## Closing
 {: .pos-right}
 
-Mike: TODO, a closing in your words.
+I'm still refining the capabilities of the model, to support different approaches to PCB-free electronic circuits, with better feedback sensors, and eventually improved usability and performance. After these planned improvements, I will start trying to connect this to actual hardware, and create videos of that.
