@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "AI Tools #10: Emacs as an AI Client --- a Gateway and an Agent"
+title: "AI Tools #11: Emacs as an AI Client --- a Gateway and an Agent"
 categories: [ai-tools, emacs]
 tags: [ai-tools, emacs, elisp, gptel, litellm, llm-gateway, mcp, coding-agents, org-mode, rust, ollama, llama-cpp, local-llm]
 keywords: "Emacs AI client, gptel, LiteLLM gateway, LLM cost budgets, Emacs MCP server, Emacs coding agent, emacs-agent, org-mode transcripts, Rust CLI tools, local models in Emacs, Ollama, llama.cpp"
 abstract: "Since 2025 Emacs has been one of my AI clients. Two projects make it work. emacs-ai-api puts every model, cloud or local, behind one gateway, with per-project budgets, cost tracking, Rust command-line tools and MCP tool servers, and points Emacs's gptel at it. emacs-agent goes further: a coding agent inside Emacs that keeps every conversation as an Org transcript, so nothing is lost when a context fills up."
 series: "AI Tools"
-series_part: 10
+series_part: 11
 date: 2026-12-10 00:15:00 -0800
 video_url: "https://www.youtube.com/watch?v=e1OoixGDMXs"
 video_title: "Emacs MCP Server implementation/discussion"
