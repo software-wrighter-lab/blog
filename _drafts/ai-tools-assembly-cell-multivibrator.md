@@ -238,4 +238,4 @@ A 2D mode has started: all the wiring in one plane, rigid wires as the traces of
 ## Closing
 {: .pos-right}
 
-I'm still refining the capabilities of the model, to support different approaches to PCB-free electronic circuits, with better feedback sensors, and eventually improved usability and performance. After these planned improvements, I will start trying to connect this to actual hardware, and create videos of that.
+I'm still refining the capabilities of the model, to support different approaches to PCB-free electronic circuits, with better feedback sensors, and eventually improved usability and performance. After these planned improvements, I will start trying to connect this to actual hardware, and create videos of that. I expect to have to correct the model to deal with real world effects and hardware limitations.
