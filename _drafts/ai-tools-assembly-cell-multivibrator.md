@@ -4,7 +4,7 @@ title: "AI Tools #10: The Robot Cell Builds Two Blinking LEDs, and How It Works"
 categories: [ai-tools, simulation]
 tags: [ai-tools, mcp, llm-agents, xetal, x-etal, xetal-extensions, robotics, simulation, electronics, soldering, multivibrator, manhattan-style, circuit-simulation, stereo-vision, three-js, blender, webassembly, rust, video]
 keywords: "simulated robot assembly cell, astable multivibrator, two blinking LEDs, two transistors, Manhattan style construction, ground-plane tile, soldering simulation, pincer heat sink, MCP agent builds a circuit, modified nodal analysis, circuit simulator, inverse kinematics closed form, trapezoidal motion, collision checking, thermal network, planner search in parallel, stereo vision triangulation, X_eTaL extension, Rust WebAssembly, three.js, Blender"
-abstract: "The assembly cell's second circuit: two blinking LEDs, a two-transistor multivibrator, built Manhattan style on a ground-plane tile, each transistor soldered with a pincer as its heat sink. A video shows the build at 32 times speed and then how the cell works. This post adds what the video only touches: the same circuit built three ways (by hand, by the planner, by an AI agent over MCP), the circuit powered on and simulated as built, the planner's search made twenty times faster, real X_eTaL from the planner and the models, and cameras with a stereo pair that measures."
+abstract: "The assembly cell's second circuit: two blinking LEDs, a two-transistor multivibrator, built Manhattan style on a ground-plane tile, each transistor soldered with a pincer as its heat sink. A video shows the build at 32 times speed and then how the cell works. This post adds what the video only touches: the same circuit built three ways (by hand, by the planner, by an AI agent over MCP), the circuit powered on and simulated as built, the planner's candidates tried side by side, real X_eTaL from the planner and the models, and cameras with a stereo pair that measures."
 series: "AI Tools"
 series_part: 10
 date: 2026-11-30 00:15:00 -0800
@@ -101,14 +101,14 @@ The right side is built with the stage turned because the arm is not its own mir
 
 The same multivibrator has now been built three ways, each checked the same way:
 
-| Built by | Nets | Commands | Time |
-|---|---|---|---|
-| A hand-written program | 8 of 8 | 644 | (written by hand) |
-| The planner, in X_eTaL | 8 of 8 | | about 2 minutes to plan |
-| An AI agent over MCP, first try | 6 of 8 | 876 | 182 turns, 95 minutes |
-| The agent again, with new tools | 8 of 8 | 638 | 123 turns, 19 minutes |
+| Built by | Nets | Commands |
+|---|---|---|
+| A hand-written program | 8 of 8 | 644 |
+| The planner, in X_eTaL | 8 of 8 | 619 |
+| An AI agent over MCP, first try | 6 of 8 | 876 |
+| The agent again, with new tools | 8 of 8 | 638 |
 
-The agent's first try is where the cell learned the most. Most of its 95 minutes was not the agent at all but the cell: each rewind replayed every rewind before it, so each took twice as long as the last, the eighth 40 minutes. That is fixed (twelve rewinds in a row now take 8 seconds). The agent also kept blocks whose solder had never melted. So the cell got the tools it asked for: an attempt that takes the first of several candidates, a per-part state, a route check, waypoints, laps along a lead, rework (flux and desolder), and rewinds from checkpoints. An attempt now refuses a block whose solder did not melt. With those, the second run built the whole circuit in a fifth of the time.
+The agent's first try is where the cell learned the most. It made every joint good but left both transistors' bases unjoined: it came to their posts last, when other parts' joints and leads hemmed them in (the hand build and the planner lay the resistors first). It also kept blocks whose solder had never melted, and its rewinds were slow, each replaying the rewinds before it (since fixed). So the cell got the tools it asked for: an attempt that takes the first of several candidates, a per-part state, a route check, waypoints, laps along a lead, rework (flux and desolder), and rewinds from checkpoints. An attempt now refuses a block whose solder did not melt. With those, the second run built the whole circuit.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -150,7 +150,7 @@ The video's second half is how the cell is built. In short: a Rust simulator, th
 | The circuit | modified nodal analysis, as above |
 | The planner | places parts by arrays, orders the joints one side at a time, then searches |
 
-The search is where the planner got twenty times faster. Each step has several candidate blocks of commands; they used to be tried one at a time, each a full simulation. Now they are tried side by side on copies of the cell, as many at once as the machine has cores, and the first that works, in order, is kept. The planner wrote the same multivibrator program in 2 minutes instead of 41; the blinker plans in 44 seconds.
+The search changed too. Each step has several candidate blocks of commands; they used to be tried one at a time, each a full simulation. Now they are tried side by side on copies of the cell, as many at once as the machine has cores, and the first that works, in order, is kept. The program it writes is the same as trying them one by one, only sooner.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
