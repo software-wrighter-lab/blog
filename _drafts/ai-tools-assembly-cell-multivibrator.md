@@ -28,7 +28,10 @@ repo_urls:
      xetal render (X_eTaL-video pin bcdd3530). o̲rder, b̲ands and c̲learance run as u: copies with plain xetal and give their
      doc examples (2 4 1 3; brown black orange gold; 13); the ce: lines need the cell extension and were not run here.
      AI Tools #10 was ai-tools-emacs-ai (dated 12/10); it is now #11.
-     Mike: closing; confirm the agent comparison numbers are OK to publish (USD cost, turns). -->
+     Agent runs: scripts/cell-agent.sh (claude -p, wall-clock duration_ms, num_turns); no USD (Mike, 2026-11-30: not relevant; the
+     figure is the CLI's API-equivalent estimate, not his cost). The 95 minutes: 69% in the cell's tools, 96% of that rewinds
+     replaying earlier rewinds (docs/plan.md row 35), fixed.
+     Mike: closing. -->
 
 <img src="{{ '/assets/images/posts/cellmv-lead.webp' | relative_url }}" class="post-marker no-invert" alt="The finished circuit on its tile in the simulated cell: a green and a red LED standing above two blue capacitors and two transistors, four resistors with color bands wired out to the posts, a pincer beside them, on the turntable's vise" style="width: 240px;">
 
@@ -102,10 +105,10 @@ The same multivibrator has now been built three ways, each checked the same way:
 |---|---|---|---|
 | A hand-written program | 8 of 8 | 644 | (written by hand) |
 | The planner, in X_eTaL | 8 of 8 | | about 2 minutes to plan |
-| An AI agent over MCP, first try | 6 of 8 | 876 | 182 turns, 95 minutes, 14 USD |
-| The agent again, with new tools | 8 of 8 | 638 | 123 turns, 19 minutes, 7 USD |
+| An AI agent over MCP, first try | 6 of 8 | 876 | 182 turns, 95 minutes |
+| The agent again, with new tools | 8 of 8 | 638 | 123 turns, 19 minutes |
 
-The agent's first try is where the cell learned the most. Its time went into rewinds, which were slow, and into blocks it kept although their solder had never melted. So the cell got the tools it asked for: an attempt that takes the first of several candidates, a per-part state, a route check, waypoints, laps along a lead, rework (flux and desolder), and rewinds from checkpoints. An attempt now refuses a block whose solder did not melt. With those, the second run built the whole circuit in a fifth of the time, at half the cost.
+The agent's first try is where the cell learned the most. Most of its 95 minutes was not the agent at all but the cell: each rewind replayed every rewind before it, so each took twice as long as the last, the eighth 40 minutes. That is fixed (twelve rewinds in a row now take 8 seconds). The agent also kept blocks whose solder had never melted. So the cell got the tools it asked for: an attempt that takes the first of several candidates, a per-part state, a route check, waypoints, laps along a lead, rework (flux and desolder), and rewinds from checkpoints. An attempt now refuses a block whose solder did not melt. With those, the second run built the whole circuit in a fifth of the time.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
