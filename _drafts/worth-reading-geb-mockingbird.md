@@ -44,11 +44,19 @@ The [prior post](/2026/11/25/worth-reading-loosely-coupled-crime-scene/) in this
 
 ## Gödel, Escher, Bach
 
+<figure class="zoomable" style="float: left; width: 90px; margin: 0.3em 1.2em 0.4em 0;">
+<img src="{{ '/assets/images/posts/cover-godel-escher-bach.webp' | relative_url }}" class="no-invert" alt="The cover of Gödel, Escher, Bach: An Eternal Golden Braid by Douglas R. Hofstadter, cream title on navy over a lit cube whose shadows spell G, E and B">
+</figure>
+
 Douglas Hofstadter, *Gödel, Escher, Bach: An Eternal Golden Braid* (1979). Formal systems, recursion and self-reference, told through Gödel's incompleteness theorem, Escher's drawings and Bach's canons, with dialogues between the chapters. Its "strange loops" are systems that refer to themselves, like a [Forth that rebuilds itself](/2026/10/24/embedded-forth-from-forth/) or the [Sage bird](/2026/09/21/rabbit-hole-sage-y-combinator/).
 
 I grew up in a family that appreciated Bach and Escher. When I found this book, I started gaining an appreciation for Gödel. This book opened up possibilities and contributed to my ongoing curiosity about many subjects.
 
 ## To Mock a Mockingbird
+
+<figure class="zoomable" style="float: left; width: 90px; margin: 0.3em 1.2em 0.4em 0;">
+<img src="{{ '/assets/images/posts/cover-to-mock-a-mockingbird.webp' | relative_url }}" class="no-invert" alt="The cover of To Mock a Mockingbird and Other Logic Puzzles by Raymond Smullyan, a yellow bird among pine trees and speech bubbles of shapes and hearts, on graph paper">
+</figure>
 
 Raymond Smullyan (1985). Combinatory logic as puzzles about an enchanted forest of birds. Its birds have flown through this blog: the [Sage](/2026/09/21/rabbit-hole-sage-y-combinator/), the [Phoenix](/2026/10/19/rabbit-hole-phoenix-combinator/), the [birds in APLSV](/2026/09/24/tbt-aplsv-birds-tttml/), and [in APL, Lisp and Forth](/2026/10/29/why-i-use-apl-lisp-forth/).
 
@@ -57,5 +65,9 @@ Mockingbird is a book I discovered in retirement. I'd been learning Haskell and 
 I've since used combinator implementations to dogfood my programming languages. At least one combinator required me to add a language feature: the Sage bird requires X_eTaL to support lazy argument evaluation, so that recursion can end properly ([how X_eTaL got its lazy parameters](/2026/10/22/array-languages-xetal-language-history/#laziness-only-where-asked-for)).
 
 ## Closing
+
+<figure class="zoomable outdent-right">
+<img src="{{ '/assets/images/posts/block-entertaining-fun.webp' | relative_url }}" class="no-invert" alt="A painting of three teacups with faces playing chess on a tilted board, among melting pocket watches, floating keys and stars">
+</figure>
 
 I'd love to find more books like these. Future posts in this series will cover some other books that are also fun and entertaining.
