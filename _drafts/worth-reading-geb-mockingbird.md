@@ -48,7 +48,7 @@ The [prior post](/2026/11/25/worth-reading-loosely-coupled-crime-scene/) in this
 <img src="{{ '/assets/images/posts/cover-godel-escher-bach.webp' | relative_url }}" class="no-invert" alt="The cover of Gödel, Escher, Bach: An Eternal Golden Braid by Douglas R. Hofstadter, cream title on navy over a lit cube whose shadows spell G, E and B">
 </figure>
 
-Douglas Hofstadter, *Gödel, Escher, Bach: An Eternal Golden Braid* (1979). Formal systems, recursion and self-reference, told through Gödel's incompleteness theorem, Escher's drawings and Bach's canons, with dialogues between the chapters. Its "strange loops" are systems that refer to themselves, like a [Forth that rebuilds itself](/2026/10/24/embedded-forth-from-forth/) or the [Sage bird](/2026/09/21/rabbit-hole-sage-y-combinator/). Recursion is one of its threads: [Array Languages #1](/2026/10/07/array-languages-xetal/#recursion-six-ways) writes one recursive function, factorial, six ways, from a function that calls its own name to the Y combinator.
+Douglas Hofstadter, *Gödel, Escher, Bach: An Eternal Golden Braid* (1979). Formal systems, recursion and self-reference, told through Gödel's incompleteness theorem, Escher's drawings and Bach's canons, with dialogues between the chapters. Its "strange loops" are systems that refer to themselves, like a [Forth that rebuilds itself](/2026/10/24/embedded-forth-from-forth/). Recursion is one of its threads: [Array Languages #1](/2026/10/07/array-languages-xetal/#recursion-six-ways) writes one recursive function, factorial, six ways.
 
 I grew up in a family that appreciated Bach and Escher. When I found this book, I started gaining an appreciation for Gödel. This book opened up possibilities and contributed to my ongoing curiosity about many subjects.
 
@@ -58,9 +58,9 @@ I grew up in a family that appreciated Bach and Escher. When I found this book, 
 <img src="{{ '/assets/images/posts/cover-to-mock-a-mockingbird.webp' | relative_url }}" class="no-invert" alt="The cover of To Mock a Mockingbird and Other Logic Puzzles by Raymond Smullyan, a yellow bird among pine trees and speech bubbles of shapes and hearts, on graph paper">
 </figure>
 
-Raymond Smullyan (1985). Combinatory logic as puzzles about an enchanted forest of birds. Its birds have flown through this blog: the [Sage](/2026/09/21/rabbit-hole-sage-y-combinator/), the [Phoenix](/2026/10/19/rabbit-hole-phoenix-combinator/), the [birds in APLSV](/2026/09/24/tbt-aplsv-birds-tttml/), and [in APL, Lisp and Forth](/2026/10/29/why-i-use-apl-lisp-forth/).
+Raymond Smullyan (1985). Combinatory logic as puzzles about an enchanted forest of birds.
 
-Mockingbird is a book I discovered in retirement. I'd been learning Haskell and Rust, and embracing functional programming. I was learning more about lambda calculus and trying to learn category theory. This introduction to combinators was very appealing, and it took me a while to see [these concepts in action](/2026/10/29/why-i-use-apl-lisp-forth/#one-idea-three-languages-the-birds).
+Mockingbird is a book I discovered in retirement. I'd been learning Haskell and Rust, and embracing functional programming. I was learning more about lambda calculus and trying to learn category theory. This introduction to combinators was very appealing, and it took me a while to see these concepts in action. The book's birds have flown through this blog: the [Sage](/2026/09/21/rabbit-hole-sage-y-combinator/), the [Phoenix](/2026/10/19/rabbit-hole-phoenix-combinator/), the [birds in APLSV](/2026/09/24/tbt-aplsv-birds-tttml/), and [in APL, Lisp and Forth](/2026/10/29/why-i-use-apl-lisp-forth/).
 
 I've since used combinator implementations to dogfood my programming languages. At least one combinator required me to add a language feature: the Sage bird requires X_eTaL to support lazy argument evaluation, so that recursion can end properly (see the section "Laziness, only where asked for" in [Array Languages #16](/2026/10/22/array-languages-xetal-language-history/#laziness-only-where-asked-for)).
 
