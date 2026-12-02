@@ -32,6 +32,12 @@ repo_urls:
     title: "X_eTaL-RET"
   - url: "https://github.com/softwarewrighter/X_eTaL-manifolds"
     title: "X_eTaL-manifolds"
+  - url: "https://github.com/softwarewrighter/X_eTaL-ML"
+    title: "X_eTaL-ML"
+  - url: "https://github.com/softwarewrighter/X_eTaL-fine-tuning"
+    title: "X_eTaL-fine-tuning"
+  - url: "https://github.com/hardwarewrighter/X_eTaL-fpga"
+    title: "X_eTaL-fpga"
 ---
 
 <!-- DRAFT (2026-12-02), Mike: today's post is about work in progress: the relative states of implementing 4 papers in
@@ -56,6 +62,9 @@ Each week the Deep Learning meetup studies one paper, and several of those paper
 | **[X_eTaL-RSI](https://github.com/softwarewrighter/X_eTaL-RSI)** | [The experiments](https://softwarewrighter.github.io/X_eTaL-RSI/) |
 | **[X_eTaL-RET](https://github.com/softwarewrighter/X_eTaL-RET)** | [Pythia-160M explorer](https://softwarewrighter.github.io/X_eTaL-RET/) |
 | **[X_eTaL-manifolds](https://github.com/softwarewrighter/X_eTaL-manifolds)** | [The explorers](https://softwarewrighter.github.io/X_eTaL-manifolds/) |
+| **[X_eTaL-ML](https://github.com/softwarewrighter/X_eTaL-ML)** | [The ML demos](https://softwarewrighter.github.io/X_eTaL-ML/) |
+| **[X_eTaL-fine-tuning](https://github.com/softwarewrighter/X_eTaL-fine-tuning)** | [The lessons](https://softwarewrighter.github.io/X_eTaL-fine-tuning/) |
+| **[X_eTaL-fpga](https://github.com/hardwarewrighter/X_eTaL-fpga)** | [The circuits](https://hardwarewrighter.github.io/X_eTaL-fpga/) |
 | **The papers** | [The table below](#the-papers) |
 | **X_eTaL** | [The language](https://github.com/softwarewrighter/X_eTaL), [try it in your browser](https://softwarewrighter.github.io/X_eTaL/) |
 | **The series** | [Deep Learning: every post](/series/#deep-learning) |
@@ -171,3 +180,9 @@ The starting point is a literate experiment I wrote in X_eTaL, an Org document o
 ## Closing
 
 The paper voted for next Tuesday's Zoom call is [Recursa: Toward Recursively Self-Improving Foundation Model Systems](https://arxiv.org/abs/2611.04035), and I will be starting work on that soon, in [X_eTaL-RSI](https://github.com/softwarewrighter/X_eTaL-RSI).
+
+Other machine learning work is ongoing beside these four papers: we are adding more activation functions and optimizers, comparing algorithms, and looking into machine learning on an FPGA.
+
+- **[X_eTaL-ML](https://github.com/softwarewrighter/X_eTaL-ML)**, the small models and ML libraries written in X_eTaL, has just finished a saga on in-context learning (a demo of a changed task learned by fine-tuning, by an adapter, or by a memory, and a timeline of its milestones). Its new saga adds optimizers, AdamW and then Muon, which orthogonalizes each weight matrix's update, with a live demo comparing them, and gated layers.
+- **[X_eTaL-fine-tuning](https://github.com/softwarewrighter/X_eTaL-fine-tuning)** is a guided laboratory for adapting a trained model, from a single weight to low-rank adapters, at three depths from beginner to advanced. Its latest track compared three kinds of skip connection at 12, 24 and 48 layers: at 48, the plain skip did not learn, and both mixed-stream forms did.
+- **[X_eTaL-fpga](https://github.com/hardwarewrighter/X_eTaL-fpga)** turns X_eTaL programs into circuits on small Tang FPGA boards. It has just added an activation unit, and its next saga plans a small mixture-of-experts vision transformer as circuits, bit-exact with an 8-bit model from X_eTaL-ML.
