@@ -27,7 +27,7 @@ books:
 
 <img src="{{ '/assets/images/posts/block-godel-mockingbird.webp' | relative_url }}" class="post-marker no-invert" alt="An Escher-like maze of impossible staircases and arches, with birds, trees and small figures climbing through it" style="width: 205px;">
 
-The [prior post](/2026/11/25/worth-reading-loosely-coupled-crime-scene/) in this series was about components, coupling and code forensics. Mike: TODO, an intro in your words for these books.
+The [prior post](/2026/11/25/worth-reading-loosely-coupled-crime-scene/) in this series was about components, coupling and code forensics. While I find most technical books to be informative, today's post is about books that were entertaining and fun, too.
 
 <!--more-->
 
@@ -52,8 +52,8 @@ I grew up in a family that appreciated Bach and Escher. When I found this book, 
 
 Raymond Smullyan (1985). Combinatory logic as puzzles about an enchanted forest of birds. Its birds have flown through this blog: the [Sage](/2026/09/21/rabbit-hole-sage-y-combinator/), the [Phoenix](/2026/10/19/rabbit-hole-phoenix-combinator/), the [birds in APLSV](/2026/09/24/tbt-aplsv-birds-tttml/), and [in APL, Lisp and Forth](/2026/10/29/why-i-use-apl-lisp-forth/).
 
-Mike: TODO, when you read it and what it taught you.
+Mockingbird is a book I discovered in retirement. I'd been learning Haskell and Rust, and embracing functional programming. I was learning more about lambda calculus and trying to learn category theory. This introduction to combinators was very appealing, and it took me a while to see these concepts in action.
 
 ## Closing
 
-Mike: TODO, a closing in your words: what these books have in common, or where they disagree.
+I'd love to find more books like these. Future posts in this series will cover some other books that are also fun and entertaining.
