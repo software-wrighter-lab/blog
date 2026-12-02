@@ -1,12 +1,12 @@
 ---
 layout: post
-title: "Deep Learning #2: Recursive Self-Improvement, in Small Deterministic Experiments"
+title: "Deep Learning #3: Recursive Self-Improvement, in Small Deterministic Experiments"
 categories: [machine-learning, deep-learning, agents]
 tags: [deep-learning, recursive-self-improvement, rsi, agents, agent-harness, tool-synthesis, guardian, ski-rental, xetal, x-etal, array-languages]
 keywords: "recursive self-improvement, self-improving agent harness, Exo architecture, tool synthesis from history, policy evolution, recursive optimizer, economics of specialization, ski rental, transfer of learned tools, guardian and rollback, frozen model, X_eTaL array language, WebAssembly live experiments"
-abstract: "Second in the Deep Learning series: X_eTaL-RSI, small deterministic experiments in recursive self-improvement after Exo: An Architecture for Self-Improving Systems at Runtime. A frozen model's harness rewrites its own tools, then the procedure that rewrites them, with a guardian it cannot touch. Six experiments in X_eTaL: tools learned from the history beat hints; evolving halves production but reviews can cost more; an optimizer that edits itself rescues a bad one but not a good one; improving pays only with reuse (ski rental); general tools transfer to near work; and a layered guardian stops what 'it builds' lets through."
+abstract: "Third in the Deep Learning series: X_eTaL-RSI, small deterministic experiments in recursive self-improvement after Exo: An Architecture for Self-Improving Systems at Runtime. A frozen model's harness rewrites its own tools, then the procedure that rewrites them, with a guardian it cannot touch. Six experiments in X_eTaL: tools learned from the history beat hints; evolving halves production but reviews can cost more; an optimizer that edits itself rescues a bad one but not a good one; improving pays only with reuse (ski rental); general tools transfer to near work; and a layered guardian stops what 'it builds' lets through."
 series: "Deep Learning"
-series_part: 2
+series_part: 3
 date: 2026-12-07 00:15:00 -0800
 papers:
   - title: "Exo: An Architecture for Self-Improving Systems at Runtime"
