@@ -21,6 +21,8 @@ papers:
     url: "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key"
   - title: "The Platonic Representation Hypothesis"
     url: "https://arxiv.org/abs/2405.07987"
+  - title: "Recursa: Toward Recursively Self-Improving Foundation Model Systems"
+    url: "https://arxiv.org/abs/2611.04035"
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL-circuits"
     title: "X_eTaL-circuits"
@@ -71,6 +73,7 @@ Each week the Deep Learning meetup studies one paper, and several of those paper
 | [Understanding, Predicting, and Steering LLM Behavior via Representational Effective Theory](https://arxiv.org/abs/2605.09294) (arXiv 2605.09294) | the meetup | X_eTaL-RET |
 | [Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key) (a research blog post, 2026-11-25) | my own pick | X_eTaL-manifolds |
 | [The Platonic Representation Hypothesis](https://arxiv.org/abs/2405.07987) (arXiv 2405.07987) | prior work Plato's Key builds on | X_eTaL-manifolds |
+| [Recursa: Toward Recursively Self-Improving Foundation Model Systems](https://arxiv.org/abs/2611.04035) (arXiv 2611.04035) | next week's meetup | to be decided |
 
 ## Where each one stands
 
@@ -124,4 +127,4 @@ The starting point is a literate experiment I wrote in X_eTaL, an Org document o
 
 ## Closing
 
-Mike: TODO, a closing in your words.
+The paper voted for next Tuesday's Zoom call is [Recursa: Toward Recursively Self-Improving Foundation Model Systems](https://arxiv.org/abs/2611.04035), and I will be starting work on that soon (repository to be decided).
