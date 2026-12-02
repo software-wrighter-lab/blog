@@ -118,6 +118,7 @@ Next is Saga 3b, closing the gap: add the outside heads and test their edges, ma
 
 ## Recursive self-improvement
 
+<img src="{{ '/assets/images/posts/dl-progress-rsi-mobius.webp' | relative_url }}" class="inline-left no-invert" alt="An iridescent violet ring twisted like a Möbius strip, a loop that folds back on itself" style="width: 130px; margin-top: 0.3em;">
 [X_eTaL-RSI](https://github.com/softwarewrighter/X_eTaL-RSI) follows the Exo paper: a frozen model's agent harness rewrites its own tools, and then the procedure that rewrites them, with a guardian it cannot touch. No weights change. Here it is a set of small, deterministic simulations in X_eTaL, where every cost can be measured exactly.
 
 Seven experiments are done: tools learned from the history, context optimization, policy evolution, an optimizer that edits itself, when specialization pays, what transfers, and the guardian. An eighth, added this week, follows a second paper, [Self-Improvement Memory Enables Continual Recursive Self-Improvement](https://arxiv.org/abs/2611.18856): the optimizer keeps a record of what it tried for each problem. On recurring work the record paid, mostly by not rerunning reviews, and proposing the tool known to work cut review tokens by 27%. Memory has its own economics, though: reading a large record cost more than it saved, and a capped one forgot a route.
