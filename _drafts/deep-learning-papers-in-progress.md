@@ -150,6 +150,11 @@ The second saga is the native lab, in Rust on the GPU, checked against the X_eTa
 
 ## Plato's Key, in X_eTaL-manifolds
 
+<figure class="zoomable outdent-right">
+<img src="{{ '/assets/images/posts/dl-progress-plato-alignment.webp' | relative_url }}" class="no-invert" alt="Three panels of points: donor points, the recipient after a quarter turn and a 2.5 times scale, where both fits land on the held-out probes, and a mirrored recipient, where the closed-form rotation misses the probes and the SVD fit still finds them">
+<figcaption style="font-size: 0.85em;">The alignment demo's first check: a rotation fitted in closed form cannot undo a mirror; the SVD fit can. Click to enlarge.</figcaption>
+</figure>
+
 [X_eTaL-manifolds](https://github.com/softwarewrighter/X_eTaL-manifolds) explores where geometry meets machine learning. Its first saga, a set of [live explorers](https://softwarewrighter.github.io/X_eTaL-manifolds/) of optimization, of mixing across a stack of layers, and of vector fields and flows, closed this week.
 
 Its next saga is [Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key), a research post that asks whether one language model can use another's representation in place of its own, with no training. It reads factual recall as a key-value lookup, where the key is the model's hidden state at the subject of a fact. It fits a rotation and a single scale between two models' keys on facts both know, then gives a model the other's key for a fact it has lost. The post presents this as functional evidence for [the Platonic representation hypothesis](https://arxiv.org/abs/2405.07987): that models trained separately converge toward a shared representation.
