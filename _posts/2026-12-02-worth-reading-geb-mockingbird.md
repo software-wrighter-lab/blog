@@ -1,0 +1,66 @@
+---
+layout: post
+title: "Worth Reading #5: Logic and Self-Reference --- Hofstadter and Smullyan"
+categories: [books, programming-history]
+tags: [worth-reading, books, hofstadter, godel-escher-bach, strange-loops, self-reference, smullyan, to-mock-a-mockingbird, combinators, logic]
+keywords: "books worth reading, Gödel, Escher, Bach, Douglas Hofstadter, strange loops, self-reference, To Mock a Mockingbird, Raymond Smullyan, combinators, combinatory logic"
+abstract: "Fifth in the series on books worth reading: two on formal systems, taught through puzzles and play. Douglas Hofstadter's Gödel, Escher, Bach (1979), on recursion, self-reference and strange loops, and Raymond Smullyan's To Mock a Mockingbird (1985), combinatory logic as puzzles about birds."
+series: "Worth Reading"
+series_part: 5
+date: 2026-12-02 00:15:00 -0800
+books:
+  - title: "Gödel, Escher, Bach: An Eternal Golden Braid"
+    author: "Douglas Hofstadter"
+    year: 1979
+  - title: "To Mock a Mockingbird"
+    author: "Raymond Smullyan"
+    year: 1985
+    url: "https://en.wikipedia.org/wiki/To_Mock_a_Mockingbird"
+---
+
+<img src="{{ '/assets/images/posts/block-godel-mockingbird.webp' | relative_url }}" class="post-marker no-invert" alt="An Escher-like maze of impossible staircases and arches, with birds, trees and small figures climbing through it" style="width: 205px;">
+
+The [prior post](/2026/11/25/worth-reading-loosely-coupled-crime-scene/) in this series was about components, coupling and code forensics. While I find most technical books to be informative, today's post is about books that were entertaining and fun, too.
+
+<!--more-->
+
+<div class="resource-box" markdown="1">
+
+| Book | Author(s), year |
+|----------|------|
+| **Gödel, Escher, Bach** | Douglas Hofstadter, 1979 |
+| **To Mock a Mockingbird** | Raymond Smullyan, 1985 |
+| **The series** | [Worth Reading: every post](/series/#worth-reading) |
+| **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
+
+</div>
+
+## Gödel, Escher, Bach
+
+<figure class="zoomable" style="float: left; width: 90px; margin: 0.3em 1.2em 0.4em 0;">
+<img src="{{ '/assets/images/posts/cover-godel-escher-bach.webp' | relative_url }}" class="no-invert" alt="The cover of Gödel, Escher, Bach: An Eternal Golden Braid by Douglas R. Hofstadter, cream title on navy over a lit cube whose shadows spell G, E and B">
+</figure>
+
+Douglas Hofstadter, *Gödel, Escher, Bach: An Eternal Golden Braid* (1979). Formal systems, recursion and self-reference, told through Gödel's incompleteness theorem, Escher's drawings and Bach's canons, with dialogues between the chapters. Its "strange loops" are systems that refer to themselves, like a [Forth that rebuilds itself](/2026/10/24/embedded-forth-from-forth/). Recursion is one of its threads: [Array Languages #1](/2026/10/07/array-languages-xetal/#recursion-six-ways) writes one recursive function, factorial, six ways.
+
+I grew up in a family that appreciated Bach and Escher (I had the *Ascending and Descending* poster in my dorm room). When I found this book, I started gaining an appreciation for Gödel. This book opened up possibilities and contributed to my ongoing curiosity about many subjects, including many areas of mathematics.
+
+## To Mock a Mockingbird
+
+<figure class="zoomable" style="float: left; width: 90px; margin: 0.3em 1.2em 0.4em 0;">
+<img src="{{ '/assets/images/posts/cover-to-mock-a-mockingbird.webp' | relative_url }}" class="no-invert" alt="The cover of To Mock a Mockingbird and Other Logic Puzzles by Raymond Smullyan, a yellow bird among pine trees and speech bubbles of shapes and hearts, on graph paper">
+</figure>
+
+Raymond Smullyan (1985). Combinatory logic as puzzles about an enchanted forest of birds.
+
+Mockingbird is a book I discovered in retirement. I'd been learning Haskell and Rust, and embracing functional programming. I was learning more about lambda calculus and trying to learn category theory. This introduction to combinators was very appealing, and it took me a while to see [these concepts in action, in APL, Lisp and Forth](/2026/10/29/why-i-use-apl-lisp-forth/#one-idea-three-languages-the-birds). The book's birds have flown through this blog: the [Sage](/2026/09/21/rabbit-hole-sage-y-combinator/), the [Phoenix](/2026/10/19/rabbit-hole-phoenix-combinator/), and the [birds in APLSV](/2026/09/24/tbt-aplsv-birds-tttml/).
+
+I've since used combinator implementations to dogfood my programming languages. At least one combinator required me to add a language feature: the Sage bird requires X_eTaL to support lazy argument evaluation, so that recursion can end properly (see [Array Languages #16, Laziness](/2026/10/22/array-languages-xetal-language-history/#laziness)).
+
+## Closing
+
+<figure class="zoomable outdent-right" style="width: 160px;">
+<img src="{{ '/assets/images/posts/block-entertaining-fun.webp' | relative_url }}" class="no-invert" alt="A painting of three teacups with faces playing chess on a tilted board, among melting pocket watches, floating keys and stars">
+</figure>
+
+I'd love to find more books like these. Future posts in this series will cover some other books that are also fun and entertaining.
