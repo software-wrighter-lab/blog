@@ -75,6 +75,11 @@ Each week the Deep Learning meetup studies one paper, and several of those paper
 | [The Platonic Representation Hypothesis](https://arxiv.org/abs/2405.07987) (arXiv 2405.07987) | prior work Plato's Key builds on | X_eTaL-manifolds |
 | [Recursa: Toward Recursively Self-Improving Foundation Model Systems](https://arxiv.org/abs/2611.04035) (arXiv 2611.04035) | next week's meetup | to be decided |
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## Where each one stands
 
 Each repository is built in sagas: a saga is a milestone you can demonstrate, made of small steps, each tested and committed.
@@ -85,6 +90,11 @@ Each repository is built in sagas: a saga is a milestone you can demonstrate, ma
 | X_eTaL-RSI | eight experiments, the latest on self-improving memory | between sagas | a local model in the loop |
 | X_eTaL-RET | the method on simulated systems; the native GPU lab | reproducing the paper's Pythia-160M numbers | a trajectory explorer in the browser |
 | X_eTaL-manifolds | geometry explorers: optimization, mixing, flows | Plato's Key planned | the alignment and transfer demos, live |
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
 
 ## Circuits: real, but not yet faithful
 
@@ -101,6 +111,11 @@ The second was a graph view. Every edge now ends at the input it feeds, a head's
 
 Next is Saga 3b, closing the gap: add the outside heads and test their edges, make the MLPs parts of the circuit, and search for the smallest subgraph that keeps 80% of the behavior.
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## Recursive self-improvement
 
 [X_eTaL-RSI](https://github.com/softwarewrighter/X_eTaL-RSI) follows the Exo paper: a frozen model's agent harness rewrites its own tools, and then the procedure that rewrites them, with a guardian it cannot touch. No weights change. Here it is a set of small, deterministic simulations in X_eTaL, where every cost can be measured exactly.
@@ -108,6 +123,11 @@ Next is Saga 3b, closing the gap: add the outside heads and test their edges, ma
 Seven experiments are done: tools learned from the history, context optimization, policy evolution, an optimizer that edits itself, when specialization pays, what transfers, and the guardian. An eighth, added this week, follows a second paper, [Self-Improvement Memory Enables Continual Recursive Self-Improvement](https://arxiv.org/abs/2611.18856): the optimizer keeps a record of what it tried for each problem. On recurring work the record paid, mostly by not rerunning reviews, and proposing the tool known to work cut review tokens by 27%. Memory has its own economics, though: reading a large record cost more than it saved, and a capped one forgot a route.
 
 What the experiments add up to so far: whether self-improvement pays depends on reuse, on how close new work is to old, and on the cost of checking, more than on whether the harness can improve. Four of the hypotheses need a real model in the loop, which is the next saga.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
 
 ## Representational Effective Theory
 
@@ -122,6 +142,11 @@ The first saga built the method in X_eTaL, with hand-derived gradients, and test
 
 The second saga is the native lab, in Rust on the GPU, checked against the X_eTaL version. It has trained the paper's run on Pythia-160M, and is now reproducing the paper's numbers. The first are close. At a planted scene change in a story, the paper's contrast is 0.643 and this run's is 0.621, against 0.082 for the raw hidden states. Closure, how well the macrostate predicts its own next value, is 0.94 on both the Pile and TinyStories, inside the paper's range. The comparisons with the baselines are still running.
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## Plato's Key, in X_eTaL-manifolds
 
 [X_eTaL-manifolds](https://github.com/softwarewrighter/X_eTaL-manifolds) explores where geometry meets machine learning. Its first saga, a set of [live explorers](https://softwarewrighter.github.io/X_eTaL-manifolds/) of optimization, of mixing across a stack of layers, and of vector fields and flows, closed this week.
@@ -129,6 +154,11 @@ The second saga is the native lab, in Rust on the GPU, checked against the X_eTa
 Its next saga is [Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key), a research post that asks whether one language model can use another's representation in place of its own, with no training. It reads factual recall as a key-value lookup, where the key is the model's hidden state at the subject of a fact. It fits a rotation and a single scale between two models' keys on facts both know, then gives a model the other's key for a fact it has lost. The post presents this as functional evidence for [the Platonic representation hypothesis](https://arxiv.org/abs/2405.07987): that models trained separately converge toward a shared representation.
 
 The starting point is a literate experiment I wrote in X_eTaL, an Org document of small runnable blocks. Two small networks are trained separately on the same 24 facts, the map between their keys is fitted on 18, and 6 are damaged in one network. In its one run, five facts were lost to the damage, and all five came back through the other network's keys. The saga, planned today, turns it into a live demo in two parts: first the alignment itself, on constructed examples with known answers; then the memory transfer over five seeds, beside controls (random rotations, shuffled pairs, random keys). The hypothesis was written down before any run, so that a null result counts as a result.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
 
 ## Closing
 
