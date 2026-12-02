@@ -7,7 +7,7 @@ keywords: "books worth reading, Gödel, Escher, Bach, Douglas Hofstadter, strang
 abstract: "Fifth in the series on books worth reading: two on formal systems, taught through puzzles and play. Douglas Hofstadter's Gödel, Escher, Bach (1979), on recursion, self-reference and strange loops, and Raymond Smullyan's To Mock a Mockingbird (1985), combinatory logic as puzzles about birds."
 series: "Worth Reading"
 series_part: 5
-date: 2026-12-09 00:15:00 -0800
+date: 2026-12-02 00:15:00 -0800
 books:
   - title: "Gödel, Escher, Bach: An Eternal Golden Braid"
     author: "Douglas Hofstadter"
@@ -46,7 +46,7 @@ The [prior post](/2026/11/25/worth-reading-loosely-coupled-crime-scene/) in this
 
 Douglas Hofstadter, *Gödel, Escher, Bach: An Eternal Golden Braid* (1979). Formal systems, recursion and self-reference, told through Gödel's incompleteness theorem, Escher's drawings and Bach's canons, with dialogues between the chapters. Its "strange loops" are systems that refer to themselves, like a [Forth that rebuilds itself](/2026/10/24/embedded-forth-from-forth/) or the [Sage bird](/2026/09/21/rabbit-hole-sage-y-combinator/).
 
-Mike: TODO, when you read it and what it taught you.
+I grew up in a family that appreciated Bach and Escher. When I found this book, I started gaining an appreciation for Gödel. This book opened up possibilities and contributed to my ongoing curiosity about many subjects.
 
 ## To Mock a Mockingbird
 
