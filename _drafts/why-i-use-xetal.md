@@ -4,7 +4,7 @@ title: "Why I Use #9: X_eTaL, for Machine Learning, Graphics, Games and Hardware
 categories: [languages, array-languages]
 tags: [why-i-use, xetal, array-languages, apl, machine-learning, deep-learning, graphics, games, fpga, gpu, rust, coding-agents]
 keywords: "why I use X_eTaL, array language for machine learning, APL for deep learning, typed array language, array programming graphics, array language games, array language FPGA, array language GPU, X_eTaL WebAssembly, building a programming language with coding agents"
-abstract: "Ninth in the series on the tools I reach for: X_eTaL, the array language I started building in Rust in September 2026, and why it is now what I use for machine learning, deep learning papers, graphics, games and hardware. A model written in it is the program you can read: a dense layer is an inner product and an addition, and every intermediate array can be shown. One program runs at the command line, in the browser, on a GPU or as an FPGA circuit. It grows from what my projects need, and its types turn many mistakes into errors before anything runs. What it costs, too: it is young, few people know it, and it is not the fastest way to train a model."
+abstract: "Ninth in the series on the tools I reach for: X_eTaL, the array language I started building in Rust in September 2026, and why it is now what I use for machine learning, deep learning papers, graphics, games and hardware. A model written in it is the program you can read: a dense layer is an inner product and an addition, and every intermediate array can be shown. One program runs at the command line, in the browser, on a GPU or as an FPGA circuit. I use it to dogfood the language: implementing papers finds its bugs and missing features, which go into libraries, macros and extensions rather than the core when they can. Its types turn many mistakes into errors before anything runs. And the costs I might have expected have not appeared: it performs well, coding agents write it easily, and it is easy to extend."
 series: "Why I Use"
 series_part: 9
 date: 2026-12-04 00:15:00 -0800
@@ -31,10 +31,10 @@ repo_urls:
      AI coding agents: AL #1); repo facts from the published posts linked in each section. X_eTaL's first commit 2026-09-27
      (git log); 1298 commits on 2026-12-02. Softmax snippet run with X_eTaL target/release/xetal (2026-11-29 build): both lines
      0.0900 0.2447 0.6652; rendered by xetal render. No speed figures beyond what published posts say.
-     MIKE TODO: the bracketed [Mike: ...] paragraphs need your own reasons (why you started it in September; the closing).
-     Date: 2026-12-04 (a Friday; no series owns Fridays) is a placeholder, not planned with you. Lead image: placeholder. -->
+     Mike (2026-12-02) supplied: dogfooding (section), why he started it (sw-MLPL, Rust-like ecosystem, Haskell typing), "what costs?" (section), the closing; his words lightly edited.
+     Date: 2026-12-04 (a Friday; no series owns Fridays) is a placeholder, not planned with you. Lead image: Mike's block-fly-dogfood.jpg (2026-12-02), color, no-invert. -->
 
-<img src="{{ '/assets/images/posts/placeholder-why-i-use-xetal.webp' | relative_url }}" class="post-marker no-invert" alt="" style="width: 205px;">
+<img src="{{ '/assets/images/posts/block-fly-dogfood.webp' | relative_url }}" class="post-marker no-invert" alt="A comic-book print: a dog in goggles flies a red biplane under a banner, Fly your own airline!, and below, a dog chef serves dog biscuits under a banner, Eat your own dogfood!" style="width: 205px;">
 
 [The first post in this series](/2026/10/28/why-i-use-rust/) ended on a split: when I want to build something, I reach for Rust, and when I want to demo a concept, I reach for an interactive language: [APL, Lisp or Forth](/2026/10/29/why-i-use-apl-lisp-forth/), or one of my array languages. This post is about the array language, X_eTaL, which I have been building in Rust since September. It has become what I use for nearly everything I want to understand and show: machine learning, the deep learning papers I implement, graphics, games, and even hardware.
 
@@ -59,7 +59,9 @@ repo_urls:
 
 I learned APL on a 2741 decades ago, and thinking in arrays has shaped how I program ever since, even in languages that don't have arrays. X_eTaL's README asks the question in one sentence: *what would APL look like if it were designed today for composition, readability, tooling, and machine learning?* It is typed in plain ASCII on an ordinary keyboard and drawn as notation, it infers static types, and it borrows on purpose from APL, BQN and J, Haskell and Rust ([Array Languages #1](/2026/10/07/array-languages-xetal/) has the details).
 
-[Mike: why you started X_eTaL in September 2026, rather than staying with Dyalog APL, BQN or J, or with Python and NumPy for the machine learning. One or two paragraphs in your words.]
+I started X_eTaL because I wanted a simpler language than my earlier attempt, [sw-MLPL](https://github.com/sw-ml-study/sw-mlpl), which has machine-learning features baked into the language ([Machine Learning #9](/2026/09/10/ml-cnn-from-equations-mlpl/) shows one). In X_eTaL they live in libraries and extensions instead. I envisioned a Rust-like ecosystem and tooling applied to an APL-inspired language, with Haskell-inspired static typing and a functional-programming orientation that other array languages generally lack.
+
+I already preferred [Rust](/2026/10/28/why-i-use-rust/) over Python, but Rust is a much larger language than X_eTaL. I think I have demonstrated that X_eTaL is small yet powerful.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -113,9 +115,11 @@ A screen is an array of pixels, a scene is arrays of positions, sizes and colors
 <img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
 </div>
 
-## It grows from what I need
+## Dogfooding
 
-Because it is mine, X_eTaL changes when a real program needs it to, and not otherwise. [Array Languages #16](/2026/10/22/array-languages-xetal-language-history/) calls these changes page faults: a program reaches for something missing, and the fix goes into a library, a macro library or a native extension, and only rarely into the core. One example: the Sage bird, a combinator for recursion, needed lazy arguments to stop, so X_eTaL gained [laziness, only where asked for](/2026/10/22/array-languages-xetal-language-history/#laziness). The papers I implement work the same way: each one asks for functions, and those land in shared libraries that the next project can use.
+One reason I use X_eTaL is dogfooding. By implementing papers in it, I discover bugs and missing features, and I can analyze how best to support more use cases. One example: the Sage bird, a combinator for recursion, needed lazy arguments to stop, so X_eTaL gained [laziness, only where asked for](/2026/10/22/array-languages-xetal-language-history/#laziness).
+
+Not every use case warrants adding a feature to the base language, like a new data type. When possible, I prefer to add to a library, a macro, or a dynamic library (usually in Rust, but not limited to that). [Array Languages #16](/2026/10/22/array-languages-xetal-language-history/) calls these changes page faults: a program reaches for something missing, and the fix usually lands outside the core. Coding agents in the various repositories that use X_eTaL often ask for new language features, so I have to push back and suggest other ways to accomplish their goal.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -135,9 +139,7 @@ That matters even more because X_eTaL has been built by [coding agents](/2026/11
 
 ## What it costs
 
-X_eTaL is young: its first commit was on September 27, 2026. Few people know it, so there is no Stack Overflow to search and no model that already knows it. It has no automatic differentiation, so the gradients in my experiments are written out by hand and checked against finite differences. And the evaluator is not the fastest way to train a model: when a run needs real speed, the heavy part goes to Rust or a GPU, and X_eTaL checks it and shows the result.
-
-[Mike: whether those costs bother you, and when you still reach for Python, PyTorch or something else.]
+What costs? X_eTaL seems to achieve pretty high performance. Coding agents have no problem coding in it. And it is, in my opinion, easier to extend than other languages. Few people know it so far, but more and more people are being made aware of it, through [Discord](https://discord.com/invite/Ctzk5uHggZ), meetups and Zoom calls.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -146,4 +148,4 @@ X_eTaL is young: its first commit was on September 27, 2026. Few people know it,
 
 ## Closing
 
-[Mike: a closing in your words, e.g. what using your own language daily has taught you.]
+I'm pretty happy with the progress I've made along many fronts with X_eTaL, and I continue to work on its tooling and on dogfooding. There are plenty of interesting areas to explore: typing, performance, debugging, dependency management and more. It is a fun project, and it has helped me learn more about AI tools, machine learning and deep learning.
