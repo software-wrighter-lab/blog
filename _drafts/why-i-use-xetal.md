@@ -32,7 +32,7 @@ repo_urls:
      (git log); 1298 commits on 2026-12-02. Softmax snippet run with X_eTaL target/release/xetal (2026-11-29 build): both lines
      0.0900 0.2447 0.6652; rendered by xetal render. No speed figures beyond what published posts say.
      Mike (2026-12-02) supplied: dogfooding (section), why he started it (sw-MLPL, Rust-like ecosystem, Haskell typing), "what costs?" (section), the closing; his words lightly edited.
-     Date: 2026-12-04 (a Friday; no series owns Fridays) is a placeholder, not planned with you. Lead image: Mike's block-fly-dogfood.jpg (2026-12-02), color, no-invert. -->
+     Date: 2026-12-04 (a Friday; no series owns Fridays) is a placeholder, not planned with you. Lead image: Mike's block-fly-dogfood.jpg (2026-12-02), color, no-invert. Graphics gutter: Mike's screenshot (2026-12-02 1.53.08 PM) of sw-fun/evolving-game, the castle walk, footer cropped. -->
 
 <img src="{{ '/assets/images/posts/block-fly-dogfood.webp' | relative_url }}" class="post-marker no-invert" alt="A comic-book print: a dog in goggles flies a red biplane under a banner, Fly your own airline!, and below, a dog chef serves dog biscuits under a banner, Eat your own dogfood!" style="width: 205px;">
 
@@ -114,6 +114,11 @@ The point is not speed but the concept: one typed program, realized as time, as 
 </div>
 
 ## Graphics and games are arrays too
+
+<figure class="zoomable outdent-right" style="width: 330px;">
+<img src="{{ '/assets/images/posts/why-xetal-evolving-game-castle.webp' | relative_url }}" class="no-invert" alt="A first-person view down a narrow street of half-timbered houses toward a castle tower, in a browser page titled Evolving Game: The castle">
+<figcaption style="font-size: 0.85em;"><a href="https://sw-fun.github.io/evolving-game/">Evolving Game</a>, castle-siege games written in X_eTaL: walking the streets to the keep. Click to enlarge.</figcaption>
+</figure>
 
 A screen is an array of pixels, a scene is arrays of positions, sizes and colors, and many game rules are a single array operation. [X_eTaL-games](/2026/10/12/array-languages-xetal-games/) is built that way: each game illustrates an array idea and happens to be playable, from a vector moved by one expression to an entity-component system as one matrix. A [voxel world](/2026/10/09/voxels-3d-worlds-array-languages/) finds the faces worth drawing by rotating a chunk of blocks six ways and comparing. X_eTaL [drives Blender](/2026/10/15/array-languages-xetal-blender/) by working out a scene as arrays, and it draws the slides of [the video series](/2026/11/22/array-languages-xetal-video-why/) that teaches it.
 
