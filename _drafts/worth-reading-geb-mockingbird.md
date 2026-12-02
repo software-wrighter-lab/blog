@@ -50,7 +50,7 @@ The [prior post](/2026/11/25/worth-reading-loosely-coupled-crime-scene/) in this
 
 Douglas Hofstadter, *Gödel, Escher, Bach: An Eternal Golden Braid* (1979). Formal systems, recursion and self-reference, told through Gödel's incompleteness theorem, Escher's drawings and Bach's canons, with dialogues between the chapters. Its "strange loops" are systems that refer to themselves, like a [Forth that rebuilds itself](/2026/10/24/embedded-forth-from-forth/). Recursion is one of its threads: [Array Languages #1](/2026/10/07/array-languages-xetal/#recursion-six-ways) writes one recursive function, factorial, six ways.
 
-I grew up in a family that appreciated Bach and Escher. When I found this book, I started gaining an appreciation for Gödel. This book opened up possibilities and contributed to my ongoing curiosity about many subjects.
+I grew up in a family that appreciated Bach and Escher (I had the *Ascending and Descending* poster in my dorm room). When I found this book, I started gaining an appreciation for Gödel. This book opened up possibilities and contributed to my ongoing curiosity about many subjects.
 
 ## To Mock a Mockingbird
 
