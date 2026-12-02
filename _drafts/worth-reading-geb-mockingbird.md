@@ -54,6 +54,8 @@ Raymond Smullyan (1985). Combinatory logic as puzzles about an enchanted forest 
 
 Mockingbird is a book I discovered in retirement. I'd been learning Haskell and Rust, and embracing functional programming. I was learning more about lambda calculus and trying to learn category theory. This introduction to combinators was very appealing, and it took me a while to see these concepts in action.
 
+I've since used combinator implementations to dogfood my programming languages. At least one combinator required me to add a language feature: the Sage bird requires X_eTaL to support lazy argument evaluation, so that recursion can end properly ([how X_eTaL got its lazy parameters](/2026/10/22/array-languages-xetal-language-history/#laziness-only-where-asked-for)).
+
 ## Closing
 
 I'd love to find more books like these. Future posts in this series will cover some other books that are also fun and entertaining.
