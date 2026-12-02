@@ -91,6 +91,7 @@ That is why I use it for learning and teaching machine learning. [X_eTaL-ML](/20
 </div>
 
 ## One program, many machines
+{: .pos-right}
 
 An array operation already says what can happen in parallel, so the same X_eTaL program can be run in very different ways:
 
@@ -98,6 +99,12 @@ An array operation already says what can happen in parallel, so the same X_eTaL 
 - **In the browser,** compiled to WebAssembly, which is how the live X_eTaL demos linked from this blog run, with no server.
 - **On a GPU,** through [X_eTaL-gpu](/2026/10/13/array-languages-xetal-gpu/)'s OpenCL path, or [through Mojo on Metal and CUDA](/2026/10/16/array-languages-xetal-mojo-metal/). The [ray tracer](/2026/11/07/array-languages-xetal-ray-tracer/) runs the same source on the CPU and the GPU.
 - **As a circuit,** in [X_eTaL-fpga](/2026/10/14/array-languages-xetal-fpga/), where `c ← a + b` on eight numbers becomes eight adders, and a 4-bit calculator machine runs on a Tang Nano FPGA board.
+
+<div class="aside-box outdent-left" markdown="1">
+
+**What's an FPGA?** A field-programmable gate array is a chip of logic blocks, memory and wiring whose connections are set by loading a configuration file, called a bitstream, rather than fixed at the factory. Load a different bitstream and the same chip becomes a different circuit: an adder tree, a small processor, or a calculator. It sits between software, which runs one instruction after another, and a custom chip, which cannot be changed.
+
+</div>
 
 The point is not speed but the concept: one typed program, realized as time, as threads or as space, with the same answer.
 
