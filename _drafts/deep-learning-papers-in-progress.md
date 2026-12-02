@@ -13,10 +13,14 @@ papers:
     url: "https://arxiv.org/abs/2611.05344"
   - title: "Exo: An Architecture for Self-Improving Systems at Runtime"
     url: "https://arxiv.org/abs/2611.00463"
+  - title: "Self-Improvement Memory Enables Continual Recursive Self-Improvement"
+    url: "https://arxiv.org/abs/2611.18856"
   - title: "Understanding, Predicting, and Steering LLM Behavior via Representational Effective Theory"
     url: "https://arxiv.org/abs/2605.09294"
   - title: "Plato's Key"
     url: "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key"
+  - title: "The Platonic Representation Hypothesis"
+    url: "https://arxiv.org/abs/2405.07987"
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL-circuits"
     title: "X_eTaL-circuits"
@@ -44,17 +48,29 @@ Each week the Deep Learning meetup studies one paper, and several of those paper
 
 <div class="resource-box" markdown="1">
 
-| Paper | Repository and live demo |
+| Repository | Live demo |
 |----------|------|
-| **[A Circuit for In-Context Learning](https://arxiv.org/abs/2611.05344)** | [X_eTaL-circuits](https://github.com/softwarewrighter/X_eTaL-circuits), [demo](https://softwarewrighter.github.io/X_eTaL-circuits/) |
-| **[Exo: Self-Improving Systems at Runtime](https://arxiv.org/abs/2611.00463)** | [X_eTaL-RSI](https://github.com/softwarewrighter/X_eTaL-RSI), [demo](https://softwarewrighter.github.io/X_eTaL-RSI/) |
-| **[Representational Effective Theory](https://arxiv.org/abs/2605.09294)** | [X_eTaL-RET](https://github.com/softwarewrighter/X_eTaL-RET), [demo](https://softwarewrighter.github.io/X_eTaL-RET/) |
-| **[Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key)** | [X_eTaL-manifolds](https://github.com/softwarewrighter/X_eTaL-manifolds), [demos](https://softwarewrighter.github.io/X_eTaL-manifolds/) |
+| **[X_eTaL-circuits](https://github.com/softwarewrighter/X_eTaL-circuits)** | [The model map, every head](https://softwarewrighter.github.io/X_eTaL-circuits/) |
+| **[X_eTaL-RSI](https://github.com/softwarewrighter/X_eTaL-RSI)** | [The experiments](https://softwarewrighter.github.io/X_eTaL-RSI/) |
+| **[X_eTaL-RET](https://github.com/softwarewrighter/X_eTaL-RET)** | [Pythia-160M explorer](https://softwarewrighter.github.io/X_eTaL-RET/) |
+| **[X_eTaL-manifolds](https://github.com/softwarewrighter/X_eTaL-manifolds)** | [The explorers](https://softwarewrighter.github.io/X_eTaL-manifolds/) |
+| **The papers** | [The table below](#the-papers) |
 | **X_eTaL** | [The language](https://github.com/softwarewrighter/X_eTaL), [try it in your browser](https://softwarewrighter.github.io/X_eTaL/) |
 | **The series** | [Deep Learning: every post](/series/#deep-learning) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
 
 </div>
+
+## The papers
+
+| Paper | Where it came from | Repository |
+|-------|--------------------|------------|
+| [A Circuit for In-Context Learning](https://arxiv.org/abs/2611.05344) (arXiv 2611.05344) | the meetup | X_eTaL-circuits |
+| [Exo: An Architecture for Self-Improving Systems at Runtime](https://arxiv.org/abs/2611.00463) (arXiv 2611.00463) | the meetup | X_eTaL-RSI |
+| [Self-Improvement Memory Enables Continual Recursive Self-Improvement](https://arxiv.org/abs/2611.18856) (arXiv 2611.18856) | a follow-on to Exo | X_eTaL-RSI, experiment 11 |
+| [Understanding, Predicting, and Steering LLM Behavior via Representational Effective Theory](https://arxiv.org/abs/2605.09294) (arXiv 2605.09294) | the meetup | X_eTaL-RET |
+| [Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key) (a research blog post, 2026-11-25) | my own pick | X_eTaL-manifolds |
+| [The Platonic Representation Hypothesis](https://arxiv.org/abs/2405.07987) (arXiv 2405.07987) | prior work Plato's Key builds on | X_eTaL-manifolds |
 
 ## Where each one stands
 
@@ -69,7 +85,7 @@ Each repository is built in sagas: a saga is a milestone you can demonstrate, ma
 
 ## Circuits: real, but not yet faithful
 
-<figure class="zoomable" style="float: right; width: 200px; margin: 0.3em 0 0.6em 1.2em;">
+<figure class="zoomable outdent-right" style="width: 200px;">
 <img src="{{ '/assets/images/posts/dl-progress-circuit-graph.webp' | relative_url }}" class="no-invert" alt="The induction circuit in GPT-2 Small drawn as a graph, a panel per input of the receiving head, a row per layer: 17 edges into queries and 5 into keys, red where an edge helps and teal where it pushes away">
 <figcaption style="font-size: 0.85em;">The circuit alone, a panel per input. Click to enlarge.</figcaption>
 </figure>
@@ -102,7 +118,7 @@ The second saga is the native lab, in Rust on the GPU, checked against the X_eTa
 
 [X_eTaL-manifolds](https://github.com/softwarewrighter/X_eTaL-manifolds) explores where geometry meets machine learning. Its first saga, a set of [live explorers](https://softwarewrighter.github.io/X_eTaL-manifolds/) of optimization, of mixing across a stack of layers, and of vector fields and flows, closed this week.
 
-Its next saga is [Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key), a research post that asks whether one language model can use another's representation in place of its own, with no training. It reads factual recall as a key-value lookup, where the key is the model's hidden state at the subject of a fact. It fits a rotation and a single scale between two models' keys on facts both know, then gives a model the other's key for a fact it has lost. The post presents this as functional evidence for the Platonic representation hypothesis: that models trained separately converge toward a shared representation.
+Its next saga is [Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key), a research post that asks whether one language model can use another's representation in place of its own, with no training. It reads factual recall as a key-value lookup, where the key is the model's hidden state at the subject of a fact. It fits a rotation and a single scale between two models' keys on facts both know, then gives a model the other's key for a fact it has lost. The post presents this as functional evidence for [the Platonic representation hypothesis](https://arxiv.org/abs/2405.07987): that models trained separately converge toward a shared representation.
 
 The starting point is a literate experiment I wrote in X_eTaL, an Org document of small runnable blocks. Two small networks are trained separately on the same 24 facts, the map between their keys is fitted on 18, and 6 are damaged in one network. In its one run, five facts were lost to the damage, and all five came back through the other network's keys. The saga, planned today, turns it into a live demo in two parts: first the alignment itself, on constructed examples with known answers; then the memory transfer over five seeds, beside controls (random rotations, shuffled pairs, random keys). The hypothesis was written down before any run, so that a null result counts as a result.
 
