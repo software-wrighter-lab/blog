@@ -38,7 +38,7 @@ repo_urls:
 
 <img src="{{ '/assets/images/posts/block-plato-scroll.webp' | relative_url }}" class="post-marker no-invert" alt="A painting of a white-bearded teacher in a toga reading from a scroll to a group of students who sit on stone benches under a colonnade, taking notes, with olive trees behind" style="width: 205px;">
 
-Each week the Deep Learning meetup studies one paper, and several of those papers have become X_eTaL repositories of mine. Four are in progress at once, at very different stages. A full post on each will come when that project is done; until then, a short report like this one will say where each stands. The [first post in this series](/2026/11/27/deep-learning-xetal-circuits/) covered the circuits workbench in detail.
+Each week the Deep Learning meetup studies one paper, and several of those papers have become X_eTaL repositories of mine. Four papers are in progress at once, at very different stages. Three came from the meetup; the fourth, on the Muon optimizer, is one I picked on my own. A full post on each will come when that project is done; until then, a short report like this one will say where each stands. The [first post in this series](/2026/11/27/deep-learning-xetal-circuits/) covered the circuits workbench in detail.
 
 <!--more-->
 
