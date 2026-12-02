@@ -37,7 +37,7 @@ repo_urls:
 <!-- DRAFT (2026-12-02), Mike: today's post is about work in progress: the relative states of implementing 4 papers in
      4 repos (X_eTaL-circuits, X_eTaL-RSI, X_eTaL-RET, X_eTaL-manifolds' Plato's Key; Mike first said -ML, corrected 2026-12-02). Each project gets its own post when it
      "finishes" (circuits part 2, RSI, RET, Plato, future); in-flight projects get a periodic status post, about weekly.
-     Circuits: next is Saga 3b (Mike, 2026-12-02). Repo states read 2026-12-02: circuits e35893c, RSI 7c63c7a,
+     Circuits: next is Saga 3b (Mike, 2026-12-02). Repo states read 2026-12-02: circuits e35893c, RSI 7c63c7a (Recursa as Saga 6 and experiment 10 in progress: uncommitted working tree, 2026-12-02; recheck before publish),
      RET 8f4e5e6 (origin/main; local clone 44 behind), manifolds 39921a3. No timings or costs. Paper authors not named.
      The one picked on his own (not from the meetup): Plato's Key, inferred (RET says it is a study-group paper; circuits and RSI are). Mike: the closing.
      Lead image: Mike's block-plato-scroll (Dropbox, 2026-12-02), no-invert. -->
@@ -73,7 +73,7 @@ Each week the Deep Learning meetup studies one paper, and several of those paper
 | [Understanding, Predicting, and Steering LLM Behavior via Representational Effective Theory](https://arxiv.org/abs/2605.09294) (arXiv 2605.09294) | the meetup | X_eTaL-RET |
 | [Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key) (a research blog post, 2026-11-25) | my own pick | X_eTaL-manifolds |
 | [The Platonic Representation Hypothesis](https://arxiv.org/abs/2405.07987) (arXiv 2405.07987) | prior work Plato's Key builds on | X_eTaL-manifolds |
-| [Recursa: Toward Recursively Self-Improving Foundation Model Systems](https://arxiv.org/abs/2611.04035) (arXiv 2611.04035) | next week's meetup | to be decided |
+| [Recursa: Toward Recursively Self-Improving Foundation Model Systems](https://arxiv.org/abs/2611.04035) (arXiv 2611.04035) | next week's meetup | X_eTaL-RSI, planned |
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -87,7 +87,7 @@ Each repository is built in sagas: a saga is a milestone you can demonstrate, ma
 | Repository | Done | Now | Next |
 |------------|------|-----|------|
 | X_eTaL-circuits | Sagas 1 to 3: viewer, causal tests, circuit edges, faithfulness | between sagas | Saga 3b, closing the faithfulness gap |
-| X_eTaL-RSI | eight experiments, the latest on self-improving memory | between sagas | a local model in the loop |
+| X_eTaL-RSI | eight experiments, the latest on self-improving memory | a local model in the loop | Recursa, the third paper |
 | X_eTaL-RET | the method on simulated systems; the native GPU lab | reproducing the paper's Pythia-160M numbers | a trajectory explorer in the browser |
 | X_eTaL-manifolds | geometry explorers: optimization, mixing, flows | Plato's Key planned | the alignment and transfer demos, live |
 
@@ -123,7 +123,9 @@ Next is Saga 3b, closing the gap: add the outside heads and test their edges, ma
 
 Seven experiments are done: tools learned from the history, context optimization, policy evolution, an optimizer that edits itself, when specialization pays, what transfers, and the guardian. An eighth, added this week, follows a second paper, [Self-Improvement Memory Enables Continual Recursive Self-Improvement](https://arxiv.org/abs/2611.18856): the optimizer keeps a record of what it tried for each problem. On recurring work the record paid, mostly by not rerunning reviews, and proposing the tool known to work cut review tokens by 27%. Memory has its own economics, though: reading a large record cost more than it saved, and a capped one forgot a route.
 
-What the experiments add up to so far: whether self-improvement pays depends on reuse, on how close new work is to old, and on the cost of checking, more than on whether the harness can improve. Four of the hypotheses need a real model in the loop, which is the next saga.
+What the experiments add up to so far: whether self-improvement pays depends on reuse, on how close new work is to old, and on the cost of checking, more than on whether the harness can improve. Four of the hypotheses need a real model in the loop, and that saga has begun: small local models propose the tools, their answers recorded once and replayed, so the runs stay deterministic.
+
+The repository is now a laboratory for papers on self-improvement, each with its own page and its own range of experiments, on shared libraries, so that papers can be compared on the same workloads. Recursa is the third. Where Exo improves the harness, Recursa improves what the system knows: a repository of instructions, skills and memory, bootstrapped from a domain's documents and refined by learners that split, merge and reflect. The plan is deterministic first: a fictional firm's documents, with tasks whose answers are computed exactly, then a single learner, then several, and finally Exo and Recursa side by side on one workload.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -168,4 +170,4 @@ The starting point is a literate experiment I wrote in X_eTaL, an Org document o
 
 ## Closing
 
-The paper voted for next Tuesday's Zoom call is [Recursa: Toward Recursively Self-Improving Foundation Model Systems](https://arxiv.org/abs/2611.04035), and I will be starting work on that soon (repository to be decided).
+The paper voted for next Tuesday's Zoom call is [Recursa: Toward Recursively Self-Improving Foundation Model Systems](https://arxiv.org/abs/2611.04035), and I will be starting work on that soon, in [X_eTaL-RSI](https://github.com/softwarewrighter/X_eTaL-RSI).
