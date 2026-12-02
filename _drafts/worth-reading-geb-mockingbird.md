@@ -66,7 +66,7 @@ I've since used combinator implementations to dogfood my programming languages. 
 
 ## Closing
 
-<figure class="zoomable outdent-right">
+<figure class="zoomable outdent-right" style="width: 160px;">
 <img src="{{ '/assets/images/posts/block-entertaining-fun.webp' | relative_url }}" class="no-invert" alt="A painting of three teacups with faces playing chess on a tilted board, among melting pocket watches, floating keys and stars">
 </figure>
 
