@@ -96,6 +96,7 @@ The mechanism is a ledger. Every sibling repository, the libraries, the machine 
 Rows 1 to 19 were settled in the first days; the rest arrived as the libraries and other repositories found something missing. A few deserve more than a row.
 
 ## Laziness, only where asked for
+{: #laziness}
 
 I wanted the Y combinator to work in its textbook shape, `Y f = f (Y f)`. In a strict language that recurses forever before it does anything, and the usual fix is a different combinator, Z, which hides the recursion behind an extra lambda. The other fix is to make the whole language lazy, as Haskell is, and pay for it everywhere. Neither was what I wanted. The answer was a mark on one parameter: `~` makes that argument lazy, evaluated where the body first reads it and never if it does not. Everything else stays strict. The factorial, from a lambda that receives itself:
 
@@ -170,3 +171,4 @@ Some questions are written down and left open, each to be decided the same way: 
 ---
 
 <p class="ed-note" style="font-size: 0.85em;"><em>[Ed. 2026/10/26: added color syntax highlighting for the X_eTaL source. <a href="https://github.com/software-wrighter-lab/blog/commits/main/_posts/2026-10-22-array-languages-xetal-language-history.md">Post history</a>.]</em></p>
+<p class="ed-note" style="font-size: 0.85em;"><em>[Ed. 2026/12/02: added an anchor, <code>#laziness</code>, to the section “Laziness, only where asked for”, for links from other posts. <a href="https://github.com/software-wrighter-lab/blog/commits/main/_posts/2026-10-22-array-languages-xetal-language-history.md">Post history</a>.]</em></p>
