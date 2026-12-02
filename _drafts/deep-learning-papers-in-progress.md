@@ -2,9 +2,9 @@
 layout: post
 title: "Deep Learning #2: Four Papers, Four Repos, Work in Progress"
 categories: [machine-learning, deep-learning]
-tags: [deep-learning, work-in-progress, mechanistic-interpretability, circuits, recursive-self-improvement, representational-effective-theory, muon, adamw, xetal, x-etal, array-languages]
-keywords: "deep learning study group, paper implementations, transformer circuits, faithfulness, recursive self-improvement, self-improving memory, Representational Effective Theory, Pythia-160M, closure, Muon optimizer, AdamW, X_eTaL array language"
-abstract: "Second in the Deep Learning series: a progress report on four papers being implemented in four X_eTaL repositories at once. The induction circuit in GPT-2 Small is found and tested, real but not yet faithful; recursive self-improvement now has eight deterministic experiments, the newest on self-improving memory; Representational Effective Theory is reproducing the paper's Pythia-160M numbers; and X_eTaL-ML has begun Muon against AdamW."
+tags: [deep-learning, work-in-progress, mechanistic-interpretability, circuits, recursive-self-improvement, representational-effective-theory, platonic-representation, representation-alignment, manifolds, xetal, x-etal, array-languages]
+keywords: "deep learning study group, paper implementations, transformer circuits, faithfulness, recursive self-improvement, self-improving memory, Representational Effective Theory, Pythia-160M, closure, Plato's Key, platonic representation hypothesis, representation alignment, orthogonal Procrustes, X_eTaL array language"
+abstract: "Second in the Deep Learning series: a progress report on four papers being implemented in four X_eTaL repositories at once, three from the Deep Learning meetup and one picked on my own. The induction circuit in GPT-2 Small is found and tested, real but not yet faithful; recursive self-improvement now has eight deterministic experiments, the newest on self-improving memory; Representational Effective Theory is reproducing the paper's Pythia-160M numbers; and Plato's Key, carrying facts from one model to another by a rotation and a scale, is planned as a live demo in X_eTaL-manifolds."
 series: "Deep Learning"
 series_part: 2
 date: 2026-12-02 00:30:00 -0800
@@ -15,8 +15,8 @@ papers:
     url: "https://arxiv.org/abs/2611.00463"
   - title: "Understanding, Predicting, and Steering LLM Behavior via Representational Effective Theory"
     url: "https://arxiv.org/abs/2605.09294"
-  - title: "Muon is Scalable for LLM Training"
-    url: "https://arxiv.org/abs/2502.16982"
+  - title: "Plato's Key"
+    url: "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key"
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL-circuits"
     title: "X_eTaL-circuits"
@@ -24,21 +24,21 @@ repo_urls:
     title: "X_eTaL-RSI"
   - url: "https://github.com/softwarewrighter/X_eTaL-RET"
     title: "X_eTaL-RET"
-  - url: "https://github.com/softwarewrighter/X_eTaL-ML"
-    title: "X_eTaL-ML"
+  - url: "https://github.com/softwarewrighter/X_eTaL-manifolds"
+    title: "X_eTaL-manifolds"
 ---
 
 <!-- DRAFT (2026-12-02), Mike: today's post is about work in progress: the relative states of implementing 4 papers in
-     4 repos (X_eTaL-circuits, X_eTaL-RSI, X_eTaL-RET, X_eTaL-ML's 4th paper). Each project gets its own post when it
+     4 repos (X_eTaL-circuits, X_eTaL-RSI, X_eTaL-RET, X_eTaL-manifolds' Plato's Key; Mike first said -ML, corrected 2026-12-02). Each project gets its own post when it
      "finishes" (circuits part 2, RSI, RET, Plato, future); in-flight projects get a periodic status post, about weekly.
      Circuits: next is Saga 3b (Mike, 2026-12-02). Repo states read 2026-12-02: circuits e35893c, RSI 7c63c7a,
-     RET 8f4e5e6 (origin/main; local clone 44 behind), ML eb0063b. No timings or costs. Paper authors not named.
-     Mike: confirm X_eTaL-ML's 4th paper is Muon (Saga 8; docs/muon-plan.md) and what Plato is; the closing.
+     RET 8f4e5e6 (origin/main; local clone 44 behind), manifolds 39921a3. No timings or costs. Paper authors not named.
+     The one picked on his own (not from the meetup): Plato's Key, inferred (RET says it is a study-group paper; circuits and RSI are). Mike: the closing.
      Lead image: Mike's block-plato-scroll (Dropbox, 2026-12-02), no-invert. -->
 
 <img src="{{ '/assets/images/posts/block-plato-scroll.webp' | relative_url }}" class="post-marker no-invert" alt="A painting of a white-bearded teacher in a toga reading from a scroll to a group of students who sit on stone benches under a colonnade, taking notes, with olive trees behind" style="width: 205px;">
 
-Each week the Deep Learning meetup studies one paper, and several of those papers have become X_eTaL repositories of mine. Four papers are in progress at once, at very different stages. Three came from the meetup; the fourth, on the Muon optimizer, is one I picked on my own. A full post on each will come when that project is done; until then, a short report like this one will say where each stands. The [first post in this series](/2026/11/27/deep-learning-xetal-circuits/) covered the circuits workbench in detail.
+Each week the Deep Learning meetup studies one paper, and several of those papers have become X_eTaL repositories of mine. Four papers are in progress at once, at very different stages. Three came from the meetup; the fourth, Plato's Key, is one I picked on my own. A full post on each will come when that project is done; until then, a short report like this one will say where each stands. The [first post in this series](/2026/11/27/deep-learning-xetal-circuits/) covered the circuits workbench in detail.
 
 <!--more-->
 
@@ -49,7 +49,7 @@ Each week the Deep Learning meetup studies one paper, and several of those paper
 | **[A Circuit for In-Context Learning](https://arxiv.org/abs/2611.05344)** | [X_eTaL-circuits](https://github.com/softwarewrighter/X_eTaL-circuits), [demo](https://softwarewrighter.github.io/X_eTaL-circuits/) |
 | **[Exo: Self-Improving Systems at Runtime](https://arxiv.org/abs/2611.00463)** | [X_eTaL-RSI](https://github.com/softwarewrighter/X_eTaL-RSI), [demo](https://softwarewrighter.github.io/X_eTaL-RSI/) |
 | **[Representational Effective Theory](https://arxiv.org/abs/2605.09294)** | [X_eTaL-RET](https://github.com/softwarewrighter/X_eTaL-RET), [demo](https://softwarewrighter.github.io/X_eTaL-RET/) |
-| **[Muon is Scalable for LLM Training](https://arxiv.org/abs/2502.16982)** | [X_eTaL-ML](https://github.com/softwarewrighter/X_eTaL-ML), [demos](https://softwarewrighter.github.io/X_eTaL-ML/) |
+| **[Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key)** | [X_eTaL-manifolds](https://github.com/softwarewrighter/X_eTaL-manifolds), [demos](https://softwarewrighter.github.io/X_eTaL-manifolds/) |
 | **X_eTaL** | [The language](https://github.com/softwarewrighter/X_eTaL), [try it in your browser](https://softwarewrighter.github.io/X_eTaL/) |
 | **The series** | [Deep Learning: every post](/series/#deep-learning) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
@@ -65,7 +65,7 @@ Each repository is built in sagas: a saga is a milestone you can demonstrate, ma
 | X_eTaL-circuits | Sagas 1 to 3: viewer, causal tests, circuit edges, faithfulness | between sagas | Saga 3b, closing the faithfulness gap |
 | X_eTaL-RSI | eight experiments, the latest on self-improving memory | between sagas | a local model in the loop |
 | X_eTaL-RET | the method on simulated systems; the native GPU lab | reproducing the paper's Pythia-160M numbers | a trajectory explorer in the browser |
-| X_eTaL-ML | in-context learning demos | Saga 8: AdamW, Muon, gated layers | Muon against AdamW, live |
+| X_eTaL-manifolds | geometry explorers: optimization, mixing, flows | Plato's Key planned | the alignment and transfer demos, live |
 
 ## Circuits: real, but not yet faithful
 
@@ -98,11 +98,13 @@ The first saga built the method in X_eTaL, with hand-derived gradients, and test
 
 The second saga is the native lab, in Rust on the GPU, checked against the X_eTaL version. It has trained the paper's run on Pythia-160M, and is now reproducing the paper's numbers. The first are close. At a planted scene change in a story, the paper's contrast is 0.643 and this run's is 0.621, against 0.082 for the raw hidden states. Closure, how well the macrostate predicts its own next value, is 0.94 on both the Pile and TinyStories, inside the paper's range. The comparisons with the baselines are still running.
 
-## Muon, in X_eTaL-ML
+## Plato's Key, in X_eTaL-manifolds
 
-[X_eTaL-ML](https://github.com/softwarewrighter/X_eTaL-ML) is where X_eTaL's machine learning demos live. Its last saga was about in-context learning, the first paper's subject, and among other demos reproduced that paper's hand-built circuit to twelve digits.
+[X_eTaL-manifolds](https://github.com/softwarewrighter/X_eTaL-manifolds) explores where geometry meets machine learning. Its first saga, a set of [live explorers](https://softwarewrighter.github.io/X_eTaL-manifolds/) of optimization, of mixing across a stack of layers, and of vector fields and flows, closed this week.
 
-This week it began a saga on Muon, the optimizer behind Kimi K2. Muon orthogonalizes each hidden weight matrix's update, so that no direction dominates. The saga adds AdamW, the optimizer Muon is measured against, then Muon itself, then lets X_eTaL's network macros train with either and use gated layers such as SwiGLU. Its live demo will train the same network with each, in the browser. The reported gains shrink as the baseline is tuned better, and nothing has been reported at this repository's tiny sizes, so the demo will measure and say what it finds.
+Its next saga is [Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key), a research post that asks whether one language model can use another's representation in place of its own, with no training. It reads factual recall as a key-value lookup, where the key is the model's hidden state at the subject of a fact. It fits a rotation and a single scale between two models' keys on facts both know, then gives a model the other's key for a fact it has lost. The post presents this as functional evidence for the Platonic representation hypothesis: that models trained separately converge toward a shared representation.
+
+The starting point is a literate experiment I wrote in X_eTaL, an Org document of small runnable blocks. Two small networks are trained separately on the same 24 facts, the map between their keys is fitted on 18, and 6 are damaged in one network. In its one run, five facts were lost to the damage, and all five came back through the other network's keys. The saga, planned today, turns it into a live demo in two parts: first the alignment itself, on constructed examples with known answers; then the memory transfer over five seeds, beside controls (random rotations, shuffled pairs, random keys). The hypothesis was written down before any run, so that a null result counts as a result.
 
 ## Closing
 
