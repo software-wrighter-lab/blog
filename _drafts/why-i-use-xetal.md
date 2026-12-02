@@ -15,6 +15,8 @@ repo_urls:
     title: "X_eTaL-ML"
   - url: "https://github.com/softwarewrighter/X_eTaL-fine-tuning"
     title: "X_eTaL-fine-tuning"
+  - url: "https://github.com/softwarewrighter/X_eTaL-demos"
+    title: "X_eTaL-demos"
   - url: "https://github.com/softwarewrighter/X_eTaL-games"
     title: "X_eTaL-games"
   - url: "https://github.com/softwarewrighter/X_eTaL-gpu"
@@ -32,7 +34,7 @@ repo_urls:
      (git log); 1298 commits on 2026-12-02. Softmax snippet run with X_eTaL target/release/xetal (2026-11-29 build): both lines
      0.0900 0.2447 0.6652; rendered by xetal render. No speed figures beyond what published posts say.
      Mike (2026-12-02) supplied: dogfooding (section), why he started it (sw-MLPL, Rust-like ecosystem, Haskell typing), "what costs?" (section), the closing; his words lightly edited.
-     Date: 2026-12-04 (a Friday; no series owns Fridays) is a placeholder, not planned with you. Lead image: Mike's block-fly-dogfood.jpg (2026-12-02), color, no-invert. Graphics gutter: Mike's screenshot (2026-12-02 1.53.08 PM) of sw-fun/evolving-game, the castle walk, footer cropped. FPGA aside: Mike's block-wire-fpga-green-bg.jpg, green keyed out, inline-left. -->
+     Date: 2026-12-04 (a Friday; no series owns Fridays) is a placeholder, not planned with you. Lead image: Mike's block-fly-dogfood.jpg (2026-12-02), color, no-invert. Graphics gutter: Mike's screenshot (2026-12-02 1.53.08 PM) of sw-fun/evolving-game, the castle walk, footer cropped. FPGA aside: Mike's block-wire-fpga-green-bg.jpg, green keyed out, inline-left. Debugger (X_eTaL docs/debugging.md; steps 177-182, 2026-11-15 to 11-28) and explorer (plan.md Saga 45; explore-core aa03d350, 2026-12-02; its inspiration, a third party's video, not named) sections and the AoC link (X_eTaL-demos 654b63d, command line only, after a third party's TinyAPL solutions, not named) at Mike's request 2026-12-02; debugger gutter: Mike's screenshot 2.16.28 PM. -->
 
 <img src="{{ '/assets/images/posts/block-fly-dogfood.webp' | relative_url }}" class="post-marker no-invert" alt="A comic-book print: a dog in goggles flies a red biplane under a banner, Fly your own airline!, and below, a dog chef serves dog biscuits under a banner, Eat your own dogfood!" style="width: 205px;">
 
@@ -49,6 +51,8 @@ repo_urls:
 | **Machine learning** | [X_eTaL-ML](https://softwarewrighter.github.io/X_eTaL-ML/), [X_eTaL-fine-tuning](https://softwarewrighter.github.io/X_eTaL-fine-tuning/) |
 | **Deep learning papers** | [Deep Learning: every post](/series/#deep-learning) |
 | **Games** | [X_eTaL-games](https://github.com/softwarewrighter/X_eTaL-games) |
+| **Latest demo** | [Advent of Code 2026, days 1 and 2](https://github.com/softwarewrighter/X_eTaL-demos/tree/main/demos/advent-2026) |
+| **Tools** | [Debugging X_eTaL programs](https://github.com/softwarewrighter/X_eTaL/blob/main/docs/debugging.md) |
 | **Hardware** | [X_eTaL-gpu](https://github.com/softwarewrighter/X_eTaL-gpu), [X_eTaL-fpga](https://github.com/hardwarewrighter/X_eTaL-fpga) |
 | **The series** | [Why I Use: every post](/series/#why-i-use) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
@@ -130,7 +134,7 @@ A screen is an array of pixels, a scene is arrays of positions, sizes and colors
 
 ## Dogfooding
 
-One reason I use X_eTaL is dogfooding. By implementing papers in it, I discover bugs and missing features, and I can analyze how best to support more use cases. One example: the Sage bird, a combinator for recursion, needed lazy arguments to stop, so X_eTaL gained [laziness, only where asked for](/2026/10/22/array-languages-xetal-language-history/#laziness).
+One reason I use X_eTaL is dogfooding. By implementing papers in it, I discover bugs and missing features, and I can analyze how best to support more use cases. One example: the Sage bird, a combinator for recursion, needed lazy arguments to stop, so X_eTaL gained [laziness, only where asked for](/2026/10/22/array-languages-xetal-language-history/#laziness). Small puzzles exercise it too: the latest demo, [Advent of Code 2026](https://github.com/softwarewrighter/X_eTaL-demos/tree/main/demos/advent-2026), solves the first two days, each part one expression over the whole input, after a set of published TinyAPL solutions.
 
 Not every use case warrants adding a feature to the base language, like a new data type. When possible, I prefer to add to a library, a macro, or a dynamic library (usually in Rust, but not limited to that). [Array Languages #16](/2026/10/22/array-languages-xetal-language-history/) calls these changes page faults: a program reaches for something missing, and the fix usually lands outside the core. Coding agents in the various repositories that use X_eTaL often ask for new language features, so I have to push back and suggest other ways to accomplish their goal.
 
@@ -153,6 +157,34 @@ That matters even more because X_eTaL has been built by [coding agents](/2026/11
 ## What it costs
 
 What costs? X_eTaL seems to achieve pretty high performance. Coding agents have no problem coding in it. And it is, in my opinion, easier to extend than other languages. Few people know it so far, but more and more people are being made aware of it, through [Discord](https://discord.com/invite/Ctzk5uHggZ), meetups and Zoom calls.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## A debugger that steps back
+{: .pos-right}
+
+<figure class="zoomable outdent-left" style="width: 300px;">
+<img src="{{ '/assets/images/posts/why-xetal-terminal-debugger.webp' | relative_url }}" class="no-invert" alt="The terminal debugger stopped at line 8 of a small program, with breakpoints on lines 2 and 5, and panes for the stack, the variables, the watches, the breakpoints and the program's output">
+<figcaption style="font-size: 0.85em;"><code>xetal debug</code> in a terminal: stopped at line 8, with the variables, watches and breakpoints beside the source. Click to enlarge.</figcaption>
+</figure>
+
+X_eTaL now has a debugger, finished in the last few weeks. Editors that speak the Debug Adapter Protocol drive it through `xetal dap`: VS Code, Emacs and Neovim. `xetal debug FILE` is the same debugger full screen in a terminal, and the live demo's Debug button opens it in the browser, on the file being edited.
+
+It has what you would expect: breakpoints (with a condition or a hit count), the call stack, each scope's variables and watches, and an array viewer that draws an array as a grid, as slices, or in the browser as a block of cubes. And it travels back in time: Step Back goes to the statement before, Reverse Continue to the breakpoint hit before, and stepping forward again reaches the same states, without printing the program's output twice.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## An expression explorer, in development
+
+A debugger steps through a program statement by statement. In an array language a single line can do a great deal, so the next tool works inside one expression. The expression explorer is under development now: its core, which runs an expression and records every subexpression's value with its type and shape, was finished on December 2.
+
+The plan: you type an expression in ASCII and see it rendered, and it runs again shortly after each edit, within a step budget, so a long loop cannot freeze it. Hover over or select any part of the expression to see its value, or select a value to see which part made it. A tree view, shown or hidden by a toggle, draws the expression as a tree with each node's value, and a train is drawn by its shape (a fork, an atop, a hook). It will come to the live demo first, as an Explore mode, and then to the terminal as `xetal explore`.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
