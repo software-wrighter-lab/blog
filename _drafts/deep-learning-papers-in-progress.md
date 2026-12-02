@@ -111,6 +111,11 @@ What the experiments add up to so far: whether self-improvement pays depends on 
 
 ## Representational Effective Theory
 
+<figure class="zoomable outdent-left" style="width: 200px;">
+<img src="{{ '/assets/images/posts/dl-progress-ret-similarity.webp' | relative_url }}" class="no-invert" alt="A square heatmap of similarity between every pair of positions in a story, red where similar and blue where opposite, with black lines at the two scene changes dividing it into blocks that are red along the diagonal">
+<figcaption style="font-size: 0.85em;">RET's macrostates on one story: red similar, blue opposite, black lines where a scene starts. Click to enlarge.</figcaption>
+</figure>
+
 [X_eTaL-RET](https://github.com/softwarewrighter/X_eTaL-RET), started this week, asks whether a language model has variables like temperature and pressure: a small macrostate, learned from the model's hidden states, that predicts its own future. If it does, it is an effective theory of what the model computes, and can be used to predict and steer it.
 
 The first saga built the method in X_eTaL, with hand-derived gradients, and tested it on simulated systems whose physics is known. On a gas, RET's macrostate was far more predictable from itself than any baseline's, but it did not carry temperature or momentum. Being predictable and being about the physics came apart.
