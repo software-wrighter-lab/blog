@@ -32,7 +32,7 @@ repo_urls:
      (git log); 1298 commits on 2026-12-02. Softmax snippet run with X_eTaL target/release/xetal (2026-11-29 build): both lines
      0.0900 0.2447 0.6652; rendered by xetal render. No speed figures beyond what published posts say.
      Mike (2026-12-02) supplied: dogfooding (section), why he started it (sw-MLPL, Rust-like ecosystem, Haskell typing), "what costs?" (section), the closing; his words lightly edited.
-     Date: 2026-12-04 (a Friday; no series owns Fridays) is a placeholder, not planned with you. Lead image: Mike's block-fly-dogfood.jpg (2026-12-02), color, no-invert. Graphics gutter: Mike's screenshot (2026-12-02 1.53.08 PM) of sw-fun/evolving-game, the castle walk, footer cropped. -->
+     Date: 2026-12-04 (a Friday; no series owns Fridays) is a placeholder, not planned with you. Lead image: Mike's block-fly-dogfood.jpg (2026-12-02), color, no-invert. Graphics gutter: Mike's screenshot (2026-12-02 1.53.08 PM) of sw-fun/evolving-game, the castle walk, footer cropped. FPGA aside: Mike's block-wire-fpga-green-bg.jpg, green keyed out, inline-left. -->
 
 <img src="{{ '/assets/images/posts/block-fly-dogfood.webp' | relative_url }}" class="post-marker no-invert" alt="A comic-book print: a dog in goggles flies a red biplane under a banner, Fly your own airline!, and below, a dog chef serves dog biscuits under a banner, Eat your own dogfood!" style="width: 205px;">
 
@@ -102,6 +102,7 @@ An array operation already says what can happen in parallel, so the same X_eTaL 
 
 <div class="aside-box outdent-left" markdown="1">
 
+<img src="{{ '/assets/images/posts/why-xetal-fpga-wireframe.webp' | relative_url }}" class="inline-left no-invert" alt="A Sipeed Tang FPGA board drawn as a glowing blue wireframe, its header pins along the top edge" style="width: 140px; margin-top: 0.3em;">
 **What's an FPGA?** A field-programmable gate array is a chip of logic blocks, memory and wiring whose connections are set by loading a configuration file, called a bitstream, rather than fixed at the factory. Load a different bitstream and the same chip becomes a different circuit: an adder tree, a small processor, or a calculator. It sits between software, which runs one instruction after another, and a custom chip, which cannot be changed.
 
 </div>
