@@ -49,7 +49,7 @@ x ← 5
 x × x                                              ⍝ 25
 ```
 
-## Immutably Bound once
+## Immutably Bound once (i.e. Constants)
 
 A plain name is bound once. Bind it again, and the program is refused:
 
