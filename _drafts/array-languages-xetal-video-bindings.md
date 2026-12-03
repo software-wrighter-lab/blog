@@ -120,7 +120,7 @@ _ ← p̲rint! "again"
 <img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
 </div>
 
-## Mutable Values (i.e. Variables) end in !
+## Mutable Values (i.e. Typed Variables) end in !
 
 When you do need a name to change, end it with an exclamation mark. Now it is a variable, and it may be bound again. The mark shows wherever the name appears, so a change is never hidden:
 
