@@ -130,7 +130,7 @@ count! ← count! + 1
 count!                                             ⍝ 1
 ```
 
-A variable keeps the type of its first value. This one began as a whole number, so a fraction is refused:
+A variable has a type, though you don't write it: the type is inferred when the name is first bound, and it cannot change when the value changes. This one began as a whole number, so a fraction is refused:
 
 ```xetal
 a! ← 42
