@@ -163,16 +163,37 @@ rate! ← 3
 ᵘc̲ost 10                                           ⍝ 30
 ```
 
-Inside a function, every name it binds is its own, a variable too. So this function bumps a local copy, and the global stays 0:
+That function only reads the global, and reading needs no mark. Changing one is where X_eTaL is subtle, and the video only hints at it. The rule has two parts:
+
+- **Inside a function, binding a name always makes a local**, a variable too, even when a global has the same name. Reading a global is fine; binding it is not how you change it.
+- **A global that a function changes is marked `ʰ`**, typed `h:`, everywhere it appears: where it is first bound at the top, and inside the function. `ʰn!` and `n!` are different names, so marking it only inside the function doesn't work: the program is refused, since `ʰn!` was never bound at the top (`error[bad-binding]`).
+
+Here is the same counter both ways. On the left, the function's `n! ← n! + k` reads the global, 0, and binds a new local `n!` that shadows it. The function returns the local, 5, and the global stays 0. On the right, every `n!` is `ʰn!`, so the function changes the global itself:
+
+<div style="display: flex; flex-wrap: wrap; gap: 1em;" markdown="1">
+<div style="flex: 1; min-width: 16em;" markdown="1">
 
 ```xetal
 n! ← 0
 ᵘb̲ump ← { k → n! ← n! + k◆ n! }
-ᵘb̲ump 5                                            ⍝ 5
-n!                                                 ⍝ 0
+ᵘb̲ump 5                        ⍝ 5, a local
+n!                             ⍝ 0, unchanged
 ```
 
-This is the subtle case: the function looks as if it changes the global, and it doesn't. Its `n!` is a new local that shadows the global; the function returns the local, incremented, and the global is untouched. `xetal lint` catches it, as a correctness warning, and names the fix:
+</div>
+<div style="flex: 1; min-width: 16em;" markdown="1">
+
+```xetal
+ʰn! ← 0
+ᵘb̲ump ← { k → ʰn! ← ʰn! + k◆ ʰn! }
+ᵘb̲ump 5                        ⍝ 5
+ʰn!                            ⍝ 5, changed
+```
+
+</div>
+</div>
+
+The left one runs without an error, so it is easy to miss. `xetal lint` catches it, as a correctness warning, and names the fix:
 
 ```
 warning[global-assigned-in-function]: `n!` here is a new local made from the global `n!`,
@@ -180,21 +201,19 @@ warning[global-assigned-in-function]: `n!` here is a new local made from the glo
     to change the global, write `h:n!`
 ```
 
-To change a global, a function must use a marked name. The raised `ʰ`, typed `h:`, says the name belongs to this file, and it isn't only for libraries: a program's own globals use it too. Mark the name everywhere, where it is bound at the top and inside the function. Now the call changes it, to 5:
-
-```xetal
-ʰn! ← 0
-ᵘb̲ump ← { k → ʰn! ← ʰn! + k◆ ʰn! }
-ᵘb̲ump 5
-ʰn!                                                ⍝ 5
-```
-
-Even so, `xetal lint` warns about every global that changes:
+The right one is correct, and lint still warns about it, for a different reason: as a matter of style, it notes every global that changes, since passing the state through a function is usually better (below). Where a global really is the point, say so in the file, and the warning goes away:
 
 ```
 warning[global-mutable]: `h:n!` is a global that changes: keep the state in a function,
                          or `# lint: allow global-mutable` where a global is the point
 ```
+
+```xetal
+⍝ lint: allow global-mutable
+ʰn! ← 0
+```
+
+So the two warnings mean different things. `global-assigned-in-function` is a bug: the code doesn't do what it seems to. `global-mutable` is a reminder that a changing global is a choice.
 
 A library may hold a variable too. Here a small library, `Counter`, keeps `count!` and changes it in `a̲dd`{:.language-xetal}. Your program can read it, through the library's prefix; only the library can change it, through its own functions:
 
