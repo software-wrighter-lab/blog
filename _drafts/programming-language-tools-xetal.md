@@ -271,21 +271,37 @@ What X_eTaL doesn't have yet is a unit test runner of its own. That is planned; 
 
 ## What comes next
 
-I'm refining the earlier tools before going much further with new ones. After that, these are planned:
+I'm refining the earlier tools before going much further with new ones. After that, these are planned, grouped by the title's verbs.
+
+**Ship it: install, share and start a project**
+{: style="margin: 1.8em 0 0.4em;"}
 
 - **Installers**: today X_eTaL is built from source, with Rust, `just` and a pinned toolchain. An installer, or a package for Homebrew and the other platforms' managers, would put `xetal` on a machine in one step.
 - **A package manager**: a crates-like system for libraries and their dependencies, so a program can name the libraries it uses, with versions, and have them fetched. Today each repository that uses X_eTaL pins one known-good commit and builds that, and libraries are found beside a program, in `userlibs/` or on `XETAL_PATH`.
 - **`xetal new` and a project manifest**, as `cargo new` and `Cargo.toml` are for Rust: a command that lays out a new project, and a file naming its libraries, their versions and its settings, which the package manager reads. The manifest is planned in `.xtln`, X_eTaL notation, which landed this week: a strict subset of X_eTaL that holds data only, with no calls, definitions, imports or macros, so reading a file can't run anything. It keeps what JSON loses, such as element types, shapes and the kind of an empty array, and X_eTaL already converts it to and from JSON, TOML and YAML. It does for X_eTaL what TOML does for Cargo.
+
+**Check it: test and measure**
+{: style="margin: 1.8em 0 0.4em;"}
+
 - **`xetal test` and xetalunit**: unit tests in the manner of JUnit, as sw-MLPL's mlplunit has them. A test is a definition tagged `## @test` in a `tests/` directory, with `@expect error[code]`, `@skip` and `@tag name`; `xetal test` runs each in its own session and reports as `cargo test` does, with JUnit XML for CI. The assertions become a standard library, and xetalunit, in X_eTaL-libraries, adds fixtures and parameterized cases.
 - **Code coverage**: which parts of a program its tests ran.
 - **Benchmarking**: X_eTaL measures itself already. Its `bench/` suite times elementwise arithmetic, reductions and scans, rotations, outer and matrix products, Life and three demos; `just bench` prints the best of several runs as a table, and a check fails when any of them runs more than 15% slower than the machine's recorded baseline, so a slowdown can't slip in unnoticed. X_eTaL-ML guards its demos the same way. What is missing is that for your own programs: a `xetal bench` that times a function over runs and compares it with a saved baseline.
 - **A profiler**: where a program spends its time, by function and by expression. The interpreter itself has been profiled with `perf`, which is how its slow paths were found, but there is no tool for profiling an X_eTaL program yet. The explorer's run counts, how many times each part ran, are a start.
+
+**Write it: editors and IDEs**
+{: style="margin: 1.8em 0 0.4em;"}
+
 - **`xetal lsp`**, a language server beside `xetal dap`, built from what exists: diagnostics from the checker and the linter, quick fixes from `lint --fix`, hover with types and docs, completion, go to definition and references from the `xetal doc` model, formatting from `xetal fmt`, and the drawn form as inlay hints.
 - **Editors as clients of both servers**: Emacs (eglot and dape), JetBrains IDEs such as IntelliJ IDEA and RustRover (through LSP4IJ, then perhaps a plugin of its own), a Zed extension, and the VS Code extension gaining the language server, so one install edits and debugs.
 - **A desktop app**: the live demo in a window of its own, with the computer's files in place of the browser's storage.
+
+**Read it: larger programs**
+{: style="margin: 1.8em 0 0.4em;"}
+
 - **A pretty printer** that lays out long programs, and a **cross-reference for a whole project** rather than a program and its imports.
 
 Each will get a post here as it grows.
+{: style="margin-top: 1.8em;"}
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
