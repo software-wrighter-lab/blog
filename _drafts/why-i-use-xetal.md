@@ -198,4 +198,4 @@ You type in ASCII and see it rendered, and it runs again shortly after you stop 
 
 ## Closing
 
-I'm pretty happy with the progress I've made along many fronts with X_eTaL, and I continue to work on its tooling and on dogfooding. There are plenty of interesting areas to explore: typing, performance, debugging, dependency management and more. It is a fun project, and it has helped me learn more about AI tools, machine learning and deep learning.
+I'm pretty happy with the progress I've made along many fronts with X_eTaL, and I continue to work on its tooling and on dogfooding. There are plenty of interesting areas to explore: typing, performance, debugging, dependency management and more. It is a fun project, and it has helped me learn more about AI tools, machine learning and deep learning. I am also working on an X_eTaL Idiom Finder web application. A future post will cover X_eTaL tools.
