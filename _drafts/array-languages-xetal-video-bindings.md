@@ -130,7 +130,7 @@ count! ← count! + 1
 count!                                             ⍝ 1
 ```
 
-A variable has a type, though you don't write it: the type is inferred when the name is first bound, and it cannot change when the value changes. This one began as a whole number, so a fraction is refused:
+A variable has a type, though you don't write it: the type is inferred when the name is first bound, and it cannot change when the value changes. This one began as a whole number, so a decimal value is refused:
 
 ```xetal
 a! ← 42
@@ -143,7 +143,7 @@ error[type-mismatch]: expected Int, found Float
           `f_loor x` or `c_eiling x` an Int of a Float
 ```
 
-To hold fractions, start it as one, with a decimal point: `b! ← 42.0`{:.language-xetal}, and then `b! ← 3.2`{:.language-xetal} is fine.
+To hold decimal values, start it as one, with a decimal point: `b! ← 42.0`{:.language-xetal}, and then `b! ← 3.2`{:.language-xetal} is fine.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
