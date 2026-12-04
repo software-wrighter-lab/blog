@@ -8,6 +8,7 @@ abstract: "Twenty-eighth in the Array Languages series: episode 8 of the video s
 series: "Array Languages"
 series_part: 28
 date: 2026-12-03 00:30:00 -0800
+video_title: "Bindings, Values and Immutability in X_eTaL: Bound Once, Variables and Tuples: Array Languages #8"
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL"
     title: "X_eTaL"
@@ -30,7 +31,7 @@ Episode 8 of my video series on array programming is about bindings: what a name
 
 | Resource | Link |
 |----------|------|
-| **Video** | Bindings, Values and Immutability: Array Languages #8 (link coming) |
+| **Video** | Bindings, Values and Immutability in X_eTaL: Bound Once, Variables and Tuples: Array Languages #8 (link coming) |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Try X_eTaL** | [In your browser](https://softwarewrighter.github.io/X_eTaL/) |
 | **Code** | [X_eTaL](https://github.com/softwarewrighter/X_eTaL), [X_eTaL-video](https://github.com/softwarewrighter/X_eTaL-video) |
