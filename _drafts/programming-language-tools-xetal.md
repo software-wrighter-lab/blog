@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Programming Language Tools #1: X_eTaL Tools --- Check, Test, Format, Print, Edit, Debug, Explore, Find"
+title: "Programming Language Tools #1: X_eTaL Tools --- Read It, Understand It, Write It, Check It"
 categories: [programming-languages, tools]
 tags: [xetal, x-etal, tooling, testing, doc-tests, editors, emacs, vscode, language-server, type-checker, linter, debugger, reverse-debugging, expression-explorer, idioms, formatter, documentation, rust, clippy, rustfmt]
 keywords: "X_eTaL tools, programming language tooling, xetal type, xetal lint, clippy-style linter, lint fixes, xetal fmt canonical form, xetal render, LaTeX rendering, xetal doc cross-reference, xetal debug, Debug Adapter Protocol, step back, reverse continue, xetal explore, expression explorer, X_eTaL Idiom Finder, idioms catalog, doc tests, golden tests, xetal test, xetalunit, code coverage, xetal edit, Emacs xetal-mode, Org Babel, VS Code extension, language server, LSP, JetBrains, Zed, Hoogle-like type search, package manager, Programming Language Tools series"
