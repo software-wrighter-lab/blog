@@ -125,7 +125,7 @@ which typesets as:
 <img src="{{ '/assets/images/posts/plt-xetal-cnn-equation-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="Y sub o, h, w equals the sum over c from 0 to C minus 1, over r from 0 to Kh minus 1 and over s from 0 to Kw minus 1, of X sub c, h plus r, w plus s, times W sub o, c, r, s" style="width: 60%; max-width: 420px;">
 </div>
 
-`Y` is the 3 × 3 feature map `560 596 632`, `704 740 776`, `848 884 920`, and the demo checks it against the library's own cross-correlation. The ML demos draw their layers this way, the live pages typesetting the LaTeX beside the arrays: the [Pipelines demo](https://softwarewrighter.github.io/X_eTaL-ML/pipelines/) shows a CNN layer four ways, as a paper prints it, as a pipeline, as its expansion and as plain X_eTaL, all giving the same feature maps.
+`Y` is the 3 × 3 feature map `560 596 632`, `704 740 776`, `848 884 920`, and the demo checks it against the library's own cross-correlation. The ML demos draw their layers this way, the live pages typesetting the LaTeX beside the arrays: the [Pipelines demo](https://softwarewrighter.github.io/X_eTaL-ML/pipelines/) shows a CNN layer four ways, as a paper prints it, as a pipeline, as its expansion and as plain X_eTaL, all giving the same feature maps. The capability to produce mathematical expressions is part of what led to the name X_eTaL (LaTeX backwards).
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
