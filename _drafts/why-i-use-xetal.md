@@ -158,6 +158,10 @@ That matters even more because X_eTaL has been built by [coding agents](/2026/11
 
 ## What it costs
 
+<figure class="outdent-right" style="width: 180px;">
+<img src="{{ '/assets/images/posts/why-xetal-gold-coins.webp' | relative_url }}" class="no-invert" alt="a tall stack of gold coins, with three more lying beside it">
+</figure>
+
 What costs? X_eTaL seems to achieve pretty high performance. Coding agents have no problem coding in it. And it is, in my opinion, easier to extend than other languages. Few people know it so far, but more and more people are being made aware of it, through [Discord](https://discord.com/invite/Ctzk5uHggZ), meetups and Zoom calls.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
