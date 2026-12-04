@@ -292,31 +292,41 @@ What X_eTaL doesn't have yet is a unit test runner of its own. That is planned; 
 
 ## What comes next
 
+<img src="{{ '/assets/images/posts/plt-icon-question.webp' | relative_url }}" class="no-invert" alt="a question mark" style="float: left; width: 34px; margin: 0.2em 0.8em 0.3em 0;">
+
 I'm refining the earlier tools before going much further with new ones. After that, these are planned, grouped by the title's verbs, reading first. That is the order of importance, not of delivery: installers and a package manager may well come sooner.
 
-**Read it: larger programs**
-{: style="margin: 1.8em 0 0.4em;"}
+<div style="display: flex; align-items: center; gap: 0.6em; margin: 1.8em 0 0.4em;">
+<img src="{{ '/assets/images/posts/plt-icon-magnifier.webp' | relative_url }}" class="no-invert" alt="a magnifying glass" style="width: 40px; height: auto; flex: none;">
+<strong>Read it: larger programs</strong>
+</div>
 
 - **A pretty printer** that lays out long programs, and a **cross-reference for a whole project** rather than a program and its imports.
 
-**Write it: start a project, and editors and IDEs**
-{: style="margin: 1.8em 0 0.4em;"}
+<div style="display: flex; align-items: center; gap: 0.6em; margin: 1.8em 0 0.4em;">
+<img src="{{ '/assets/images/posts/plt-icon-quill.webp' | relative_url }}" class="no-invert" alt="a quill pen" style="width: 40px; height: auto; flex: none;">
+<strong>Write it: start a project, and editors and IDEs</strong>
+</div>
 
 - **`xetal new` and a project manifest**, as `cargo new` and `Cargo.toml` are for Rust: a command that lays out a new project, and a file naming its libraries, their versions and its settings, which the package manager reads. The manifest is planned in `.xtln`, X_eTaL notation, which landed this week: a strict subset of X_eTaL that holds data only, with no calls, definitions, imports or macros, so reading a file can't run anything. It keeps what JSON loses, such as element types, shapes and the kind of an empty array, and X_eTaL already converts it to and from JSON, TOML and YAML. It does for X_eTaL what TOML does for Cargo.
 - **`xetal lsp`**, a language server beside `xetal dap`, built from what exists: diagnostics from the checker and the linter, quick fixes from `lint --fix`, hover with types and docs, completion, go to definition and references from the `xetal doc` model, formatting from `xetal fmt`, and the drawn form as inlay hints.
 - **Editors as clients of both servers**: Emacs (eglot and dape), JetBrains IDEs such as IntelliJ IDEA and RustRover (through LSP4IJ, then perhaps a plugin of its own), a Zed extension, and the VS Code extension gaining the language server, so one install edits and debugs.
 - **A desktop app**: the live demo in a window of its own, with the computer's files in place of the browser's storage.
 
-**Check it: test and measure**
-{: style="margin: 1.8em 0 0.4em;"}
+<div style="display: flex; align-items: center; gap: 0.6em; margin: 1.8em 0 0.4em;">
+<img src="{{ '/assets/images/posts/plt-icon-check.webp' | relative_url }}" class="no-invert" alt="a checked box" style="width: 40px; height: auto; flex: none;">
+<strong>Check it: test and measure</strong>
+</div>
 
 - **`xetal test` and xetalunit**: unit tests in the manner of JUnit, as sw-MLPL's mlplunit has them. A test is a definition tagged `## @test` in a `tests/` directory, with `@expect error[code]`, `@skip` and `@tag name`; `xetal test` runs each in its own session and reports as `cargo test` does, with JUnit XML for CI. The assertions become a standard library, and xetalunit, in X_eTaL-libraries, adds fixtures and parameterized cases.
 - **Code coverage**: which parts of a program its tests ran.
 - **Benchmarking**: X_eTaL measures itself already. Its `bench/` suite times elementwise arithmetic, reductions and scans, rotations, outer and matrix products, Life and three demos; `just bench` prints the best of several runs as a table, and a check fails when any of them runs more than 15% slower than the machine's recorded baseline, so a slowdown can't slip in unnoticed. X_eTaL-ML guards its demos the same way. What is missing is that for your own programs: a `xetal bench` that times a function over runs and compares it with a saved baseline.
 - **A profiler**: where a program spends its time, by function and by expression. The interpreter itself has been profiled with `perf`, which is how its slow paths were found, but there is no tool for profiling an X_eTaL program yet. The explorer's run counts, how many times each part ran, are a start.
 
-**Ship it: install and share**
-{: style="margin: 1.8em 0 0.4em;"}
+<div style="display: flex; align-items: center; gap: 0.6em; margin: 1.8em 0 0.4em;">
+<img src="{{ '/assets/images/posts/plt-icon-ship.webp' | relative_url }}" class="no-invert" alt="a steamship" style="width: 40px; height: auto; flex: none;">
+<strong>Ship it: install and share</strong>
+</div>
 
 - **Installers**: today X_eTaL is built from source, with Rust, `just` and a pinned toolchain. An installer, or a package for Homebrew and the other platforms' managers, would put `xetal` on a machine in one step.
 - **A package manager**: a crates-like system for libraries and their dependencies, so a program can name the libraries it uses, with versions, and have them fetched. Today each repository that uses X_eTaL pins one known-good commit and builds that, and libraries are found beside a program, in `userlibs/` or on `XETAL_PATH`.
