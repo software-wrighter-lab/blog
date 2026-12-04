@@ -166,7 +166,7 @@ rate! ← 3
 That function only reads the global, and reading needs no mark. Changing one is where X_eTaL is subtle, and the video only hints at it. The rule has two parts:
 
 - **Inside a function, binding a name always makes a local**, a variable too, even when a global has the same name. Reading a global is fine; binding it is not how you change it.
-- **A global that a function changes is marked `ʰ`**, typed `h:`, everywhere it appears: where it is first bound at the top, and inside the function. `ʰn!` and `n!` are different names, so marking it only inside the function doesn't work: the program is refused, since `ʰn!` was never bound at the top (`error[bad-binding]`).
+- **A global that a function changes is marked `ʰ`**, typed `h:`, everywhere it appears: where it is first bound at the top, and inside the function. The function's own prefix doesn't matter: a program's `ᵘ` function and a file-private `ʰ` one both change `ʰn!`, and neither can change a plain `n!`. `ʰn!` and `n!` are different names, so marking it only inside the function doesn't work: the program is refused, since `ʰn!` was never bound at the top (`error[bad-binding]`).
 
 Here is the same counter both ways. On the left, the function's `n! ← n! + k` reads the global, 0, and binds a new local `n!` that shadows it. The function returns the local, 5, and the global stays 0. On the right, every `n!` is `ʰn!`, so the function changes the global itself:
 
