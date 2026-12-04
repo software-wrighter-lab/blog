@@ -332,4 +332,6 @@ Each will get a post here as it grows.
 
 ## Closing
 
+One motivation for adding comprehensive tools to a new programming language is to ease and encourage adoption. Another is to support AI coding agents, giving them the tools they need to produce high-quality libraries and applications in this language, since they were never trained on it.
+
 Building these tools has been one of the best tests of the language: each one reads every part of it, and building them has turned up things to fix. Future posts in this series will go deeper, one tool at a time.
