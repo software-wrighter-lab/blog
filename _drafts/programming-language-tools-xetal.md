@@ -184,6 +184,10 @@ It landed on December 2, as `xetal explore` in the terminal and as an Explore mo
 
 ## Debug
 
+<figure class="outdent-right" style="width: 260px;">
+<img src="{{ '/assets/images/posts/plt-xetal-relay-moth.webp' | relative_url }}" class="no-invert" alt="An engraving-style drawing of an open electromechanical relay, its coil and contacts showing, as tweezers lift a moth out from between the contacts">
+</figure>
+
 X_eTaL's debugger has three faces, all on one engine:
 
 - `xetal dap` serves the Debug Adapter Protocol, so VS Code, Emacs (dape) and Neovim (nvim-dap) can debug X_eTaL as they debug any language.
