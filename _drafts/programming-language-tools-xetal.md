@@ -273,13 +273,14 @@ What X_eTaL doesn't have yet is a unit test runner of its own. That is planned; 
 
 I'm refining the earlier tools before going much further with new ones. After that, these are planned:
 
+- **Installers**: today X_eTaL is built from source, with Rust, `just` and a pinned toolchain. An installer, or a package for Homebrew and the other platforms' managers, would put `xetal` on a machine in one step.
+- **A package manager**: a crates-like system for libraries and their dependencies, so a program can name the libraries it uses, with versions, and have them fetched. Today each repository that uses X_eTaL pins one known-good commit and builds that, and libraries are found beside a program, in `userlibs/` or on `XETAL_PATH`.
 - **`xetal test` and xetalunit**: unit tests in the manner of JUnit, as sw-MLPL's mlplunit has them. A test is a definition tagged `## @test` in a `tests/` directory, with `@expect error[code]`, `@skip` and `@tag name`; `xetal test` runs each in its own session and reports as `cargo test` does, with JUnit XML for CI. The assertions become a standard library, and xetalunit, in X_eTaL-libraries, adds fixtures and parameterized cases.
 - **Code coverage**: which parts of a program its tests ran.
 - **`xetal lsp`**, a language server beside `xetal dap`, built from what exists: diagnostics from the checker and the linter, quick fixes from `lint --fix`, hover with types and docs, completion, go to definition and references from the `xetal doc` model, formatting from `xetal fmt`, and the drawn form as inlay hints.
 - **Editors as clients of both servers**: Emacs (eglot and dape), JetBrains IDEs such as IntelliJ IDEA and RustRover (through LSP4IJ, then perhaps a plugin of its own), a Zed extension, and the VS Code extension gaining the language server, so one install edits and debugs.
 - **A desktop app**: the live demo in a window of its own, with the computer's files in place of the browser's storage.
 - **A pretty printer** that lays out long programs, and a **cross-reference for a whole project** rather than a program and its imports.
-- **Maybe a crates-like system for dependencies**. Today each repository that uses X_eTaL pins one known-good commit and builds that.
 
 Each will get a post here as it grows.
 
