@@ -134,6 +134,11 @@ which typesets as:
 
 ## Format
 
+<figure class="outdent-right" style="width: 300px;">
+<img src="{{ '/assets/images/posts/plt-xetal-format-broom-light.webp' | relative_url }}" class="theme-light-only no-invert" alt="A blueprint drawing of a broom sweeping across a code window marked with angle brackets and a slash, dimensioned 64 by 54, labeled FRONT">
+<img src="{{ '/assets/images/posts/plt-xetal-format-broom-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="A blueprint drawing of a broom sweeping across a code window marked with angle brackets and a slash, dimensioned 64 by 54, labeled FRONT">
+</figure>
+
 `xetal fmt` prints a program's canonical form, here the mean from Print: every application in parentheses, so there is no doubt about how it groups. X_eTaL reads right to left with no precedence, and the canonical form spells that out:
 
 ```
