@@ -171,7 +171,15 @@ n! ← 0
 n!                                                 ⍝ 0
 ```
 
-To change a global, a function must use a marked name. The raised `ʰ`, typed `h:`, says the name belongs to this file. Now the call changes it, to 5:
+This is the subtle case: the function looks as if it changes the global, and it doesn't. `xetal lint` catches it, as a correctness warning, and names the fix:
+
+```
+warning[global-assigned-in-function]: `n!` here is a new local made from the global `n!`,
+    which stays unchanged (a name bound in a function is its own, M6):
+    to change the global, write `h:n!`
+```
+
+To change a global, a function must use a marked name. The raised `ʰ`, typed `h:`, says the name belongs to this file, and it isn't only for libraries: a program's own globals use it too. Mark the name everywhere, where it is bound at the top and inside the function. Now the call changes it, to 5:
 
 ```xetal
 ʰn! ← 0
