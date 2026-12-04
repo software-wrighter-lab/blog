@@ -7,7 +7,7 @@ keywords: "X_eTaL tools, programming language tooling, xetal type, xetal lint, c
 abstract: "First in a new series, Programming Language Tools: the tools a language needs beyond its compiler, starting with X_eTaL's. Check: the type checker and a clippy-style linter with fixes. Test: doc tests, assertions and golden baselines. Format: one canonical form. Print: the decorated form, LaTeX, boxed arrays, macro expansion, and equations read as a paper prints them and printed back as LaTeX. Edit: a terminal editor, the REPL, Emacs, VS Code, the browser, and literate programming with Org Babel. Debug: breakpoints, an array viewer and stepping backward. Explore: every part of an expression with its value, as you type. Find: a cross-reference with search by type, an idioms catalog, and an Idiom Finder just started. Then what comes next: unit tests, coverage, a language server and more editors."
 series: "Programming Language Tools"
 series_part: 1
-date: 2026-12-11 00:15:00 -0800
+date: 2026-12-04 00:20:00 -0800
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL"
     title: "X_eTaL"
