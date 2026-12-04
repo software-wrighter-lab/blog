@@ -63,7 +63,7 @@ error[rebind]: x is already bound in this scope: a name is bound once;
                write x! for a variable that changes
 ```
 
-That happens when the program is checked, before any of it runs. So within its scope, a name means one thing. You can trust it: wherever you see it, it has the value it was given, and you never search the code above for a later change.
+That happens when the program is verified, before any of it runs. So within its scope, a name means one thing. You can trust it: wherever you see it, it has the value it was given, and you never search the code above for a later change.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -152,7 +152,7 @@ To hold decimal values, start it as one, with a decimal point: `b! ← 42.0`{:.l
 
 ## Hidden state, locals and globals
 
-Here is why variables are discouraged. This function multiplies by a rate, and the rate is a variable. Call it with 10, and you get 20. Change the rate, and the same call gives 30. The answer depends on more than the argument:
+Here is why variables are discouraged. This function multiplies by a rate, and the rate is a variable. Call it with 10, and you get 20. Change the rate, and the same call gives 30. The answer depends on more than the argument, and an impure function like this is harder to test:
 
 ```xetal
 rate! ← 2
@@ -272,7 +272,7 @@ x ← x + 1
 error[rebind]: x is already bound in this scope
 ```
 
-In APL, any name may be assigned again, with any kind of value: `x←5`, then `x←'one'`. X_eTaL keeps arrays as values, as APL does. It just makes change visible, with the exclamation mark.
+APL lets a name be assigned again, with a value of a different type: `x←5`, then `x←'one'`. X_eTaL only lets a name change when it ends in an exclamation mark. Even then, only its value can change; its type cannot.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -283,8 +283,8 @@ In APL, any name may be assigned again, with any kind of value: `x←5`, then `x
 
 - A plain name is bound once.
 - A new value comes from an old one: `a̲mend`{:.language-xetal}, or a new tuple.
-- A variable ends in `!`, and keeps its type.
-- State is best passed through a pure function, as a tuple.
+- A variable, marked as mutable, ends in `!`, and keeps its type.
+- State is best passed as a tuple, through pure functions.
 
 The next episode is about functions as values: passed, returned, and joined together. This one ends with a preview. A quote in front of a function passes it instead of applying it: plus passed to reduce, tally passed to a function of our own, and our own function passed to each:
 
