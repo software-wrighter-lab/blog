@@ -164,6 +164,10 @@ A list only helps if you know what to look for. The [X_eTaL Idiom Finder](https:
 
 ## Explore
 
+<figure class="outdent-left" style="width: 300px;">
+<img src="{{ '/assets/images/posts/plt-xetal-led-magnifier.webp' | relative_url }}" class="no-invert" alt="A rectangular LED magnifier: a black handle with a switch, and a lens ringed with small white lights">
+</figure>
+
 An array expression does a lot in one line, and a debugger steps through it too coarsely to see why. The expression explorer shows it all at once: the expression typed as written beside its drawn form, run again whenever typing pauses, and every part listed with the value it had. Point at a part, with the mouse or the cursor, and it is marked in both forms, with its value, type and how many times it ran; choose a value, and it goes to the expression that made it. A tree view draws trains by their shape: fork, atop and hook.
 
 It landed on December 2, as `xetal explore` in the terminal and as an Explore mode in the live demo, and it is still being developed.
