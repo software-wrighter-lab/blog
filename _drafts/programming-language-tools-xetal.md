@@ -212,7 +212,7 @@ X_eTaL's source is ASCII, so any editor can edit it. These make it pleasant:
 ## Check
 
 <figure class="outdent-left" style="width: 220px;">
-<img src="{{ '/assets/images/posts/plt-xetal-incomplete-checklist.webp' | relative_url }}" class="no-invert" alt="A block print of a clipboard checklist on a green field: two items checked, one crossed out, and two boxes still empty">
+<img src="{{ '/assets/images/posts/plt-xetal-incomplete-checklist.webp' | relative_url }}" class="no-invert" alt="A block print of a clipboard checklist: two items checked, one crossed out, and two boxes still empty">
 </figure>
 
 The first check is the type checker. It runs before any program does, and `xetal type` shows what it inferred for each top-level name, here for the mean from Print:
