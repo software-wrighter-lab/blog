@@ -8,6 +8,7 @@ abstract: "Twenty-eighth in the Array Languages series: episode 8 of the video s
 series: "Array Languages"
 series_part: 28
 date: 2026-12-03 00:30:00 -0800
+video_url: "https://www.youtube.com/watch?v=niLIxzX04SM"
 video_title: "Bindings, Values and Immutability in X_eTaL: Bound Once, Variables and Tuples: Array Languages #8"
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL"
@@ -19,7 +20,7 @@ repo_urls:
 <!-- DRAFT (2026-12-03), Mike asked: "yes, draft AL #28; I will let you know when there are tts audio/video/whisper results later today; I will provide an image soon".
 Source: X_eTaL-video lessons/al-08-bindings (lesson.json at b531dc2, pin 095b39d8); every example run and rendered with X_eTaL-video's pinned bin/xetal on 2026-12-03.
 Lead image: Mike's block-abstract-bindings.jpg.
-Before publishing: video_url and video_title, the Video row in the links box (URL and thumbnail), the date (placeholder 12/03), and any changes the narration and whisper pass make to the script. Gutter stills from the rendered video, if Mike wants them. -->
+Video published 2026-12-03 (Mike): video_url, video_title and the Video row set. Narration changes followed. -->
 
 <img src="{{ '/assets/images/posts/block-abstract-bindings.webp' | relative_url }}" class="post-marker no-invert" alt="Glowing wireframe crystals bound together by a knotted cord of light, with faint code and Greek letters in the dark background" style="width: 205px;">
 
@@ -31,7 +32,7 @@ Episode 8 of my video series on array programming is about bindings: what a name
 
 | Resource | Link |
 |----------|------|
-| **Video** | Bindings, Values and Immutability in X_eTaL: Bound Once, Variables and Tuples: Array Languages #8 (link coming) |
+| **Video** | [Bindings, Values and Immutability in X_eTaL: Bound Once, Variables and Tuples: Array Languages #8](https://www.youtube.com/watch?v=niLIxzX04SM)<br>[![Video](https://img.youtube.com/vi/niLIxzX04SM/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=niLIxzX04SM) |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Try X_eTaL** | [In your browser](https://softwarewrighter.github.io/X_eTaL/) |
 | **Code** | [X_eTaL](https://github.com/softwarewrighter/X_eTaL), [X_eTaL-video](https://github.com/softwarewrighter/X_eTaL-video) |
