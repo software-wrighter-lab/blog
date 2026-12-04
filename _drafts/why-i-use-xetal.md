@@ -158,7 +158,7 @@ That matters even more because X_eTaL has been built by [coding agents](/2026/11
 
 ## What it costs
 
-<figure class="outdent-right" style="width: 180px;">
+<figure class="outdent-right" style="width: 115px;">
 <img src="{{ '/assets/images/posts/why-xetal-gold-coins.webp' | relative_url }}" class="no-invert" alt="a tall stack of gold coins, with three more lying beside it">
 </figure>
 
