@@ -256,6 +256,10 @@ warning[mutable-constant]: `Total!` is mutable but named like a constant: write 
 
 ## Test
 
+<figure class="outdent-right" style="width: 280px;">
+<img src="{{ '/assets/images/posts/plt-xetal-inkblot.webp' | relative_url }}" class="no-invert" alt="A symmetrical black inkblot, a Rorschach test card, on creased, aged paper">
+</figure>
+
 The checker and the linter look at code without running it. Tests run it, and X_eTaL has three kinds today.
 
 **Doc tests.** A doc comment can carry an example, a `## >>` line, with what it prints below it, and `xetal doc --test` runs every one and compares, as `cargo test` runs Rust's doc tests. The documentation's examples can't go stale, because a wrong one fails:
