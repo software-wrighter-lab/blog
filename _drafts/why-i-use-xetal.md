@@ -23,6 +23,8 @@ repo_urls:
     title: "X_eTaL-gpu"
   - url: "https://github.com/hardwarewrighter/X_eTaL-fpga"
     title: "X_eTaL-fpga"
+  - url: "https://github.com/softwarewrighter/X_eTaL-idiom-finder"
+    title: "X_eTaL-idiom-finder"
 ---
 
 <!-- DRAFT (2026-12-02), Mike asked: "in the Why I Use series, do I ever explain why I use X_eTaL itself (like for all the
@@ -52,7 +54,7 @@ repo_urls:
 | **Deep learning papers** | [Deep Learning: every post](/series/#deep-learning) |
 | **Games** | [X_eTaL-games](https://github.com/softwarewrighter/X_eTaL-games) |
 | **Latest demo** | [Advent of Code 2026, days 1 and 2](https://github.com/softwarewrighter/X_eTaL-demos/tree/main/demos/advent-2026) |
-| **Tools** | [Debugging X_eTaL programs](https://github.com/softwarewrighter/X_eTaL/blob/main/docs/debugging.md) |
+| **Tools** | [Debugging X_eTaL programs](https://github.com/softwarewrighter/X_eTaL/blob/main/docs/debugging.md), [X_eTaL Idiom Finder](https://github.com/softwarewrighter/X_eTaL-idiom-finder), in development |
 | **Hardware** | [X_eTaL-gpu](https://github.com/softwarewrighter/X_eTaL-gpu), [X_eTaL-fpga](https://github.com/hardwarewrighter/X_eTaL-fpga) |
 | **The series** | [Why I Use: every post](/series/#why-i-use) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
@@ -198,4 +200,4 @@ You type in ASCII and see it rendered, and it runs again shortly after you stop 
 
 ## Closing
 
-I'm pretty happy with the progress I've made along many fronts with X_eTaL, and I continue to work on its tooling and on dogfooding. There are plenty of interesting areas to explore: typing, performance, debugging, dependency management and more. It is a fun project, and it has helped me learn more about AI tools, machine learning and deep learning. I am also working on an X_eTaL Idiom Finder web application. A future post will cover X_eTaL tools.
+I'm pretty happy with the progress I've made along many fronts with X_eTaL, and I continue to work on its tooling and on dogfooding. There are plenty of interesting areas to explore: typing, performance, debugging, dependency management and more. It is a fun project, and it has helped me learn more about AI tools, machine learning and deep learning. I am also working on an [X_eTaL Idiom Finder](https://github.com/softwarewrighter/X_eTaL-idiom-finder) web application. A future post will cover X_eTaL tools.
