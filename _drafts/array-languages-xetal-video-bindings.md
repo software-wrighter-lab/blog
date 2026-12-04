@@ -172,7 +172,7 @@ n! ← 0
 n!                                                 ⍝ 0
 ```
 
-This is the subtle case: the function looks as if it changes the global, and it doesn't. `xetal lint` catches it, as a correctness warning, and names the fix:
+This is the subtle case: the function looks as if it changes the global, and it doesn't. Its `n!` is a new local that shadows the global; the function returns the local, incremented, and the global is untouched. `xetal lint` catches it, as a correctness warning, and names the fix:
 
 ```
 warning[global-assigned-in-function]: `n!` here is a new local made from the global `n!`,
