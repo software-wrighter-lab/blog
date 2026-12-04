@@ -4,7 +4,7 @@ title: "Programming Language Tools #1: X_eTaL Tools --- Check, Test, Format, Pri
 categories: [programming-languages, tools]
 tags: [xetal, x-etal, tooling, testing, doc-tests, editors, emacs, vscode, language-server, type-checker, linter, debugger, reverse-debugging, expression-explorer, idioms, formatter, documentation, rust, clippy, rustfmt]
 keywords: "X_eTaL tools, programming language tooling, xetal type, xetal lint, clippy-style linter, lint fixes, xetal fmt canonical form, xetal render, LaTeX rendering, xetal doc cross-reference, xetal debug, Debug Adapter Protocol, step back, reverse continue, xetal explore, expression explorer, X_eTaL Idiom Finder, idioms catalog, doc tests, golden tests, xetal test, xetalunit, code coverage, xetal edit, Emacs xetal-mode, Org Babel, VS Code extension, language server, LSP, JetBrains, Zed, Hoogle-like type search, package manager, Programming Language Tools series"
-abstract: "First in a new series, Programming Language Tools: the tools a language needs beyond its compiler, starting with X_eTaL's. Check: the type checker and a clippy-style linter with fixes. Test: doc tests, assertions and golden baselines. Format: one canonical form. Print: the decorated form, LaTeX and boxed arrays. Edit: a terminal editor, the REPL, Emacs, VS Code and the browser. Debug: breakpoints, an array viewer and stepping backward. Explore: every part of an expression with its value, as you type. Find: a cross-reference with search by type, an idioms catalog, and an Idiom Finder just started. Then what comes next: unit tests, coverage, a language server and more editors."
+abstract: "First in a new series, Programming Language Tools: the tools a language needs beyond its compiler, starting with X_eTaL's. Check: the type checker and a clippy-style linter with fixes. Test: doc tests, assertions and golden baselines. Format: one canonical form. Print: the decorated form, LaTeX, boxed arrays, macro expansion, and equations read as a paper prints them and printed back as LaTeX. Edit: a terminal editor, the REPL, Emacs, VS Code, the browser, and literate programming with Org Babel. Debug: breakpoints, an array viewer and stepping backward. Explore: every part of an expression with its value, as you type. Find: a cross-reference with search by type, an idioms catalog, and an Idiom Finder just started. Then what comes next: unit tests, coverage, a language server and more editors."
 series: "Programming Language Tools"
 series_part: 1
 date: 2026-12-11 00:15:00 -0800
@@ -19,6 +19,7 @@ repo_urls:
 Facts from X_eTaL at 0afb0f85 (2026-12-03): `xetal --help`, `xetal lint --list` (36 lints: 11 pedantic, 10 suspicious, 7 style, 5 correctness, 1 complexity, 1 deprecated), docs/lint.md, docs/debugging.md, docs/exploring.md, docs/idioms.md; every example run with target/release/xetal.
 2026-12-04 Mike: Find opens with the cross-reference; testing tools (doc tests in a Test section; xetalunit and code coverage, planned, under What comes next); research other tools (LSP, DAP, Emacs, IDE plugins). Sources added: X_eTaL components/*/Cargo.toml descriptions, docs/plan.md Sagas 33 (unit tests), 44 (editors), 46 (desktop app), 47 (library development, done), docs/editors-plan.md, docs/emacs/*.el, docs/notebook.md, docs/vendoring.md, X_eTaL-libraries libs/Check. Code coverage: planned per Mike, not yet in X_eTaL's docs. Mike wrote "xtlunit"; the plan names it xetalunit.
 X_eTaL-idiom-finder is one commit with an empty README (Mike, 2026-12-03: just starting; no try-it link).
+2026-12-04 Mike: Print gains macro expansion (Flow softmax, X_eTaL-ML bcdd3530 pinned bin/xetal) and the Equations CNN triple sum (X_eTaL-libraries d945419, libs/Equations/demos/cnn.xtl; LaTeX typeset with MathJax 3 to plt-xetal-cnn-triple-sum.webp); Edit gains literate programming (docs/emacs/ob-xetal.el exists; docs/literate/*.org; scripts/literate.sh).
 "Print" read as printing the program (render, LaTeX, boxed arrays, diagrams, the doc site); confirm with Mike.
 Date: 2026-12-11 (a Friday) is a placeholder, not planned with Mike. -->
 
@@ -147,6 +148,53 @@ X_eTaL is typed in ASCII and read as typography: `u:m_ean` is drawn `ᵘm̲ean`{
 
 Results can be printed boxed, as APL2's DISPLAY drew them, with `--box`, or in plain ASCII with `--ascii` for terminals without box characters. `xetal diagram` draws one line of a program as an SVG, with callouts anchored to its parts, for slides and posters. And `xetal doc --out` prints a whole program or library as a documentation site, as `rustdoc` does; it is also a cross-reference, under Find.
 
+**Macro expansion.** X_eTaL has no keywords, and much of what it does is written by macros, so `xetal expand` prints a program as it is after expansion, as ordinary code, which is how you see what a macro wrote. In [X_eTaL-ML](https://github.com/softwarewrighter/X_eTaL-ML), the Flow library's `ᶠˡᵒʷp̲ipe<`{:.language-xetal} writes a layer as data flow, left to right, each stage taking the one before as `it`, with `▹m` naming a stage's value for later ones. Here is a stable softmax:
+
+```xetal
+"flow:" u̲se< "Flow"
+z ← 1.0 2.0 3.0
+@ ᶠˡᵒʷp̲ipe< c"z ▷ 'm̲ax r̲/ it ▹m ▷ e̲xp z − m ▹e ▷ e ÷ '+ r̲/ e"
+```
+
+It prints 0.0900 0.2447 0.6652, to four places.
+`xetal expand` shows what the macro made of it, a line per stage, with the names the macro chose for itself:
+
+```xetal
+{ @ →
+  g1:stage ← z
+  m ← { @ →
+    it ← g1:stage
+    'm̲ax r̲/ it
+  } @
+  e ← e̲xp z − m
+  g2:stage ← e ÷ '+ r̲/ e
+  g2:stage
+} @
+```
+
+**Equations.** The Equations library in [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries) goes the other way: it reads an equation written as a paper prints it, computes it, and prints it back as LaTeX. Here is a convolution layer of a CNN, the triple sum over input channels and the two axes of the filter, for two 4 × 4 pictures through one 2 × 2 × 2 filter:
+
+```xetal
+"e:" u̲se< "Equations"
+X ← 2 4 4 r̲eshape r̲ange 32
+W ← 1 2 2 2 r̲eshape r̲ange 8
+(C, Kh, Kw) ← (2, 2, 2)
+(O, Ho, Wo) ← (1, 3, 3)
+(Y, tex) ← "Y[o,h,w] | O Ho Wo" ᵉb̲oth< "sum c:=0..C - 1, sum r:=0..Kh - 1, sum s:=0..Kw - 1 | X[c,h+r,w+s] * W[o,c,r,s]"
+```
+
+One call gives both the result, `Y`, and its LaTeX, `tex`:
+
+```
+Y_{o,h,w} = \sum_{c=0}^{C - 1} \sum_{r=0}^{Kh - 1} \sum_{s=0}^{Kw - 1} X_{c,h+r,w+s} \, W_{o,c,r,s}
+```
+
+which typesets as:
+
+<img src="{{ '/assets/images/posts/plt-xetal-cnn-triple-sum.webp' | relative_url }}" alt="Y sub o, h, w equals the sum over c from 0 to C minus 1, over r from 0 to Kh minus 1 and over s from 0 to Kw minus 1, of X sub c, h plus r, w plus s, times W sub o, c, r, s" style="display: block; margin: 0.6em auto 1em; width: 60%; max-width: 420px;">
+
+`Y` is the 3 × 3 feature map `560 596 632`, `704 740 776`, `848 884 920`, and the demo checks it against the library's own cross-correlation. The ML demos draw their layers this way, the live pages typesetting the LaTeX beside the arrays: the [Pipelines demo](https://softwarewrighter.github.io/X_eTaL-ML/pipelines/) shows a CNN layer four ways, as a paper prints it, as a pipeline, as its expansion and as plain X_eTaL, all giving the same feature maps.
+
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
 <img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
@@ -158,9 +206,11 @@ X_eTaL's source is ASCII, so any editor can edit it. These make it pleasant:
 
 - **`xetal edit FILE`**, an editor in the terminal: the ASCII on the left, the drawn form on the right as you type, the types below, and keys to save and run.
 - **The REPL**, `xetal repl`, whose line editor draws the line as you type it, with history.
-- **Emacs**: `xetal-mode` colors the same classes the renderer does and, while the file keeps its ASCII, shows `:=`, `->`, `_l` and `_r` as their glyphs and draws function names underlined, showing the one under the cursor as typed. Org Babel runs X_eTaL source blocks, in sessions, for literate documents.
+- **Emacs**: `xetal-mode` colors the same classes the renderer does and, while the file keeps its ASCII, shows `:=`, `->`, `_l` and `_r` as their glyphs and draws function names underlined, showing the one under the cursor as typed. Org Babel runs X_eTaL, below.
 - **VS Code**: an extension, for now for debugging (below).
 - **The live demo**: the [browser editor](https://softwarewrighter.github.io/X_eTaL/) shows the typed and drawn forms side by side, with completion, types as you edit, a notebook view that puts each result under the statement that printed it, and a library development view: a library and a program that uses it, edited and checked together, so a library can be written and tried at once.
+
+**Literate programming.** X_eTaL comes with `ob-xetal`, Org Babel support, so an Org document can hold X_eTaL source blocks that Emacs runs, recording each block's result under it. A block runs on its own, or continues the blocks above it that name the same `:session`, so a document builds a program up as it explains it. `:seed` fixes the random rolls, so results don't change between runs; `:echo yes` shows each statement drawn, with its output under it; and `:results file` saves the picture a block draws, as an SVG, animated if it has frames. X_eTaL's own [literate documents](https://softwarewrighter.github.io/X_eTaL/literate/), from a beginner's introduction and the language tour to Life, the Towers of Hanoi and the combinator birds, are written this way. A script runs them all again in a batch Emacs, draws each block's rendered form above it, and fails the build when a recorded result or picture is out of date, so the documents stay true to the language as it changes.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
