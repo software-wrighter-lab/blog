@@ -17,9 +17,9 @@ repo_urls:
 
 <!-- DRAFT (2026-12-05), Mike asked: "start next al video draft based on today's work in X_eTaL-videos" / "check again, -video repo agent wip".
 Source: X_eTaL-video lessons/al-10-pipelines (uncommitted work in progress, 2026-12-05 08:49; pin dec771ee); every example run and rendered with X_eTaL-video's pinned bin/xetal on 2026-12-05, including xetal type, lint and expand.
-TODO before publishing: video_url and video_title (from out/al-10-pipelines-youtube when uploaded), the Video row of the links box, re-check against the final narration; lead image (placeholder now, Mike to supply); date (12/05 noon is a guess, set to the upload day). -->
+TODO before publishing: video_url and video_title (from out/al-10-pipelines-youtube when uploaded), the Video row of the links box, re-check against the final narration; date (12/05 noon is a guess, set to the upload day). -->
 
-<img src="{{ '/assets/images/posts/placeholder-array-languages-xetal-video-pipelines.webp' | relative_url }}" class="post-marker no-invert" alt="" style="width: 205px;">
+<img src="{{ '/assets/images/posts/block-train-fork.webp' | relative_url }}" class="post-marker no-invert" alt="A glowing three-car train on a track that forks ahead" style="width: 205px;">
 
 Episode 10 of my video series on array programming is about joining functions together. Last time, functions were values: we passed them, stored them and returned them. This time, one function is made from others: by a pipeline, by `c̲ompose`{:.language-xetal}, and by trains, functions written side by side in square brackets.
 
