@@ -19,9 +19,9 @@ repo_urls:
 
 <!-- DRAFT (2026-12-04), Mike asked: "drafts status? the next video in the a l series is published https://www.youtube.com/watch?v=YuRpdA3Vl_I (see X_eTaL-video repo)".
 Source: X_eTaL-video lessons/al-09-functions (20f6870, pin 095b39d8); title and chapters from out/al-09-functions-youtube; every example run and rendered with X_eTaL-video's pinned bin/xetal on 2026-12-04.
-Lead image: a placeholder (scripts/placeholder-marker); Mike to supply one. Date: 2026-12-04 00:30, the video's day; confirm. -->
+Lead image: block-functions-as-values (Mike, 2026-12-04). Date: 2026-12-04 00:30, the video's day; confirm. -->
 
-<img src="{{ '/assets/images/posts/placeholder-array-languages-xetal-video-functions.webp' | relative_url }}" class="post-marker no-invert" alt="" style="width: 205px;">
+<img src="{{ '/assets/images/posts/block-functions-as-values.webp' | relative_url }}" class="post-marker no-invert" alt="Glowing orbs in a starry nebula, joined by threads of light" style="width: 205px;">
 
 Episode 9 of my video series on array programming is about functions as values. In many languages, a function is something you call: you give it arguments and get a result. In X_eTaL, a function is also a value. It can be passed to another function, held by a name, returned from a function, and given only part of what it needs.
 
