@@ -11,6 +11,14 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+# Use Homebrew's Ruby, not macOS's /usr/bin/ruby (2.6), whose bundler is too
+# old for Gemfile.lock. Homebrew's ruby is keg-only, so put it (and the bin
+# directory of the gems it installs) first on PATH, whatever the shell set.
+brew_ruby=/opt/homebrew/opt/ruby/bin
+if [[ -x "$brew_ruby/ruby" ]]; then
+  export PATH="$brew_ruby:$("$brew_ruby/ruby" -e 'print Gem.bindir'):$PATH"
+fi
+
 port=5907
 flags=(--drafts --future --livereload)
 passthrough=()
