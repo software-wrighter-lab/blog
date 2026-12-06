@@ -23,7 +23,7 @@ books:
 ---
 
 <!-- DRAFT (2026-12-06), Mike asked: "start a saw series draft. Focus on ../../softwarewrighter/X_eTaL-idiom-finder but also recent/ongoing work in X_eTaL/docs/ md files related to function definition and application, and the pending blog post and video (see X_eTaL-videos). I am not happy with the blog post, video, or docs on X_eTaL functions, and will be working on that today". Lead image: block-large-circular-saw-blade (Mike).
-Sources, as of 2026-12-06 morning: X_eTaL 417e162e (docs/all-about-functions.md 38b5f24d and 152ffef9; lint missing-left 123a1be9; docs/idioms.md still says "Every function takes one argument"); X_eTaL-video b94f93a (al-10-pipelines narrated with the redone arguments section, 7:25, not uploaded); AL #30 draft (blog drafts 0e0aa85); X_eTaL-idiom-finder: one commit (12/03, empty README), plus uncommitted license and agent setup this morning, no plan or code yet.
+Sources, as of 2026-12-06 morning: X_eTaL 417e162e (docs/all-about-functions.md 38b5f24d and 152ffef9; lint missing-left 123a1be9; docs/idioms.md still says "Every function takes one argument"); X_eTaL-video b94f93a (al-10-pipelines narrated with the redone arguments section, 7:25, not uploaded); AL #30 draft (blog drafts 0e0aa85); X_eTaL-idiom-finder a53a64a (12-06 11:35): Saga 1 steps 1-3 done (bootstrap, tooling with X_eTaL pinned 915a075, catalog: 49 idioms, 45 verified, 3 shown, 1 not applicable); step 4 statistics idioms next, then site, publish, release.
 TODO: what changes today (guide, video, post, idioms.md, the AL #29 wording), and what the Idiom Finder has by publishing time; the missing-left example is described from its commit, not run (no current build here). Third parties: none named. -->
 
 <img src="{{ '/assets/images/posts/block-large-circular-saw-blade.webp' | relative_url }}" class="post-marker no-invert" alt="A huge, worn circular saw blade hanging from a hoist in a dim, cluttered machine shop" style="width: 205px;">
@@ -81,7 +81,7 @@ Two places still say it the old way: the [idioms catalog](https://github.com/sof
 
 The idioms catalog puts how everyday things are written in X_eTaL next to five mainstream languages and the array languages it descends from. A list only helps if you know what to look for, though, so I've started the [X_eTaL Idiom Finder](https://github.com/softwarewrighter/X_eTaL-idiom-finder): a web application to search for idioms by what they do, and run them on the spot. Explaining functions well is part of the same job: an idiom is mostly a few functions joined, and a reader has to see how they join before an idiom is worth finding.
 
-The repository has a license and its working setup so far, and no code. TODO: what it has by publishing time.
+Its first piece is the catalog: 49 idioms, the ones X_eTaL's own docs already show (its idioms table and its Rosetta stone), each with counterparts in up to eleven languages: APL, BQN, J, K, Uiua, Haskell, Rust, Python, JavaScript, Java and C++. Of the 49, 45 run with a pinned X_eTaL, and regression tests check their outputs and types. Three are shown but not run, because they read or write a file or read a line. One, pattern matching, is listed as not applicable, with the reason: X_eTaL keeps to scalars, arrays and tuples. Next come a few statistics idioms (maximum, minimum, median and mode), then the finder's first page: search the catalog, and run and edit each idiom in the browser, on WebAssembly. TODO: what it has by publishing time.
 
 ## Closing
 {: .pos-center}
