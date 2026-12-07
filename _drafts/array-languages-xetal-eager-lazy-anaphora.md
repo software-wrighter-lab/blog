@@ -269,6 +269,8 @@ The column on the right is the array languages' version of the same idea, built 
 ## In short
 {: .pos-right}
 
+<figure class="outdent-left" style="text-align: right;"><img src="{{ '/assets/images/posts/xetal-logo-yellow.webp' | relative_url }}" class="no-invert theme-light-only" alt="The X_eTaL logo" style="width: 160px;"><img src="{{ '/assets/images/posts/xetal-logo-yellow-dark.webp' | relative_url }}" class="no-invert theme-dark-only" alt="The X_eTaL logo" style="width: 170px;"></figure>
+
 Eager by default is the common choice because it makes cost and order easy to see. Every language here needs some way out of it, for conditionals at least, and they differ mostly in how much of that way out they give you: a few built-in forms (JavaScript, K), functions that take functions (the array languages), thunks and lazy iterators (Rust, Scheme, Clojure), macros that rewrite code before it runs (the Lisps, Rust, Uiua, X_eTaL), or a mark on a parameter (X_eTaL's `~`, and Algol 60's `value` the other way round). Haskell starts from the other end and gives you ways back to eager. X_eTaL takes both of the strongest: a tilde for a lazy parameter, and text macros, which may bind an `it` for your code, as long as they say so.
 
 ## Conclusion
