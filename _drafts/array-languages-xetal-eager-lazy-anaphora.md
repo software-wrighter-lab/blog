@@ -4,7 +4,7 @@ title: "Array Languages #32: Eager by Default, Lazy on Request, and Macros That 
 categories: [programming-languages, array-languages, video]
 tags: [array-languages, xetal, x-etal, eager-evaluation, lazy-evaluation, strict-evaluation, call-by-need, call-by-name, thunks, macros, hygiene, anaphora, anaphoric-macros, apl, apl2, bqn, j, k, uiua, haskell, rust, lisp, common-lisp, scheme, racket, clojure, javascript]
 keywords: "eager evaluation, lazy evaluation, strict evaluation, non-strict, call-by-need, call-by-name, thunk, delay and force, lazy parameter, X_eTaL tilde, escape hatch, seq, bang patterns, lazy sequences, Lisp macros, special forms, fexpr, hygiene, gensym, anaphoric macro, aif, it, syntax parameters, APL, APL2, BQN, J, K, Uiua, Haskell, Rust, Common Lisp, Scheme, Clojure, JavaScript"
-abstract: "Thirty-second in the Array Languages series: episode 12 of the video series that teaches array programming with X_eTaL. X_eTaL evaluates every argument before a call, as almost every language does, and has one escape hatch: a lambda parameter marked ~ is evaluated on first use, at most once. That one mark is enough to write your own if, and to run the textbook Y combinator. Here is how APL, APL2, BQN, J, K, Uiua, Haskell, Rust, Common Lisp, Scheme, Clojure and JavaScript decide what to evaluate and when, how each lets you change it (or doesn't), and a related question macros raise: can a macro bind a name, such as it, for the code you hand it?"
+abstract: "Thirty-second in the Array Languages series: episode 12 of the video series that teaches array programming with X_eTaL. X_eTaL evaluates every argument before a call, as almost every language does, and has one escape hatch: a lambda parameter marked ~ is evaluated on first use, at most once. That one mark is enough to add your own unless as an ordinary function, and to run the textbook Y combinator. Here is how APL, APL2, BQN, J, K, Uiua, Haskell, Rust, Common Lisp, Scheme, Clojure and JavaScript decide what to evaluate and when, how each lets you change it (or doesn't), and a related question macros raise: can a macro bind a name, such as it, for the code you hand it?"
 series: "Array Languages"
 series_part: 32
 date: 2026-12-09 00:15:00 -0800
@@ -60,16 +60,58 @@ X_eTaL evaluates the function first, then its arguments, right to left, as APL d
 _ ← (p̲rint! 1) + p̲rint! 2
 ```
 
-A lambda parameter written with a `~` in front is lazy: its argument isn't evaluated at the call, but on first use in the body, and then remembered (call-by-need). If the body never uses it, it is never evaluated. That is enough to write your own `if`. The two functions below differ only in their tildes:
+### Adding unless
+
+Many languages have `if`, `then` and `else` built into their syntax. What if you want to add one of your own, such as `unless`: run this, unless that holds? Write `unless` as an ordinary function and it fails in any eager language, because the body is evaluated at the call, before `unless` can look at the condition. There are two ways around that: delay the argument, or rewrite the code before it runs. X_eTaL has both.
+
+The first is a mark on a parameter. A lambda parameter written with a `~` in front is lazy: its argument isn't evaluated at the call, but on first use in the body, and then remembered (call-by-need). If the body never uses it, it is never evaluated. So `unless` can be a function whose body parameter is lazy. The two functions below differ only in a tilde:
 
 ```xetal
-ᵘe̲ager ← { c a b → c ? a◆ b }
-ᵘl̲azy ← { c ~a ~b → c ? a◆ b }
-(̲1 ᵘe̲ager p̲rint! "then")̲ p̲rint! "else"   ⍝ prints then, else; gives "then"
-(̲1 ᵘl̲azy p̲rint! "then")̲ p̲rint! "else"    ⍝ prints then; gives "then"
+ᵘu̲nless ← { c ~b → c ? @◆ b◆ @ }
+ᵘe̲ager ← { c b → c ? @◆ b◆ @ }
+n ← 0
+(n = 0) ᵘu̲nless p̲rint! 100 ÷ n             ⍝ @, and nothing runs
+(n = 0) ᵘe̲ager p̲rint! 100 ÷ n              ⍝ error[division-by-zero]
 ```
 
-The eager one prints both branches before it chooses; the lazy one evaluates only the branch it returns. An argument nobody reads is never evaluated, and one read twice is evaluated once:
+Read `c ? @◆ b◆ @` as: if `c` holds, give `@` (nothing) and stop; else run `b`, then give `@`. The lazy one never touches the division; the eager one has divided by zero before its body starts.
+
+The second is a macro. X_eTaL's macros work on text, before the program runs. A macro is an ordinary X_eTaL function that takes the text written on each side of its call and returns new text, which replaces the call. X_eTaL's own `u̲nless<` is written that way, in its `lib/System.xtlm` (shown here without the trimming of spaces):
+
+```xetal
+ˢu̲nless< ← { cond body →
+  "{ @ -> (" c̲at cond c̲at ") ? @; " c̲at body c̲at "; @ } @"
+}
+```
+
+A call passes the condition and the body as code strings, and `xetal expand` shows what each call becomes: the same guard as the function above, written out in place.
+
+```xetal
+n ← 0
+c"n = 0" u̲nless< c"p̲rint! 100 ÷ n"           ⍝ @
+m ← 4
+c"m = 0" u̲nless< c"p̲rint! 100 ÷ m"           ⍝ prints 25.0
+```
+
+```xetal
+{ @ → (n = 0) ? @◆ p̲rint! 100 ÷ n◆ @ } @
+{ @ → (m = 0) ? @◆ p̲rint! 100 ÷ m◆ @ } @
+```
+
+Outside Lisp, the other languages here split the same way. Rust adds syntax with a macro, run here:
+
+```rust
+macro_rules! unless {
+    ($cond:expr, $body:block) => { if !$cond $body };
+}
+unless!(n == 0, { println!("{}", 100 / n); });   // nothing when n is 0
+```
+
+Scheme does it with `define-syntax` and `syntax-rules`. Haskell needs neither: its arguments are lazy already, so `unless` is a plain function in its standard library (`Control.Monad`). In JavaScript, K and the APLs, without macros or lazy parameters, the caller wraps the body in a function and `unless` calls it, or doesn't.
+
+### Lazy, once
+
+An argument nobody reads is never evaluated, and one read twice is evaluated once:
 
 ```xetal
 ᵘk̲eep ← { a ~▁ → a }
@@ -78,7 +120,7 @@ The eager one prints both branches before it chooses; the lazy one evaluates onl
 ᵘt̲wice p̲rint! 21                         ⍝ prints 21 once; gives 42
 ```
 
-`xetal type` gives `ᵘe̲ager` and `ᵘl̲azy` the same type, `(Truthy a, Any b) => a -> b -> b -> b`: laziness belongs to the function value at run time, not to its type. That is also why the function is evaluated before its arguments: only then does the evaluator know which of them to hold back.
+`xetal type` gives `ᵘu̲nless` and `ᵘe̲ager` the same type, `(Truthy a, Any b) => a -> b -> Unit`: laziness belongs to the function value at run time, not to its type. That is also why the function is evaluated before its arguments: only then does the evaluator know which of them to hold back.
 
 The tilde also makes the textbook Y combinator work, which in an eager language normally loops forever (the subject of [Rabbit-hole #6](/2026/09/21/rabbit-hole-sage-y-combinator/)):
 
@@ -90,7 +132,7 @@ The tilde also makes the textbook Y combinator work, which in an eager language 
 
 Take the `~` off `s̲elf` and the same program stops with `error[stack-overflow]: recursion is too deep`, because `ᵘY̲ 'ᵘF̲` is worked out before `ᵘF̲` can decide it doesn't need it yet.
 
-X_eTaL has two other ways to avoid evaluating something. A guard (`c ? a`) inside a lambda evaluates only the result it returns. And macros work on text before the program runs: the system macro `i̲f<`, for example, writes a guard. Laziness lives in the parameter; macros live in the text.
+A guard (`c ? a`) inside a lambda is the one built-in form that skips evaluation: it evaluates only the result it returns. The system macro `i̲f<` writes a guard, as `u̲nless<` does. Laziness lives in the parameter; macros live in the text.
 
 ## The eager languages
 
