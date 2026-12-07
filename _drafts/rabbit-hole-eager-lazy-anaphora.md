@@ -1,0 +1,219 @@
+---
+layout: post
+title: "Rabbit-hole #10: Eager by Default, Lazy on Request, and Macros That Say \"it\""
+categories: [rabbit-hole, programming-languages, deep-dive]
+tags: [rabbit-hole, xetal, x-etal, eager-evaluation, lazy-evaluation, strict-evaluation, call-by-need, call-by-name, thunks, macros, hygiene, anaphora, anaphoric-macros, apl, apl2, bqn, j, k, uiua, haskell, rust, lisp, common-lisp, scheme, racket, clojure, javascript]
+keywords: "eager evaluation, lazy evaluation, strict evaluation, non-strict, call-by-need, call-by-name, thunk, delay and force, lazy parameter, X_eTaL tilde, escape hatch, seq, bang patterns, lazy sequences, Lisp macros, special forms, fexpr, hygiene, gensym, anaphoric macro, aif, it, syntax parameters, APL, APL2, BQN, J, K, Uiua, Haskell, Rust, Common Lisp, Scheme, Clojure, JavaScript"
+abstract: "X_eTaL evaluates every argument before a call, as almost every language does, and has one escape hatch: a lambda parameter marked ~ is evaluated on first use, at most once. That one mark is enough to write your own if, and to run the textbook Y combinator. Here is how APL, APL2, BQN, J, K, Uiua, Haskell, Rust, Common Lisp, Scheme, Clojure and JavaScript decide what to evaluate and when, how each lets you change it (or doesn't), and a related question macros raise: can a macro bind a name, such as it, for the code you hand it?"
+series: "Down the Rabbit-Hole"
+series_part: 10
+date: 2026-12-07 00:15:00 -0800
+repo_urls:
+  - url: "https://github.com/softwarewrighter/X_eTaL"
+    title: "X_eTaL"
+books:
+  - title: "On Lisp"
+    author: "Paul Graham"
+    year: 1993
+    url: "https://paulgraham.com/onlisp.html"
+  - title: "Structure and Interpretation of Computer Programs"
+    author: "Harold Abelson and Gerald Jay Sussman"
+    year: 1985
+    url: "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/index.html"
+---
+
+<!-- DRAFT (2026-12-07), Mike asked: "start a new draft scheduled tentatively for today, on Eager vs Lazy Evaluation", then: "the discussion is about X_eTal using eager evaluation by default with an 'escape hatch' for lazy evaluation. Discuss how other languages evaluate and if they have a way to change the default behavior (like Lisp macros). The 'other languages' should include APL, APL2, BQN, J, K, UIUA, Haskell, Rust, Lisp, and JavaScript." Then: anaphora (aif in Lisp) and how each language can or cannot support it; add Scheme; add Clojure; a table of eager languages, one of lazy languages, one of anaphora. Lead image: block-eager-lazy (Mike).
+Series: Down the Rabbit-hole #10 (a guess; it follows #6, the Sage bird). Title and slug name anaphora too; Mike wasn't sure how it fits.
+Run here: every X_eTaL block (X_eTaL-video's pinned bin/xetal, dec771ee; rendered by it), BQN (CBQN), J (jconsole), K (ngn/k), Uiua 0.19.1, Rust (rustc), JavaScript (node); outputs shown are theirs.
+NOT run (no interpreter here): APL/APL2 (GNU APL hung in script mode), Haskell, Common Lisp, Scheme/Racket, Clojure. Those snippets are standard forms; TODO check them on a machine that has them, or mark them.
+X_eTaL sources: docs/lang-choices.md E1-E4 (evaluation), G1 (guards), MC14 (i_f<), MC30 (hygiene by choice, ## binds:, []G_ENSYM, shadows-anaphor); lib/Macros.xtlm w_ith< and t_wice<.
+TODO: Mike's angle/opening; is "Rabbit-hole" the right series; the date. Third parties: none named beyond book authors and language names. -->
+
+<img src="{{ '/assets/images/posts/block-eager-lazy.webp' | relative_url }}" class="post-marker no-invert" alt="A beaver gnawing a stick beside a sloth hanging on a mossy branch, in a green forest" style="width: 205px;">
+
+When a function is called, are its arguments worked out first, or only when the function needs them? Most languages answer "first", and are called eager, or strict. A few answer "when needed", and are called lazy. X_eTaL is eager, with one escape hatch: a parameter can ask to be lazy. This post looks at that choice next to a dozen other languages, how each one lets you change its default, and a question that comes with macros, the strongest way to change it: can a macro give a name, such as `it`, to the code you hand it?
+
+<!--more-->
+
+<div class="resource-box" markdown="1">
+
+| Resource | Link |
+|----------|------|
+| **Language** | [X_eTaL](https://github.com/softwarewrighter/X_eTaL), [playground](https://softwarewrighter.github.io/X_eTaL/) |
+| **Design notes** | [Language choices](https://github.com/softwarewrighter/X_eTaL/blob/main/docs/lang-choices.md) (evaluation: E1 to E4; macros: MC30) |
+| **Related posts** | [Rabbit-hole #6: The Sage Bird](/2026/09/21/rabbit-hole-sage-y-combinator/), [Array Languages #29: Functions as Values](/2026/12/04/array-languages-xetal-video-functions/) |
+| **Books** | [On Lisp](https://paulgraham.com/onlisp.html) (anaphoric macros), [SICP](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/index.html) (streams, delay and force) |
+| **The series** | [Down the Rabbit-hole: every post](/series/#down-the-rabbit-hole) |
+| **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
+
+</div>
+
+## X_eTaL: eager, with a tilde
+
+X_eTaL evaluates the function first, then its arguments, right to left, as APL does: in `x f y`, `f`, then `y`, then `x`. So this prints 2, then 1:
+
+```xetal
+_ ← (p̲rint! 1) + p̲rint! 2
+```
+
+A lambda parameter written with a `~` in front is lazy: its argument isn't evaluated at the call, but on first use in the body, and then remembered (call-by-need). If the body never uses it, it is never evaluated. That is enough to write your own `if`. The two functions below differ only in their tildes:
+
+```xetal
+ᵘe̲ager ← { c a b → c ? a◆ b }
+ᵘl̲azy ← { c ~a ~b → c ? a◆ b }
+(̲1 ᵘe̲ager p̲rint! "then")̲ p̲rint! "else"   ⍝ prints then, else; gives "then"
+(̲1 ᵘl̲azy p̲rint! "then")̲ p̲rint! "else"    ⍝ prints then; gives "then"
+```
+
+The eager one prints both branches before it chooses; the lazy one evaluates only the branch it returns. An argument nobody reads is never evaluated, and one read twice is evaluated once:
+
+```xetal
+ᵘk̲eep ← { a ~▁ → a }
+7 ᵘk̲eep p̲rint! "never"                   ⍝ 7, and nothing printed
+ᵘt̲wice ← { ~x → x + x }
+ᵘt̲wice p̲rint! 21                         ⍝ prints 21 once; gives 42
+```
+
+`xetal type` gives `ᵘe̲ager` and `ᵘl̲azy` the same type, `(Truthy a, Any b) => a -> b -> b -> b`: laziness belongs to the function value at run time, not to its type. That is also why the function is evaluated before its arguments: only then does the evaluator know which of them to hold back.
+
+The tilde also makes the textbook Y combinator work, which in an eager language normally loops forever (the subject of [Rabbit-hole #6](/2026/09/21/rabbit-hole-sage-y-combinator/)):
+
+```xetal
+ᵘY̲ ← { f̲ → f̲ ᵘY̲ 'f̲ }
+ᵘF̲ ← { ~s̲elf n → n ≤ 1 ? 1◆ n × s̲elf n − 1 }
+(̲ᵘY̲ 'ᵘF̲)̲ 5                                ⍝ 120
+```
+
+Take the `~` off `s̲elf` and the same program stops with `error[stack-overflow]: recursion is too deep`, because `ᵘY̲ 'ᵘF̲` is worked out before `ᵘF̲` can decide it doesn't need it yet.
+
+X_eTaL has two other ways to avoid evaluating something. A guard (`c ? a`) inside a lambda evaluates only the result it returns. And macros work on text before the program runs: the system macro `i̲f<`, for example, writes a guard. Laziness lives in the parameter; macros live in the text.
+
+## The eager languages
+
+Every language in this list except Haskell evaluates a function's arguments before the call. Each still has a few built-in forms that don't (a conditional, and usually `and` and `or`), and each has some way for you to delay a value: pass a function instead of a value, and call it when the value is needed (a thunk).
+
+| Language | Default | Built-in forms that skip evaluation | How you delay a value | Can you change what gets evaluated? |
+|----------|---------|-------------------------------------|----------------------|-------------------------------------|
+| APL (APL\360) | eager, right to left | branch (`→`) | a string, run with `⍎` | no macros; `⍎` builds code at run time |
+| APL2 | eager, right to left | branch (`→`) | `⍎`; a defined operator takes a function | no macros |
+| BQN | eager | guards `?` in a block; `◶` chooses a function to call | a block (function) | no macros |
+| J | eager | `if.` and `select.` in explicit definitions; `@.` chooses a verb | a verb or a gerund | no macros; definitions can be built from strings |
+| K (ngn/k) | eager | `$[c;t;f]` evaluates one branch | a lambda; `.` evaluates a string | no macros |
+| Uiua | eager (a stack) | `⨬` (switch) calls one function | a function | yes, at compile time: index macros (`!`) and code macros (`^`) |
+| Rust | eager | `if`, `match`, `&&`, `\|\|` | a closure (`unwrap_or_else`); iterators are lazy; `LazyLock` | yes: `macro_rules!` and procedural macros receive tokens, not values |
+| Common Lisp | eager (applicative order) | special forms: `if`, `and`, `or`, `quote`, ... | `(lambda () ...)` | yes: `defmacro` receives the code unevaluated |
+| Scheme | eager | special forms | `delay` and `force` (and `delay-force`) | yes: hygienic `syntax-rules`, `syntax-case` |
+| Clojure | eager calls, lazy sequences | special forms | `delay`; `lazy-seq`; `map`, `filter`, `range` are lazy | yes: `defmacro` |
+| JavaScript | eager | `?:`, `&&`, `\|\|`, `??` | an arrow function; generators | no macros |
+| X_eTaL | eager, function first, right to left | guards `?` in a lambda | a `~` parameter (call-by-need) | yes: text macros, before the program runs |
+
+What eager means, in the languages here that ran: an argument the function throws away is still computed first.
+
+```
+BQN      •Show 7 {𝕨} •Show "never"        prints "never", then 7
+J        echo 7 [ echo 'never'            prints never, then 7
+K        {[a;b]a}[7;`0:"never"]            prints never, then 7
+JS       k(7, console.log("never"))        prints never, then 7
+Rust     keep(7, println!("never"))        prints never, then 7
+```
+
+And each one's way around it, also run:
+
+```
+BQN      {𝕩 ? •Show "then" ; •Show "else"} 1     prints "then" only
+J        (g`f) @. ] 1                             calls f only
+K        $[1;`0:"then";`0:"else"]                prints then only
+Uiua     ⨬(&p"else"|&p"then") 1                   prints then only
+Rust     (1..).map(|n| n * n).take(5)             [1, 4, 9, 16, 25] from an endless range
+JS       function* nat() { ... }                  the first five of an endless generator
+```
+
+Two families stand out. The array languages (APL, APL2, BQN, J, K, Uiua) keep evaluation simple and predictable, and get their control from functions that take functions: choose a function, then call only that one. APL's laziness, where it has any, is in the implementation, not the language: Philip Abrams' "APL machine" (1970) kept arrays virtual, so a reverse or a take is an index change, and chains of element-wise operations are worked out together, one element at a time ("drag-along" and "beating"). X_eTaL's notes allow the same, since its values are immutable.
+
+The Lisps get their control from macros. A Lisp function evaluates its arguments, but a macro gets the code of its arguments, unevaluated, and writes new code with it; `when`, `unless` and most of `loop` are macros. Older Lisps had a third kind, the fexpr (MacLisp's and Interlisp's `nlambda`), a function that receives its arguments unevaluated at run time. That is the closest relative of X_eTaL's `~` parameter: decided per function, at run time, not part of any type.
+
+## The lazy languages
+
+Lazy by default is rarer, and each lazy language has a way back to eager, the mirror image of X_eTaL's tilde.
+
+| Language | Default | How you ask for eager |
+|----------|---------|-----------------------|
+| Algol 60 | parameters are by name (re-evaluated at each use) | declare the parameter `value` |
+| Miranda | lazy (call-by-need) | none in the language |
+| Haskell | lazy (call-by-need) | `seq`, `$!`, bang patterns (`!x`), strict fields, `Strict` and `StrictData`, `deepseq` |
+| Clean | lazy | strictness annotations (`!`) on arguments and fields |
+| R | arguments are promises, evaluated on first use | `force()`; and `substitute()` reads the expression unevaluated |
+| Clojure (sequences only) | `map`, `filter` and `range` are lazy, in chunks of 32 | `doall`, `dorun`, `vec`, `mapv` |
+
+In Haskell, `const 7 undefined` is 7: the second argument is never looked at, so it never fails. An endless list is ordinary (`take 5 (map (^2) [1..])` is `[1,4,9,16,25]`). The cost shows up as memory: `foldl (+) 0 [1..10000000]` builds ten million unevaluated additions before doing any of them, which is why `foldl'`, the strict version, exists, and why "where do I need a bang?" is a question Haskell programmers ask and X_eTaL programmers don't. X_eTaL makes the opposite trade: eager everywhere, so cost and order are easy to see, and lazy only where a `~` says so.
+
+## Anaphora: macros that say "it"
+
+An anaphor is a word that refers back, as "it" does in English. Paul Graham's *On Lisp* made the anaphoric macro famous: `aif` is an `if` that names the value of its test `it`, so the branches can use it.
+
+```lisp
+(defmacro aif (test then &optional else)
+  `(let ((it ,test))
+     (if it ,then ,else)))
+
+(aif (gethash 'answer table)
+     (format t "found ~a" it)
+     (format t "missing"))
+```
+
+This works because Common Lisp macros are not hygienic: the `it` the macro writes and the `it` in your code are the same symbol. The danger is the same fact, the other way round: a temporary name the macro writes can collide with one of yours, so careful macros use `gensym` for their own names and capture a name only on purpose. Scheme's answer was hygiene: names a `syntax-rules` macro writes are renamed so they can't collide, which makes `aif` impossible to write that way. The `it` it writes is not the `it` you wrote.
+
+X_eTaL went from Scheme's answer to Common Lisp's (decided in October): a name a macro writes stays as written, a macro that wants a private name asks for one (`[]G_ENSYM`), and a macro that binds a name for your code says so in its documentation, `## binds: it`. Its Macros library has one, `w̲ith<`:
+
+```xetal
+"x:" u̲se< "Macros"
+c"3 + 4" ˣw̲ith< c"it × it"                ⍝ 49
+t ← 5
+@ ˣt̲wice< c"t + 1"                        ⍝ 12
+```
+
+`xetal expand` shows what they wrote: `{ @ -> it := (3 + 4); it * it } @`, and, for `t̲wice<`, `{ @ -> g1:t := 2; g1:t * (t + 1) } @`, with its own `t` renamed so that yours is untouched. Because `w̲ith<` declares its anaphor, your text can't bind an `it` of its own: `c"it := 1; it"` is refused with `error[shadows-anaphor]`, instead of quietly meaning something else.
+
+| Language | Can a macro bind `it` for your code? | How | Names bound for you anyway |
+|----------|--------------------------------------|-----|----------------------------|
+| Common Lisp | yes | `defmacro` is not hygienic; `gensym` for private names | `loop`'s `it` (`when x return it`) |
+| Scheme | not with `syntax-rules`; yes with `syntax-case` | `datum->syntax`; in Racket, a syntax parameter | none |
+| Clojure | yes, if you ask | syntax-quote qualifies symbols (`it` becomes `user/it`), so write `~'it` | `%`, `%1`, `%2` in `#(...)` |
+| Haskell | only with Template Haskell | `mkName "it"` | GHCi's `it`, the last result |
+| Rust | not with `macro_rules!` (hygienic for local names); yes with a procedural macro | the caller passes the name, or `Span::call_site()` | none |
+| JavaScript | no macros | | `this`, `arguments` |
+| APL, APL2 | no macros | dynamic scope: a called function sees its caller's names | `⍺`, `⍵`, `∇` in dfns (Dyalog) |
+| BQN | no macros | | `𝕨`, `𝕩`, `𝕊`, `𝕗`, `𝕘` in blocks |
+| J | no macros | | `x`, `y` (and `u`, `v`, `m`, `n`) in explicit definitions |
+| K | no macros | | `x`, `y`, `z` in a lambda |
+| Uiua | not applicable | values are on the stack, unnamed; there's nothing for `it` to name | none |
+| X_eTaL | yes, declared | `## binds: it`; `[]G_ENSYM` for private names; `shadows-anaphor` | `⍵` and `⍺` in a shorthand lambda |
+
+Scheme can still have `aif`; it just has to say so. In Racket the usual way is a syntax parameter, an `it` that means something only inside `aif`:
+
+```racket
+(require racket/stxparam)
+(define-syntax-parameter it
+  (lambda (stx) (raise-syntax-error #f "it is only for aif" stx)))
+(define-syntax-rule (aif test then else)
+  (let ([t test])
+    (if t (syntax-parameterize ([it (make-rename-transformer #'t)]) then)
+        else)))
+```
+
+And Clojure's syntax-quote makes the capture visible on the page:
+
+```clojure
+(defmacro aif [test then else]
+  `(let [~'it ~test]
+     (if ~'it ~then ~else)))
+```
+
+The column on the right is the array languages' version of the same idea, built in instead of written: every dfn, block and lambda binds `⍵`, `𝕩` or `x` for you, and nobody calls that unhygienic, because the language, not a macro, does it.
+
+## In short
+{: .pos-center}
+
+Eager by default is the common choice because it makes cost and order easy to see. Every language here needs some way out of it, for conditionals at least, and they differ mostly in how much of that way out they give you: a few built-in forms (JavaScript, K), functions that take functions (the array languages), thunks and lazy iterators (Rust, Scheme, Clojure), macros that rewrite code before it runs (the Lisps, Rust, Uiua, X_eTaL), or a mark on a parameter (X_eTaL's `~`, and Algol 60's `value` the other way round). Haskell starts from the other end and gives you ways back to eager. X_eTaL takes both of the strongest: a tilde for a lazy parameter, and text macros, which may bind an `it` for your code, as long as they say so.
+
+TODO: closing thought (Mike).
