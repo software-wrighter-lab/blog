@@ -7,7 +7,7 @@ keywords: "recursive self-improvement, self-improving agent harness, Exo archite
 abstract: "Third in the Deep Learning series: X_eTaL-RSI, small deterministic experiments in recursive self-improvement after Exo: An Architecture for Self-Improving Systems at Runtime. A frozen model's harness rewrites its own tools, then the procedure that rewrites them, with a guardian it cannot touch. Six experiments in X_eTaL: tools learned from the history beat hints; evolving halves production but reviews can cost more; an optimizer that edits itself rescues a bad one but not a good one; improving pays only with reuse (ski rental); general tools transfer to near work; and a layered guardian stops what 'it builds' lets through."
 series: "Deep Learning"
 series_part: 3
-date: 2026-12-07 00:15:00 -0800
+date: 2026-12-12 00:15:00 -0800
 papers:
   - title: "Exo: An Architecture for Self-Improving Systems at Runtime"
     url: "https://arxiv.org/abs/2611.00463"
