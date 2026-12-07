@@ -267,7 +267,7 @@ A library of combinators names these shapes after birds, following Raymond Smull
 Some shapes have no train. `ᶜP̲si`{:.language-xetal} applies one function to both sides, then joins the results; here two words are compared by their tally. Trains cover the common shapes, and the library covers the rest. Its birds are functions, so they can be passed as values.
 
 ```xetal
-"hello" 't̲ally '= ᶜP̲si "world"                     ⍝ 1
+"hello" '= 't̲ally ᶜP̲si "world"                     ⍝ 1
 ```
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
@@ -368,3 +368,7 @@ n! ← 0
 ```
 
 Before then, try the episode's exercise in [X_eTaL in your browser](https://softwarewrighter.github.io/X_eTaL/): write a fork of your own, then write it again as a lambda.
+
+---
+
+<p class="ed-note" style="font-size: 0.85em;"><em>[Ed. 2026/12/07: X_eTaL's Combinators library now takes a bird's functions in Smullyan's order, as written: the Psi example is <code>"hello" '= 't̲ally ᶜP̲si "world"</code>, Psi = tally, where it was <code>"hello" 't̲ally '= ᶜP̲si "world"</code>, which now fails to type-check. Still 1. The video shows the old spelling; its description carries the correction. <a href="https://github.com/softwarewrighter/X_eTaL/pull/206">X_eTaL change</a>; <a href="https://github.com/software-wrighter-lab/blog/commits/main/_posts/2026-12-07-array-languages-xetal-video-pipelines.md">Post history</a>.]</em></p>

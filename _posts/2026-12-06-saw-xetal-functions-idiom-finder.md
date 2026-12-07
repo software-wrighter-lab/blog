@@ -115,3 +115,7 @@ Of the 120, 116 run with a pinned X_eTaL, and regression tests check their outpu
 Covey's seventh habit is taking time to sharpen the saw instead of only sawing. This week the saw is the explanation, not the language: the language didn't change how functions work, only how it says so. The test is the same one I use for code: every example in the guides runs, and test files pin their output, their types and their refusals.
 
 While improving documentation and demos, and making explanatory videos, I often find bugs, or opportunities for better tooling. My Sundays going forward will have plenty for me to reflect on. It's a journey.
+
+---
+
+<p class="ed-note" style="font-size: 0.85em;"><em>[Ed. 2026/12/07: The plan above has landed: the <code>operand-on-right</code> lint, <code>t̲hen</code> for composition in pipeline order, and the birds in Smullyan's order, so <code>'n̲eg 'a̲bs ᶜB̲ -5</code> is now -5, as <code>'n̲eg 'a̲bs c̲ompose -5</code> is. The posts whose examples changed carry their own notes: <a href="/2026/10/19/rabbit-hole-phoenix-combinator/">Rabbit-hole #7</a>, <a href="/2026/10/29/why-i-use-apl-lisp-forth/">Why I use APL, Lisp and Forth</a>, <a href="/2026/11/29/array-languages-xetal-video-syntax/">Array Languages #27</a> and <a href="/2026/12/07/array-languages-xetal-video-pipelines/">Array Languages #30</a>. <a href="https://github.com/softwarewrighter/X_eTaL/pull/206">X_eTaL change</a>; <a href="https://github.com/software-wrighter-lab/blog/commits/main/_posts/2026-12-06-saw-xetal-functions-idiom-finder.md">Post history</a>.]</em></p>

@@ -442,13 +442,13 @@ X_eTaL has no separate hook rule, as J does. In J, two functions in a row are a 
 [i̲d ÷ '+ r̲/] 1 2 3 4                               ⍝ 0.1 0.2 0.3 0.4
 ```
 
-The second way uses the Combinators library. Its Starling, `S x y z = x z (y z)`, is J's hook as a function: its argument is used twice, once as it is and once through the other function. The functions go in quoted, the nearest one first, so `'÷`{:.language-xetal} is the joining function and the sum is applied first. The sum gets a name, since a function passed this way is quoted by name:
+The second way uses the Combinators library. Its Starling, `S x y z = x z (y z)`, is J's hook as a function: its argument is used twice, once as it is and once through the other function. The functions go in quoted, in Smullyan's order, so `'÷`{:.language-xetal}, written first, is the joining function and the sum is applied first. The sum gets a name, since a function passed this way is quoted by name:
 
 ```xetal
 "c:" u̲se< "Combinators"
 ᵘs̲um ← { '+ r̲/ ⍵ }
-'ᵘs̲um '÷ ᶜS̲ 1 2 3 4                                ⍝ 0.1 0.2 0.3 0.4
-'n̲eg '− ᶜS̲ 3                                       ⍝ 6, that is 3 − (n̲eg 3)
+'÷ 'ᵘs̲um ᶜS̲ 1 2 3 4                                ⍝ 0.1 0.2 0.3 0.4
+'− 'n̲eg ᶜS̲ 3                                       ⍝ 6, that is 3 − (n̲eg 3)
 ```
 
 A third hook shows the types at work. J's `(= <.)` asks which items are whole numbers: each one compared with its floor. Written the same way, X_eTaL refuses it before it runs:
@@ -489,3 +489,7 @@ The inner brackets matter: without them the four functions group as a longer tra
 The best way to learn to read X_eTaL is to type it. Open the [syntax poster](https://softwarewrighter.github.io/X_eTaL/poster/), pick three panels, and type each sample into [X_eTaL in your browser](https://softwarewrighter.github.io/X_eTaL/). Type the ASCII and watch it turn into the drawn form as you go. The tables above are there for when a name looks strange.
 
 Writing this post and making the video turned up several places where X_eTaL didn't do what the poster said, or gave an error message less helpful than it should have been. Those are fixed now, and every example here runs on the current X_eTaL. Explaining a language, one panel at a time, turned out to be a good way to test it.
+
+---
+
+<p class="ed-note" style="font-size: 0.85em;"><em>[Ed. 2026/12/07: X_eTaL's Combinators library now takes a bird's functions in Smullyan's order, as written: the Starling examples are <code>'÷ 'ᵘs̲um ᶜS̲ 1 2 3 4</code> and <code>'− 'n̲eg ᶜS̲ 3</code>, S ÷ sum and S − neg. They were written with the functions the other way round, <code>'ᵘs̲um '÷ ᶜS̲</code> and <code>'n̲eg '− ᶜS̲</code>, which now fail to type-check; the results are unchanged, and the sentence before them now says Smullyan's order instead of the nearest one first. <a href="https://github.com/softwarewrighter/X_eTaL/pull/206">X_eTaL change</a>; <a href="https://github.com/software-wrighter-lab/blog/commits/main/_posts/2026-11-29-array-languages-xetal-video-syntax.md">Post history</a>.]</em></p>

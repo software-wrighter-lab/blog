@@ -142,7 +142,7 @@ Forth is also a good host. [CoSy](/2026/10/25/saw-reva-fork-cosy/), Bob Armstron
 ᵘd̲ouble ← { x → 2 × x }
 ᵘi̲nc ← { x → x + 1 }
 [ᵘd̲ouble + ᵘi̲nc] 3            ⍝ 10
-'ᵘd̲ouble 'ᵘi̲nc '+ ᶜP̲hi 3     ⍝ 10
+'+ 'ᵘi̲nc 'ᵘd̲ouble ᶜP̲hi 3     ⍝ 10
 ```
 
 Both give 10, double 3 plus 3 plus one ([Rabbit-hole #7](/2026/10/19/rabbit-hole-phoenix-combinator/) used the Phoenix for a GCD).
@@ -227,3 +227,4 @@ Building them is also how I dogfood my own tools. Each language I build is a rea
 ---
 
 <p class="ed-note" style="font-size: 0.85em;"><em>[Ed. 2026/10/29: listed this post's repositories in its metadata, so it appears in the blog's Code index. <a href="https://github.com/software-wrighter-lab/blog/commits/main/_posts/2026-10-29-why-i-use-apl-lisp-forth.md">Post history</a>.]</em></p>
+<p class="ed-note" style="font-size: 0.85em;"><em>[Ed. 2026/12/07: X_eTaL's Combinators library now takes a bird's functions in Smullyan's order, as written: the Phoenix example is <code>'+ 'ᵘi̲nc 'ᵘd̲ouble ᶜP̲hi 3</code>, Phi + inc double, where it was <code>'ᵘd̲ouble 'ᵘi̲nc '+ ᶜP̲hi 3</code>, the functions in reverse (which now fails to type-check). Still 10. <a href="https://github.com/softwarewrighter/X_eTaL/pull/206">X_eTaL change</a>; <a href="https://github.com/software-wrighter-lab/blog/commits/main/_posts/2026-10-29-why-i-use-apl-lisp-forth.md">Post history</a>.]</em></p>

@@ -45,6 +45,11 @@ drawn form the post already uses (`xetal render FILE` draws it).
 | 10 | 2026-10-17-array-languages-xetal-equations | 204 | changed (library) | to do |
 | 11 | 2026-10-12-array-languages-xetal-games | 110 | changed (X_eTaL) | to do |
 | 12 | 2026-10-07-array-languages-xetal | 122 and prose | changed (X_eTaL) | to do |
+| 13 | 2026-10-19-rabbit-hole-phoenix-combinator | 114, 197, 198 | changed (X_eTaL step 270) | done on branch errata/combinator-order-2026-12-07 |
+| 14 | 2026-10-29-why-i-use-apl-lisp-forth | 145 | changed (X_eTaL step 270) | done on branch errata/combinator-order-2026-12-07 |
+| 15 | 2026-11-29-array-languages-xetal-video-syntax | 445, 450, 451 | changed (X_eTaL step 270) | done on branch errata/combinator-order-2026-12-07 |
+| 16 | 2026-12-07-array-languages-xetal-video-pipelines | 270 | changed (X_eTaL step 270) | done on branch errata/combinator-order-2026-12-07 |
+| 17 | 2026-12-06-saw-xetal-functions-idiom-finder | 94 (a plan, now landed) | note only | done on branch errata/combinator-order-2026-12-07 |
 
 Optional clarifications (context a reader needs to run a block as
 shown; no result is wrong) are listed after the items.
@@ -200,6 +205,32 @@ say that `h:` marks a file-private helper.
 
 Note: `[Ed. YYYY/MM/DD: the library example writes its helpers h:, as
 X_eTaL now requires of a library's file-private functions.]`
+
+### 13 to 17. The Combinators birds in Smullyan's order (done)
+
+X_eTaL step 270 (https://github.com/softwarewrighter/X_eTaL/pull/206,
+merged 2026-12-07) made the Combinators birds take their functions in
+Smullyan's order, as written: `'x 'y c:B_ z` is B x y z, x (y z), as
+`c_ompose` and `[x y]` are. Changed birds: B, B1, B2, B3, D2, Eh, G,
+Q, S, Phi, Psi. A post that wrote a changed bird's functions in the old
+order now fails to type-check; each is rewritten with its functions
+swapped and gives the published result, checked at X_eTaL 777a1e71
+(with X_eTaL-libraries' Numbers for the GCD):
+
+| Post | Was | Now | Result |
+| ---- | --- | --- | ------ |
+| Rabbit-hole #7 | `'['m_ax r_/ i_d] '['m_in r_/ i_d] 'n:g_cd c:P_hi` | `'n:g_cd '['m_in r_/ i_d] '['m_ax r_/ i_d] c:P_hi` | 2 |
+| Rabbit-hole #7 | `'{ 'm_ax r_/ _r } '{ 'm_in r_/ _r } 'n:g_cd c:P_hi` | `'n:g_cd '{ 'm_in r_/ _r } '{ 'm_ax r_/ _r } c:P_hi` | 2 |
+| Why I Use #2 | `'u:d_ouble 'u:i_nc '+ c:P_hi 3` | `'+ 'u:i_nc 'u:d_ouble c:P_hi 3` | 10 |
+| Array Languages #27 | `'u:s_um '/ c:S_ 1 2 3 4` | `'/ 'u:s_um c:S_ 1 2 3 4` | 0.1 0.2 0.3 0.4 |
+| Array Languages #27 | `'n_eg '- c:S_ 3` | `'- 'n_eg c:S_ 3` | 6 |
+| Array Languages #30 | `"hello" 't_ally '= c:P_si "world"` | `"hello" '= 't_ally c:P_si "world"` | 1 |
+
+Array Languages #27's sentence before its block said "the nearest one
+first"; it now says Smullyan's order. The idiom-finder post of
+2026-12-06 announced the change as planned; its note says it landed and
+links the posts above. The episode 10 video shows the old Psi spelling;
+its YouTube description gets the correction (the author edits it).
 
 ## Optional clarifications
 

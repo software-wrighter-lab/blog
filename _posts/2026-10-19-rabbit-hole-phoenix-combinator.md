@@ -111,7 +111,7 @@ His Clojure is the same, with `gcd` from `clojure.math.numeric-tower`. Nothing h
 
 <pre style="white-space: pre-wrap; font-size: 0.85em;"><code>"n:" u̲se&lt; "Numbers"
 "c:" u̲se&lt; "Combinators"
-'['m̲ax r̲/ i̲d] '['m̲in r̲/ i̲d] 'ⁿg̲cd ᶜP̲hi 2 5 6 9 10</code></pre>
+'ⁿg̲cd '['m̲in r̲/ i̲d] '['m̲ax r̲/ i̲d] ᶜP̲hi 2 5 6 9 10</code></pre>
 
 A bird takes quoted functions, and a quote touches one name, a lambda or a train, so each reduction is wrapped in a train: `['m̲ax r̲/ i̲d]` is an atop, the largest of the array itself (`i̲d` is the identity).
 </div>
@@ -194,8 +194,8 @@ Longer trains group from the right into forks (TR3), and a train turns into ordi
 <tr><td>Lisp (Racket)</td><td style="white-space: nowrap;"><code>(gcd (apply min nums) (apply max nums))</code></td><td>not point-free: names its argument twice</td></tr>
 <tr><td>X_eTaL</td><td style="white-space: nowrap;"><code>{ nums → ('m̲in r̲/ nums) ⁿg̲cd 'm̲ax r̲/ nums }</code></td><td>not point-free: names its argument twice</td></tr>
 <tr><td>X_eTaL</td><td style="white-space: nowrap;"><code>['m̲in r̲/ ⁿg̲cd 'm̲ax r̲/]</code></td><td>a train of three in brackets</td></tr>
-<tr><td>X_eTaL</td><td style="white-space: nowrap;"><code>'['m̲ax r̲/ i̲d] '['m̲in r̲/ i̲d] 'ⁿg̲cd ᶜP̲hi</code></td><td>the Phoenix, given trains</td></tr>
-<tr><td>X_eTaL</td><td style="white-space: nowrap;"><code>'{ 'm̲ax r̲/ ⍵ } '{ 'm̲in r̲/ ⍵ } 'ⁿg̲cd ᶜP̲hi</code></td><td>the Phoenix, given lambdas</td></tr>
+<tr><td>X_eTaL</td><td style="white-space: nowrap;"><code>'ⁿg̲cd '['m̲in r̲/ i̲d] '['m̲ax r̲/ i̲d] ᶜP̲hi</code></td><td>the Phoenix, given trains</td></tr>
+<tr><td>X_eTaL</td><td style="white-space: nowrap;"><code>'ⁿg̲cd '{ 'm̲in r̲/ ⍵ } '{ 'm̲ax r̲/ ⍵ } ᶜP̲hi</code></td><td>the Phoenix, given lambdas</td></tr>
 </tbody>
 </table>
 
@@ -207,3 +207,4 @@ The array languages are the shortest, and X_eTaL pays two characters for its bra
 
 <p class="ed-note" style="font-size: 0.85em;"><em>[Ed. 2026/10/21: Listed Conor Hoekstra's two code_report videos in this post's metadata, so the post appears with them in the blog's Videos index; the post's text is unchanged. This post's <a href="https://github.com/software-wrighter-lab/blog/commits/main/_posts/2026-10-19-rabbit-hole-phoenix-combinator.md">history</a>.]</em></p>
 <p class="ed-note" style="font-size: 0.85em;"><em>[Ed. 2026/10/26: added color syntax highlighting for the X_eTaL source. <a href="https://github.com/software-wrighter-lab/blog/commits/main/_posts/2026-10-19-rabbit-hole-phoenix-combinator.md">Post history</a>.]</em></p>
+<p class="ed-note" style="font-size: 0.85em;"><em>[Ed. 2026/12/07: X_eTaL's Combinators library now takes a bird's functions in Smullyan's order, as written, so the Phoenix examples read <code>'ⁿg̲cd '['m̲in r̲/ i̲d] '['m̲ax r̲/ i̲d] ᶜP̲hi</code>, Phi gcd min max, word for word Haskell's <code>liftM2 gcd minimum maximum</code>. They were written <code>'['m̲ax r̲/ i̲d] '['m̲in r̲/ i̲d] 'ⁿg̲cd ᶜP̲hi</code>, the functions in reverse, which now fails to type-check; the result is still 2. <a href="https://github.com/softwarewrighter/X_eTaL/pull/206">X_eTaL change</a>; <a href="https://github.com/software-wrighter-lab/blog/commits/main/_posts/2026-10-19-rabbit-hole-phoenix-combinator.md">Post history</a>.]</em></p>
