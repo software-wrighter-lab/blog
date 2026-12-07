@@ -24,7 +24,7 @@ books:
 
 <!-- DRAFT (2026-12-06), Mike asked: "start a saw series draft. Focus on ../../softwarewrighter/X_eTaL-idiom-finder but also recent/ongoing work in X_eTaL/docs/ md files related to function definition and application, and the pending blog post and video (see X_eTaL-videos). I am not happy with the blog post, video, or docs on X_eTaL functions, and will be working on that today". Lead image: block-large-circular-saw-blade (Mike).
 Sources, as of 2026-12-06 morning: X_eTaL 417e162e (docs/all-about-functions.md 38b5f24d and 152ffef9; lint missing-left 123a1be9; docs/idioms.md still says "Every function takes one argument"); X_eTaL-video b94f93a (al-10-pipelines narrated with the redone arguments section, 7:25, not uploaded); AL #30 draft (blog drafts 0e0aa85); X_eTaL-idiom-finder a53a64a (12-06 11:35): Saga 1 steps 1-3 done (bootstrap, tooling with X_eTaL pinned 915a075, catalog: 49 idioms, 45 verified, 3 shown, 1 not applicable); step 4 statistics idioms next, then site, publish, release.
-Update 2026-12-07 (Mike: publish retroactively for Sunday 12/06; link the finder's live demo, not the repo): X_eTaL main 915a0756 (PRs 200-203: 171db24a arguments go around a function; 4626d97a "one argument" exact everywhere incl. idioms.md; 65d6a199 all-about-functions rewrite from research9 + docs/function-design.md; plan steps 268-270); branch pr/operand-on-right 38d65737 (lint, not merged; post calls it "the plan"); Idiom Finder a8304e4 (102 idioms, 98 verified). The ᵘp̲ow block run at X_eTaL-video pin dec771ee. Live demo up 12/07 08:40 (finder 54d3ff4: 120 idioms, 116 verified; static catalog page, WebAssembly next); Mike: repo and live demo both in the links box, live demo in the paragraph. TODO: the AL #29 Ed. note; the closing; the missing-left example is described from its commit, not run (no current build here). Third parties: none named. -->
+Update 2026-12-07 (Mike: publish retroactively for Sunday 12/06; link the finder's live demo, not the repo): X_eTaL main 915a0756 (PRs 200-203: 171db24a arguments go around a function; 4626d97a "one argument" exact everywhere incl. idioms.md; 65d6a199 all-about-functions rewrite from research9 + docs/function-design.md; plan steps 268-270); branch pr/operand-on-right 38d65737 (lint, not merged; post calls it "the plan"); Idiom Finder a8304e4 (102 idioms, 98 verified). The ᵘp̲ow block run at X_eTaL-video pin dec771ee. Live demo up 12/07 08:40 (finder 54d3ff4: 120 idioms, 116 verified; static catalog page, WebAssembly next); Mike: repo and live demo both in the links box, live demo in the paragraph. AL #29 corrected with an Ed. note (Mike: yes, 12/07); closing from Mike's words (12/07). The missing-left example is described from its commit, not run (no current build here). Third parties: none named. -->
 
 <img src="{{ '/assets/images/posts/block-large-circular-saw-blade.webp' | relative_url }}" class="post-marker no-invert" alt="A huge, worn circular saw blade hanging from a hoist in a dim, cluttered machine shop" style="width: 205px;">
 
@@ -97,7 +97,7 @@ Sunday's changes to X_eTaL's docs:
 
 Checking the composition section turned up an order trap: `c̲ompose` and the Combinators library's B (the Bluebird) compose in opposite orders when their functions are written as operands. The plan now has a second lint, for a function written on the wrong side of `c̲ompose` or `i̲nner`; a `t̲hen` for composition in pipeline order; and putting the birds' parameters in the order X_eTaL reads them, with every repository that uses them retested. That includes this blog, whose combinator posts will get an Ed. note when their examples change.
 
-TODO: Array Languages #29 still says "every function in X_eTaL takes one argument. Two arguments are a shortcut": correct it, with an Ed. note?
+[Array Languages #29](/2026/12/04/array-languages-xetal-video-functions/) said "every function in X_eTaL takes one argument. Two arguments are a shortcut." It now says both halves, with an editor's note at its end; the episode 9 video keeps its original wording.
 
 ## An Idiom Finder
 
@@ -116,4 +116,6 @@ Of the 120, 116 run with a pinned X_eTaL, and regression tests check their outpu
 ## Closing
 {: .pos-center}
 
-Covey's seventh habit is taking time to sharpen the saw instead of only sawing. This week the saw is the explanation, not the language: the language didn't change how functions work, only how it says so. The test is the same one I use for code: every example in the guides runs, and test files pin their output, their types and their refusals. TODO: closing thought (Mike).
+Covey's seventh habit is taking time to sharpen the saw instead of only sawing. This week the saw is the explanation, not the language: the language didn't change how functions work, only how it says so. The test is the same one I use for code: every example in the guides runs, and test files pin their output, their types and their refusals.
+
+While improving documentation and demos, and making explanatory videos, I often find bugs, or opportunities for better tooling. My Sundays going forward will have plenty for me to reflect on. It's a journey.
