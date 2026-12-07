@@ -261,9 +261,12 @@ And Clojure's syntax-quote makes the capture visible on the page:
 The column on the right is the array languages' version of the same idea, built in instead of written: every dfn, block and lambda binds `⍵`, `𝕩` or `x` for you, and nobody calls that unhygienic, because the language, not a macro, does it.
 
 ## In short
-{: .pos-center}
+{: .pos-right}
 
 Eager by default is the common choice because it makes cost and order easy to see. Every language here needs some way out of it, for conditionals at least, and they differ mostly in how much of that way out they give you: a few built-in forms (JavaScript, K), functions that take functions (the array languages), thunks and lazy iterators (Rust, Scheme, Clojure), macros that rewrite code before it runs (the Lisps, Rust, Uiua, X_eTaL), or a mark on a parameter (X_eTaL's `~`, and Algol 60's `value` the other way round). Haskell starts from the other end and gives you ways back to eager. X_eTaL takes both of the strongest: a tilde for a lazy parameter, and text macros, which may bind an `it` for your code, as long as they say so.
+
+## Conclusion
+{: .pos-left}
 
 Eager by default, lazy when you ask, and macros when neither is enough. And if a macro binds `it` for you, it has to say so.
 
