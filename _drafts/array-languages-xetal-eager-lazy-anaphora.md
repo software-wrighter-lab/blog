@@ -110,7 +110,7 @@ macro_rules! unless {
 unless!(n == 0, { println!("{}", 100 / n); });   // nothing when n is 0
 ```
 
-Scheme does it with `define-syntax` and `syntax-rules`. Haskell needs neither: its arguments are lazy already, so `unless` is a plain function in its standard library (`Control.Monad`). In K and the APLs, without macros or lazy parameters, the caller wraps the body in a function and `unless` calls it, or doesn't; so does plain JavaScript. JavaScript has no macros of its own, but a library can add them as a build step: [sweet.js](https://www.sweetjs.org/) reads JavaScript with macros in it and writes plain JavaScript, so `unless` becomes syntax there, before the program reaches the engine.
+Scheme does it with `define-syntax` and `syntax-rules`. Haskell needs neither: its arguments are lazy already, so `unless` is a plain function in its standard library (`Control.Monad`). In K and the APLs, without macros or lazy parameters, the caller wraps the body in a function and `unless` calls it, or doesn't; so does plain JavaScript. JavaScript has no macros of its own, but a library can add them as a build step: [sweet.js](https://www.sweetjs.org/) reads JavaScript with macros in it and writes plain JavaScript, so `unless` becomes syntax there, before the program reaches the engine. The bundlers [Bun](https://bun.com/docs/bundler/macros) and [Parcel](https://parceljs.org/features/macros/) also have macros, but of another kind: a function imported `with { type: "macro" }` runs at build time and its result replaces the call. Its arguments must be known at build time (constants, or simple expressions of them), so it can compute a value ahead of time, but it can't take a body unevaluated, and so can't add `unless` or bind an `it`.
 
 ### Lazy, once
 
@@ -153,7 +153,7 @@ Every language in this list except Haskell evaluates a function's arguments befo
 | Common Lisp | eager (applicative order) | special forms: `if`, `and`, `or`, `quote`, ... | `(lambda () ...)` | yes: `defmacro` receives the code unevaluated |
 | Scheme | eager | special forms | `delay` and `force` (and `delay-force`) | yes: hygienic `syntax-rules`, `syntax-case` |
 | Clojure | eager calls, lazy sequences | special forms | `delay`; `lazy-seq`; `map`, `filter`, `range` are lazy | yes: `defmacro` |
-| JavaScript | eager | `?:`, `&&`, `\|\|`, `??` | an arrow function; generators | no macros in the language; a library can add them at build time ([sweet.js](https://www.sweetjs.org/), Babel plugins) |
+| JavaScript | eager | `?:`, `&&`, `\|\|`, `??` | an arrow function; generators | no macros in the language; a library can add them at build time ([sweet.js](https://www.sweetjs.org/), Babel plugins); Bun's and Parcel's "macros" run a function at build time and inline its value |
 | X_eTaL | eager, function first, right to left | guards `?` in a lambda | a `~` parameter (call-by-need) | yes: text macros, before the program runs |
 
 What eager means, in the languages here that ran: an argument the function throws away is still computed first.
