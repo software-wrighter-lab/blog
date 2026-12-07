@@ -18,7 +18,8 @@ repo_urls:
 <!-- DRAFT (2026-12-07), Mike asked: "start al#31 based on work starting now in -videos repo".
 Source: X_eTaL-video saga step 019-al-11-script (lessons/al-11-check/, not started at 12-07 ~11:15: no lesson files yet) and docs/array-languages-video-series-plan.md row 11 ("Check it: types and lints (xetal type, xetal lint, --explain, --fix, # lint: allow)", 8 min); episode 10's preview (AL #30's next-time section). Every example here run at X_eTaL-video's pin (dec771ee): mean's type, the half type error, redundant-lambda with --explain; lint --list: 35 lints, groups complexity 1, correctness 5, deprecated 1, pedantic 11, style 7, suspicious 10.
 Episode 11 ends with a preview of episode 12 (eager and lazy, the ~ parameter, w_ith< binding it): AL #32, 12/09; no forward link until it's live.
-Lead image: block-roller-checklist (Mike), green screen keyed out. TODO: follow the lesson as it is written (its scenes, examples and order); video_url, video_title, the Video row; the episode 12 preview. -->
+Lead image: block-roller-checklist (Mike), green screen keyed out.
+Typing table (Mike, 12-07: types always inferred, never written; compare languages by group: checked, written, inferred, other aspects). Run here: X_eTaL (:: refused, 1 + "a" type-mismatch), BQN 'b', J domain error, ngn/k type error, Uiua @b, node "1a". Not run: APL/APL2, Futhark, Haskell, Rust, CL, Scheme, Clojure, TypeScript, Python (standard behavior). Episode 11 lesson exists (uncommitted at 12-07 14:39): scenes recap, types, type-vars, type-shape, type-error, read-error, type-quote, shape-run, lint-groups, lint-shape, lint-unused, lint-bang, lint-lambda, explain, fix, levels, allow, summary, next (eager, lazy, it), exercise. Its narration says "you rarely write one"; X_eTaL T4 says none can be written. TODO: follow the lesson as it is written (its scenes, examples and order); video_url, video_title, the Video row; the episode 12 preview. -->
 
 <img src="{{ '/assets/images/posts/block-roller-checklist.webp' | relative_url }}" class="post-marker no-invert" alt="An ink roller beside a clipboard holding a code review checklist: correctness, complexity and pedantic ticked; suspicious, style, deprecated and idiomatic not yet" style="width: 205px;">
 
@@ -42,7 +43,7 @@ Episode 11 of my video series on array programming is about checking a program b
 
 ## Types, inferred
 
-X_eTaL has static types, but you rarely write one. `xetal type` works out the type of every function from how it is used. The mean from episode 10 takes integers and gives a float, because dividing does:
+X_eTaL has static types, and you never write one: a program has no syntax for a type. `xetal type` works out the type of every function from how it is used. The mean from episode 10 takes integers and gives a float, because dividing does:
 
 ```xetal
 ᵘm̲ean ← ['+ r̲/ ÷ t̲ally]
@@ -55,6 +56,34 @@ u:m_ean : Int -> Float
 ```
 
 TODO: the episode's other types (as the lesson shows them).
+
+Never means never, for now. X_eTaL reserves `::` for signature lines, to come later and to be checked against what is inferred, so they can't drift from the code; today a program that writes one is refused (`u:h̲alf :: Int -> Float` is `error[unexpected-char]` at the `::`). A comment such as `⍝ :: Int -> Float` above a definition is a convention for readers, not checked. And `--untyped` skips the check altogether, for an experiment.
+
+## Typing, compared
+
+Static or dynamic is only the first question. Here are the others this episode touches, for the languages in this series and a few for contrast: when types are checked, whether you write them, whether the language works them out, what it does with a number plus text, and whether an array's shape is part of its type.
+
+| Group | Language | Checked | Types written | Inferred | `1 + "a"` | Shape in the type |
+|-------|----------|---------|---------------|----------|-----------|-------------------|
+| Array | APL, APL2 | dynamic, as it runs | never: there are none to write | no | `DOMAIN ERROR` | no: `LENGTH ERROR` and `RANK ERROR` as it runs |
+| Array | BQN | dynamic | never | no | `'b'`: a character plus a number is a character | no |
+| Array | J | dynamic | never | no | `domain error` | no |
+| Array | K (ngn/k) | dynamic | never | no | `type error` | no |
+| Array | Uiua | dynamic | never | no | `@b`, as BQN | no |
+| Array | Futhark | static | optional | yes | refused | yes: sizes, `[n]i32` |
+| Array | **X_eTaL** | **static, before it runs** | **never: no syntax for one** | **yes, every function** | **refused: `type-mismatch`** | **no: checked as it runs (one lint looks ahead)** |
+| ML | Haskell | static | optional; top-level signatures by custom | yes, every function (Hindley-Milner, with type classes) | refused | no, short of type-level libraries |
+| Systems | Rust | static | required on function signatures | inside a function body | refused | fixed-size arrays only: `[i32; 3]` |
+| Lisp | Common Lisp | dynamic; SBCL also checks some while compiling | optional declarations (`declare`, `declaim`) | some, by the compiler | an error as it runs | in a declaration: `(simple-array fixnum (3))` |
+| Lisp | Scheme | dynamic | never (Typed Racket adds them) | no | an error as it runs | no |
+| Lisp | Clojure | dynamic | optional hints, for speed | no | an error as it runs | no |
+| Script | JavaScript | dynamic | never | no | `"1a"` | no |
+| Script | TypeScript | static, then erased before it runs | optional; `any` turns checking off | yes, within a function | `"1a"`, as JavaScript | tuples only |
+| Script | Python | dynamic; hints checked by separate tools | optional hints | by the checking tool | `TypeError` as it runs | no |
+
+X_eTaL sits in an unusual spot: static like Haskell and Rust, but with no way to write a type at all, which is closer to the array languages it grew from. The same "you write nothing" holds for shapes: like APL, it leaves shape out of the type and checks it when the program runs. Futhark is the array language that puts sizes in its types.
+
+Lints are a separate question from types. Most languages leave them to a separate tool (Clippy for Rust, HLint for Haskell, ESLint for JavaScript, Ruff or Pylint for Python, clj-kondo for Clojure); X_eTaL's is built in, as `xetal lint`.
 
 ## A type error, before it runs
 
@@ -118,7 +147,7 @@ TODO: the rest of the episode as the lesson is written.
 
 ## In short, and next time
 
-- `xetal type` infers every function's type; you rarely write one.
+- `xetal type` infers every function's type; you never write one, and can't.
 - A type error is found before the program runs, with its place, what was expected and what was found.
 - `xetal lint` finds code that works but could be better, in six groups; `--explain` says why, `--fix` rewrites it, and `# lint: allow` keeps it where it is meant.
 
