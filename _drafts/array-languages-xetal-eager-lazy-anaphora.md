@@ -64,17 +64,20 @@ _ ← (p̲rint! 1) + p̲rint! 2
 
 Many languages have `if`, `then` and `else` built into their syntax. What if you want to add one of your own, such as `unless`: run this, unless that holds? Write `unless` as an ordinary function and it fails in any eager language, because the body is evaluated at the call, before `unless` can look at the condition. There are two ways around that: delay the argument, or rewrite the code before it runs. X_eTaL has both.
 
-The first is a mark on a parameter. A lambda parameter written with a `~` in front is lazy: its argument isn't evaluated at the call, but on first use in the body, and then remembered (call-by-need). If the body never uses it, it is never evaluated. So `unless` can be a function whose body parameter is lazy. The two functions below differ only in a tilde:
+The first is a mark on a parameter. A lambda parameter written with a `~` in front is lazy: its argument isn't evaluated at the call, but on first use in the body, and then remembered (call-by-need). If the body never uses it, it is never evaluated. So `unless` can be a function whose body parameter is lazy. The two functions below differ only in a tilde, and `ᵘs̲hare` is a function that divides by zero when it is given 0:
 
 ```xetal
 ᵘu̲nless ← { c ~b → c ? @◆ b◆ @ }
 ᵘe̲ager ← { c b → c ? @◆ b◆ @ }
+ᵘs̲hare ← { n → p̲rint! 100 ÷ n }
 n ← 0
-(n = 0) ᵘu̲nless p̲rint! 100 ÷ n             ⍝ @, and nothing runs
-(n = 0) ᵘe̲ager p̲rint! 100 ÷ n              ⍝ error[division-by-zero]
+(n = 0) ᵘu̲nless ᵘs̲hare n                  ⍝ @: ᵘs̲hare is never called
+m ← 4
+(m = 0) ᵘu̲nless ᵘs̲hare m                  ⍝ prints 25.0
+(n = 0) ᵘe̲ager ᵘs̲hare n                   ⍝ error[division-by-zero]
 ```
 
-Read `c ? @◆ b◆ @` as: if `c` holds, give `@` (nothing) and stop; else run `b`, then give `@`. The lazy one never touches the division; the eager one has divided by zero before its body starts.
+Read `c ? @◆ b◆ @` as: if `c` holds, give `@` (nothing) and stop; else run `b`, then give `@`. With the tilde, `ᵘs̲hare n` is held back until the body uses `b`, and when `n` is 0 it never does. Without it, `ᵘs̲hare n` runs at the call, and the division by zero stops the program before `ᵘe̲ager` can look at its condition.
 
 The second is a macro. X_eTaL's macros work on text, before the program runs. A macro is an ordinary X_eTaL function that takes the text written on each side of its call and returns new text, which replaces the call. X_eTaL's own `u̲nless<` is written that way, in its `lib/System.xtlm` (shown here without the trimming of spaces):
 
