@@ -29,7 +29,7 @@ Series: Mike, 2026-12-07: "the eager/lazy draft is for an AL series ... Tomorrow
 Run here: every X_eTaL block (X_eTaL-video's pinned bin/xetal, dec771ee; rendered by it), BQN (CBQN), J (jconsole), K (ngn/k), Uiua 0.19.1, Rust (rustc), JavaScript (node); outputs shown are theirs.
 NOT run (no interpreter here): APL/APL2 (GNU APL hung in script mode), Haskell, Common Lisp, Scheme/Racket, Clojure. Those snippets are standard forms; TODO check them on a machine that has them, or mark them.
 X_eTaL sources: docs/lang-choices.md E1-E4 (evaluation), G1 (guards), MC14 (i_f<), MC30 (hygiene by choice, ## binds:, []G_ENSYM, shadows-anaphor); lib/Macros.xtlm w_ith< and t_wice<.
-TODO: Mike's angle/opening. Third parties: none named beyond book authors and language names. -->
+Closing: Mike chose suggestions 5, 1, 2, 3 in that order (2026-12-07). TODO: Mike's opening. Third parties: none named beyond book authors and language names. -->
 
 <img src="{{ '/assets/images/posts/block-eager-lazy.webp' | relative_url }}" class="post-marker no-invert" alt="A beaver gnawing a stick beside a sloth hanging on a mossy branch, in a green forest" style="width: 205px;">
 
@@ -265,4 +265,10 @@ The column on the right is the array languages' version of the same idea, built 
 
 Eager by default is the common choice because it makes cost and order easy to see. Every language here needs some way out of it, for conditionals at least, and they differ mostly in how much of that way out they give you: a few built-in forms (JavaScript, K), functions that take functions (the array languages), thunks and lazy iterators (Rust, Scheme, Clojure), macros that rewrite code before it runs (the Lisps, Rust, Uiua, X_eTaL), or a mark on a parameter (X_eTaL's `~`, and Algol 60's `value` the other way round). Haskell starts from the other end and gives you ways back to eager. X_eTaL takes both of the strongest: a tilde for a lazy parameter, and text macros, which may bind an `it` for your code, as long as they say so.
 
-TODO: closing thought (Mike).
+Eager by default, lazy when you ask, and macros when neither is enough. And if a macro binds `it` for you, it has to say so.
+
+Most days, eager is what you want: you can see what runs and when. The tilde is for the few times you don't want that, such as a branch that shouldn't run, a value that might never be needed, or a recursion that has to wait its turn. One character marks the exception, so the rule stays easy to read.
+
+Every language decides what to evaluate and when, whether its designers said so or not. Where a language lets you change that decision tells you who it trusts: the compiler, the library author, or you. X_eTaL trusts you with a tilde, and with macros, as long as they say what names they bind.
+
+If you can add `unless` to a language yourself, it isn't a missing feature; it's a library. That is what Lisp has always offered. X_eTaL offers two ways to do it, a tilde on a parameter and a macro on the text, and neither needs the parser to change.
