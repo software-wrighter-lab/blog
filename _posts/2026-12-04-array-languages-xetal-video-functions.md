@@ -181,16 +181,19 @@ A function can also return a function. `ᵘa̲dder`{:.language-xetal} takes a nu
 <img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
 </div>
 
-## Every function takes one argument
+## One argument at a time
 
-In fact, every function in X_eTaL takes one argument. Two arguments are a shortcut: the function takes the left one and returns a function that takes the right one. That is called currying, and it makes giving only the left one useful. Two to the power is power, with 2 given:
+Every function in X_eTaL is built of one-argument functions. A call takes at most one argument on the left of the function and exactly one on its right, and a function of two arguments takes the left one and returns a function that takes the right one. That is called currying, and it makes giving only the left one useful. Two to the power is power, with 2 given:
 
 ```xetal
 ᵘp̲ow ← { b e → b ^ e }
 2 ᵘp̲ow 10                                          ⍝ 1024
 ᵘt̲woTo ← ᵘp̲ow 2
 ᵘt̲woTo 10                                          ⍝ 1024
+(̲ᵘp̲ow 2 10)̲ 3                                      ⍝ 8 1000
 ```
+
+Both arguments can't go on the right: values side by side are one array, so `ᵘp̲ow 2 10`{:.language-xetal} gives power one argument, the base `2 10`, and the result is a function waiting for the exponent.
 
 A symbol like minus needs both sides. Quote it, give it one side with the same parentheses and underscore, and it becomes a function: ten minus, applied to 3, is 7, and times two, passed to each, doubles every item. That is partial application:
 
@@ -218,7 +221,7 @@ p̲i @                                               ⍝ 3.141592653589793
 - A function is a value.
 - A quote passes it, and a name can hold it.
 - Functions can take functions, and return them: reduce, scan, each, power, table, inner, and your own.
-- Every function takes one argument: currying and partial application.
+- Every function is built of one-argument functions (currying): at most one argument on its left, one on its right, and partial application.
 
 The next episode is about joining functions together: pipelines, composition and trains. This one ends with a preview: two functions composed into one, the same two as a train, and three as a fork, which gives the mean:
 
@@ -229,3 +232,7 @@ The next episode is about joining functions together: pipelines, composition and
 ```
 
 Before then, try the episode's exercise in [X_eTaL in your browser](https://softwarewrighter.github.io/X_eTaL/): write a function that takes a function, and pass it a built-in and one of your own.
+
+---
+
+<p class="ed-note" style="font-size: 0.85em;"><em>[Ed. 2026/12/07: "Every function takes one argument" was misleading: it reads as if a function's arguments all go on its right. The section is retitled and says both halves, as X_eTaL's docs now do (<a href="https://github.com/softwarewrighter/X_eTaL/commit/171db24a">171db24a</a>, <a href="https://github.com/softwarewrighter/X_eTaL/commit/4626d97a">4626d97a</a>): a function is built of one-argument functions, and a call takes at most one argument on its left and one on its right; an example of a strand as one argument is added. The video keeps its original wording. <a href="https://github.com/software-wrighter-lab/blog/commits/main/_posts/2026-12-04-array-languages-xetal-video-functions.md">History</a>.]</em></p>
