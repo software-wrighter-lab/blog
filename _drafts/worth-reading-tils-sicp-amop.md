@@ -63,6 +63,10 @@ Mike: TODO, what it taught you.
 
 ## The Art of the Metaobject Protocol
 
+<figure class="zoomable" style="float: left; width: 90px; margin: 0.3em 1.2em 0.4em 0;">
+<img src="{{ '/assets/images/posts/block-amop-book.webp' | relative_url }}" class="no-invert" alt="The Art of the Metaobject Protocol: a cream cover in blackletter, framed by an illuminated medieval border with a large decorated initial and a small scene of figures in a room">
+</figure>
+
 Gregor Kiczales, Jim des Rivières and Daniel G. Bobrow, *The Art of the Metaobject Protocol* (MIT Press, 1991), known as AMOP. The Common Lisp Object System, opened up: its classes, generic functions and methods are themselves objects, and a program can change how the language behaves by extending them. The book builds a small version of CLOS to show how.
 
 Mike: TODO, what it taught you.
