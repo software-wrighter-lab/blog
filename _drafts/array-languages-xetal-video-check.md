@@ -106,6 +106,8 @@ error[type-mismatch]: expected a number, found Char
 
 ## Lints: code that works, but could be better
 
+<img src="{{ '/assets/images/posts/block-lint-roller.webp' | relative_url }}" class="no-invert" alt="A lint roller, its sticky paper half used" style="float: left; width: 150px; margin: 0.3em 1.2em 0.4em 0;">
+
 A type error stops a program; a lint doesn't. `xetal lint` knows 35 lints, in six groups: correctness, suspicious, style, complexity, pedantic and deprecated. This lambda only passes its argument on to negate, so the quoted name says the same thing:
 
 ```xetal
@@ -135,6 +137,9 @@ fixed 1 finding(s) in lam.xtl
 ```
 
 ## Allowing one
+{: .pos-right}
+
+<figure class="outdent-left" style="text-align: center;"><img src="{{ '/assets/images/posts/block-wall-switch.webp' | relative_url }}" class="no-invert" alt="A light switch on a wall plate, switched on" style="width: 110px;"></figure>
 
 Sometimes the code is meant. A comment allows a lint for the line below it, here a global that changes:
 
