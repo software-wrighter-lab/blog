@@ -143,6 +143,66 @@ Sometimes the code is meant. A comment allows a lint for the line below it, here
 n! ← 0
 ```
 
+That comment is one of three forms. Each takes a level (`allow`, `warn` or `deny`), then one or more names: a lint, a group, or `all`. Where the comment stands sets what it covers:
+
+```xetal
+⍝ lint-file: warn pedantic
+⍝ lint: allow global-mutable
+n! ← 0
+X ← 1  ⍝ lint: allow upper-case-name
+```
+
+- `# lint-file:` covers the whole file: here it turns on the pedantic lints, which are off by default.
+- `# lint:` on a line of its own covers the next statement, all of its lines.
+- `# lint:` at the end of a line covers that line.
+
+The narrowest scope wins, then the most specific name (a lint over its group, a group over `all`), then the last one written. The command line is the widest scope: `xetal lint -A`, `-W` and `-D` take the same names. A misspelled level or name in a comment is itself a finding (`unknown-lint`), so a typo never silently allows anything. `xetal run`, the REPL and the live demo read the same comments for the warnings they print.
+
+`xetal lint --list` lists every lint with its group, default level and summary, and `xetal lint --explain NAME` says more about any one. The rules for the comments are in X_eTaL's [lint guide](https://github.com/softwarewrighter/X_eTaL/blob/main/docs/lint.md#4-setting-levels). Here is the whole list, as `--list` gives it, sorted by group:
+
+<details markdown="1">
+<summary>All 35 lints</summary>
+
+| Group | Lint | Default | What it finds |
+|-------|------|---------|--------------|
+| complexity | `redundant-lambda` | warn | a lambda that only passes its arguments to a named function |
+| correctness | `global-assigned-in-function` | warn | a function makes a local from a global of the same name (write the global h:) |
+| correctness | `shape-mismatch` | warn | shapes that surely differ where they must agree (fails at run time) |
+| correctness | `gensym-not-name` | warn | []G_ENSYM given a literal that is not a plain name |
+| correctness | `ignored-argument` | warn | a copying macro that never reads one of its sides |
+| correctness | `code-check` | deny | the inside of a code string a macro takes as code does not check on its own |
+| deprecated | `deprecated-private` | warn | a library's bare top-level function (write it h:) |
+| pedantic | `needless-bang` | allow | a `!` function that calls no effect |
+| pedantic | `function-name-case` | allow | a function named UpperCamel (functions are lowerCamel) |
+| pedantic | `upper-case-name` | allow | a variable named in all capitals |
+| pedantic | `unused-anaphor` | allow | a call's text never reads a name the macro binds for it |
+| pedantic | `macro-internals` | allow | a finding in code a macro wrote, not the call's text |
+| pedantic | `shape-check-proven` | allow | an `r_equireShape` check the shape lint proves always passes |
+| pedantic | `needless-raw-string` | allow | a raw string with no backslash, quote or newline (plain is the same) |
+| pedantic | `escapes-could-be-raw` | allow | a string with several `\"` or `\\` escapes (clearer raw) |
+| pedantic | `reject-undocumented` | allow | a macro rejects its call with a code its doc block never mentions |
+| pedantic | `reject-unplaced` | allow | a []R_EJECT code with no place, so the error lands on the macro's name |
+| pedantic | `missing-example` | allow | a macro with no `## >>` example in its doc block |
+| style | `missing-bang` | warn | a function that calls an effect but has no `!` in its name |
+| style | `global-mutable` | warn | a top-level `!` variable (a global that changes) |
+| style | `shadowed-global` | warn | a parameter or local named like a top-level `!` variable (it hides it) |
+| style | `underline-not-first` | warn | a function name underlined on a later letter (the first letter is) |
+| style | `mutable-constant` | warn | a mutable variable named like a constant (UpperCamel) |
+| style | `needless-raw-hashes` | warn | a raw string with more `#` than it needs |
+| style | `string-kind` | warn | a plain string where a macro takes code, or a code string where it takes text |
+| suspicious | `shadows-builtin` | warn | a parameter or local binding shadows a built-in |
+| suspicious | `unknown-lint` | warn | a `# lint:` directive names no lint, group or level |
+| suspicious | `unused-binding` | warn | a lambda parameter or local binding that is never used |
+| suspicious | `int-condition` | warn | a guard whose condition is an Int (a count), not a truth |
+| suspicious | `macro-capture` | warn | a macro binds a name the call's own text reads (a capture) |
+| suspicious | `string-holds-directive` | warn | a line inside a string that reads as a `# lint:` directive |
+| suspicious | `gensym-unused` | warn | a fresh name from []G_ENSYM that the macro never uses |
+| suspicious | `reject-bad-place` | warn | a []R_EJECT code whose place is not left, right or call |
+| suspicious | `takes-mismatch` | warn | a macro's `## takes:` line that its parameters contradict |
+| suspicious | `binds-unwritten` | warn | a `## binds:` name that no text the macro writes contains |
+
+</details>
+
 TODO: the rest of the episode as the lesson is written.
 
 ## In short, and next time
