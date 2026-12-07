@@ -139,6 +139,8 @@ A guard (`c ? a`) inside a lambda is the one built-in form that skips evaluation
 
 ## The eager languages
 
+<figure class="zoomable" style="float: left; width: 130px; margin: 0.3em 1.2em 0.4em 0;"><img src="{{ '/assets/images/posts/block-beaver-dam.webp' | relative_url }}" class="no-invert" alt="A block print of an eager beaver building its dam of sticks in a forest river, on deckle-edged paper"></figure>
+
 Every language in this list except Haskell evaluates a function's arguments before the call. Each still has a few built-in forms that don't (a conditional, and usually `and` and `or`), and each has some way for you to delay a value: pass a function instead of a value, and call it when the value is needed (a thunk).
 
 | Language | Default | Built-in forms that skip evaluation | How you delay a value | Can you change what gets evaluated? |
