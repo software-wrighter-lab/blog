@@ -268,7 +268,11 @@ Eager by default is the common choice because it makes cost and order easy to se
 ## Conclusion
 {: .pos-left}
 
+<div class="aside-box outdent-right wide" markdown="1">
+
 Eager by default, lazy when you ask, and macros when neither is enough. And if a macro binds `it` for you, it has to say so.
+
+</div>
 
 Most days, eager is what you want: you can see what runs and when. The tilde is for the few times you don't want that, such as a branch that shouldn't run, a value that might never be needed, or a recursion that has to wait its turn. One character marks the exception, so the rule stays easy to read.
 
