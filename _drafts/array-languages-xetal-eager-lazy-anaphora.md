@@ -1,16 +1,18 @@
 ---
 layout: post
-title: "Rabbit-hole #10: Eager by Default, Lazy on Request, and Macros That Say \"it\""
-categories: [rabbit-hole, programming-languages, deep-dive]
-tags: [rabbit-hole, xetal, x-etal, eager-evaluation, lazy-evaluation, strict-evaluation, call-by-need, call-by-name, thunks, macros, hygiene, anaphora, anaphoric-macros, apl, apl2, bqn, j, k, uiua, haskell, rust, lisp, common-lisp, scheme, racket, clojure, javascript]
+title: "Array Languages #32: Eager by Default, Lazy on Request, and Macros That Say \"it\""
+categories: [programming-languages, array-languages, video]
+tags: [array-languages, xetal, x-etal, eager-evaluation, lazy-evaluation, strict-evaluation, call-by-need, call-by-name, thunks, macros, hygiene, anaphora, anaphoric-macros, apl, apl2, bqn, j, k, uiua, haskell, rust, lisp, common-lisp, scheme, racket, clojure, javascript]
 keywords: "eager evaluation, lazy evaluation, strict evaluation, non-strict, call-by-need, call-by-name, thunk, delay and force, lazy parameter, X_eTaL tilde, escape hatch, seq, bang patterns, lazy sequences, Lisp macros, special forms, fexpr, hygiene, gensym, anaphoric macro, aif, it, syntax parameters, APL, APL2, BQN, J, K, Uiua, Haskell, Rust, Common Lisp, Scheme, Clojure, JavaScript"
-abstract: "X_eTaL evaluates every argument before a call, as almost every language does, and has one escape hatch: a lambda parameter marked ~ is evaluated on first use, at most once. That one mark is enough to write your own if, and to run the textbook Y combinator. Here is how APL, APL2, BQN, J, K, Uiua, Haskell, Rust, Common Lisp, Scheme, Clojure and JavaScript decide what to evaluate and when, how each lets you change it (or doesn't), and a related question macros raise: can a macro bind a name, such as it, for the code you hand it?"
-series: "Down the Rabbit-Hole"
-series_part: 10
-date: 2026-12-07 00:15:00 -0800
+abstract: "Thirty-second in the Array Languages series: episode 12 of the video series that teaches array programming with X_eTaL. X_eTaL evaluates every argument before a call, as almost every language does, and has one escape hatch: a lambda parameter marked ~ is evaluated on first use, at most once. That one mark is enough to write your own if, and to run the textbook Y combinator. Here is how APL, APL2, BQN, J, K, Uiua, Haskell, Rust, Common Lisp, Scheme, Clojure and JavaScript decide what to evaluate and when, how each lets you change it (or doesn't), and a related question macros raise: can a macro bind a name, such as it, for the code you hand it?"
+series: "Array Languages"
+series_part: 32
+date: 2026-12-09 00:15:00 -0800
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL"
     title: "X_eTaL"
+  - url: "https://github.com/softwarewrighter/X_eTaL-video"
+    title: "X_eTaL-video"
 books:
   - title: "On Lisp"
     author: "Paul Graham"
@@ -23,11 +25,11 @@ books:
 ---
 
 <!-- DRAFT (2026-12-07), Mike asked: "start a new draft scheduled tentatively for today, on Eager vs Lazy Evaluation", then: "the discussion is about X_eTal using eager evaluation by default with an 'escape hatch' for lazy evaluation. Discuss how other languages evaluate and if they have a way to change the default behavior (like Lisp macros). The 'other languages' should include APL, APL2, BQN, J, K, UIUA, Haskell, Rust, Lisp, and JavaScript." Then: anaphora (aif in Lisp) and how each language can or cannot support it; add Scheme; add Clojure; a table of eager languages, one of lazy languages, one of anaphora. Lead image: block-eager-lazy (Mike).
-Series: Down the Rabbit-hole #10 (a guess; it follows #6, the Sage bird). Title and slug name anaphora too; Mike wasn't sure how it fits.
+Series: Mike, 2026-12-07: "the eager/lazy draft is for an AL series ... Tomorrow is checking video. Wednesday is eager/lazy/anaphora video and worth reading next." So: Array Languages #32, the companion of video episode 12 (episode 11, checking, is AL #31 on 12/08), Wed 12/09. Was Rabbit-hole #10. No episode 12 lesson in X_eTaL-video yet (12/07): TODO video_url, video_title, the Video row, and re-check against its narration and examples.
 Run here: every X_eTaL block (X_eTaL-video's pinned bin/xetal, dec771ee; rendered by it), BQN (CBQN), J (jconsole), K (ngn/k), Uiua 0.19.1, Rust (rustc), JavaScript (node); outputs shown are theirs.
 NOT run (no interpreter here): APL/APL2 (GNU APL hung in script mode), Haskell, Common Lisp, Scheme/Racket, Clojure. Those snippets are standard forms; TODO check them on a machine that has them, or mark them.
 X_eTaL sources: docs/lang-choices.md E1-E4 (evaluation), G1 (guards), MC14 (i_f<), MC30 (hygiene by choice, ## binds:, []G_ENSYM, shadows-anaphor); lib/Macros.xtlm w_ith< and t_wice<.
-TODO: Mike's angle/opening; is "Rabbit-hole" the right series; the date. Third parties: none named beyond book authors and language names. -->
+TODO: Mike's angle/opening. Third parties: none named beyond book authors and language names. -->
 
 <img src="{{ '/assets/images/posts/block-eager-lazy.webp' | relative_url }}" class="post-marker no-invert" alt="A beaver gnawing a stick beside a sloth hanging on a mossy branch, in a green forest" style="width: 205px;">
 
@@ -39,11 +41,13 @@ When a function is called, are its arguments worked out first, or only when the 
 
 | Resource | Link |
 |----------|------|
+| **Video** | TODO: the episode 12 video |
+| **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Language** | [X_eTaL](https://github.com/softwarewrighter/X_eTaL), [playground](https://softwarewrighter.github.io/X_eTaL/) |
 | **Design notes** | [Language choices](https://github.com/softwarewrighter/X_eTaL/blob/main/docs/lang-choices.md) (evaluation: E1 to E4; macros: MC30) |
 | **Related posts** | [Rabbit-hole #6: The Sage Bird](/2026/09/21/rabbit-hole-sage-y-combinator/), [Array Languages #29: Functions as Values](/2026/12/04/array-languages-xetal-video-functions/) |
 | **Books** | [On Lisp](https://paulgraham.com/onlisp.html) (anaphoric macros), [SICP](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/index.html) (streams, delay and force) |
-| **The series** | [Down the Rabbit-hole: every post](/series/#down-the-rabbit-hole) |
+| **The series** | [Array Languages: every post](/series/#array-languages) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
 
 </div>

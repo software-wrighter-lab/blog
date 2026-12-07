@@ -7,7 +7,7 @@ keywords: "books worth reading, Threaded Interpretive Languages, R. G. Loeliger,
 abstract: "Sixth in the series on books worth reading: three on building a language from a small core. R. G. Loeliger's Threaded Interpretive Languages (1981), a Forth-like language from the inner interpreter up; Abelson and Sussman's Structure and Interpretation of Computer Programs (1985), which ends by writing Scheme in Scheme; and Kiczales, des Rivières and Bobrow's The Art of the Metaobject Protocol (1991), a Lisp object system a program can reshape from inside."
 series: "Worth Reading"
 series_part: 6
-date: 2026-12-21 00:15:00 -0800
+date: 2026-12-09 00:15:00 -0800
 books:
   - title: "Threaded Interpretive Languages"
     author: "R. G. Loeliger"
@@ -52,6 +52,10 @@ R. G. Loeliger, *Threaded Interpretive Languages: Their Design and Implementatio
 Mike: TODO, what it taught you.
 
 ## Structure and Interpretation of Computer Programs
+
+<figure class="zoomable" style="float: left; width: 90px; margin: 0.3em 1.2em 0.4em 0;">
+<img src="{{ '/assets/images/posts/block-sicp-book.webp' | relative_url }}" class="no-invert" alt="The second edition of Structure and Interpretation of Computer Programs: a purple cover with a red panel showing two robed figures and a glowing lambda">
+</figure>
 
 Harold Abelson and Gerald Jay Sussman, with Julie Sussman, *Structure and Interpretation of Computer Programs* (MIT Press, 1985; second edition 1996), known as SICP. Programming taught in Scheme, ending in interpreters: a metacircular evaluator, Scheme written in Scheme, then a register machine and a compiler for it. I've wanted to write a Lisp [since I first read it decades ago](/2026/04/03/bucket-list-software-tools-landing-page/).
 
