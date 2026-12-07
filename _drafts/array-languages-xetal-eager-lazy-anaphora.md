@@ -185,6 +185,8 @@ The Lisps get their control from macros. A Lisp function evaluates its arguments
 
 ## The lazy languages
 
+<figure class="zoomable" style="float: left; width: 130px; margin: 0.3em 1.2em 0.4em 0;"><img src="{{ '/assets/images/posts/block-sloth-sleeps.webp' | relative_url }}" class="no-invert" alt="A block print of a sloth asleep, smiling, hanging from a branch in a jungle of leaves"></figure>
+
 Lazy by default is rarer, and each lazy language has a way back to eager, the mirror image of X_eTaL's tilde.
 
 | Language | Default | How you ask for eager |
