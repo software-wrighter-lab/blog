@@ -278,4 +278,4 @@ Most days, eager is what you want: you can see what runs and when. The tilde is 
 
 Every language decides what to evaluate and when, whether its designers said so or not. Where a language lets you change that decision tells you who it trusts: the compiler, the library author, or you. X_eTaL trusts you with a tilde, and with macros, as long as they say what names they bind.
 
-If you can add `unless` to a language yourself, it isn't a missing feature; it's a library. That is what Lisp has always offered. X_eTaL offers two ways to do it, a tilde on a parameter and a macro on the text, and neither needs the parser to change.
+Most languages decide for you what you can and cannot change, and syntax is usually on the cannot list. I have always appreciated Lisp's approach: it lets you define things, such as `unless`, that Algol-derived languages generally keep for themselves. So I made sure X_eTaL is flexible like Lisp, in two ways: a tilde on a parameter, and a macro on the text.
