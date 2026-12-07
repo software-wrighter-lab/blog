@@ -202,6 +202,8 @@ In Haskell, `const 7 undefined` is 7: the second argument is never looked at, so
 
 ## Anaphora: macros that say "it"
 
+<figure class="zoomable" style="float: right; width: 130px; margin: 0.3em 0 0.4em 1.2em;"><img src="{{ '/assets/images/posts/block-cousin-it.webp' | relative_url }}" class="no-invert" alt="A block print of a figure covered head to floor in long hair, wearing a top hat and round dark glasses"></figure>
+
 An anaphor is a word that refers back, as "it" does in English. Paul Graham's *On Lisp* made the anaphoric macro famous: `aif` is an `if` that names the value of its test `it`, so the branches can use it.
 
 ```lisp
