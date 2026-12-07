@@ -110,7 +110,7 @@ macro_rules! unless {
 unless!(n == 0, { println!("{}", 100 / n); });   // nothing when n is 0
 ```
 
-Scheme does it with `define-syntax` and `syntax-rules`. Haskell needs neither: its arguments are lazy already, so `unless` is a plain function in its standard library (`Control.Monad`). In JavaScript, K and the APLs, without macros or lazy parameters, the caller wraps the body in a function and `unless` calls it, or doesn't.
+Scheme does it with `define-syntax` and `syntax-rules`. Haskell needs neither: its arguments are lazy already, so `unless` is a plain function in its standard library (`Control.Monad`). In K and the APLs, without macros or lazy parameters, the caller wraps the body in a function and `unless` calls it, or doesn't; so does plain JavaScript. JavaScript has no macros of its own, but a library can add them as a build step: [sweet.js](https://www.sweetjs.org/) reads JavaScript with macros in it and writes plain JavaScript, so `unless` becomes syntax there, before the program reaches the engine.
 
 ### Lazy, once
 
@@ -153,7 +153,7 @@ Every language in this list except Haskell evaluates a function's arguments befo
 | Common Lisp | eager (applicative order) | special forms: `if`, `and`, `or`, `quote`, ... | `(lambda () ...)` | yes: `defmacro` receives the code unevaluated |
 | Scheme | eager | special forms | `delay` and `force` (and `delay-force`) | yes: hygienic `syntax-rules`, `syntax-case` |
 | Clojure | eager calls, lazy sequences | special forms | `delay`; `lazy-seq`; `map`, `filter`, `range` are lazy | yes: `defmacro` |
-| JavaScript | eager | `?:`, `&&`, `\|\|`, `??` | an arrow function; generators | no macros |
+| JavaScript | eager | `?:`, `&&`, `\|\|`, `??` | an arrow function; generators | no macros in the language; a library can add them at build time ([sweet.js](https://www.sweetjs.org/), Babel plugins) |
 | X_eTaL | eager, function first, right to left | guards `?` in a lambda | a `~` parameter (call-by-need) | yes: text macros, before the program runs |
 
 What eager means, in the languages here that ran: an argument the function throws away is still computed first.
@@ -230,7 +230,7 @@ t ← 5
 | Clojure | yes, if you ask | syntax-quote qualifies symbols (`it` becomes `user/it`), so write `~'it` | `%`, `%1`, `%2` in `#(...)` |
 | Haskell | only with Template Haskell | `mkName "it"` | GHCi's `it`, the last result |
 | Rust | not with `macro_rules!` (hygienic for local names); yes with a procedural macro | the caller passes the name, or `Span::call_site()` | none |
-| JavaScript | no macros | | `this`, `arguments` |
+| JavaScript | not in the language; with a build-time library, yes | sweet.js macros are hygienic, but can make a name in the caller's scope; a Babel plugin rewrites the syntax tree and can bind any name | `this`, `arguments` |
 | APL, APL2 | no macros | dynamic scope: a called function sees its caller's names | `⍺`, `⍵`, `∇` in dfns (Dyalog) |
 | BQN | no macros | | `𝕨`, `𝕩`, `𝕊`, `𝕗`, `𝕘` in blocks |
 | J | no macros | | `x`, `y` (and `u`, `v`, `m`, `n`) in explicit definitions |
