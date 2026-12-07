@@ -3,21 +3,28 @@ layout: post
 title: "Array Languages #30: Pipelines and Function Composition in X_eTaL"
 categories: [programming-languages, array-languages, video]
 tags: [array-languages, xetal, x-etal, pipelines, function-composition, compose, trains, atop, fork, hook, tacit-programming, currying, partial-application, valence, combinators, macros, explorer, video, teaching]
-keywords: "X_eTaL pipelines, function composition, compose, trains, atop, fork, hook, identity, left and right, tacit programming, point-free, APL valence, niladic monadic dyadic ambivalent, one argument always, currying, partial application, inferred types, bad-train error, symbol-needs-left error, mean as a fork, spread as a fork, palindrome check, combinator birds, cardinal, warbler, thrush, psi, expression explorer tree view, xetal expand, Combinators library, array languages video series"
+keywords: "X_eTaL pipelines, function composition, compose, trains, atop, fork, hook, identity, left and right, tacit programming, point-free, APL valence, niladic monadic dyadic ambivalent, one argument at a time, currying, partial application, inferred types, bad-train error, symbol-needs-left error, mean as a fork, spread as a fork, palindrome check, combinator birds, cardinal, warbler, thrush, psi, expression explorer tree view, xetal expand, Combinators library, array languages video series"
 abstract: "Thirtieth in the Array Languages series: episode 10 of the video series that teaches array programming with X_eTaL, about pipelines and function composition. Where APL functions are niladic, monadic or dyadic, and minus is both, an X_eTaL function takes a right argument and sometimes a left one, never both ways; a line is read from the right with no precedence; and underneath, every function is curried, taking one argument at a time, which is what makes partial application and composition simple. A line of array code is already a pipeline, running right to left. Compose joins two functions into one; in square brackets, two functions make an atop and three make a fork, with hooks from identity, left and right. The Combinators library names the same shapes after birds, and covers shapes no train can. The explorer draws a fork as a tree, and expand shows the lambda a composition macro writes. Every example as X_eTaL draws it, and run."
 series: "Array Languages"
 series_part: 30
-date: 2026-12-05 12:00:00 -0800
+date: 2026-12-07 00:30:00 -0800
+video_url: "https://www.youtube.com/watch?v=K4utz6nCSI0"
+video_title: "Pipelines and Composition in X_eTaL: Trains, Forks, Combinators: Array Languages #10"
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL"
     title: "X_eTaL"
   - url: "https://github.com/softwarewrighter/X_eTaL-video"
     title: "X_eTaL-video"
+books:
+  - title: "To Mock a Mockingbird"
+    author: "Raymond Smullyan"
+    year: 1985
+    url: "https://en.wikipedia.org/wiki/To_Mock_a_Mockingbird"
 ---
 
 <!-- DRAFT (2026-12-05), Mike asked: "start next al video draft based on today's work in X_eTaL-videos" / "check again, -video repo agent wip".
 Source: X_eTaL-video lessons/al-10-pipelines (c659768 plus the agent's uncommitted revision of 2026-12-05 afternoon, after X_eTaL docs/all-about-functions.md; pin dec771ee); every example run and rendered with X_eTaL-video's pinned bin/xetal on 2026-12-05, including xetal type, lint (--explain, --fix, allow) and expand. Mike: "check for new slides/narration": added the arguments section (valence, one argument, curry flows), compose's type, an atop between two values, the Combinators birds, and the wider episode 11 preview. Mike, 2026-12-05: "major revision ... read X_eTaL/docs/all-about-functions.md": arguments are one or two (a right, sometimes a left), "one argument" only underneath; how a line is read (fmt); the operand rule (F8); partial application fills the first parameter; the lambda forms table. Doc at X_eTaL 383f19d6; its demo (demos/functions.xtl) gives the golden output at pin dec771ee.
-TODO before publishing: video_url and video_title (from out/al-10-pipelines-youtube when uploaded), the Video row of the links box, re-check against the final narration; date (12/05 noon is a guess, set to the upload day). -->
+2026-12-07: uploaded https://www.youtube.com/watch?v=K4utz6nCSI0 (title from lessons/al-10-pipelines/title.txt); re-checked against the final narration, X_eTaL-video c4735d7 (7:42): compose's swap ('a_bs 'n_eg c_ompose -5 is 5), its three slots written two on the left, right - left and the two lambdas; all run at pin dec771ee. "Each function has a fixed number" dropped, a strand is one argument (X_eTaL 171db24a, 65d6a199). The birds' order is planned to change (X_eTaL step 270): an Ed. note then. -->
 
 <img src="{{ '/assets/images/posts/block-train-fork.webp' | relative_url }}" class="post-marker no-invert" alt="A glowing three-car train on a track that forks ahead" style="width: 205px;">
 
@@ -29,7 +36,7 @@ Episode 10 of my video series on array programming is about joining functions to
 
 | Resource | Link |
 |----------|------|
-| **Video** | TODO: the episode 10 video |
+| **Video** | [Pipelines and Composition in X_eTaL: Trains, Forks, Combinators: Array Languages #10](https://www.youtube.com/watch?v=K4utz6nCSI0)<br>[![Video](https://img.youtube.com/vi/K4utz6nCSI0/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=K4utz6nCSI0) |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Try X_eTaL** | [In your browser](https://softwarewrighter.github.io/X_eTaL/) |
 | **Code** | [X_eTaL](https://github.com/softwarewrighter/X_eTaL), [X_eTaL-video](https://github.com/softwarewrighter/X_eTaL-video) |
@@ -43,7 +50,7 @@ Episode 10 of my video series on array programming is about joining functions to
 
 In APL, a function is *niladic*, *monadic* or *dyadic*. Niladic takes no argument; monadic takes one, on its right; dyadic takes two, one on each side. A function that can be used both ways is *ambivalent*: APL's minus negates with one argument (`-5`) and subtracts with two (`10-3`).
 
-In X_eTaL, a function takes one or two arguments: a right one, and sometimes a left one. Each function has a fixed number, and none is ambivalent. Negate takes one, and has its own name. Minus, like every symbol (`+ − × ÷ = <`), always takes two, so minus with nothing on its left is refused before the program runs. Negative five is the literal `-5`, or `n̲eg 5`{:.language-xetal}.
+In X_eTaL, a function takes one or two arguments: a right one, and sometimes a left one, at most one on each side. None is ambivalent. Negate takes one, and has its own name. Minus, like every symbol (`+ − × ÷ = <`), always takes two, so minus with nothing on its left is refused before the program runs. Negative five is the literal `-5`, or `n̲eg 5`{:.language-xetal}.
 
 ```xetal
 n̲eg 5                                              ⍝ -5
@@ -58,7 +65,7 @@ error[symbol-needs-left]: a symbol function needs a left argument
 
 Why refuse it? A two-argument function given only one side is a partial application (more on that below), so `− 5` would mean "5 minus something", while every reader sees negative five. X_eTaL gives each meaning its own name rather than guess.
 
-A function that needs nothing still takes one argument, the unit value, written `@`; given anything else, it is refused. Three or more values go together, in one tuple:
+Values side by side are one argument, an array, never several. A function that needs nothing still takes one argument, the unit value, written `@`; given anything else, it is refused. Three or more values go together, in one tuple:
 
 ```xetal
 ᵘa̲nswer ← { @ → 42 }
@@ -155,14 +162,15 @@ sq ← v × v
 
 Functions that take functions, like reduce, each, table, and compose, are ordinary functions, not a separate class. They take the function first, quoted, and the data last. One rule makes them read well: a quoted function directly left of a function name binds to it as its operand, and the pair acts as one function, as an operator does in APL. In `'+ r̲/ v`{:.language-xetal}, the pair `'+ r̲/`{:.language-xetal} is the sum, applied to `v`. In `1 2 3 '+ t̲able 10 20`{:.language-xetal}, `'+ t̲able`{:.language-xetal} is the addition table, with a left and a right argument.
 
-`c̲ompose`{:.language-xetal} takes two functions and makes one. The nearer one applies first: absolute value, then negate; reverse, then first, which gives the last item.
+`c̲ompose`{:.language-xetal} takes two functions and makes one. The nearer one applies first: absolute value, then negate. Swap them, and negate comes first. Reverse, then first, gives the last item.
 
 ```xetal
 'n̲eg 'a̲bs c̲ompose -5                               ⍝ -5
+'a̲bs 'n̲eg c̲ompose -5                               ⍝ 5
 'f̲irst 'r̲ev c̲ompose 1 2 3                          ⍝ 3
 ```
 
-Compose takes its arguments one at a time too. It has three slots: given absolute value, it waits for a second function; given negate, it is a function of one value; given -5, it gives the answer. Its type says the same, and `xetal core` shows the three applications, absolute value first:
+Compose takes its arguments one at a time too. It has three slots: two functions, written on its left, and a value, on its right; the nearer function goes in first. Given absolute value, it waits for a second function; given negate, it is a function of one value; given -5, it gives the answer. Its type says the same, and `xetal core` shows the three applications, absolute value first:
 
 ```
 $ xetal type -e "'c_ompose"
@@ -217,12 +225,15 @@ Between two values, each outer function takes both of them. Here, the sum times 
 
 ## Hooks: identity, left and right
 
-`i̲d`{:.language-xetal} gives back its argument unchanged, so on the left of a fork it keeps the original. A word matched against its reverse tells whether it is a palindrome ("level" is the same both ways), and a list joined to its reverse mirrors it. Between two values, `l̲eft`{:.language-xetal} and `r̲ight`{:.language-xetal} each pick one side:
+`i̲d`{:.language-xetal} gives back its argument unchanged, so on the left of a fork it keeps the original. A word matched against its reverse tells whether it is a palindrome ("level" is the same both ways), and a list joined to its reverse mirrors it. Between two values, `l̲eft`{:.language-xetal} and `r̲ight`{:.language-xetal} each pick one side. Swap them, and it is 4 minus 3. A lambda can do the same:
 
 ```xetal
 [i̲d m̲atch r̲ev] "level"                             ⍝ 1
 [i̲d c̲at r̲ev] 1 2 3                                 ⍝ 1 2 3 3 2 1
 3 [l̲eft − r̲ight] 4                                 ⍝ -1
+3 [r̲ight − l̲eft] 4                                 ⍝ 1
+3 { ⍺ − ⍵ } 4                                      ⍝ -1
+3 { ⍵ − ⍺ } 4                                      ⍝ 1
 ```
 
 A train holds functions only. A number in it is refused before the program runs; wrap the comparison in a lambda, and it works:
