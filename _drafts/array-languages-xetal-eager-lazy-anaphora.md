@@ -276,6 +276,4 @@ Eager by default, lazy when you ask, and macros when neither is enough. And if a
 
 Most days, eager is what you want: you can see what runs and when. The tilde is for the few times you don't want that, such as a branch that shouldn't run, a value that might never be needed, or a recursion that has to wait its turn. One character marks the exception, so the rule stays easy to read.
 
-Every language decides what to evaluate and when, whether its designers said so or not. Where a language lets you change that decision tells you who it trusts: the compiler, the library author, or you. X_eTaL trusts you with a tilde, and with macros, as long as they say what names they bind.
-
-Most languages decide for you what you can and cannot change, and syntax is usually on the cannot list. I have always appreciated Lisp's approach: it lets you define things, such as `unless`, that Algol-derived languages generally keep for themselves. So I made sure X_eTaL is flexible like Lisp, in two ways: a tilde on a parameter, and a macro on the text.
+Every language decides what to evaluate and when, and most also decide what you may change about it. Syntax is usually off limits: `if` is built in, and an `unless` of your own has to be a function, which evaluates its body too soon. I have always appreciated Lisp's approach, which lets you define things that Algol-derived languages generally keep for themselves. So I made X_eTaL flexible in Lisp's spirit, in two ways: a tilde on a parameter, and a macro on the text.
