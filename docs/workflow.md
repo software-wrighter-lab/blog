@@ -145,6 +145,14 @@ Two long-lived branches:
 `scripts/publish` merges `main` back into `drafts` after every publish, so the
 drafts branch keeps tracking the live theme and scripts.
 
+The other direction is not automatic: publishing carries one post and the
+images it references, nothing else. A change to the scripts, theme or docs
+committed on `drafts` reaches `main` only when it is carried on purpose (check
+out a detached `origin/main`, copy the files from `drafts`, validate, commit,
+`git push origin HEAD:main`). `scripts/publish` lists any such drift after each
+publish. It never uses the local `main` branch, only a detached checkout of
+`origin/main`, so a stale local `main` can't block it.
+
 ## URLs and the custom domain
 
 The site is served from a custom domain:
