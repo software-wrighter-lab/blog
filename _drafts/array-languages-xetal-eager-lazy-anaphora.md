@@ -25,9 +25,9 @@ books:
 ---
 
 <!-- DRAFT (2026-12-07), Mike asked: "start a new draft scheduled tentatively for today, on Eager vs Lazy Evaluation", then: "the discussion is about X_eTal using eager evaluation by default with an 'escape hatch' for lazy evaluation. Discuss how other languages evaluate and if they have a way to change the default behavior (like Lisp macros). The 'other languages' should include APL, APL2, BQN, J, K, UIUA, Haskell, Rust, Lisp, and JavaScript." Then: anaphora (aif in Lisp) and how each language can or cannot support it; add Scheme; add Clojure; a table of eager languages, one of lazy languages, one of anaphora. Lead image: block-eager-lazy (Mike).
-Series: Mike, 2026-12-07: "the eager/lazy draft is for an AL series ... Tomorrow is checking video. Wednesday is eager/lazy/anaphora video and worth reading next." So: Array Languages #32, the companion of video episode 12 (episode 11, checking, is AL #31 on 12/08), Wed 12/09. Was Rabbit-hole #10. No episode 12 lesson in X_eTaL-video yet (12/07): TODO video_url, video_title, the Video row, and re-check against its narration and examples.
+Series: Mike, 2026-12-07: "the eager/lazy draft is for an AL series ... Tomorrow is checking video. Wednesday is eager/lazy/anaphora video and worth reading next." So: Array Languages #32, the companion of video episode 12 (episode 11, checking, is AL #31 on 12/08), Wed 12/09. Was Rabbit-hole #10. Episode 12 is in X_eTaL-video, narrated and rendered for review (67f5996, 4:27; music a85aaf3), not uploaded yet: TODO video_url, video_title, the Video row. Checked against its narration and examples (12/07): added the video's if (eager and lazy), the i_f< guard and its expansion, the aif use line and its SBCL result, the w_ith< doc lines and the shadows-anaphor error, and its next-time preview and exercise. Kept unless (Mike's choice) as the post's main example; the video teaches if.
 Run here: every X_eTaL block (X_eTaL-video's pinned bin/xetal, dec771ee; rendered by it), BQN (CBQN), J (jconsole), K (ngn/k), Uiua 0.19.1, Rust (rustc), JavaScript (node); outputs shown are theirs.
-NOT run (no interpreter here): APL/APL2 (GNU APL hung in script mode), Haskell, Common Lisp, Scheme/Racket, Clojure. Those snippets are standard forms; TODO check them on a machine that has them, or mark them.
+Common Lisp aif run with SBCL 2.6.11 (found 42; missing for an absent key). NOT run (no interpreter here): APL/APL2 (GNU APL hung in script mode), Haskell, Scheme/Racket, Clojure. Those snippets are standard forms; TODO check them on a machine that has them, or mark them.
 X_eTaL sources: docs/lang-choices.md E1-E4 (evaluation), G1 (guards), MC14 (i_f<), MC30 (hygiene by choice, ## binds:, []G_ENSYM, shadows-anaphor); lib/Macros.xtlm w_ith< and t_wice<.
 Closing: Mike chose suggestions 5, 1, 2, 3 in that order (2026-12-07). TODO: Mike's opening. Third parties: none named beyond book authors and language names. -->
 
@@ -79,6 +79,15 @@ m ← 4
 
 Read `c ? @◆ b◆ @` as: if `c` holds, give `@` (nothing) and stop; else run `b`, then give `@`. With the tilde, `ᵘs̲hare n` is held back until the body uses `b`, and when `n` is 0 it never does. Without it, `ᵘs̲hare n` runs at the call, and the division by zero stops the program before `ᵘe̲ager` can look at its condition.
 
+The video makes the same point with an `if` of its own (a separate program, so the names are its own). Without tildes, both branches print before it chooses; with them, only the chosen one does:
+
+```xetal
+ᵘe̲ager ← { c a b → c ? a ◆ b }
+(̲1 ᵘe̲ager p̲rint! "then")̲ p̲rint! "else"      ⍝ prints then, else; gives then
+ᵘl̲azy ← { c ~a ~b → c ? a ◆ b }
+(̲1 ᵘl̲azy p̲rint! "then")̲ p̲rint! "else"       ⍝ prints then; gives then
+```
+
 The second is a macro. X_eTaL's macros work on text, before the program runs. A macro is an ordinary X_eTaL function that takes the text written on each side of its call and returns new text, which replaces the call. X_eTaL's own `u̲nless<` is written that way, in its `lib/System.xtlm` (shown here without the trimming of spaces):
 
 ```xetal
@@ -123,7 +132,7 @@ An argument nobody reads is never evaluated, and one read twice is evaluated onc
 ᵘt̲wice p̲rint! 21                         ⍝ prints 21 once; gives 42
 ```
 
-`xetal type` gives `ᵘu̲nless` and `ᵘe̲ager` the same type, `(Truthy a, Any b) => a -> b -> Unit`: laziness belongs to the function value at run time, not to its type. That is also why the function is evaluated before its arguments: only then does the evaluator know which of them to hold back.
+`xetal type` gives `ᵘu̲nless` and `ᵘe̲ager` the same type, `(Truthy a, Any b) => a -> b -> Unit`, and the two `if`s the same type too, `(Truthy a, Any b) => a -> b -> b -> b`: laziness belongs to the function value at run time, not to its type. That is also why the function is evaluated before its arguments: only then does the evaluator know which of them to hold back.
 
 The tilde also makes the textbook Y combinator work, which in an eager language normally loops forever (the subject of [Rabbit-hole #6](/2026/09/21/rabbit-hole-sage-y-combinator/)):
 
@@ -135,7 +144,19 @@ The tilde also makes the textbook Y combinator work, which in an eager language 
 
 Take the `~` off `s̲elf` and the same program stops with `error[stack-overflow]: recursion is too deep`, because `ᵘY̲ 'ᵘF̲` is worked out before `ᵘF̲` can decide it doesn't need it yet.
 
-A guard (`c ? a`) inside a lambda is the one built-in form that skips evaluation: it evaluates only the result it returns. The system macro `i̲f<` writes a guard, as `u̲nless<` does. Laziness lives in the parameter; macros live in the text.
+A guard (`c ? a`) inside a lambda is the one built-in form that skips evaluation: it evaluates only the result it returns. The system macro `i̲f<` writes such a guard for you, as `u̲nless<` does, before the program runs:
+
+```xetal
+"1 > 0" i̲f< "p_rint! \"then\"; p_rint! \"else\""      ⍝ prints then; gives then
+```
+
+`xetal expand` shows the guard it wrote:
+
+```xetal
+{ @ → (1 > 0) ? p̲rint! "then"◆ p̲rint! "else" } @
+```
+
+Laziness lives in the parameter; macros live in the text.
 
 ## The eager languages
 
@@ -211,10 +232,13 @@ An anaphor is a word that refers back, as "it" does in English. Paul Graham's *O
   `(let ((it ,test))
      (if it ,then ,else)))
 
+(setf (gethash 'answer table) 42)
 (aif (gethash 'answer table)
      (format t "found ~a" it)
      (format t "missing"))
 ```
+
+SBCL 2.6.11 prints `found 42`; ask for a key that isn't there and it prints `missing`.
 
 This works because Common Lisp macros are not hygienic: the `it` the macro writes and the `it` in your code are the same symbol. The danger is the same fact, the other way round: a temporary name the macro writes can collide with one of yours, so careful macros use `gensym` for their own names and capture a name only on purpose. Scheme's answer was hygiene: names a `syntax-rules` macro writes are renamed so they can't collide, which makes `aif` impossible to write that way. The `it` it writes is not the `it` you wrote.
 
@@ -227,7 +251,23 @@ t ← 5
 @ ˣt̲wice< c"t + 1"                        ⍝ 12
 ```
 
-`xetal expand` shows what they wrote: `{ @ -> it := (3 + 4); it * it } @`, and, for `t̲wice<`, `{ @ -> g1:t := 2; g1:t * (t + 1) } @`, with its own `t` renamed so that yours is untouched. Because `w̲ith<` declares its anaphor, your text can't bind an `it` of its own: `c"it := 1; it"` is refused with `error[shadows-anaphor]`, instead of quietly meaning something else.
+`xetal expand` shows what they wrote: `{ @ -> it := (3 + 4); it * it } @`, and, for `t̲wice<`, `{ @ -> g1:t := 2; g1:t * (t + 1) } @`, with its own `t` renamed so that yours is untouched. `w̲ith<` declares its anaphor in its documentation, in `lib/Macros.xtlm`:
+
+```
+## The text on the right with it bound to the value of the expression
+## on the left (an anaphoric macro: it is meant for your text, declared
+## below, so your text cannot bind an it of its own).
+## binds: it
+## takes: code code
+```
+
+So your text can't bind an `it` of its own. It is refused, instead of quietly meaning something else:
+
+```
+c"3 + 4" x:w_ith< c"it := 1; it"
+error[shadows-anaphor]: it is bound by x:w_ith< for this text (## binds: it);
+the text cannot bind it again: use another name
+```
 
 | Language | Can a macro bind `it` for your code? | How | Names bound for you anyway |
 |----------|--------------------------------------|-----|----------------------------|
@@ -266,12 +306,32 @@ And Clojure's syntax-quote makes the capture visible on the page:
 
 The column on the right is the array languages' version of the same idea, built in instead of written: every dfn, block and lambda binds `⍵`, `𝕩` or `x` for you, and nobody calls that unhygienic, because the language, not a macro, does it.
 
-## In short
+## In short, and next time
 {: .pos-right}
 
 <figure class="outdent-left" style="text-align: center;"><img src="{{ '/assets/images/posts/xetal-logo-yellow.webp' | relative_url }}" class="no-invert theme-light-only" alt="The X_eTaL logo" style="width: 160px;"><img src="{{ '/assets/images/posts/xetal-logo-yellow-dark.webp' | relative_url }}" class="no-invert theme-dark-only" alt="The X_eTaL logo" style="width: 170px;"></figure>
 
 Eager by default is the common choice because it makes cost and order easy to see. Every language here needs some way out of it, for conditionals at least, and they differ mostly in how much of that way out they give you: a few built-in forms (JavaScript, K), functions that take functions (the array languages), thunks and lazy iterators (Rust, Scheme, Clojure), macros that rewrite code before it runs (the Lisps, Rust, Uiua, X_eTaL), or a mark on a parameter (X_eTaL's `~`, and Algol 60's `value` the other way round). Haskell starts from the other end and gives you ways back to eager. X_eTaL takes both of the strongest: a tilde for a lazy parameter, and text macros, which may bind an `it` for your code, as long as they say so.
+
+Episode 13 is about reading a program. `xetal fmt` writes every bracket out:
+
+```xetal
+2 3 r̲eshape r̲ange 6 c̲at 7
+(2 3 r̲eshape (r̲ange (6 c̲at 7)))
+```
+
+`xetal --box run` draws an array with its shape:
+
+```
+┌→────┐
+↓1 2 3│
+│4 5 6│
+└~────┘
+```
+
+And `xetal debug` steps in, over, out, and back.
+
+Before then, the episode's exercise: write an `if` of your own, with tildes. Then take one tilde away, and see what prints.
 
 ## Conclusion
 {: .pos-left}
