@@ -19,7 +19,7 @@ _includes/        head, header, footer, toc, search, post-meta, youtube-embed,
                   toggles
 _sass/            custom-dark.scss
 assets/           main.scss, js/, images/
-scripts/          check-thumbnails, new-post, preview, publish, validate
+scripts/          check-thumbnails, new-post, placeholder-marker, preview, publish, validate
 docs/             this file (excluded from the build)
 *.html            the index pages: abstracts, series, categories, tags,
                   index-all, search
@@ -60,6 +60,15 @@ that every post has a title, date, and abstract; that the filename date matches
 the front matter date; that a post with a `series` also has a `series_part`
 (without it, `series.html` sorts nil against Integer and the whole build dies);
 and that the time of day will not make a *scheduled* post slip a day.
+
+It also enforces the first-paragraph image rule: every post and draft leads
+with its own `post-marker` image, and no two may share one (a single pair,
+`block-graph.webp`, is grandfathered). On the drafts branch it reads
+`_drafts/` too, so run it before starting a draft as well as before publishing.
+A draft with no lead image is an error; when no unused image is available,
+`scripts/placeholder-marker <slug> <YYYY-MM-DD>` writes a unique card that says
+it is temporary and names the date the real image is due. A placeholder that
+reaches `_posts/` is an error, so `publish` refuses it.
 
 `scripts/check-conflict-markers` refuses merge-conflict markers and unmerged paths. The versioned hooks in `.githooks/` run it before every commit (the staged content) and every push (each pushed commit's tree), and `validate` runs it over the tracked tree. Enable the hooks once per clone with `git config core.hooksPath .githooks`.
 
@@ -135,6 +144,14 @@ Two long-lived branches:
 
 `scripts/publish` merges `main` back into `drafts` after every publish, so the
 drafts branch keeps tracking the live theme and scripts.
+
+The other direction is not automatic: publishing carries one post and the
+images it references, nothing else. A change to the scripts, theme or docs
+committed on `drafts` reaches `main` only when it is carried on purpose (check
+out a detached `origin/main`, copy the files from `drafts`, validate, commit,
+`git push origin HEAD:main`). `scripts/publish` lists any such drift after each
+publish. It never uses the local `main` branch, only a detached checkout of
+`origin/main`, so a stale local `main` can't block it.
 
 ## URLs and the custom domain
 

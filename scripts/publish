@@ -10,7 +10,10 @@
 # therefore moves a file between branches rather than between directories.
 #
 # main is manipulated through a temporary git worktree, so your working copy
-# stays on `drafts` and a running `scripts/preview` is never disturbed.
+# stays on `drafts` and a running `scripts/preview` is never disturbed. The
+# worktree is a detached checkout of origin/main, pushed back with HEAD:main, so
+# the local `main` branch is never used: a stale local main, or one still
+# claimed by a worktree whose folder was deleted, cannot block a publish.
 #
 # A future-dated post sits in _posts/ on main and is invisible to every build
 # until its date arrives; the daily GitHub Actions cron then publishes it. All
@@ -21,6 +24,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 POST_TIME="00:15:00"   # just before the 00:20 publish cron; see docs/workflow.md
+SITE_TZ="America/Los_Angeles"   # the TZ the Pages build and its cron run in
 DRAFT_BRANCH="drafts"
 LIVE_BRANCH="main"
 
@@ -63,15 +67,20 @@ if ! git diff --quiet -- _drafts || ! git diff --cached --quiet -- _drafts; then
 fi
 
 dest="_posts/${date_arg}-${slug}.md"
-tz_offset=$(date +%z)
+# The offset in force on the post's own date, not today's. Scheduling across a
+# daylight-saving change with today's offset moves the post a day: 00:15 -0700
+# on a date that is really -0800 is 23:15 the evening before, so it goes live
+# early under the previous day's URL. BSD date first (macOS), then GNU.
+tz_offset=$(TZ="$SITE_TZ" date -j -f '%Y-%m-%d %H:%M:%S' "$date_arg $POST_TIME" +%z 2>/dev/null \
+  || TZ="$SITE_TZ" date -d "$date_arg $POST_TIME" +%z)
 work=$(mktemp -d)
 cleanup() { git worktree remove --force "$work" 2>/dev/null || true; rm -rf "$work"; }
 trap cleanup EXIT
 
 echo "preparing $LIVE_BRANCH in a temporary worktree..."
-git fetch -q origin "$LIVE_BRANCH" 2>/dev/null || true
-git worktree add -q "$work" "$LIVE_BRANCH"
-git -C "$work" pull -q --ff-only origin "$LIVE_BRANCH" 2>/dev/null || true
+git worktree prune   # forget worktrees whose folders are gone
+git fetch -q origin "$LIVE_BRANCH" || { echo "error: cannot fetch origin/$LIVE_BRANCH" >&2; exit 1; }
+git worktree add -q --detach "$work" "origin/${LIVE_BRANCH}"
 
 if [[ -e "$work/$dest" ]]; then
   echo "error: $dest already exists on $LIVE_BRANCH" >&2; exit 1
@@ -120,7 +129,7 @@ else
 fi
 
 git -C "$work" commit -q -m "$msg"
-git -C "$work" push -q origin "$LIVE_BRANCH"
+git -C "$work" push -q origin "HEAD:${LIVE_BRANCH}"
 echo "$msg"
 
 # Retire the draft, then bring main's history back into drafts so the branch
@@ -132,6 +141,15 @@ git merge -q --no-edit "origin/${LIVE_BRANCH}" || {
   echo "note: merge from $LIVE_BRANCH needs attention; resolve and commit" >&2; }
 git push -q origin "$DRAFT_BRANCH" 2>/dev/null || \
   git push -q --set-upstream origin "$DRAFT_BRANCH"
+
+# Tooling committed on drafts reaches main only when carried on purpose; say
+# so when it has drifted, so main keeps the scripts, theme and docs that run.
+TOOLING=(scripts docs _layouts _includes _plugins _sass assets/main.scss assets/js _config.yml .github .githooks Gemfile Gemfile.lock)
+drift=$(git diff --name-only "origin/${LIVE_BRANCH}" "$DRAFT_BRANCH" -- "${TOOLING[@]}" 2>/dev/null || true)
+if [[ -n "$drift" ]]; then
+  echo "note: tooling on $DRAFT_BRANCH differs from $LIVE_BRANCH; carry it to main on purpose:" >&2
+  echo "$drift" | sed "s/^/  /" >&2
+fi
 
 if [[ "$date_arg" == "$(date +%Y-%m-%d)" ]]; then
   echo "deploying now -- watch: gh run watch"

@@ -83,8 +83,8 @@ for f in "${posts[@]}"; do
     fi
   fi
 
-  # index-all.html builds its Code, Videos and Papers tabs purely from front
-  # matter --- repo_url / repo_urls, video_url / video_urls, papers. A post that
+  # index-all.html builds its Code, Videos, Papers and Books tabs purely from
+  # front matter --- repo_url / repo_urls, video_url / video_urls, papers, books. A post that
   # links a repository in its body but declares none is simply absent from the
   # Code index. Nothing fails: the post builds, renders, and reaches every other
   # index, so the gap is invisible until someone opens the tab and notices a
@@ -121,6 +121,106 @@ for f in "${posts[@]}"; do
     done
   done
 done
+
+# Books tab coverage. index-all.html builds the Books tab from each post's
+# `books:` front matter, so a post that names a book without listing it is
+# missing from that book's row. Collect every title already listed anywhere
+# (posts and drafts), then warn when a post's text names one its own `books:`
+# lacks. Titles of four or more words match as plain text; shorter ones (Slack,
+# Deep Learning) only in italics or as link text, since they are ordinary
+# phrases too. `books: []` marks a books post that names none (a paper post). HTML comments are skipped.
+# Also warn when a books-category or worth-reading post sets no `books:`.
+# A book named for the first time anywhere is not caught: add `books:` when
+# drafting. Warn, not error: a title can appear in some other sense.
+book_hits=$(perl -CSD -Mutf8 -e '
+  my (%fm, %body, %listed, %all);
+  for my $f (@ARGV) {
+    open my $h, "<:encoding(UTF-8)", $f or next; local $/; my $t = <$h>;
+    $t =~ /\A---\n(.*?)\n---\n(.*)\z/s or next;
+    my ($fm, $b) = ($1, $2);
+    $b =~ s/<!--.*?-->//gs;
+    $fm{$f} = $fm; $body{$f} = $b;
+    if ($fm =~ /^books:\n((?:[ \t].*\n?)*)/m) {
+      for ($1 =~ /^\s*-\s*title:\s*"((?:[^"\\]|\\.)*)"/mg) {
+        (my $x = $_) =~ s/\\(.)/$1/g; $listed{$f}{$x} = 1; $all{$x} = 1;
+      }
+    }
+    $listed{$f}{""} = 1 if $fm =~ /^books:/m;
+  }
+  for my $f (grep { m{^_posts/} || m{^_drafts/} } sort keys %body) {
+    my $b = $body{$f};
+    (my $base = $f) =~ s{.*/}{};
+    if (!$listed{$f} && $fm{$f} =~ /^(?:categories|tags):.*\b(?:books|worth-reading)\b/m) {
+      print "$base: is a books/worth-reading post but sets no books; it will be missing from the Books tab on /index-all/\n";
+    }
+    for my $title (sort keys %all) {
+      next if $listed{$f}{$title};
+      my $q = quotemeta $title;
+      my @w = split /\s+/, $title;
+      my $hit = (@w > 3) ? ($b =~ /(?<![\w])$q(?![\w])/)
+                         : ($b =~ /(?:\*|_|<em>|<i>|\[)$q(?:\*|_|<\/em>|<\/i>|\])/);
+      print "$base: names \"$title\" but its books does not list it; it will be missing from that row of the Books tab on /index-all/\n" if $hit;
+    }
+  }
+' _posts/*.md $(ls _drafts/*.md 2>/dev/null | grep -v README.md))
+while IFS= read -r line; do
+  [[ -n "$line" ]] && warn "$line"
+done <<< "$book_hits"
+
+# First-paragraph image uniqueness: every post and every draft leads with its
+# own image. Reusing another post's (or draft's) lead image is an error; the
+# one allowlisted pair predates the rule and stays as-is. A draft with no lead
+# image is an error too --- generate a placeholder with
+# scripts/placeholder-marker rather than borrowing an image --- and a
+# placeholder that reaches _posts/ is an error, so it cannot ship by accident.
+# Drafts get the front-matter parse too (the rest of the per-post checks are for _posts/).
+for f in _drafts/*.md; do
+  [[ -f "$f" && "$(basename "$f")" != README.md ]] || continue
+  head -1 "$f" | grep -q '^---' && fm_yaml "$f"
+done
+
+# _drafts/ exists only on the drafts branch; on main this checks posts alone.
+img_hits=$(python3 - <<'PY'
+import re, glob
+first, missing, placeholders = {}, [], []
+files = sorted(glob.glob('_posts/*.md')) + sorted(glob.glob('_drafts/*.md'))
+for f in files:
+    if f.endswith('README.md'):
+        continue
+    try:
+        body = open(f).read().split('---', 2)[-1]
+    except OSError:
+        continue
+    m = re.search(r"<img[^>]*src=\"\{\{ '?(/assets/[^'\"}]+)'? \|\s*relative_url", body)
+    name = f.split('/', 1)[1] if f.startswith('_posts/') else f
+    if not m:
+        if f.startswith('_drafts/'):
+            missing.append(name)
+        continue
+    img = m.group(1)
+    first.setdefault(img, []).append(name)
+    if f.startswith('_posts/') and '/placeholder-' in img:
+        placeholders.append(f"{name} -> {img}")
+allow = {'/assets/images/posts/block-graph.webp'}   # 2026-02-14 + 2026-03-16, grandfathered
+dup = [f"{img}: {', '.join(ps)}" for img, ps in sorted(first.items())
+       if len(ps) > 1 and img not in allow]
+print('DUP=' + '; '.join(dup))
+print('MISSING=' + '; '.join(missing))
+print('PLACEHOLDER=' + '; '.join(placeholders))
+PY
+)
+dup_hits=$(printf '%s\n' "$img_hits" | sed -n 's/^DUP=//p')
+missing_hits=$(printf '%s\n' "$img_hits" | sed -n 's/^MISSING=//p')
+placeholder_hits=$(printf '%s\n' "$img_hits" | sed -n 's/^PLACEHOLDER=//p')
+if [[ -n "$dup_hits" ]]; then
+  err "images: posts/drafts share the same first-paragraph image --- $dup_hits"
+fi
+if [[ -n "$missing_hits" ]]; then
+  err "images: draft has no first-paragraph image (run scripts/placeholder-marker <slug> <date>) --- $missing_hits"
+fi
+if [[ -n "$placeholder_hits" ]]; then
+  err "images: placeholder first-paragraph image must be replaced before publishing --- $placeholder_hits"
+fi
 
 # Dark-mode contrast guard: a CSS rule that hardcodes a background colour must
 # pin a text colour in the same rule. Panels like .resource-box are fixed warm
