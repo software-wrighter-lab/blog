@@ -21,7 +21,7 @@ repo_urls:
 Source: X_eTaL-video saga step 019-al-11-script (lessons/al-11-check/, not started at 12-07 ~11:15: no lesson files yet) and docs/array-languages-video-series-plan.md row 11 ("Check it: types and lints (xetal type, xetal lint, --explain, --fix, # lint: allow)", 8 min); episode 10's preview (AL #30's next-time section). Every example here run at X_eTaL-video's pin (dec771ee): mean's type, the half type error, redundant-lambda with --explain; lint --list: 35 lints, groups complexity 1, correctness 5, deprecated 1, pedantic 11, style 7, suspicious 10.
 Episode 11 ends with a preview of episode 12 (eager and lazy, the ~ parameter, w_ith< binding it): AL #32, 12/09; no forward link until it's live.
 Lead image: block-roller-checklist (Mike), green screen keyed out.
-Typing table (Mike, 12-07: types always inferred, never written; compare languages by group: checked, written, inferred, other aspects). Run here: X_eTaL (:: refused, 1 + "a" type-mismatch), BQN 'b', J domain error, ngn/k type error, Uiua @b, node "1a". Not run: APL/APL2, Futhark, Haskell, Rust, CL, Scheme, Clojure, TypeScript, Python (standard behavior). Episode 11 lesson exists (uncommitted at 12-07 14:39): scenes recap, types, type-vars, type-shape, type-error, read-error, type-quote, shape-run, lint-groups, lint-shape, lint-unused, lint-bang, lint-lambda, explain, fix, levels, allow, summary, next (eager, lazy, it), exercise. Its narration says "you rarely write one"; X_eTaL T4 says none can be written. Video (Mike, 12-07): VHs4elhPJB4, unlisted, public 12-08; title from lessons/al-11-check/title.txt (X_eTaL-video 8874c29, 4:06). TODO: follow the lesson as committed (its scenes, examples and order); the episode 12 preview. -->
+Typing table (Mike, 12-07: types always inferred, never written; compare languages by group: checked, written, inferred, other aspects). Run here: X_eTaL (:: refused, 1 + "a" type-mismatch), BQN 'b', J domain error, ngn/k type error, Uiua @b, node "1a". Not run: APL/APL2, Futhark, Haskell, Rust, CL, Scheme, Clojure, TypeScript, Python (standard behavior). Episode 11 lesson exists (uncommitted at 12-07 14:39): scenes recap, types, type-vars, type-shape, type-error, read-error, type-quote, shape-run, lint-groups, lint-shape, lint-unused, lint-bang, lint-lambda, explain, fix, levels, allow, summary, next (eager, lazy, it), exercise. Its narration says "you rarely write one"; X_eTaL T4 says none can be written. Video (Mike, 12-07): VHs4elhPJB4, unlisted, public 12-08; title from lessons/al-11-check/title.txt (X_eTaL-video 8874c29, 4:06). Followed the lesson as committed (8874c29), every example run at the pin (dec771ee); outputs are X_eTaL's. -->
 
 <img src="{{ '/assets/images/posts/block-roller-checklist.webp' | relative_url }}" class="post-marker no-invert" alt="An ink roller beside a clipboard holding a code review checklist: correctness, complexity and pedantic ticked; suspicious, style, deprecated and idiomatic not yet" style="width: 205px;">
 
@@ -49,15 +49,36 @@ X_eTaL has static types, and you never write one: a program has no syntax for a 
 
 ```xetal
 ᵘm̲ean ← ['+ r̲/ ÷ t̲ally]
-ᵘm̲ean 1 2 3 4                                      ⍝ 2.5
+ᵘd̲ouble ← { ⍵ × 2 }
+ᵘl̲ast ← [f̲irst r̲ev]
 ```
 
 ```
-$ xetal type mean.xtl
+$ xetal type t.xtl
 u:m_ean : Int -> Float
+u:d_ouble : Num a => a -> a
+u:l_ast : a -> a
 ```
 
-TODO: the episode's other types (as the lesson shows them).
+### A type variable
+
+The letter `a` is a type variable: it stands for any type, so one function works on many. The rule before the double arrow, `Num a =>`, says `a` must be a number, so `ᵘd̲ouble`{:.language-xetal} takes an integer or a float. `ᵘl̲ast`{:.language-xetal} has no such rule: it takes numbers, or text.
+
+```xetal
+ᵘd̲ouble 3                                  ⍝ 6
+ᵘd̲ouble 1.5                                ⍝ 3.0
+ᵘl̲ast 3 1 4                                ⍝ 4
+ᵘl̲ast "hello"                              ⍝ o
+```
+
+### A type names the item, not the shape
+
+A list of numbers and one number are both `Int`. An X_eTaL type says what kind of item an array holds, and nothing about how many or how they are arranged:
+
+```xetal
+v ← 3 1 4 1 5                              ⍝ v : Int
+n ← 7                                      ⍝ n : Int
+```
 
 Never means never, for now. X_eTaL reserves `::` for signature lines, to come later and to be checked against what is inferred, so they can't drift from the code; today a program that writes one is refused (`u:h̲alf :: Int -> Float` is `error[unexpected-char]` at the `::`). A comment such as `⍝ :: Int -> Float` above a definition is a convention for readers, not checked. And `--untyped` skips the check altogether, for an experiment.
 
@@ -89,28 +110,107 @@ Lints are a separate question from types. Most languages leave them to a separat
 
 ## A type error, before it runs
 
-Give a number function some text, and the program is refused before it runs, with the place, what was expected and what was found, and a hint:
+Give `ᵘh̲alf`{:.language-xetal} some text, and the program is refused. It is refused before it runs, so `start` is never printed:
 
 ```xetal
 ᵘh̲alf ← { ⍵ ÷ 2 }
+p̲rint! "start"
 ᵘh̲alf "ten"
 ```
 
+The error says where, what was expected and what was found, and a hint says what to write instead:
+
 ```
+$ xetal run half.xtl
 error[type-mismatch]: expected a number, found Char
- --> half.xtl:2:1
+ --> half.xtl:3:1
   |
-2 | u:h_alf "ten"
+3 | u:h_alf "ten"
   | ^^^^^^^^^^^^^
   |         ----- a string: a vector of Char
   = help: a string is text, not a number: write a number without quotes
+```
+
+### A missing quote
+
+Forget the quote on a function, and `e̲ach`{:.language-xetal} is given a number where it wants a function. The note shows the type `e̲ach`{:.language-xetal} expects, and the hint asks the right question:
+
+```xetal
+ᵘd̲ouble ← { ⍵ × 2 }
+ᵘd̲ouble e̲ach 1 2 3
+```
+
+```
+$ xetal run quote.xtl
+error[type-mismatch]: expected a -> b, found a number
+ --> quote.xtl:2:11
+  |
+2 | u:d_ouble e_ach 1 2 3
+  |           ^^^^^^^^^^^
+  = note: `e_ach` has type (a -> b) -> a -> b
+  = help: a value is applied as if it were a function: is there an argument too many, or a function passed without its quote?
+```
+
+Written `'ᵘd̲ouble e̲ach 1 2 3`{:.language-xetal}, it gives `2 4 6`.
+
+### Shapes, when it runs
+
+Shapes are not in the type. So two numbers plus three numbers passes the type check, and fails when it runs:
+
+```xetal
+1 2 + 1 2 3
+```
+
+```
+$ xetal type shape.xtl
+Int
+$ xetal run shape.xtl
+error[shape-mismatch]: shapes differ: 2 and 3
+ --> shape.xtl:1:1
+  |
+1 | 1 2 + 1 2 3
+  | ^^^^^^^^^^^
 ```
 
 ## Lints: code that works, but could be better
 
 <img src="{{ '/assets/images/posts/block-lint-roller.webp' | relative_url }}" class="no-invert" alt="A lint roller, its sticky paper half used" style="float: left; width: 150px; margin: 0.3em 1.2em 0.4em 0;">
 
-A type error stops a program; a lint doesn't. `xetal lint` knows 35 lints, in six groups: correctness, suspicious, style, complexity, pedantic and deprecated. This lambda only passes its argument on to negate, so the quoted name says the same thing:
+A type error stops a program; a lint doesn't. A lint finds code that works, but could be better. `xetal lint` has 35 checks, in six groups: correctness (5), suspicious (10), style (7), complexity (1), pedantic (11) and deprecated (1).
+
+One lint follows shapes, and finds the mistake above before the program runs:
+
+```
+$ xetal lint shape.xtl
+warning[shape-mismatch]: these shapes differ: 2 and 3, so this fails at run time (item by item, only a single value extends) at shape.xtl:1:1
+  note: `shape-mismatch` is in group `correctness`; xetal lint --explain shape-mismatch
+```
+
+A parameter that is never used: lint says so, and how to mark one on purpose.
+
+```xetal
+ᵘf̲irstOf ← { x y → x }
+```
+
+```
+$ xetal lint pick.xtl
+warning[unused-binding]: parameter `y` is never used; write `_u` for a parameter nothing reads at pick.xtl:1:19
+  note: `unused-binding` is in group `suspicious`; xetal lint --explain unused-binding
+```
+
+A function that prints has an effect, so its name should end in a bang, and lint gives the name to use:
+
+```xetal
+ᵘs̲ay ← { x → p̲rint! x }
+```
+
+```
+$ xetal lint say.xtl
+warning[missing-bang]: function `u:s_ay` calls `p_rint!`, an effect, but its name has no `!`: write `u:s_ay!` at say.xtl:1:1
+  note: `missing-bang` is in group `style`; xetal lint --explain missing-bang
+```
+
+And this lambda only passes its argument on to negate, so the quoted name says the same thing:
 
 ```xetal
 '{ x → n̲eg x } e̲ach 1 2 3
@@ -122,14 +222,23 @@ warning[redundant-lambda]: this lambda only passes its arguments to `n_eg`: writ
   note: `redundant-lambda` is in group `complexity`; xetal lint --explain redundant-lambda
 ```
 
-Every lint explains itself: what it does, why, an example and what to write instead. Many can fix the code for you:
+Every lint explains itself, what it does and why:
 
 ```
 $ xetal lint --explain redundant-lambda
 redundant-lambda (complexity, warn by default)
 
 What it does: warns on a lambda whose body only applies a built-in or a named
-function to its parameters, in order ...
+function to its parameters, in order (`{ x -> n_eg x }`, `{ a b -> a + b }`),
+or returns its one parameter (`{ x -> x }`).
+
+Why: the quoted name says the same thing in fewer tokens, and a reader does
+not have to check what the lambda adds.
+```
+
+Many can fix the code for you. The lambda becomes the quoted name:
+
+```
 $ xetal lint --fix lam.xtl
 fixed 1 finding(s) in lam.xtl
 ```
@@ -138,12 +247,31 @@ fixed 1 finding(s) in lam.xtl
 'n̲eg e̲ach 1 2 3
 ```
 
+### Warn, allow, deny
+
+Each lint has a level. Most give a warning. The pedantic ones are allowed, until you ask for them. Deny makes a finding an error, and the command fails:
+
+```
+$ xetal lint -D style say.xtl
+error[missing-bang]: function `u:s_ay` calls `p_rint!`, an effect, but its name has no `!`: write `u:s_ay!` at say.xtl:1:1
+  note: `missing-bang` is in group `style`; xetal lint --explain missing-bang
+0 warning(s), 1 error(s)
+error[lint-denied]: 1 denied lint finding(s)
+```
+
 ## Allowing one
 {: .pos-right}
 
 <figure class="outdent-left" style="text-align: center;"><img src="{{ '/assets/images/posts/block-wall-switch.webp' | relative_url }}" class="no-invert" alt="A light switch on a wall plate, switched on" style="width: 110px;"></figure>
 
-Sometimes the code is meant. A comment allows a lint for the line below it, here a global that changes:
+Sometimes the code is written that way on purpose. A global that changes is a warning:
+
+```
+$ xetal lint g.xtl
+warning[global-mutable]: `n!` is a global that changes: keep the state in a function, or `# lint: allow global-mutable` where a global is the point at g.xtl:1:1
+```
+
+A comment in the code allows one lint, on the line below it, and nothing is reported:
 
 ```xetal
 ⍝ lint: allow global-mutable
@@ -210,12 +338,32 @@ The narrowest scope wins, then the most specific name (a lint over its group, a 
 
 </details>
 
-TODO: the rest of the episode as the lesson is written.
-
 ## In short, and next time
 
-- `xetal type` infers every function's type; you never write one, and can't.
-- A type error is found before the program runs, with its place, what was expected and what was found.
-- `xetal lint` finds code that works but could be better, in six groups; `--explain` says why, `--fix` rewrites it, and `# lint: allow` keeps it where it is meant.
+- `xetal type` works out every type, so you never write one (and can't). A type variable lets one function work at many types; a type names the item, not the shape.
+- A type error stops the program before it runs, and says where, what was expected, what was found and what to write instead.
+- Shapes are checked when it runs; the shape lint finds a sure mismatch first.
+- `xetal lint` finds code that could be better, in six groups; `--explain` says why, `--fix` rewrites it, each lint has a level, and `# lint: allow` keeps code that is meant.
 
-TODO: the episode 12 preview (eager by default, the `~` lazy parameter, a macro that binds `it`), each example as the lesson runs it.
+Episode 12 is about when arguments are worked out: eager by default, lazy on request, and macros that say "it". An argument is worked out before the call, so both branches print:
+
+```xetal
+ᵘe̲ager ← { c a b → c ? a ◆ b }
+(̲1 ᵘe̲ager p̲rint! "then")̲ p̲rint! "else"    ⍝ prints then, else; gives then
+```
+
+A tilde makes an argument lazy, and only the chosen branch prints:
+
+```xetal
+ᵘl̲azy ← { c ~a ~b → c ? a ◆ b }
+(̲1 ᵘl̲azy p̲rint! "then")̲ p̲rint! "else"     ⍝ prints then; gives then
+```
+
+And a macro can give a name to your code:
+
+```xetal
+"x:" u̲se< "Macros"
+c"3 + 4" ˣw̲ith< c"it × it"                  ⍝ 49
+```
+
+Before the next episode, run lint on a program of your own, then ask one lint to explain itself.
