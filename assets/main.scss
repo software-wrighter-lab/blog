@@ -2029,6 +2029,15 @@ dialog.lightbox .lightbox-close {
   .p, .n { color: inherit; }
 }
 
+// A bracket function's underlined bracket, (̲ and )̲: the combining low line
+// lands under the next character after a bracket, so _plugins/
+// xetal_bracket_underline.rb swaps it for this (an underline like r̲ange's).
+.xul {
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.18em;
+}
+
 @mixin xetal-dark {
   .language-xetal .highlight, code.language-xetal {
     .nb { color: #5b9cff; }
