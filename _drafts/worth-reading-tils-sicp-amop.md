@@ -69,7 +69,7 @@ This book changed the way I thought about coding and helped me learn recursion. 
 
 Gregor Kiczales, Jim des Rivières and Daniel G. Bobrow, *The Art of the Metaobject Protocol* (MIT Press, 1991), known as AMOP. The Common Lisp Object System, opened up: its classes, generic functions and methods are themselves objects, and a program can change how the language behaves by extending them. The book builds a small version of CLOS to show how.
 
-Later in my career, object-oriented programming was the fashion, and I was always looking for ways to use more powerful abstractions and metaprogramming.
+Later in my career, object-oriented programming was the fashion, and I was always looking for ways to use more powerful abstractions and metaprogramming. Early on I preferred delegation and composition over the more brittle inheritance approach.
 
 ## Closing
 
