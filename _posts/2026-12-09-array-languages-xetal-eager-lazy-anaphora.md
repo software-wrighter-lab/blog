@@ -343,6 +343,3 @@ Most days, eager is what you want: you can see what runs and when. The tilde is 
 
 Every language decides what to evaluate and when, and most also decide what you may change about it. Syntax is usually off limits: `if` is built in, and an `unless` of your own has to be a function, which evaluates its body too soon. I have always appreciated Lisp's approach, which lets you define things that Algol-derived languages generally keep for themselves. So I made X_eTaL flexible in Lisp's spirit, in two ways: a tilde on a parameter, and a macro on the text.
 
----
-
-<p class="ed-note" style="font-size: 0.85em;"><em>[Ed. 2026/12/09: the if example now shows both conditions, 1 and 0, and discards each result; and the bracket function's underlined brackets, which the blog's highlighter drew under the next character, are drawn under the brackets (<a href="https://github.com/software-wrighter-lab/blog/commit/b79a626">b79a626</a>; <a href="https://github.com/software-wrighter-lab/blog/commits/main/_posts/2026-12-09-array-languages-xetal-eager-lazy-anaphora.md">history</a>).]</em></p>
