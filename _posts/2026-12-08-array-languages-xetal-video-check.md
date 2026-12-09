@@ -17,12 +17,6 @@ repo_urls:
     title: "X_eTaL-video"
 ---
 
-<!-- DRAFT (2026-12-07), Mike asked: "start al#31 based on work starting now in -videos repo".
-Source: X_eTaL-video saga step 019-al-11-script (lessons/al-11-check/, not started at 12-07 ~11:15: no lesson files yet) and docs/array-languages-video-series-plan.md row 11 ("Check it: types and lints (xetal type, xetal lint, --explain, --fix, # lint: allow)", 8 min); episode 10's preview (AL #30's next-time section). Every example here run at X_eTaL-video's pin (dec771ee): mean's type, the half type error, redundant-lambda with --explain; lint --list: 35 lints, groups complexity 1, correctness 5, deprecated 1, pedantic 11, style 7, suspicious 10.
-Episode 11 ends with a preview of episode 12 (eager and lazy, the ~ parameter, w_ith< binding it): AL #32, 12/09; no forward link until it's live.
-Lead image: block-roller-checklist (Mike), green screen keyed out.
-Typing table (Mike, 12-07: types always inferred, never written; compare languages by group: checked, written, inferred, other aspects). Run here: X_eTaL (:: refused, 1 + "a" type-mismatch), BQN 'b', J domain error, ngn/k type error, Uiua @b, node "1a". Not run: APL/APL2, Futhark, Haskell, Rust, CL, Scheme, Clojure, TypeScript, Python (standard behavior). Episode 11 lesson exists (uncommitted at 12-07 14:39): scenes recap, types, type-vars, type-shape, type-error, read-error, type-quote, shape-run, lint-groups, lint-shape, lint-unused, lint-bang, lint-lambda, explain, fix, levels, allow, summary, next (eager, lazy, it), exercise. Its narration says "you rarely write one"; X_eTaL T4 says none can be written. Video (Mike, 12-07): VHs4elhPJB4, unlisted, public 12-08; title from lessons/al-11-check/title.txt (X_eTaL-video 8874c29, 4:06). Followed the lesson as committed (8874c29), every example run at the pin (dec771ee); outputs are X_eTaL's. -->
-
 <img src="{{ '/assets/images/posts/block-roller-checklist.webp' | relative_url }}" class="post-marker no-invert" alt="An ink roller beside a clipboard holding a code review checklist: correctness, complexity and pedantic ticked; suspicious, style, deprecated and idiomatic not yet" style="width: 205px;">
 
 Episode 11 of my video series on array programming is about checking a program before it runs. Episode 10 ended with a preview: a type error found before anything ran, and a lint that found a simpler way to write a lambda. This episode is the whole story: what `xetal type` infers, what a type error tells you, and what `xetal lint` finds, explains and fixes.
