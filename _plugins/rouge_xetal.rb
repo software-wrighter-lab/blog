@@ -67,7 +67,10 @@ module Rouge
         rule %r/¯?\d+(?:\.\d+)?(?:[eE][-¯]?\d+)?|[#{SUB}]+/, Num
 
         rule %r/←|→|:=|->|[#{SYMBOLS}]|['~?!+\-*\/%<>=&|^,;:.@\\]/, Operator
-        rule %r/[(){}\[\]]/, Punctuation
+        # A drawn bracket function, (̲ ... )̲, keeps its combining underline in the
+        # same token: split off, the mark lands under the next character, so (̲1
+        # reads as (1_ and )̲ p̲rint! as )_p̲rint!.
+        rule %r/[(){}\[\]]#{UL}?/, Punctuation
         rule %r/[[:alpha:]_][[:alnum:]_]*/, Name
         rule %r/\n/, Text
         rule %r/[ \t]+/, Text
