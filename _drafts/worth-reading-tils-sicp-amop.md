@@ -59,7 +59,7 @@ Mike: TODO, what it taught you.
 
 Harold Abelson and Gerald Jay Sussman, with Julie Sussman, *Structure and Interpretation of Computer Programs* (MIT Press, 1985; second edition 1996), known as SICP. Programming taught in Scheme, ending in interpreters: a metacircular evaluator, Scheme written in Scheme, then a register machine and a compiler for it. I've wanted to write a Lisp [since I first read it decades ago](/2026/04/03/bucket-list-software-tools-landing-page/).
 
-Mike: TODO, what it taught you.
+This book changed the way I thought about coding and helped me learn recursion.
 
 ## The Art of the Metaobject Protocol
 
