@@ -73,4 +73,4 @@ Later in my career, object-oriented programming was the fashion, and I was alway
 
 ## Closing
 
-Mike: TODO, a closing in your words: what these books have in common, or where they disagree.
+From PL/AS's executable macros to Lisp, what has held my interest is code that writes code. Object orientation matters less to me now, since I prefer functional programming, but control over what runs where and when still matters a great deal. These three books made an impression, and each one made me a better programmer.
