@@ -29,7 +29,7 @@ books:
 
 <img src="{{ '/assets/images/posts/logo-til-sicp-amop.webp' | relative_url }}" class="post-marker no-invert" alt="Gothic towers and staircases built of glowing code, wrapped in ribbons of light and geometric symbols" style="width: 205px;">
 
-The [prior post](/2026/12/02/worth-reading-geb-mockingbird/) in this series was about logic and self-reference. Mike: TODO, an intro in your words for these books.
+Early in my professional programming career I used an internal IBM system development language, PL/AS, that supported executable macros (code that runs at compile time). I've always preferred languages that have this capability, especially Lisp. So these books were very interesting to me to learn more about Lisp (Scheme) and metaprogramming. The [prior post](/2026/12/02/worth-reading-geb-mockingbird/) in this series was about logic and self-reference.
 
 <!--more-->
 
