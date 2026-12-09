@@ -78,9 +78,11 @@ The video makes the same point with an `if` of its own (a separate program, so t
 
 ```xetal
 ᵘe̲ager ← { c a b → c ? a ◆ b }
-(̲1 ᵘe̲ager p̲rint! "then")̲ p̲rint! "else"      ⍝ prints then, else; gives then
+_ ← (̲1 ᵘe̲ager p̲rint! "then")̲ p̲rint! "else"     ⍝ prints then, else
+_ ← (̲0 ᵘe̲ager p̲rint! "then")̲ p̲rint! "else"     ⍝ prints then, else
 ᵘl̲azy ← { c ~a ~b → c ? a ◆ b }
-(̲1 ᵘl̲azy p̲rint! "then")̲ p̲rint! "else"       ⍝ prints then; gives then
+_ ← (̲1 ᵘl̲azy p̲rint! "then")̲ p̲rint! "else"      ⍝ prints then
+_ ← (̲0 ᵘl̲azy p̲rint! "then")̲ p̲rint! "else"      ⍝ prints else
 ```
 
 The second is a macro. X_eTaL's macros work on text, before the program runs. A macro is an ordinary X_eTaL function that takes the text written on each side of its call and returns new text, which replaces the call. X_eTaL's own `u̲nless<` is written that way, in its `lib/System.xtlm` (shown here without the trimming of spaces):
@@ -340,3 +342,7 @@ Eager by default, lazy when you ask, and macros when neither is enough. And if a
 Most days, eager is what you want: you can see what runs and when. The tilde is for the few times you don't want that, such as a branch that shouldn't run, a value that might never be needed, or a recursion that has to wait its turn. One character marks the exception, so the rule stays easy to read.
 
 Every language decides what to evaluate and when, and most also decide what you may change about it. Syntax is usually off limits: `if` is built in, and an `unless` of your own has to be a function, which evaluates its body too soon. I have always appreciated Lisp's approach, which lets you define things that Algol-derived languages generally keep for themselves. So I made X_eTaL flexible in Lisp's spirit, in two ways: a tilde on a parameter, and a macro on the text.
+
+---
+
+<p class="ed-note" style="font-size: 0.85em;"><em>[Ed. 2026/12/09: the if example now shows both conditions, 1 and 0, and discards each result; and the bracket function's underlined brackets, which the blog's highlighter drew under the next character, are drawn under the brackets (<a href="https://github.com/software-wrighter-lab/blog/commit/b79a626">b79a626</a>; <a href="https://github.com/software-wrighter-lab/blog/commits/main/_posts/2026-12-09-array-languages-xetal-eager-lazy-anaphora.md">history</a>).]</em></p>
