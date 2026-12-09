@@ -49,7 +49,7 @@ Early in my professional programming career I used an internal IBM system develo
 
 R. G. Loeliger, *Threaded Interpretive Languages: Their Design and Implementation* (BYTE Books, 1981). How to build a Forth-like language from an inner interpreter up, on a small machine. My own Forths are [here](/2026/10/24/embedded-forth-from-forth/) and [here](/2026/04/20/embedded-forth-self-hosting-spectrum/).
 
-Mike: TODO, what it taught you.
+I've always been fascinated with building up more powerful expressions by combining simpler ones. Separating the what from the how is important to me, when producing understandable code. Forth is an elegant way of composing reusable primitives into higher-level building blocks.
 
 ## Structure and Interpretation of Computer Programs
 
