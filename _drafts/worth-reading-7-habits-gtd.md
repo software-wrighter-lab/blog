@@ -26,7 +26,7 @@ books:
      Mike's request: Loosely Coupled (Doug Kaye, RDS Press, 2003), The Timeless Way of Building (Alexander, 1979), Gödel, Escher, Bach
      (Hofstadter, 1979); SICP (Abelson and Sussman, 1985), 2026-11-03, when the languages post split into logic (GEB, Mockingbird) and building languages (Loeliger, SICP, AMOP); Flow-Based Programming (Morrison, VNR 1994, first edition), added to #4 on 2026-11-05; Design Thinking (Rowe, 1987), placeholder in #2 on 2026-11-05; Your Code as a Crime Scene (Tornhill, 2015) and Design Patterns for Object-Oriented Software Development (Pree, 1995), both 2026-11-03, when #3 split into the pattern books and the coupling books; The Art of the Metaobject Protocol (Kiczales, des Rivières, Bobrow, 1991), added to the languages post 2026-11-03; Alexander's two books split from Design Patterns and Loosely Coupled. Within each post the books are in order
      of first publication until Mike reorders them by when he read them. What each book taught him is Mike: TODO; do not add reasons
-     he has not given. Links point only to published posts that already cite the book or its subject. Lead image: Mike's logo-seven-done (Downloads, 2026-11-03), no-invert. -->
+     he has not given. Links point only to published posts that already cite the book or its subject. Lead image: Mike's logo-seven-done (Downloads, 2026-11-03), no-invert. Book images (Mike, 2026-12-10): block-7-habits.jpg and block-gtd.jpg (Dropbox), green screen keyed out, floated left as in #6; titles checked against the covers (GTD is the 2001 Penguin edition). -->
 
 <img src="{{ '/assets/images/posts/logo-seven-done.webp' | relative_url }}" class="post-marker no-invert" alt="Two halves: people planning and planting on a sunlit hillside beside a saw, and a man at a desk with folders, lists and a calendar flowing into an inbox" style="width: 205px;">
 
@@ -47,11 +47,19 @@ The [prior post](/2026/12/09/worth-reading-tils-sicp-amop/) in this series was a
 
 ## The 7 Habits of Highly Effective People
 
+<figure class="zoomable" style="float: left; width: 90px; margin: 0.3em 1.2em 0.4em 0;">
+<img src="{{ '/assets/images/posts/block-7-habits-book.webp' | relative_url }}" class="no-invert" alt="The 7 Habits of Highly Effective People by Stephen R. Covey: a navy dust jacket with the title in tall white serif letters over a large yellow 7, the author's name in yellow, and a corner peeled back">
+</figure>
+
 Stephen R. Covey (1989). Habit 7, sharpen the saw, named [Sharpen the Saw Sundays](/series/#sharpen-the-saw-sundays).
 
 Mike: TODO, what else in it stuck with you.
 
 ## Getting Things Done
+
+<figure class="zoomable" style="float: left; width: 90px; margin: 0.3em 1.2em 0.4em 0;">
+<img src="{{ '/assets/images/posts/block-gtd-book.webp' | relative_url }}" class="no-invert" alt="Getting Things Done: The Art of Stress-Free Productivity by David Allen: a sky-blue band with the title and an orange check mark over DONE, the subtitle in blue, and a photo of the author in a suit">
+</figure>
 
 David Allen (2001; revised 2015). A system for getting every open commitment out of your head and into a trusted list, sorted by next action.
 
