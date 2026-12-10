@@ -242,7 +242,7 @@ As in experiment 03, no guarded arm spent less in all than the fixed harness at 
 <figcaption>Experiment 11, live: carrying a record of attempts to new work. Click to enlarge.</figcaption>
 </figure>
 
-The second paper, [Self-Improvement Memory Enables Continual Recursive Self-Improvement](https://arxiv.org/abs/2611.18856) (SIM), keeps a harness optimizer going after the benchmark or the model changes. Its optimizer keeps a record of its own edits, each filed under the recurring problem it addressed, with what the edit was predicted to fix and what it did fix. Carried forward, the record beat carrying the harness alone. It is never pruned, and the paper warns that an entry judged in one setting can mislead in another.
+The other paper here, [Self-Improvement Memory Enables Continual Recursive Self-Improvement](https://arxiv.org/abs/2611.18856) (SIM), keeps a harness optimizer going after the benchmark or the model changes. Its optimizer keeps a record of its own edits, each filed under the recurring problem it addressed, with what the edit was predicted to fix and what it did fix. Carried forward, the record beat carrying the harness alone. It is never pruned, and the paper warns that an entry judged in one setting can mislead in another.
 
 Experiment 11 keeps that record as data (the Memory library) and carries it to new work, and to a world with other prices:
 
