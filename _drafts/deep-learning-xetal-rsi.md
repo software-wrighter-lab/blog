@@ -7,7 +7,7 @@ keywords: "recursive self-improvement, self-improving agent harness, Exo archite
 abstract: "Third in the Deep Learning series: X_eTaL-RSI, small deterministic experiments in recursive self-improvement after Exo: An Architecture for Self-Improving Systems at Runtime, and a second paper, SIM. A frozen model's harness rewrites its own tools, then the procedure that rewrites them, with a guardian it cannot touch. Nine experiments in X_eTaL: tools learned from the history beat hints; what to keep in the prompt depends on the price of context; evolving halves production but reviews can cost more; an optimizer that edits itself rescues a bad one but not a good one; improving pays only with reuse (ski rental); general tools transfer to near work; a layered guardian stops what 'it builds' lets through; small local models can propose useful tools, given enough compute a token; and a record of what was tried pays on recurring work."
 series: "Deep Learning"
 series_part: 3
-date: 2026-12-12 00:15:00 -0800
+date: 2026-12-10 00:15:00 -0800
 papers:
   - title: "Exo: An Architecture for Self-Improving Systems at Runtime"
     url: "https://arxiv.org/abs/2611.00463"
@@ -19,22 +19,6 @@ repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL"
     title: "X_eTaL"
 ---
-
-<!-- DRAFT
-     Started 2026-11-26 19:45 from X_eTaL-RSI at 8ae0552 (experiments 01, 03-07 done; 02 context optimization
-     untracked WIP; uncommitted edits to 03, 04 READMEs and Evolve/Policy). Numbers from the committed experiment
-     READMEs (git show HEAD); re-check them before publishing. Figures: headless-Chrome screenshots of the live
-     pages 05, 04, 01 (2026-11-26 19:38). Econ code from libs/Econ/src/Econ.xtl, run and drawn with bin/xetal.
-     The paper's authors are named in the repo READMEs; not named here (Mike's go needed). The ski-rental bound's
-     1988 paper is cited in 05's README; described here without names.
-     Date 2026-12-07 (moved out a week 2026-11-28, Mike). Lead image: Mike's block-rsi.jpg (Dropbox, 2026-11-26), no-invert.
-     Related section (Mike, 2026-11-26): from X_eTaL-RSI docs/related.md (committed), with blog links.
-     Updated 2026-12-09 to X_eTaL-RSI 117119a: the pre-Recursa work (Sagas 1, 2, 3, 5 done; docs/report.md covers 01-07, 10, 11).
-     Added 02, 10, 11 (SIM, the second paper; Mike agreed to include it), "What it adds up to" from the report. Re-checked
-     01, 03-07 against the current READMEs: 03 and 04 tokens moved slightly at the bcdd3530 pin; every claim and percentage
-     still holds. Econ block re-run at the pin. New figures: headless-Chrome crops of the live pages 10 and 11 (2026-12-09).
-     Model run seconds left out (ratios only). Recursa (Saga 6) in progress: closing describes it and Saga 7's plan (Mike, 2026-12-10, from docs/plan.md at 117119a), no post promised.
--->
 
 <img src="{{ '/assets/images/posts/block-rsi.webp' | relative_url }}" class="post-marker no-invert" alt="An illustrated machine room around a glowing core labeled X_eTaL-RSI, with six panels around it: learn history versus hints, evolving halves production, a self-editing optimizer, improvement pays with reuse (ski rental), general tools transfer, and a layered guardian" style="width: 205px;">
 
