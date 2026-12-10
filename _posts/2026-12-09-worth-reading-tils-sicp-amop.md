@@ -40,6 +40,10 @@ Early in my professional programming career I used an internal IBM system develo
 
 ## Threaded Interpretive Languages
 
+<figure class="zoomable" style="float: left; width: 90px; margin: 0.3em 1.2em 0.4em 0;">
+<img src="{{ '/assets/images/posts/block-til-book.webp' | relative_url }}" class="no-invert" alt="Threaded Interpretive Languages by R. G. Loeliger: a cream dust jacket with the title in red over a starry black panel of stacked gray blocks labeled DOUBLE, plus and DUPLICATE, linked by threads">
+</figure>
+
 R. G. Loeliger, *Threaded Interpretive Languages: Their Design and Implementation* (BYTE Books, 1981). How to build a Forth-like language from an inner interpreter up, on a small machine. My own Forths are [here](/2026/10/24/embedded-forth-from-forth/) and [here](/2026/04/20/embedded-forth-self-hosting-spectrum/).
 
 I've always been fascinated with building up more powerful expressions by combining simpler ones. Separating the what from the how is important to me, when producing understandable code. Forth is an elegant way of composing reusable primitives into higher-level building blocks.
