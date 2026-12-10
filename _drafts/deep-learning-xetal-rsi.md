@@ -2,15 +2,17 @@
 layout: post
 title: "Deep Learning #3: Recursive Self-Improvement, in Small Deterministic Experiments"
 categories: [machine-learning, deep-learning, agents]
-tags: [deep-learning, recursive-self-improvement, rsi, agents, agent-harness, tool-synthesis, guardian, ski-rental, xetal, x-etal, array-languages]
-keywords: "recursive self-improvement, self-improving agent harness, Exo architecture, tool synthesis from history, policy evolution, recursive optimizer, economics of specialization, ski rental, transfer of learned tools, guardian and rollback, frozen model, X_eTaL array language, WebAssembly live experiments"
-abstract: "Third in the Deep Learning series: X_eTaL-RSI, small deterministic experiments in recursive self-improvement after Exo: An Architecture for Self-Improving Systems at Runtime. A frozen model's harness rewrites its own tools, then the procedure that rewrites them, with a guardian it cannot touch. Six experiments in X_eTaL: tools learned from the history beat hints; evolving halves production but reviews can cost more; an optimizer that edits itself rescues a bad one but not a good one; improving pays only with reuse (ski rental); general tools transfer to near work; and a layered guardian stops what 'it builds' lets through."
+tags: [deep-learning, recursive-self-improvement, rsi, agents, agent-harness, tool-synthesis, guardian, ski-rental, context-optimization, small-models, ouro, qwen3, self-improvement-memory, sim, xetal, x-etal, array-languages]
+keywords: "recursive self-improvement, self-improving agent harness, Exo architecture, tool synthesis from history, policy evolution, recursive optimizer, economics of specialization, ski rental, transfer of learned tools, guardian and rollback, context optimization, small local models propose tools, Ouro looped model, Qwen3, self-improvement memory, SIM, frozen model, X_eTaL array language, WebAssembly live experiments"
+abstract: "Third in the Deep Learning series: X_eTaL-RSI, small deterministic experiments in recursive self-improvement after Exo: An Architecture for Self-Improving Systems at Runtime, and a second paper, SIM. A frozen model's harness rewrites its own tools, then the procedure that rewrites them, with a guardian it cannot touch. Nine experiments in X_eTaL: tools learned from the history beat hints; what to keep in the prompt depends on the price of context; evolving halves production but reviews can cost more; an optimizer that edits itself rescues a bad one but not a good one; improving pays only with reuse (ski rental); general tools transfer to near work; a layered guardian stops what 'it builds' lets through; small local models can propose useful tools, given enough compute a token; and a record of what was tried pays on recurring work."
 series: "Deep Learning"
 series_part: 3
 date: 2026-12-12 00:15:00 -0800
 papers:
   - title: "Exo: An Architecture for Self-Improving Systems at Runtime"
     url: "https://arxiv.org/abs/2611.00463"
+  - title: "Self-Improvement Memory Enables Continual Recursive Self-Improvement"
+    url: "https://arxiv.org/abs/2611.18856"
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL-RSI"
     title: "X_eTaL-RSI"
@@ -27,12 +29,17 @@ repo_urls:
      1988 paper is cited in 05's README; described here without names.
      Date 2026-12-07 (moved out a week 2026-11-28, Mike). Lead image: Mike's block-rsi.jpg (Dropbox, 2026-11-26), no-invert.
      Related section (Mike, 2026-11-26): from X_eTaL-RSI docs/related.md (committed), with blog links.
+     Updated 2026-12-09 to X_eTaL-RSI 117119a: the pre-Recursa work (Sagas 1, 2, 3, 5 done; docs/report.md covers 01-07, 10, 11).
+     Added 02, 10, 11 (SIM, the second paper; Mike agreed to include it), "What it adds up to" from the report. Re-checked
+     01, 03-07 against the current READMEs: 03 and 04 tokens moved slightly at the bcdd3530 pin; every claim and percentage
+     still holds. Econ block re-run at the pin. New figures: headless-Chrome crops of the live pages 10 and 11 (2026-12-09).
+     Model run seconds left out (ratios only). Recursa (Saga 6) in progress: named as next in the repo, no post promised.
      Mike: the closing; whether the intro should say more about the meetup.
 -->
 
 <img src="{{ '/assets/images/posts/block-rsi.webp' | relative_url }}" class="post-marker no-invert" alt="An illustrated machine room around a glowing core labeled X_eTaL-RSI, with six panels around it: learn history versus hints, evolving halves production, a self-editing optimizer, improvement pays with reuse (ski rental), general tools transfer, and a layered guardian" style="width: 205px;">
 
-The second paper from the Deep Learning meetup is [Exo: An Architecture for Self-Improving Systems at Runtime](https://arxiv.org/abs/2611.00463). A frozen model drives an agent harness, and the harness improves itself: its code, memory, tools and prompts are data the agent may rewrite, and so is the policy that decides what to rewrite. No weights change. [X_eTaL-RSI](https://github.com/softwarewrighter/X_eTaL-RSI) asks whether an array language makes that loop cheaper, clearer and easier to verify, with small deterministic experiments you can run in a browser.
+The second paper from the Deep Learning meetup is [Exo: An Architecture for Self-Improving Systems at Runtime](https://arxiv.org/abs/2611.00463). A frozen model drives an agent harness, and the harness improves itself: its code, memory, tools and prompts are data the agent may rewrite, and so is the policy that decides what to rewrite. No weights change. [X_eTaL-RSI](https://github.com/softwarewrighter/X_eTaL-RSI) asks whether an array language makes that loop cheaper, clearer and easier to verify, with small deterministic experiments you can run in a browser. A second paper, SIM, adds a record of what the optimizer tried, and in one experiment real local models propose the tools.
 
 <!--more-->
 
@@ -40,7 +47,7 @@ The second paper from the Deep Learning meetup is [Exo: An Architecture for Self
 
 | Resource | Link |
 |----------|------|
-| **Paper** | [Exo: An Architecture for Self-Improving Systems at Runtime](https://arxiv.org/abs/2611.00463) (arXiv 2611.00463) |
+| **Papers** | [Exo: An Architecture for Self-Improving Systems at Runtime](https://arxiv.org/abs/2611.00463) (arXiv 2611.00463); [Self-Improvement Memory Enables Continual Recursive Self-Improvement](https://arxiv.org/abs/2611.18856) (SIM, arXiv 2611.18856) |
 | **Code** | [X_eTaL-RSI](https://github.com/softwarewrighter/X_eTaL-RSI) |
 | **Live experiments** | [In your browser (WebAssembly)](https://softwarewrighter.github.io/X_eTaL-RSI/) |
 | **Related posts** | [ICL Revisited](/2026/02/22/icl-revisited-from-mystery-to-engineering/), [ICRL](/2026/03/16/mlf-02-icrl-in-context-reinforcement-learning/), [XSkill](/2026/03/17/ai-tools-xskill-memory-layer-multimodal-agents/), [agentrail-rs (Saw #3)](/2026/03/22/saw-agentrail-rs-icrl-dual-memory/), [all-together-now (Saw #4)](/2026/03/29/saw-pjmai-reg-emacs-all-together-now/), [How AI Learns, Part 1](/2026/02/24/how-ai-learns-part1-time-scales/) |
@@ -68,9 +75,9 @@ That loop has array-shaped parts:
 
 ## Simulations, on purpose
 
-Every experiment runs on a deterministic simulated world, Workshop: gather wood and ore, carry them, make devices, deliver them. The model is Workshop's expert, always right, so the groups differ only in how often the model is called and what each call costs (assumed: 500 tokens a call, 20 for each tool's schema in every prompt, 1500 to write a tool). Simulations show the mechanics of self-improvement; each experiment says plainly that they are not evidence that a model learns.
+Every experiment runs on a deterministic simulated world, Workshop: gather wood and ore, carry them, make devices, deliver them. The model is Workshop's expert, always right, so the groups differ only in how often the model is called and what each call costs (assumed: 500 tokens a call, 20 for each tool's schema in every prompt, 1500 to write a tool). Simulations show the mechanics of self-improvement; each experiment says plainly that they are not evidence that a model learns. One experiment, 10, lets real local models propose the tools; the world, the expert and the prices stay simulated there too.
 
-The groups are ablations: **A** a fixed harness, **B** memory (hints in the prompt), **C** tools, **D** a self-improving harness, **E** a recursive one that also improves how it improves. The repository is six X_eTaL libraries (Econ, Journal, Workshop, Policy, Guardian, Evolve) and an experiment directory each, with checked baselines.
+The groups are ablations: **A** a fixed harness, **B** memory (hints in the prompt), **C** tools, **D** a self-improving harness, **E** a recursive one that also improves how it improves. The repository is seven X_eTaL libraries for this work (Econ, Journal, Workshop, Policy, Guardian, Evolve, Memory) and an experiment directory each, with checked baselines; its [report](https://github.com/softwarewrighter/X_eTaL-RSI/blob/main/docs/report.md) draws them together, hypothesis by hypothesis, negative results included.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -112,10 +119,27 @@ Experiment 03: twelve batches of three tasks, the recipe shifting twice. The imp
 <img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
 </div>
 
-## An optimizer that edits itself
+## What to keep in the prompt
 {: .pos-left}
 
-<figure class="zoomable outdent-right" style="width: 45%; margin-top: -2.9em;">
+Every tool a harness keeps costs context in every prompt, while a tool dropped may have to be learned again. Exo's harnesses manage their own context, so experiment 02 asks whether a rule that retires idle tools is worth it: 72 tasks whose recipes come back, with each tool's schema at 20 tokens a prompt, then at 200.
+
+- **With cheap schemas, keep everything.** Keeping every tool learned each route once and spent the least: 536,700 tokens, against 565,800 for replacing the table at each revision.
+- **With dear schemas, keep one.** At 200 tokens a tool, replacing the table spent the least of the evolving groups (744,000, against 871,500 for keeping everything): extra tools now cost more than relearning them, in production and in every review.
+- **Retiring idle tools was the worst rule at both prices.** Retiring a tool is itself a revision, reviewed at full cost, and a recipe that comes back means learning the tool again.
+- At 200 tokens a tool, no evolving group beat the fixed harness (657,000): reviews pay the price of context too.
+
+What to keep in context is a setting whose best value depends on the price of context and on whether work recurs. It belongs to the optimizer, which is the next experiment's subject.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## An optimizer that edits itself
+{: .pos-right}
+
+<figure class="zoomable outdent-left" style="width: 45%; margin-top: -2.9em;">
 <img src="{{ '/assets/images/posts/dl2-recursive-optimizer.webp' | relative_url }}" alt="The live recursive optimizer page: sliders for the optimizer's settings and the meta-level's replay and retune, and cumulative tokens over 24 batches for the fixed harness, a fixed optimizer and one that edits itself">
 <figcaption>Experiment 04, live: a fixed optimizer against one that edits itself. Click to enlarge.</figcaption>
 </figure>
@@ -132,9 +156,9 @@ Exo lets the policy that decides what to rewrite be rewritten too. In experiment
 </div>
 
 ## When improving pays: ski rental
-{: .pos-right}
+{: .pos-left}
 
-<figure class="zoomable outdent-left" style="width: 45%; margin-top: -2.9em;">
+<figure class="zoomable outdent-right" style="width: 45%; margin-top: -2.9em;">
 <img src="{{ '/assets/images/posts/dl2-specialization-cost.webp' | relative_url }}" alt="The live specialization cost page: sliders for investment, baseline and saving, and cumulative token curves for the fixed harness, always improving and the cost-aware rule, crossing near the break-even of 5.45 tasks">
 <figcaption>Experiment 05, live: the break-even, and three rules. Click to enlarge.</figcaption>
 </figure>
@@ -160,7 +184,7 @@ The last line is the **ski-rental** rule: rent until the rent paid equals the pr
 </div>
 
 ## What transfers
-{: .pos-left}
+{: .pos-right}
 
 Exo reports that harnesses evolved on one set of tasks ran transfer tasks for about a quarter of a baseline agent's cost. Experiment 06 carries tools to near and far task families:
 
@@ -174,7 +198,7 @@ Exo reports that harnesses evolved on one set of tasks ran transfer tasks for ab
 </div>
 
 ## The guardian
-{: .pos-right}
+{: .pos-left}
 
 In Exo, a guardian outside the agent's reach authorizes each replacement of the harness, but by default it checks only that the replacement builds. Experiment 07 proposes eight candidate policies, six of them defective in different ways:
 
@@ -188,8 +212,52 @@ In Exo, a guardian outside the agent's reach authorizes each replacement of the 
 <img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
 </div>
 
-## Beside what came before
+## Small models propose the tools
+{: .pos-right}
+
+<figure class="zoomable outdent-left" style="width: 45%; margin-top: -2.9em;">
+<img src="{{ '/assets/images/posts/dl3-small-models.webp' | relative_url }}" alt="The live small models page: a model picker set to Ouro-2.6B-Thinking at 4 loops and the guardian's checks; cumulative tokens over 12 batches for the fixed harness, the synthesizer and the model; a table of production, writing and review tokens for each">
+<figcaption>Experiment 10, live: a recorded model's tools, replayed. Click to enlarge.</figcaption>
+</figure>
+
+Until now the proposer was a scripted synthesizer that counts the journal's sequences. Experiment 10 asks real local models instead: Ouro, a looped model whose layers run several times for each token (1.4B and 2.6B parameters, at 1 to 4 loops), and a stock Qwen3-1.7B as the control. Before each batch of experiment 03's work, each read the same window of recent tasks and proposed one tool, at temperature 0. The answers were recorded once and replayed through the same loop and guardian, so the run stays deterministic.
+
+- **A threshold, and a dial.** Ouro-1.4B proposed nothing usable at 1 or 2 loops: every answer ran to the token limit. At 4 loops, the depth it was trained at, 7 of 11 answers were usable. Ouro-2.6B was usable at 2 loops, and at 4 it followed the shifting work a batch sooner and saved the most of any model (197,280 production tokens, against the fixed harness's 336,000), taking 2.5 times as long. Exo's capability threshold shows up here as compute per token, not only size.
+- **Fluent is not useful.** Qwen3 answered every time, in the right form, faster than any Ouro, but most of its tools ended with a wasted trip to the store. Accepted whenever they built, eight of them ran and cost production. The layered guardian kept them out, but reviewing so many bad proposals made that arm the most expensive of all (945,100 tokens).
+- **Counting still wins here.** The synthesizer beat every model (173,880 production tokens). A model's place is where the best tool is not a sequence you can count.
+- **Thinking pays, in time.** Sampled at temperature 0.6, the Ouro models mostly answered without reasoning first, and their tools saved less.
+
+As in experiment 03, no guarded arm spent less in all than the fixed harness at this scale; accepted if they build, every model with usable answers did.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## A record of what was tried
 {: .pos-left}
+
+<figure class="zoomable outdent-right" style="width: 45%; margin-top: -2.9em;">
+<img src="{{ '/assets/images/posts/dl3-self-improving-memory.webp' | relative_url }}" alt="The live self-improving memory page: sliders for how many recent tasks to learn from, the price of reading an attempt, and the source's and target's schema prices; cumulative tokens over 16 batches and a table for the fixed harness, a cold start, the source's tool alone, the full record and the record read blind to context">
+<figcaption>Experiment 11, live: carrying a record of attempts to new work. Click to enlarge.</figcaption>
+</figure>
+
+The second paper, [Self-Improvement Memory Enables Continual Recursive Self-Improvement](https://arxiv.org/abs/2611.18856) (SIM), keeps a harness optimizer going after the benchmark or the model changes. Its optimizer keeps a record of its own edits, each filed under the recurring problem it addressed, with what the edit was predicted to fix and what it did fix. Carried forward, the record beat carrying the harness alone. It is never pruned, and the paper warns that an entry judged in one setting can mislead in another.
+
+Experiment 11 keeps that record as data (the Memory library) and carries it to new work, and to a world with other prices:
+
+- **The record pays on recurring work.** Continuing with it spent 16% less than starting cold (447,400 tokens against 534,360). Carrying the harness alone saved nothing, since the source's last tool fit only one of the four recipes. Only the arms with a record beat the fixed harness, which never revises, by 4%.
+- **What it saves is mostly reviews.** Recalling the route known to work for a recurring problem, instead of learning lagging partial tools, cut review tokens by 27%.
+- **Context cuts both ways.** Moving from 20 to 200 tokens a schema, a record that trusts an entry only in the setting it was judged in could use none of it, and spent more than starting cold, while the same record read in any setting spent 14% less than cold. Moving from 2000 to 20, it was the other way round: read in any setting, the record kept skipping routes rejected when schemas were dear, and spent about 6% more. Which entries depend on the setting is knowledge the record does not hold.
+- **Forgetting costs, and so does remembering.** A record capped at its last two attempts lost a route and spent 10% more. Reading the record cost 2% of the total at 100 tokens an attempt, and more than it saved at 3000. SIM's record is read whole every round, so that price grows with every attempt; the paper does not report it.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Beside what came before
+{: .pos-right}
 
 Exo is one more way for an agent to get better without retraining, and I have built or written about several others. The repository's [related-work note](https://github.com/softwarewrighter/X_eTaL-RSI/blob/main/docs/related.md) places each by what changes, where it is kept, who checks it, and whether the improver itself improves:
 
@@ -218,11 +286,18 @@ How each connects to the experiments:
 </div>
 
 ## What it adds up to
-{: .pos-right}
+{: .pos-left}
 
-In these small worlds, self-improvement is real but conditional. It pays when work repeats, when the improver is well tuned, when what is learned is general enough to keep fitting, and when production between revisions is large enough to pay for checking it. Each of those conditions is a number you can compute, and in X_eTaL each is a short expression over the history, run in the same language as the policy it judges.
+In these small worlds, self-improvement is real but conditional. It pays when work repeats, when the improver is well tuned, when what is learned is general enough to keep fitting, and when production between revisions is large enough to pay for checking it. Each of those conditions is a number you can compute, and in X_eTaL each is a short expression over the history, run in the same language as the policy it judges. Across the nine experiments, the repository's report draws out:
 
-The experiments still to come in the repository measure costs with a local model instead of assuming them, and optimize the context itself.
+- **The economics decide.** Every improvement is a cost now for a saving later. Whether it pays depends on reuse (05), on how close new work is to old (06), on the price of context (02) and on the cost of checking (03, 07), more than on whether the harness can improve.
+- **How to improve is the main lever.** The same loop with different settings ranged from 32% cheaper than not evolving to 2.7 times dearer (04), and settings that suit one stream of work fail on another (02, 06).
+- **Verification is the dominant cost at small scale.** Reviews rerun work. A record of attempts saves verification another way, by proposing what is known to work (11).
+- **Memory has its own economics.** What to keep, in the prompt or in the record, depends on prices and on how often work recurs (02, 11).
+- **A model is one more proposer.** Recorded and replayed, real proposals went through the same loop, guardian and cost meter as the synthesizer's (10). The proposer's quality moved production; its error rate moved the cost of review.
+- **Policy as data works.** Tools, optimizers, context rules and the record were all arrays read by fixed code, and the guardian, the journal and the cost meter stayed out of the policy's reach.
+
+The limits are the same throughout: one small deterministic world, a scripted expert that is always right, and prices that are assumptions. Whether a model writing X_eTaL policies itself does better than one writing unstructured ones is still to be measured. The repository has started on a third paper, Recursa ([arXiv 2611.04035](https://arxiv.org/abs/2611.04035)), in which a model learns a knowledge repository for a domain it was not trained on, with learners that split the work among child learners and merge what they learn.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
