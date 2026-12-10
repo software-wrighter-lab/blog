@@ -34,7 +34,7 @@ repo_urls:
      01, 03-07 against the current READMEs: 03 and 04 tokens moved slightly at the bcdd3530 pin; every claim and percentage
      still holds. Econ block re-run at the pin. New figures: headless-Chrome crops of the live pages 10 and 11 (2026-12-09).
      Model run seconds left out (ratios only). Recursa (Saga 6) in progress: named as next in the repo, no post promised.
-     Mike: the closing; whether the intro should say more about the meetup.
+     Mike: the closing.
 -->
 
 <img src="{{ '/assets/images/posts/block-rsi.webp' | relative_url }}" class="post-marker no-invert" alt="An illustrated machine room around a glowing core labeled X_eTaL-RSI, with six panels around it: learn history versus hints, evolving halves production, a self-editing optimizer, improvement pays with reuse (ski rental), general tools transfer, and a layered guardian" style="width: 205px;">
