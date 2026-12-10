@@ -33,7 +33,7 @@ repo_urls:
      Added 02, 10, 11 (SIM, the second paper; Mike agreed to include it), "What it adds up to" from the report. Re-checked
      01, 03-07 against the current READMEs: 03 and 04 tokens moved slightly at the bcdd3530 pin; every claim and percentage
      still holds. Econ block re-run at the pin. New figures: headless-Chrome crops of the live pages 10 and 11 (2026-12-09).
-     Model run seconds left out (ratios only). Recursa (Saga 6) in progress: named as next in the repo, no post promised.
+     Model run seconds left out (ratios only). Recursa (Saga 6) in progress: closing describes it and Saga 7's plan (Mike, 2026-12-10, from docs/plan.md at 117119a), no post promised.
 -->
 
 <img src="{{ '/assets/images/posts/block-rsi.webp' | relative_url }}" class="post-marker no-invert" alt="An illustrated machine room around a glowing core labeled X_eTaL-RSI, with six panels around it: learn history versus hints, evolving halves production, a self-editing optimizer, improvement pays with reuse (ski rental), general tools transfer, and a layered guardian" style="width: 205px;">
@@ -296,7 +296,7 @@ In these small worlds, self-improvement is real but conditional. It pays when wo
 - **A model is one more proposer.** Recorded and replayed, real proposals went through the same loop, guardian and cost meter as the synthesizer's (10). The proposer's quality moved production; its error rate moved the cost of review.
 - **Policy as data works.** Tools, optimizers, context rules and the record were all arrays read by fixed code, and the guardian, the journal and the cost meter stayed out of the policy's reach.
 
-The limits are the same throughout: one small deterministic world, a scripted expert that is always right, and prices that are assumptions. Whether a model writing X_eTaL policies itself does better than one writing unstructured ones is still to be measured. The repository has started on a third paper, Recursa ([arXiv 2611.04035](https://arxiv.org/abs/2611.04035)), in which a model learns a knowledge repository for a domain it was not trained on, with learners that split the work among child learners and merge what they learn.
+The limits are the same throughout: one small deterministic world, a scripted expert that is always right, and prices that are assumptions. Whether a model writing X_eTaL policies itself does better than one writing unstructured ones is still to be measured.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -307,3 +307,5 @@ The limits are the same throughout: one small deterministic world, a scripted ex
 {: .pos-center}
 
 I started this to see whether an array language is a good medium for a system that edits itself. So far it has been. The tools, the optimizer, the context rules and the record of attempts are all just data that a few lines can inspect, compare and roll back. The next question is whether a model writing X_eTaL policies does better than one writing unstructured ones, and the repo is set up to find out.
+
+Next, the repository is working through a third paper, [Recursa: Toward Recursively Self-Improving Foundation Model Systems](https://arxiv.org/abs/2611.04035). Where Exo improves the harness, Recursa improves what the system knows: a repository of instructions, skills and memory, built from a domain's materials and refined by learners that split the work among child learners, merge what they learn, and keep only edits that cause no regressions. As before, it starts deterministic and as data, with a fictional firm whose documents and tasks have exact answers, so nothing depends on what a model already knows. The corpus, the solver, the bootstrap index and a single learner are done; split learners and merging come next, then a live page. After that, the plan turns a recurring learned procedure into a tool, as Exo does, compares fixed, Exo, Recursa and both on one workload, and gives a learner its first real domain: writing X_eTaL, with the compiler, the type checker and tests as feedback.
