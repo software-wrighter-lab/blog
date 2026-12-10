@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "Worth Reading #7: Principles and a System --- Covey and Allen"
+title: "Worth Reading #7: Principles, a System and Your Money --- Covey, Allen and the Gardners"
 categories: [books, programming-history]
-tags: [worth-reading, books, covey, seven-habits, sharpen-the-saw, getting-things-done, david-allen, productivity]
-keywords: "books worth reading, The 7 Habits of Highly Effective People, Stephen Covey, sharpen the saw, Getting Things Done, GTD, David Allen, productivity"
-abstract: "Seventh in the series on books worth reading, and the first two that are not about computing. Stephen Covey's The 7 Habits of Highly Effective People (1989), whose seventh habit named my Sunday series, and David Allen's Getting Things Done (2001), a system for every open commitment."
+tags: [worth-reading, books, covey, seven-habits, sharpen-the-saw, getting-things-done, david-allen, productivity, motley-fool, investing]
+keywords: "books worth reading, The 7 Habits of Highly Effective People, Stephen Covey, sharpen the saw, Getting Things Done, GTD, David Allen, productivity, You Have More Than You Think, The Motley Fool, David and Tom Gardner, investing"
+abstract: "Seventh in the series on books worth reading, and the first three that are not about computing. Stephen Covey's The 7 Habits of Highly Effective People (1989), whose seventh habit named my Sunday series, David Allen's Getting Things Done (2001), a system for every open commitment, and David and Tom Gardner's You Have More Than You Think (2001), on investing what you have."
 series: "Worth Reading"
 series_part: 7
 date: 2026-12-16 00:15:00 -0800
@@ -16,7 +16,7 @@ books:
   - title: "Getting Things Done"
     author: "David Allen"
     year: 2001
-  - title: "The Motley Fool: You Have More Than You Think"
+  - title: "You Have More Than You Think: The Motley Fool Guide to Investing What You Have"
     author: "David and Tom Gardner"
     year: 2001
 ---
@@ -26,7 +26,7 @@ books:
      Mike's request: Loosely Coupled (Doug Kaye, RDS Press, 2003), The Timeless Way of Building (Alexander, 1979), Gödel, Escher, Bach
      (Hofstadter, 1979); SICP (Abelson and Sussman, 1985), 2026-11-03, when the languages post split into logic (GEB, Mockingbird) and building languages (Loeliger, SICP, AMOP); Flow-Based Programming (Morrison, VNR 1994, first edition), added to #4 on 2026-11-05; Design Thinking (Rowe, 1987), placeholder in #2 on 2026-11-05; Your Code as a Crime Scene (Tornhill, 2015) and Design Patterns for Object-Oriented Software Development (Pree, 1995), both 2026-11-03, when #3 split into the pattern books and the coupling books; The Art of the Metaobject Protocol (Kiczales, des Rivières, Bobrow, 1991), added to the languages post 2026-11-03; Alexander's two books split from Design Patterns and Loosely Coupled. Within each post the books are in order
      of first publication until Mike reorders them by when he read them. What each book taught him is Mike: TODO; do not add reasons
-     he has not given. Links point only to published posts that already cite the book or its subject. Lead image: Mike's logo-seven-done (Downloads, 2026-11-03), no-invert. Book images (Mike, 2026-12-10): block-7-habits.jpg and block-gtd.jpg (Dropbox), green screen keyed out, floated left as in #6; titles checked against the covers (GTD is the 2001 Penguin edition). -->
+     he has not given. Links point only to published posts that already cite the book or its subject. Lead image: Mike's logo-seven-done (Downloads, 2026-11-03), no-invert. Book images (Mike, 2026-12-10): block-7-habits.jpg and block-gtd.jpg (Dropbox), green screen keyed out, floated left as in #6; titles checked against the covers (GTD is the 2001 Penguin edition). Motley Fool (Mike, 2026-12-10): block-motley-fool.jpg, a third section in place of the 2026/11/11 Ed. note (never right on a draft); title and subtitle from Mike's hardcover, not the note's later subtitle. -->
 
 <img src="{{ '/assets/images/posts/logo-seven-done.webp' | relative_url }}" class="post-marker no-invert" alt="Two halves: people planning and planting on a sunlit hillside beside a saw, and a man at a desk with folders, lists and a calendar flowing into an inbox" style="width: 205px;">
 
@@ -40,6 +40,7 @@ The [prior post](/2026/12/09/worth-reading-tils-sicp-amop/) in this series was a
 |----------|------|
 | **The 7 Habits of Highly Effective People** | Stephen R. Covey, 1989 |
 | **Getting Things Done** | David Allen, 2001 |
+| **You Have More Than You Think** | David and Tom Gardner, 2001 |
 | **The series** | [Worth Reading: every post](/series/#worth-reading) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
 
@@ -65,10 +66,16 @@ David Allen (2001; revised 2015). A system for getting every open commitment out
 
 Mike: TODO, what it taught you, and whether you still run it.
 
+## You Have More Than You Think
+
+<figure class="zoomable" style="float: left; width: 90px; margin: 0.3em 1.2em 0.4em 0;">
+<img src="{{ '/assets/images/posts/block-motley-fool-book.webp' | relative_url }}" class="no-invert" alt="You Have More Than You Think by David and Tom Gardner: a cream dust jacket with the title in tall black letters, the subtitle in red, and the two authors in jester hats climbing a lamppost under a Wall St sign">
+</figure>
+
+David and Tom Gardner, *You Have More Than You Think: The Motley Fool Guide to Investing What You Have* (2001). On running your own money.
+
+Mike: TODO, what it taught you.
+
 ## Closing
 
 Mike: TODO, a closing in your words: what these books have in common, or where they disagree.
-
----
-
-<p class="ed-note" style="font-size: 0.85em;"><em>[Ed. 2026/11/11: one more book belongs with these two: David and Tom Gardner's <em>The Motley Fool: You Have More Than You Think: The Foolish Guide to Personal Finance</em> (2001), on running your own money. Mike: TODO, what it taught you.]</em></p>
