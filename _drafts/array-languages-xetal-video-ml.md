@@ -21,16 +21,6 @@ repo_urls:
     title: "X_eTaL-WSP"
 ---
 
-<!-- DRAFT (2026-12-11), Mike: "start a new draft for another video, see -video repo for new outline"; then "this is
-     actually planned for today (video and blog post)". From X_eTaL-video's preview, lessons/al-14a-ml (uncommitted,
-     2026-12-11): its scenes, narration and code; the outline is in docs/array-languages-video-series-plan.md (d54b81e,
-     b59aa91). The code was rendered with bin/xetal render; the layer and softmax were run (16 27; 9 24 67); attention and
-     LoRA need Q, K, V, A, B and are shown, not run, as in the video. Every live page is one the video records. X_eTaL-WSP
-     re-checked 2026-12-11 (4cbfeb2, step 1 scaffold uncommitted): planned, no code. Paper authors not named (arXiv links
-     only); the tiny GPT's original author not named. No episode numbers in prose. Lead image: Mike's
-     block-machine-learning.jpg (Dropbox, 2026-12-11), also the video's title image. Before publishing: video_url,
-     video_title (verbatim, from title.txt once written) and the resource box; re-check the preview for late changes. -->
-
 <img src="{{ '/assets/images/posts/block-machine-learning.webp' | relative_url }}" class="post-marker no-invert" alt="An art deco poster: a tower of circuit boards and gears rises to a calm metal face, whose open head holds a smaller face, and another above it, under rays of light; small figures and cars at its foot" style="width: 205px;">
 
 The December 11th episode of my video series on array programming answers a question the series has put off: why make X_eTaL at all? I wanted an array language for studying and visualizing machine learning. This episode shows that machine learning is mostly array algebra, then shows small models you can watch, and the research done with X_eTaL so far, each with a page you can open in your browser.
