@@ -11,6 +11,8 @@ date: 2026-12-12 00:15:00 -0800
 repo_urls:
   - url: "https://github.com/sw-vibe-coding/forthlet"
     title: "Forthlet"
+  - url: "https://github.com/sw-vibe-coding/tuplet-rs"
+    title: "tuplet-rs"
 ---
 
 <!-- DRAFT (2026-12-10), Mike: "a new draft, to possibly publish in a day or two" on Forthlet. Series: Down the Rabbit-Hole
@@ -21,20 +23,30 @@ repo_urls:
      (uncommitted src/compiler.fth). scripts/test.sh: 115 PASS. The Power SVGs are the repo's README images. Tuplet is not new:
      Saw #8 and Bucket List #3 (April) introduced it, on OCaml; Forthlet is the new implementation. Reva Forth's author is named
      in the repo's acknowledgements; not here without Mike's go. Not embedded any more (Mike): started on COR24, now a Rust-hosted Forth for the Linux, macOS, Windows CLI and WASM. Lead image: Mike's block-forth-to-the-forth.jpg (Dropbox,
-     2026-12-10). Mike: TODO, an intro and a closing in your words; check the date. -->
+     2026-12-10). Intro from Mike's words (2026-12-10): earliest languages, COR24, Reva, Forthlet is tuplet-rs in Forth, the unpublished inspiration (not named), the five goals. Mike: TODO, a closing in your words; check the date. -->
 
 <img src="{{ '/assets/images/posts/block-forth-to-the-forth.webp' | relative_url }}" class="post-marker no-invert" alt="A machine room at night: a glowing cube of Forth words (IF, ELSE, THEN, DO, LOOP, DUP, SWAP, DROP) wired by streams of light to floating blocks labeled OVER, CREATE, VARIABLE and @, among old terminals and vacuum tubes" style="width: 205px;">
 
-Tuplet is the 2D language I introduced in [Saw #8](/2026/04/26/saw-tuplet-smalltalk-forth-from-forth/) and [Bucket List #3](/2026/04/30/bucket-list-3d-source-new-languages-visible-compilers/): source you draw as well as type, where a verb is minted on an anchor row and its branches run down a rail beside it, and where tuples, not single values, are the main unit. It began on an OCaml-subset interpreter. Its new home is **Forthlet**: Tuplet written in Forth, on a Forth of its own. Mike: TODO, why Forth, in your words.
+I'm interested in some (not all) of the earliest programming languages, mainly assembler, Lisp, APL and Forth, and in how they can be used or improved upon today. They take very different approaches, yet each works really well on limited hardware: microcontrollers, FPGAs, GPU compute nodes. My recent Forth explorations started with the COR24 emulator and development board, and more recently with updating Reva Forth to move beyond 32-bit Windows. I have used Forth to implement other languages, and **Forthlet** is my latest new language experiment: [tuplet-rs](https://github.com/sw-vibe-coding/tuplet-rs), implemented in Forth instead of Rust.
 
 <!--more-->
+
+Tuplet is the 2D language I introduced in [Saw #8](/2026/04/26/saw-tuplet-smalltalk-forth-from-forth/) and [Bucket List #3](/2026/04/30/bucket-list-3d-source-new-languages-visible-compilers/): source you draw as well as type, where a verb is minted on an anchor row and its branches run down a rail beside it, and where tuples, not single values, are the main unit. It is inspired by an unpublished language, being developed by someone else, who described some aspects of it, enough for me to want to explore parsing a new kind of syntax. Tuplet doesn't attempt to compete with that language.
+
+Forthlet's goals:
+
+- **Implemented in Forth.**
+- **Tuples as a first-class datatype.**
+- **Interoperates with Forth:** Forth inline, inside Tuplet source.
+- **Lowers to Forth.**
+- **Self-hosting:** once bootstrapped, it builds itself.
 
 <div class="resource-box" markdown="1">
 
 | Resource | Link |
 |----------|------|
 | **Live demo** | [Forthlet in your browser](https://sw-vibe-coding.github.io/forthlet/) |
-| **Code** | [sw-vibe-coding/forthlet](https://github.com/sw-vibe-coding/forthlet) |
+| **Code** | [forthlet](https://github.com/sw-vibe-coding/forthlet), [tuplet-rs](https://github.com/sw-vibe-coding/tuplet-rs) (Tuplet in Rust) |
 | **Docs** | [Language reference](https://github.com/sw-vibe-coding/forthlet/blob/main/docs/language-reference.md), [macros](https://github.com/sw-vibe-coding/forthlet/blob/main/docs/macros.md), [the plan](https://github.com/sw-vibe-coding/forthlet/blob/main/docs/forth-first-plan.md) |
 | **Related posts** | [Saw #8: Tuplet](/2026/04/26/saw-tuplet-smalltalk-forth-from-forth/), [Embedded #3: How Much of Forth Can Be Forth?](/2026/04/20/embedded-forth-self-hosting-spectrum/), [Embedded #4: forth-from-forth](/2026/10/24/embedded-forth-from-forth/), [Saw #16: Reva Forth in Rust](/2026/10/25/saw-reva-fork-cosy/) |
 | **The series** | [Down the Rabbit-Hole: every post](/series/#down-the-rabbit-hole) |
