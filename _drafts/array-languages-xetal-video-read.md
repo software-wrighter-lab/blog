@@ -8,6 +8,8 @@ abstract: "Thirty-third in the Array Languages series: the December 10th episode
 series: "Array Languages"
 series_part: 33
 date: 2026-12-10 00:15:00 -0800
+video_url: "https://www.youtube.com/watch?v=NRn5s3FZ0VA"
+video_title: "Read and Understand It: Every Tool for Reading a Program: Array Languages #13"
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL"
     title: "X_eTaL"
@@ -16,8 +18,7 @@ repo_urls:
 ---
 
 <!-- DRAFT (2026-12-10), for the episode 13 video (lessons/al-13-read in X_eTaL-video, rendered 2026-12-10 19:00; title.txt
-     "Read and Understand It: Every Tool for Reading a Program: Array Languages #13"). Mike: TODO video_url, video_title and the
-     links box's Video row once it is public. Every listing below was run at the video repo's pin dec771ee (bin/xetal): run, render,
+     "Read and Understand It: Every Tool for Reading a Program: Array Languages #13"). Video NRn5s3FZ0VA (Mike, 2026-12-10; unlisted, public soon). Every listing below was run at the video repo's pin dec771ee (bin/xetal): run, render,
      fmt, --box, repl, type, lint, expand. The explore tree and the show notebook are the video's slides (interactive tools). No
      episode numbers for later videos (Mike). Lead image: Mike's block-brazil-term-white.jpg (Dropbox, 2026-12-10), green keyed out. -->
 
@@ -31,7 +32,7 @@ The December 10th episode of my video series on array programming is about readi
 
 | Resource | Link |
 |----------|------|
-| **Video** | Mike: TODO, once it is public |
+| **Video** | [Read and Understand It: Every Tool for Reading a Program: Array Languages #13](https://www.youtube.com/watch?v=NRn5s3FZ0VA)<br>[![Video](https://img.youtube.com/vi/NRn5s3FZ0VA/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=NRn5s3FZ0VA) |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Try X_eTaL** | [In your browser](https://softwarewrighter.github.io/X_eTaL/) |
 | **Code** | [X_eTaL](https://github.com/softwarewrighter/X_eTaL), [X_eTaL-video](https://github.com/softwarewrighter/X_eTaL-video) |
