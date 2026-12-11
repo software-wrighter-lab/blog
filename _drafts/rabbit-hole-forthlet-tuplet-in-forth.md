@@ -23,7 +23,7 @@ repo_urls:
      (uncommitted src/compiler.fth). scripts/test.sh: 115 PASS. The Power SVGs are the repo's README images. Tuplet is not new:
      Saw #8 and Bucket List #3 (April) introduced it, on OCaml; Forthlet is the new implementation. Reva Forth's author is named
      in the repo's acknowledgements; not here without Mike's go. Not embedded any more (Mike): started on COR24, now a Rust-hosted Forth for the Linux, macOS, Windows CLI and WASM. Lead image: Mike's block-forth-to-the-forth.jpg (Dropbox,
-     2026-12-10). Intro from Mike's words (2026-12-10): earliest languages, COR24, Reva, Forthlet is tuplet-rs in Forth, the unpublished inspiration (not named), the five goals. Defining words (2026-12-10): from Mike's exchange with the forthlet agent, the editor steps (browser, Emacs, TUI, multi-line prompt) to be added after step 12; written as plans. Closing waits on how far the repo gets before publishing (Mike, 2026-12-10: publish in a day or two with as much implemented and demonstrable as possible; a follow-on post closes it out). Before publishing: re-check forthlet (steps 12-15, the 2D editor) and update every status sentence. Mike: TODO, a closing in your words; check the date. -->
+     2026-12-10). Intro from Mike's words (2026-12-10): earliest languages, COR24, Reva, Forthlet is tuplet-rs in Forth, the unpublished inspiration (not named), the five goals. Defining words (2026-12-10): from Mike's exchange with the forthlet agent, the editor steps (browser, Emacs, TUI, multi-line prompt) to be added after step 12; written as plans. Closing waits on how far the repo gets before publishing (Mike, 2026-12-10: publish in a day or two with as much implemented and demonstrable as possible; a follow-on post closes it out). Before publishing: re-check forthlet (steps 12-15, the 2D editor) and update every status sentence. Closing: Mike's (2026-12-10), reworded; may grow with what the repo shows by publishing. Mike: TODO, check the date. -->
 
 <img src="{{ '/assets/images/posts/block-forth-to-the-forth.webp' | relative_url }}" class="post-marker no-invert" alt="A machine room at night: a glowing cube of Forth words (IF, ELSE, THEN, DO, LOOP, DUP, SWAP, DROP) wired by streams of light to floating blocks labeled OVER, CREATE, VARIABLE and @, among old terminals and vacuum tubes" style="width: 205px;">
 
@@ -175,4 +175,4 @@ There is one improvement on classic Forth in the design. Redefine a Forth word, 
 
 ## Closing
 
-Mike: TODO, a closing in your words.
+Being a contrarian, I have gone opposite ways with two of these old languages. From APL I took the glyphs out: [X_eTaL](/series/#array-languages) is typed in plain ASCII, and only its drawn form brings a few of them back. To Forth I added glyphs: Forthlet source is typed through short aliases, drawn with glyphs, and shown with them too.
