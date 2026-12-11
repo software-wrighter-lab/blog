@@ -140,7 +140,7 @@ X_eTaL runs on an ordinary computer. [X_eTaL-gpu](https://softwarewrighter.githu
 | [X_eTaL-RSI](https://github.com/softwarewrighter/X_eTaL-RSI) | systems that improve themselves |
 | [X_eTaL-RET](https://github.com/softwarewrighter/X_eTaL-RET) | a few numbers for a whole model |
 | [X_eTaL-WSP](https://github.com/softwarewrighter/X_eTaL-WSP) | new weights, worked out directly (fast on CPU, no GPU needed) |
-| [X_eTaL-gpu](https://github.com/softwarewrighter/X_eTaL-gpu) | Running xtl code faster on a graphics card |
+| [X_eTaL-gpu](https://github.com/softwarewrighter/X_eTaL-gpu) | running xtl code faster on a graphics card |
 
 ## So, why X_eTaL
 
