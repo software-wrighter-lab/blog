@@ -1,0 +1,154 @@
+---
+layout: post
+title: "Rabbit-hole #10: Forthlet --- Tuplet, a 2D Tuple Language, Lowered to Forth"
+categories: [programming-languages, forth]
+tags: [rabbit-hole, forth, forthlet, tuplet, programming-languages, 2d-syntax, tuples, stack-effects, inline-forth, macros, metaprogramming, code-generation, glyphs, espanso, webassembly, rust, language-design]
+keywords: "Forthlet, Tuplet, 2D source code, glyph source, tuple-first language, stack effect, minted verbs, rails, inline Forth, gen do, PL/SW GEN DO, lowering to Forth, Forth dictionary, token-threaded VM, Forth-in-Forth, Rust, macros, compile-time code generation, Fold, Enum, hygiene, live demo, WebAssembly"
+abstract: "Tenth in the rabbit-hole series, and back to Forth. Tuplet, my 2D tuple-first language, now has a new home: Forthlet, an implementation written in Forth, running on a small Forth of its own. A Tuplet signature that maps a tuple to a tuple is also a Forth stack effect, so a minted verb can become a Forth word, and Tuplet source can drop into Forth where it needs to. What runs today, what is designed and lowered by hand, and what is being built now."
+series: "Down the Rabbit-Hole"
+series_part: 10
+date: 2026-12-12 00:15:00 -0800
+repo_urls:
+  - url: "https://github.com/sw-vibe-coding/forthlet"
+    title: "Forthlet"
+---
+
+<!-- DRAFT (2026-12-10), Mike: "a new draft, to possibly publish in a day or two" on Forthlet. Series: Down the Rabbit-Hole
+     (Mike, 2026-12-10; #2-#5 are Forth). Checked against sw-vibe-coding/forthlet at bced84f (2026-12-10 19:56): new syntax
+     (2D glyph source) yes; tuples: tuple-first by design, the Forth parser reads tuple variables, the tuple word set is a pending
+     step (23); inline Forth: designed, in examples, and run in the live demo lowered by hand (steps 13-14 pending); lowering to
+     Forth: the Stages demo lowers macro output with EXPAND, and compiling a verb from its own 2D source is step 12, in progress
+     (uncommitted src/compiler.fth). scripts/test.sh: 115 PASS. The Power SVGs are the repo's README images. Tuplet is not new:
+     Saw #8 and Bucket List #3 (April) introduced it, on OCaml; Forthlet is the new implementation. Reva Forth's author is named
+     in the repo's acknowledgements; not here without Mike's go. Not embedded any more (Mike): started on COR24, now a Rust-hosted Forth for the Linux, macOS, Windows CLI and WASM. Lead image: Mike's block-forth-to-the-forth.jpg (Dropbox,
+     2026-12-10). Mike: TODO, an intro and a closing in your words; check the date. -->
+
+<img src="{{ '/assets/images/posts/block-forth-to-the-forth.webp' | relative_url }}" class="post-marker no-invert" alt="A machine room at night: a glowing cube of Forth words (IF, ELSE, THEN, DO, LOOP, DUP, SWAP, DROP) wired by streams of light to floating blocks labeled OVER, CREATE, VARIABLE and @, among old terminals and vacuum tubes" style="width: 205px;">
+
+Tuplet is the 2D language I introduced in [Saw #8](/2026/04/26/saw-tuplet-smalltalk-forth-from-forth/) and [Bucket List #3](/2026/04/30/bucket-list-3d-source-new-languages-visible-compilers/): source you draw as well as type, where a verb is minted on an anchor row and its branches run down a rail beside it, and where tuples, not single values, are the main unit. It began on an OCaml-subset interpreter. Its new home is **Forthlet**: Tuplet written in Forth, on a Forth of its own. Mike: TODO, why Forth, in your words.
+
+<!--more-->
+
+<div class="resource-box" markdown="1">
+
+| Resource | Link |
+|----------|------|
+| **Live demo** | [Forthlet in your browser](https://sw-vibe-coding.github.io/forthlet/) |
+| **Code** | [sw-vibe-coding/forthlet](https://github.com/sw-vibe-coding/forthlet) |
+| **Docs** | [Language reference](https://github.com/sw-vibe-coding/forthlet/blob/main/docs/language-reference.md), [macros](https://github.com/sw-vibe-coding/forthlet/blob/main/docs/macros.md), [the plan](https://github.com/sw-vibe-coding/forthlet/blob/main/docs/forth-first-plan.md) |
+| **Related posts** | [Saw #8: Tuplet](/2026/04/26/saw-tuplet-smalltalk-forth-from-forth/), [Embedded #3: How Much of Forth Can Be Forth?](/2026/04/20/embedded-forth-self-hosting-spectrum/), [Embedded #4: forth-from-forth](/2026/10/24/embedded-forth-from-forth/), [Saw #16: Reva Forth in Rust](/2026/10/25/saw-reva-fork-cosy/) |
+| **The series** | [Down the Rabbit-Hole: every post](/series/#down-the-rabbit-hole) |
+| **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
+
+</div>
+
+## A signature is a stack effect
+
+Here is the whole of `Power`, as Tuplet source:
+
+<figure class="zoomable">
+<img src="{{ '/assets/images/posts/forthlet-power-light.svg' | relative_url }}" class="theme-light-only no-invert" alt="The Power definition in 2D Tuplet source: the anchor row mints Power with signature n of type integer, e of type integer, mapping to p of type integer; a rail on the right holds the rows 1, loop e times iff e is positive, and n multiply">
+<img src="{{ '/assets/images/posts/forthlet-power-dark.svg' | relative_url }}" class="theme-dark-only no-invert" alt="The Power definition in 2D Tuplet source, on a dark background">
+</figure>
+
+`▪` mints the verb. `⎛nːℤ eːℤ⎠ ───‣ ⎛pːℤ⎠` maps an input tuple, two integers, to an output tuple, one integer. The rail, from `╭` to `╰`, holds the body: the output starts at 1; the loop runs `e` times, only if `e` is positive (a precondition, checked on entry); and each time, `n ❪×❫⟶` multiplies the output by `n`.
+
+That mapping is also a Forth stack effect: `( n e -- p )`. That is the idea Forthlet is built on. A tuple's values live on the data stack, a minted verb is a dictionary entry, and when Tuplet needs something it doesn't have, it can drop into Forth.
+
+## Tuples first
+
+Tuplet doesn't stop at multiple return values. A tuple can have named fields and a position for each, and a tuple variable names a tuple while staying unboxed: it is a verb with no inputs and a tuple of outputs. The `₂` marks how many values it contributes, so you can see it at a glance:
+
+```
+▪coord₂ ───‣ ⎛x y⎠
+ coord₂ ⟵ 3 , 9
+a , b ⟵ coord₂
+```
+
+`coord₂` is set to 3 and 9, then destructured into `a` and `b`. Every expression has an arity the checker knows, so assigning a two-value result to one name is an error. Forthlet's parser, written in Forth, reads tuple variables, their assignments and destructuring today; the tuple word set that operates on them is a later step in the plan.
+
+## Forth inside Tuplet
+
+A verb can be minted with Forth as its body. The signature is the contract: inputs are pushed in signature order, and outputs are taken in signature order.
+
+```
+▪ Square ⎛xːℤ⎠ ───‣ ⎛yːℤ⎠  ⟵  forth ⟦ DUP * ⟧
+```
+
+`Square` lowers to `: Square ( x -- y ) DUP * ;`, and the checker still rejects `Square(7, 8)`, because the shape comes from the signature, not from the Forth. Longer Forth goes in a `gen do` block, after [PL/SW](https://github.com/sw-embed/sw-cor24-plsw)'s `GEN DO` (inline assembly, as in C or PL/M), where `{name}` fetches a named slot so the Forth doesn't need to know the stack order. Here one step of Collatz is Forth, and Tuplet keeps the loop, the guard and the count:
+
+```
+                                            ╭
+                                            ┊ 0 ⟶                    iff n > 0
+                                            ┊ loop while n ≠ 1
+     ▪ Collatz ⎛nːℤ⎠ ───‣ ⎛stepsːℤ⎠  ⟵      ┊    n ⟵ gen do
+                                            ┊           "{n} 2 MOD IF {n} 3 * 1+"
+                                            ┊           "ELSE {n} 2/ THEN"
+                                            ┊         end
+                                            ┊    1 ❪+❫⟶
+                                            ╰
+```
+
+Inline Forth also fits in the middle of an ordinary body. This is `Power` again, with its multiply written in Forth:
+
+<figure class="zoomable">
+<img src="{{ '/assets/images/posts/forthlet-power-inline-forth-light.svg' | relative_url }}" class="theme-light-only no-invert" alt="The Power definition again, with the multiply row written as inline Forth: forth, then between white square brackets, the slot n and a Forth multiply">
+<img src="{{ '/assets/images/posts/forthlet-power-inline-forth-dark.svg' | relative_url }}" class="theme-dark-only no-invert" alt="The Power definition with inline Forth, on a dark background">
+</figure>
+
+This part is designed, not built: the plan's inline-Forth steps are next. The live demo's "Hybrid" page runs these examples lowered by hand, the way the compiler will lower them. `Collatz` of 27 takes 111 steps:
+
+```forth
+VARIABLE N
+: COLLATZ ( n -- steps )
+  N !  N @ 1 < IF ." error: precondition failed: n > 0" CR 0 EXIT THEN
+  0 BEGIN N @ 1 <> WHILE
+    N @ 2 MOD IF N @ 3 * 1+      \ "{n} 2 MOD IF {n} 3 * 1+"
+    ELSE N @ 2/ THEN             \ "ELSE {n} 2/ THEN"
+    N !                          \ n ⟵ gen do ... end
+    1+                           \ 1 ❪+❫⟶ counts the step
+  REPEAT ;
+27 COLLATZ .                     \ 111
+```
+
+## From source to compiled code
+
+Every definition goes through four stages, and the live demo's Stages page shows each one for a macro. A macro is a verb whose name ends in `?`, run at compile time, which takes syntax and gives code. `Fold?` makes a folding verb with its operator inlined; the second call passes inline Forth as the operator:
+
+```
+Fold? Total + 0
+Fold? Squares ⟦ DUP * + ⟧ 0
+```
+
+(1) is that source. (2), the expansion, is ordinary 2D Tuplet, one definition per call, with the macro's own loop variable renamed so it can't clash with yours (hygiene). (3) is the Forth it lowers to, and (4) the threaded code in the dictionary:
+
+```
+(3) Lowered
+: TOTAL ( a n -- r ) 0 SWAP 0 ?DO OVER I CELLS + @ + LOOP SWAP DROP ;
+: SQUARES ( a n -- r ) 0 SWAP 0 ?DO OVER I CELLS + @ DUP * + LOOP SWAP DROP ;
+
+(4) Compiled
+: TOTAL LIT 0 SWAP LIT 0 (?DO) 36 OVER I CELLS + @ + (LOOP) -28 SWAP DROP ;
+: SQUARES LIT 0 SWAP LIT 0 (?DO) 44 OVER I CELLS + @ DUP * + (LOOP) -36 SWAP DROP ;
+```
+
+Over 3 1 4 1 5, `TOTAL` gives 14 and `SQUARES` 52. Today, (1) and (2) are written by hand, and Forth produces (3) with `EXPAND` and (4) with `SEE`. The macro steps will make (2) from (1). The live demo has two more macro pages: `Enum?`, which generates constants, a count, a successor and a printer from a list of names (a traffic light, days of the week, rock paper scissors), and `Fold?` with a family of folds.
+
+## Forth all the way down
+
+The goal is that the lexer, parser, registry, checker and runtime are Forth, not scripts that print expected output, and Forthlet's Forth is its own:
+
+- **A small VM in Rust**: 32-bit cells, token threading, 73 primitives. Forthlet started on the COR24, an embedded CPU (the `cor24-v0.1` tag), but it isn't embedded any more: it is a hosted Forth, for a command line on Linux, macOS and Windows, and for WebAssembly in the browser. Its host crates and number handling came from [reva-fork](https://github.com/softwarewrighter/reva-fork), my Rust port of Reva Forth ([Saw #16](/2026/10/25/saw-reva-fork-cosy/)).
+- **A kernel that Forth cross-compiles from Forth source**, then the Forth-in-Forth layers of [sw-cor24-forth](https://github.com/sw-embed/sw-cor24-forth) ([Embedded #3](/2026/04/20/embedded-forth-self-hosting-spectrum/), [Embedded #4](/2026/10/24/embedded-forth-from-forth/)) loaded on top, to a working REPL. The live demo's last page rebuilds the kernel from its Forth source in your browser.
+- **Tuplet in Forth:** the lexer fills token records with row and column; the registry mints real Forth words with `CREATE … DOES>`; and the 2D parser reads mint definitions, tuple rows and rails from `.flt` files, and reports an error by row and column. 115 tests pass.
+- **One core, two front ends:** the `forthlet` command and the WebAssembly live demo share it.
+
+What's being built now is the next step: `Power` compiled from its own 2D source, with the rail's rows (a seed, a loop, a flow, a guard) lowered to Forth text that is either compiled or printed as stage (3). After that come inline Forth, the checker, the tuple word set and the macros. Later, the plan is for Forthlet to be written in Forthlet.
+
+## Typing glyphs
+
+`⎛`, `ː`, `ℤ` and `───‣` aren't on a keyboard. Every glyph has a short alias starting with a colon, which becomes the glyph as soon as it is complete: `:mint` for `▪`, `::` for `ː`, `:Z` for `ℤ`, `:maps` for `───‣`, `:[` and `:]` for `⟦ ⟧`. One table drives the live demo's input line, the `forthlet` REPL, an Emacs mode (which also keeps a `.flt` file's columns where they are) and [Espanso](/2026/05/03/saw-espanso-kate-sharex-cor24-i2c-pluggable/) for everywhere else.
+
+## Closing
+
+Mike: TODO, a closing in your words.
