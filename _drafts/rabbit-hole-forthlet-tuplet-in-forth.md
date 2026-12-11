@@ -81,6 +81,7 @@ a , b ⟵ coord₂
 `coord₂` is set to 3 and 9, then destructured into `a` and `b`. Every expression has an arity the checker knows, so assigning a two-value result to one name is an error. Forthlet's parser, written in Forth, reads tuple variables, their assignments and destructuring today; the tuple word set that operates on them is a later step in the plan.
 
 ## Forth inside Tuplet
+{: .pos-left}
 
 A verb can be minted with Forth as its body. The signature is the contract: inputs are pushed in signature order, and outputs are taken in signature order.
 
@@ -90,7 +91,7 @@ A verb can be minted with Forth as its body. The signature is the contract: inpu
 
 `Square` lowers to `: Square ( x -- y ) DUP * ;`, and the checker still rejects `Square(7, 8)`, because the shape comes from the signature, not from the Forth. Longer Forth goes in a `gen do` block, after [PL/SW](https://github.com/sw-embed/sw-cor24-plsw)'s `GEN DO` (inline assembly, as in C or PL/M), where `{name}` fetches a named slot so the Forth doesn't need to know the stack order.
 
-<div class="aside-box" markdown="1">
+<div class="aside-box outdent-right wide" markdown="1">
 
 **The Collatz sequence** --- Start from a positive whole number. If it is even, halve it; if it is odd, triple it and add 1. Repeat until you reach 1. Every number tried so far gets there, but nobody has proved that every number does. 27 takes 111 steps, climbing as high as 9232 on the way.
 
