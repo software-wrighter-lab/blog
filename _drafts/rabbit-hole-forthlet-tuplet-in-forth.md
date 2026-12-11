@@ -33,12 +33,13 @@ A few of the earliest programming languages still interest me more than most: as
 
 Tuplet is the 2D language I introduced in [Saw #8](/2026/04/26/saw-tuplet-smalltalk-forth-from-forth/) and [Bucket List #3](/2026/04/30/bucket-list-3d-source-new-languages-visible-compilers/): source you draw as well as type, where a verb is minted on an anchor row and its branches run down a rail beside it, and where tuples, not single values, are the main unit. It was inspired by an unpublished language that someone else is developing. They described enough of it to make me want to explore parsing a new kind of syntax; Tuplet is that exploration, and it doesn't try to compete with their language.
 
-Forthlet has five goals:
+Forthlet has six goals:
 
 - **Implemented in Forth:** the lexer, parser, checker and runtime are Forth.
 - **Tuples as a first-class datatype**, not just multiple return values.
 - **Interoperates with Forth:** Tuplet source can drop into Forth inline.
 - **Lowers to Forth:** every definition becomes ordinary Forth words.
+- **Metaprogramming:** macros that run Forthlet code at compile time to generate Forthlet code.
 - **Self-hosting:** once bootstrapped, Forthlet builds itself.
 
 <div class="resource-box" markdown="1">
@@ -159,7 +160,7 @@ What's being built now is the next step: `Power` compiled from its own 2D source
 
 ## Typing glyphs
 
-`⎛`, `ː`, `ℤ` and `───‣` aren't on a keyboard. Every glyph has a short alias starting with a colon, which becomes the glyph as soon as it is complete: `:mint` for `▪`, `::` for `ː`, `:Z` for `ℤ`, `:maps` for `───‣`, `:[` and `:]` for `⟦ ⟧`. One table drives the live demo's input line, the `forthlet` REPL, an Emacs mode (which also keeps a `.flt` file's columns where they are) and [Espanso](/2026/05/03/saw-espanso-kate-sharex-cor24-i2c-pluggable/) for everywhere else.
+`⎛`, `ː`, `ℤ` and `───‣` aren't on a keyboard. Every glyph has a short alias starting with a colon, which becomes the glyph as soon as it is complete: `:mint` for `▪`, `::` for `ː`, `:Z` for `ℤ`, `:maps` for `───‣`, `:[` and `:]` for `⟦ ⟧`. The goal is input methods where you write Forthlet, and one table drives them all: the `forthlet` REPL expands aliases as you type, an Emacs mode does the same (and keeps a `.flt` file's columns where they are), and so does the live demo's input line. [Espanso](/2026/05/03/saw-espanso-kate-sharex-cor24-i2c-pluggable/) is an option for everywhere else.
 
 ## Closing
 
