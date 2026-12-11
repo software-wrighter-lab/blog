@@ -4,7 +4,7 @@ title: "Array Languages #33: Read and Understand It, Every Tool for Reading an X
 categories: [programming-languages, array-languages, video]
 tags: [array-languages, xetal, x-etal, tools, pretty-print, formatter, repl, notebook, lint, macros, macro-expansion, explorer, debugger, reverse-debugging, editor, video, teaching]
 keywords: "X_eTaL tools, xetal render, just pp, xetal fmt, xetal --box, xetal repl, just show, notebook, xetal type, xetal lint, Lint and Fix, xetal expand, xetal explore, expression tree, xetal debug, step back, reverse debugging, watches, xetal edit, xetal doc, xetal dap, array languages video series"
-abstract: "Thirty-third in the Array Languages series: episode 13 of the video series that teaches array programming with X_eTaL. One seven-line program goes through every tool for reading it, at the command line and in the browser: pretty print, format and box to see it; a session, show and the notebook to try it; type and lint to check it; expand to see what a macro wrote; explore for the value of every part of an expression; a debugger that steps back; and an editor that draws each line as you type it."
+abstract: "Thirty-third in the Array Languages series: the December 10th episode of the video series that teaches array programming with X_eTaL. One seven-line program goes through every tool for reading it, at the command line and in the browser: pretty print, format and box to see it; a session, show and the notebook to try it; type and lint to check it; expand to see what a macro wrote; explore for the value of every part of an expression; a debugger that steps back; and an editor that draws each line as you type it."
 series: "Array Languages"
 series_part: 33
 date: 2026-12-10 00:15:00 -0800
@@ -23,7 +23,7 @@ repo_urls:
 
 <img src="{{ '/assets/images/posts/block-brazil-terminal.webp' | relative_url }}" class="post-marker no-invert" alt="An old teleprinter rebuilt as a terminal: a typewriter keyboard and its mechanism under two small screens reading OK and X_eTaL, with a framed magnifying glass in front of one" style="width: 205px;">
 
-Episode 13 of my video series on array programming is about reading a program you didn't write, or wrote a while ago. X_eTaL has a tool for each question you might ask of it: how is this grouped, what shape is that, which line printed this, what did the macro write, what was the value of this part, and how did it get here? This episode takes one small program through all of them, at the command line and in the browser.
+The December 10th episode of my video series on array programming is about reading a program you didn't write, or wrote a while ago. X_eTaL has a tool for each question you might ask of it: how is this grouped, what shape is that, which line printed this, what did the macro write, what was the value of this part, and how did it get here? This episode takes one small program through all of them, at the command line and in the browser.
 
 <!--more-->
 
