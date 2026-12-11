@@ -17,11 +17,6 @@ repo_urls:
     title: "X_eTaL-video"
 ---
 
-<!-- DRAFT (2026-12-10), for the episode 13 video (lessons/al-13-read in X_eTaL-video, rendered 2026-12-10 19:00; title.txt
-     "Read and Understand It: Every Tool for Reading a Program: Array Languages #13"). Video NRn5s3FZ0VA (Mike, 2026-12-10; unlisted, public soon). Every listing below was run at the video repo's pin dec771ee (bin/xetal): run, render,
-     fmt, --box, repl, type, lint, expand. The explore tree and the show notebook are the video's slides (interactive tools). No
-     episode numbers in the text (Mike). "Many tools", not "every tool" (Mike): LSP, IDE plug-ins, editor modes are not covered. Lead image: Mike's block-brazil-term-white.jpg (Dropbox, 2026-12-10), green keyed out. -->
-
 <img src="{{ '/assets/images/posts/block-brazil-terminal.webp' | relative_url }}" class="post-marker no-invert" alt="An old teleprinter rebuilt as a terminal: a typewriter keyboard and its mechanism under two small screens reading OK and X_eTaL, with a framed magnifying glass in front of one" style="width: 205px;">
 
 The December 10th episode of my video series on array programming is about reading a program you didn't write, or wrote a while ago. X_eTaL has tools for the questions you might ask of it: how is this grouped, what shape is that, which line printed this, what did the macro write, what was the value of this part, and how did it get here? This episode takes one small program through many of them, at the command line and in the browser.
