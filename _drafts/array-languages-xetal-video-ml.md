@@ -26,9 +26,9 @@ repo_urls:
      explorer is live, as the outline now does. Paper authors not named (arXiv link only). No episode numbers in prose.
      Before publishing: the video's id, verbatim title and date (video_url, video_title, the resource box, the opening's
      date, this post's date; 12/13 is a placeholder); the scene 3 code from the episode's script, rendered with bin/xetal
-     and run; re-read the script and update every scene to what the video says; Mike's lead image (placeholder now). -->
+     and run; re-read the script and update every scene to what the video says; Lead image: Mike's block-machine-learning.jpg (Dropbox, 2026-12-11). -->
 
-<img src="{{ '/assets/images/posts/placeholder-array-languages-xetal-video-ml.webp' | relative_url }}" class="post-marker no-invert" alt="" style="width: 205px;">
+<img src="{{ '/assets/images/posts/block-machine-learning.webp' | relative_url }}" class="post-marker no-invert" alt="An art deco poster: a tower of circuit boards and gears rises to a calm metal face, whose open head holds a smaller face, and another above it, under rays of light; small figures and cars at its foot" style="width: 205px;">
 
 The December 13th episode of my video series on array programming answers a question the series has put off: why make X_eTaL at all? I wanted an array language for studying and visualizing machine learning. This episode says why, shows that machine learning is mostly array algebra, and then tours the research done with X_eTaL so far, each piece with a page you can open in your browser.
 
