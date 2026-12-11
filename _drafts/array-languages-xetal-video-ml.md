@@ -2,12 +2,12 @@
 layout: post
 title: "Array Languages #34: Why X_eTaL, to Study Machine Learning"
 categories: [programming-languages, array-languages, video]
-tags: [array-languages, xetal, x-etal, machine-learning, neural-networks, attention, mixture-of-experts, fine-tuning, lora, manifolds, interpretability, circuits, self-improvement, gpu, fpga, video, teaching]
-keywords: "X_eTaL machine learning, X_eTaL-ML, cnn-digits, micro-gpt, train-live, moe-router, mixture of experts, X_eTaL-fine-tuning, lora-lab, X_eTaL-manifolds, manifold-tour, X_eTaL-circuits, GPT-2 Small, induction heads, X_eTaL-RSI, tool synthesis, X_eTaL-RET, Representational Effective Theory, X_eTaL-WSP, weight-space programming, muon-vs-adamw, platos-key, X_eTaL-gpu, X_eTaL-fpga, array languages video series"
-abstract: "Thirty-fourth in the Array Languages series: the episode of the video series that says why X_eTaL was made, to study and visualize machine learning, and shows the research done with it, each with a live page: networks that read a digit and train in front of you, a mixture of experts, fine-tuning, manifolds, circuits in GPT-2 Small, self-improvement, a few numbers that describe a whole model, weight-space programming as a plan, and the same programs on a GPU and as a circuit."
+tags: [array-languages, xetal, x-etal, machine-learning, neural-networks, attention, softmax, mixture-of-experts, fine-tuning, lora, manifolds, interpretability, circuits, self-improvement, gpu, fpga, video, teaching]
+keywords: "X_eTaL machine learning, X_eTaL-ML, dense layer, softmax, attention, pipelines, net macro, cnn-digits, micro-gpt, muon-vs-adamw, moe-router, embedding explorer, diffusion, world model, arena, X_eTaL-fine-tuning, LoRA, lora-lab, X_eTaL-manifolds, manifold-tour, Plato's Key, X_eTaL-circuits, GPT-2 Small, induction heads, X_eTaL-RSI, tool synthesis, X_eTaL-RET, Representational Effective Theory, X_eTaL-WSP, weight-space programming, X_eTaL-gpu, X_eTaL-fpga, array languages video series"
+abstract: "Thirty-fourth in the Array Languages series: the December 11th episode of the video series that teaches array programming with X_eTaL says why the language was made, to study and visualize machine learning. A layer, softmax and attention are a line each; small models run and train in your browser; and the research done with X_eTaL so far, each with a page you can open: fine-tuning, manifolds, circuits in GPT-2 Small, self-improvement, a few numbers for a whole model, and the same programs on a graphics card and in hardware."
 series: "Array Languages"
 series_part: 34
-date: 2026-12-13 00:15:00 -0800
+date: 2026-12-11 00:15:00 -0800
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL"
     title: "X_eTaL"
@@ -19,18 +19,19 @@ repo_urls:
     title: "X_eTaL-WSP"
 ---
 
-<!-- DRAFT (2026-12-11), Mike: "start a new draft for another video, see -video repo for new outline". From X_eTaL-video
-     d54b81e and b59aa91 (2026-12-11): docs/array-languages-video-series-plan.md, the machine learning episode's outline (13 scenes,
-     about 14 min), "for the author's review"; step al-14a-script in progress, no script or recording yet. Every live page
-     linked was taken from its repo's README (2026-12-11); the demo names were checked there. RET: the README says the
-     explorer is live, as the outline now does. Paper authors not named (arXiv link only). No episode numbers in prose.
-     Before publishing: the video's id, verbatim title and date (video_url, video_title, the resource box, the opening's
-     date, this post's date; 12/13 is a placeholder); the scene 3 code from the episode's script, rendered with bin/xetal
-     and run; re-read the script and update every scene to what the video says; Lead image: Mike's block-machine-learning.jpg (Dropbox, 2026-12-11). -->
+<!-- DRAFT (2026-12-11), Mike: "start a new draft for another video, see -video repo for new outline"; then "this is
+     actually planned for today (video and blog post)". From X_eTaL-video's preview, lessons/al-14a-ml (uncommitted,
+     2026-12-11): its scenes, narration and code; the outline is in docs/array-languages-video-series-plan.md (d54b81e,
+     b59aa91). The code was rendered with bin/xetal render; the layer and softmax were run (16 27; 9 24 67); attention and
+     LoRA need Q, K, V, A, B and are shown, not run, as in the video. Every live page is one the video records. X_eTaL-WSP
+     re-checked 2026-12-11 (4cbfeb2, step 1 scaffold uncommitted): planned, no code. Paper authors not named (arXiv links
+     only); the tiny GPT's original author not named. No episode numbers in prose. Lead image: Mike's
+     block-machine-learning.jpg (Dropbox, 2026-12-11), also the video's title image. Before publishing: video_url,
+     video_title (verbatim, from title.txt once written) and the resource box; re-check the preview for late changes. -->
 
 <img src="{{ '/assets/images/posts/block-machine-learning.webp' | relative_url }}" class="post-marker no-invert" alt="An art deco poster: a tower of circuit boards and gears rises to a calm metal face, whose open head holds a smaller face, and another above it, under rays of light; small figures and cars at its foot" style="width: 205px;">
 
-The December 13th episode of my video series on array programming answers a question the series has put off: why make X_eTaL at all? I wanted an array language for studying and visualizing machine learning. This episode says why, shows that machine learning is mostly array algebra, and then tours the research done with X_eTaL so far, each piece with a page you can open in your browser.
+The December 11th episode of my video series on array programming answers a question the series has put off: why make X_eTaL at all? I wanted an array language for studying and visualizing machine learning. This episode shows that machine learning is mostly array algebra, then shows small models you can watch, and the research done with X_eTaL so far, each with a page you can open in your browser.
 
 <!--more-->
 
@@ -41,7 +42,7 @@ The December 13th episode of my video series on array programming answers a ques
 | **Video** | TODO: the video's title and link |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Try X_eTaL** | [In your browser](https://softwarewrighter.github.io/X_eTaL/) |
-| **The research** | [X_eTaL-ML](https://softwarewrighter.github.io/X_eTaL-ML/), [fine-tuning](https://softwarewrighter.github.io/X_eTaL-fine-tuning/), [manifolds](https://softwarewrighter.github.io/X_eTaL-manifolds/), [circuits](https://softwarewrighter.github.io/X_eTaL-circuits/), [RSI](https://softwarewrighter.github.io/X_eTaL-RSI/), [RET](https://softwarewrighter.github.io/X_eTaL-RET/), [WSP](https://github.com/softwarewrighter/X_eTaL-WSP) (a plan), [GPU](https://softwarewrighter.github.io/X_eTaL-gpu/), [FPGA](https://hardwarewrighter.github.io/X_eTaL-fpga/) |
+| **The research** | [X_eTaL-ML](https://softwarewrighter.github.io/X_eTaL-ML/), [fine-tuning](https://softwarewrighter.github.io/X_eTaL-fine-tuning/), [manifolds](https://softwarewrighter.github.io/X_eTaL-manifolds/), [circuits](https://softwarewrighter.github.io/X_eTaL-circuits/), [RSI](https://softwarewrighter.github.io/X_eTaL-RSI/), [RET](https://softwarewrighter.github.io/X_eTaL-RET/), [WSP](https://github.com/softwarewrighter/X_eTaL-WSP) (just starting), [GPU](https://softwarewrighter.github.io/X_eTaL-gpu/), [FPGA](https://hardwarewrighter.github.io/X_eTaL-fpga/) |
 | **Code** | [X_eTaL](https://github.com/softwarewrighter/X_eTaL), [X_eTaL-video](https://github.com/softwarewrighter/X_eTaL-video), [X_eTaL-ML](https://github.com/softwarewrighter/X_eTaL-ML) |
 | **Related posts** | [Read and Understand It](/2026/12/10/array-languages-xetal-video-read/), [Why I Use #9: X_eTaL](/2026/12/04/why-i-use-xetal/), [X_eTaL-ML, Where the Machine Learning Is](/2026/10/11/array-languages-xetal-ml/), [Deep Learning: every post](/series/#deep-learning) |
 | **The series** | [Array Languages: every post](/series/#array-languages) |
@@ -51,58 +52,100 @@ The December 13th episode of my video series on array programming answers a ques
 
 ## Why X_eTaL
 
-X_eTaL is my second attempt at an array language for machine learning. The first, [sw-MLPL](https://github.com/sw-ml-study/sw-mlpl), had its machine learning built into the language: bundled, and that does not scale. X_eTaL is extensible instead. The language stays small, and the machine learning lives in libraries and extensions, so a new idea is a new library, not a new language.
+X_eTaL is my second attempt at an array language for machine learning. The first, [sw-MLPL](https://github.com/sw-ml-study/sw-mlpl), had its machine learning bundled in, and that does not scale. X_eTaL is inherently extensible, in three ways:
+
+- **Libraries** add words, such as softmax and attention; the machine learning is in libraries.
+- **Macros** add notation, so a whole network can be one short line.
+- **Extensions** add fast code, written in Rust.
 
 ## Machine learning is array algebra
 
-A dense layer is a matrix product plus a bias. Softmax is an exponential divided by its sum. Attention is a few products and a softmax. Each fits on a line of X_eTaL, and the episode runs each one.
+One layer of a network is a table of weights and an input. Multiply each row by the input and add it up, then add a bias. That is a whole layer, in one line:
 
-TODO: the episode's three lines (a dense layer, softmax, attention), from its script, rendered with `bin/xetal render` and run, each with its result.
+```xetal
+W ← 2 3 r̲eshape 1 0 1 0 1 1
+x ← 2 3 4
+(W '+ '× i̲nner x) + 10 20      ⍝ 16 27
+```
 
-## A network reads your digit
+Softmax turns scores into shares: the exponential of each score, divided by the total. As percentages:
 
-[cnn-digits](https://softwarewrighter.github.io/X_eTaL-ML/cnn-digits/): draw a digit, and a small convolutional network reads it in your browser, with every stage computed by X_eTaL: its filters, feature maps, pooling and probabilities. It is one of the [X_eTaL-ML](https://softwarewrighter.github.io/X_eTaL-ML/) demos, which train or run in your browser.
+```xetal
+s ← 1.0 2.0 3.0
+p ← (e̲xp s) ÷ '+ r̲/ e̲xp s
+f̲loor 0.5 + 100 × p            ⍝ 9 24 67
+```
 
-## A model trains in front of you
+Attention, the heart of a language model, is two products and a softmax. Each word has a query, a key and a value. The first product scores each query against each key, softmax turns the scores into shares, and the second product mixes the values by those shares:
 
-[micro-gpt](https://softwarewrighter.github.io/X_eTaL-ML/micro-gpt/) is a tiny GPT, trained on names, that invents new ones a letter at a time and shows each head's attention. [muon-vs-adamw](https://softwarewrighter.github.io/X_eTaL-ML/muon-vs-adamw/) trains one small network on digits three ways from the same weights, in your browser: with AdamW, with Muon on the hidden matrices, and with Muon on everything, and plots the loss of each against steps and time.
+```xetal
+scores ← Q '+ '× i̲nner o̲\ K
+shares ← ᵘs̲oftmax scores
+shares '+ '× i̲nner V
+⍝ or, in one line:
+(ᵘs̲oftmax Q '+ '× i̲nner o̲\ K) '+ '× i̲nner V
+```
 
-## A mixture of experts
+The [attention page](https://softwarewrighter.github.io/X_eTaL-ML/attention/) shows it working: in "The animal did not cross the street, because it was tired", what was tired? Attention points to the animal. Change the last word to *wide*, and it points to the street.
 
-[moe-router](https://softwarewrighter.github.io/X_eTaL-ML/moe-router/) sends each token to its top 2 of 16 experts; type your own sentence and see where its words go. The earlier work on tiny mixtures of experts, [moe-microscope](https://sw-ml-study.github.io/moe-microscope/), was written in sw-MLPL ([Saw #11](/2026/09/13/saw-building-a-tiny-mixture-of-experts/) covers it).
+[Pipelines](https://softwarewrighter.github.io/X_eTaL-ML/pipelines/) writes attention as a paper does, in equations: each row is one equation, and its result flows into the next. Pick a row to see what it makes, as numbers and as blocks you can turn. The math you see is the program that runs.
 
-## Fine-tuning: change a few numbers
+In most frameworks all of that is hidden inside layers. Here you see each step, and every array it makes. And the [net macro](https://softwarewrighter.github.io/X_eTaL-ML/net-macro/) writes a network in one line, shows the ordinary code it turns into, and trains it on the page.
 
-[X_eTaL-fine-tuning](https://softwarewrighter.github.io/X_eTaL-fine-tuning/) has lessons on adapting a trained model by changing only a few of its numbers. [lora-lab](https://softwarewrighter.github.io/X_eTaL-fine-tuning/lora-lab/) shows how LoRA works out its correction, number by number: one layer of 64 frozen numbers and an adapter of rank 1 to 8, every number in view.
+## Small models, to watch
 
-## Manifolds: the shape of the space
+All of these are [X_eTaL-ML](https://softwarewrighter.github.io/X_eTaL-ML/) pages, and they run in your browser:
 
-[X_eTaL-manifolds](https://softwarewrighter.github.io/X_eTaL-manifolds/) looks at the shape of the space a model's numbers live in; [manifold-tour](https://softwarewrighter.github.io/X_eTaL-manifolds/manifold-tour/) draws five of them, from the circle and the sphere to the Swiss roll, each turning in your browser beside its flat view. [Plato's Key](https://softwarewrighter.github.io/X_eTaL-manifolds/platos-key/) asks whether one network's key for a fact is a turned copy of another's, so that memory can be carried between them.
+- **[A digit reader](https://softwarewrighter.github.io/X_eTaL-ML/cnn-digits/).** Eight small filters look over a handwritten digit, each finding something different, like an edge. Pooling makes the pictures smaller; then a layer and softmax, the two lines above. The longest bar is the answer.
+- **[A tiny GPT](https://softwarewrighter.github.io/X_eTaL-ML/micro-gpt/).** About four thousand weights (the big ones have billions), trained on thirty-two thousand baby names. Give it two letters and it invents ten names; below, the likeliest next letters at each step, and where each attention head looked.
+- **[Training, live](https://softwarewrighter.github.io/X_eTaL-ML/muon-vs-adamw/).** A digit network trained three ways from the same start: AdamW, Muon on the hidden matrices, and Muon on everything. All three get the loss down to almost nothing. Which is best on digits it has never seen? Over several runs, none of them: the differences are too small to count, and the page says so.
+- **[A mixture of experts](https://softwarewrighter.github.io/X_eTaL-ML/moe-router/).** Sixteen experts, and each word is sent to two of them: *red* to the color experts, *park* to the place experts. Type your own sentence. The earlier work on tiny mixtures of experts, [moe-microscope](https://sw-ml-study.github.io/moe-microscope/), was written in sw-MLPL ([Saw #11](/2026/09/13/saw-building-a-tiny-mixture-of-experts/)).
+- **[Words as points](https://softwarewrighter.github.io/X_eTaL-ML/embedding-explorer/).** Seventy words, placed only by which words they appear near; the animals gather together, and so do the foods, the colors and the places.
+- **[Pictures from noise](https://softwarewrighter.github.io/X_eTaL-ML/diffusion/).** Each row starts as random dots and becomes a shape in ten steps, much as big image makers work.
+- **[A model that dreams](https://softwarewrighter.github.io/X_eTaL-ML/world-model/).** A network watched a ball bounce in a box; now it predicts the next picture from its own last guess, over and over. The real ball is in gray, the dream in orange.
+- **[The arena](https://softwarewrighter.github.io/X_eTaL-ML/arena/).** Two networks, each trained the way you pick (here in the style of BERT against LLaMA), race to tell three spiral arms apart, with a scoreboard below. It is a race, not a verdict: change the rules and go again.
 
-## Circuits: what the model needs
+## Research, made visible
 
-[X_eTaL-circuits](https://softwarewrighter.github.io/X_eTaL-circuits/) finds which parts of GPT-2 Small a task needs, such as the induction heads that copy a pattern seen earlier, and draws the circuit on [the model map](https://softwarewrighter.github.io/X_eTaL-circuits/map.html). [Deep Learning #1](/2026/11/27/deep-learning-xetal-circuits/) covers it.
+**Fine-tuning** changes a model that is already trained. LoRA leaves the big table of weights as it is and trains two thin tables beside it:
 
-## Self-improvement: tools beat hints
+```xetal
+W '+ '× i̲nner x                   ⍝ the layer
+s × B '+ '× i̲nner A '+ '× i̲nner x  ⍝ the correction, from two thin tables
+```
 
-[X_eTaL-RSI](https://softwarewrighter.github.io/X_eTaL-RSI/) runs experiments on systems that improve themselves. In [tool synthesis](https://softwarewrighter.github.io/X_eTaL-RSI/01-tool-synthesis/), repeated sequences of actions become tools, and tools do better than hints. The episode says so plainly: these runs are simulated. Next, the repository is working through the experiments of [Recursa](https://arxiv.org/abs/2611.04035), a system that refines what it knows. [Deep Learning #3](/2026/12/10/deep-learning-xetal-rsi/) covers the repository.
+[lora-lab](https://softwarewrighter.github.io/X_eTaL-fine-tuning/lora-lab/) works it out one stage at a time, number by number. How thin the tables are is the rank: at rank two they hold thirty-two numbers beside the big table's sixty-four, and at rank four just as many, so on a layer this small there is nothing to save. On a large one it can be under one percent. It is one of the lessons in [X_eTaL-fine-tuning](https://softwarewrighter.github.io/X_eTaL-fine-tuning/).
 
-## RET: a few numbers for a whole model
+**Manifolds.** To a model, a word or a picture is a point in space, and those points often lie on something curved. [manifold-tour](https://softwarewrighter.github.io/X_eTaL-manifolds/manifold-tour/) takes a sphere: between two far points, the straight line cuts through the inside, and the way along the surface is almost seventy percent longer. Which distance should a model use? In [Plato's Key](https://softwarewrighter.github.io/X_eTaL-manifolds/platos-key/?part=2), two small networks learn the same facts apart; one is damaged and forgets some; can the other lend its memory? Some facts came back, but a harder test said no: it worked only when the answers had been seen already. A negative result is kept too.
 
-[X_eTaL-RET](https://softwarewrighter.github.io/X_eTaL-RET/) follows a recent paper on Representational Effective Theory ([arXiv 2605.09294](https://arxiv.org/abs/2605.09294)): as temperature and pressure describe a gas of billions of molecules, a few dozen numbers describe what a language model is doing. Its [explorer](https://softwarewrighter.github.io/X_eTaL-RET/explore/) replays a model reading stories with scene changes, on X_eTaL's own engine in your browser, with each token colored by its phase.
+**Circuits.** [GPT-2 Small](https://softwarewrighter.github.io/X_eTaL-circuits/map.html) has twelve layers of twelve attention heads. Give it a list of words, then the same list again, and some heads look back and copy what came next last time. Heads that do one job together are a circuit; to find one, switch a head off or swap its input, and see what breaks. Attention shows where a model looks; a circuit shows what it needs. [Deep Learning #1](/2026/11/27/deep-learning-xetal-circuits/) covers [X_eTaL-circuits](https://softwarewrighter.github.io/X_eTaL-circuits/).
 
-## Weight-space programming, a plan
+**Self-improvement.** In [tool synthesis](https://softwarewrighter.github.io/X_eTaL-RSI/01-tool-synthesis/), an agent sees that it keeps doing the same steps and builds itself a tool; the model inside never changes. With tools the same kind of work costs half as much, and hints in the prompt help less. Then the work changes, the old tools no longer fit, and both cost more than doing nothing. The page is a simulation, and says so. [Deep Learning #3](/2026/12/10/deep-learning-xetal-rsi/) covers [X_eTaL-RSI](https://softwarewrighter.github.io/X_eTaL-RSI/).
 
-[X_eTaL-WSP](https://github.com/softwarewrighter/X_eTaL-WSP), begun this week, is a plan with no code yet: following a recent paper on forward weight-space programming ([arXiv 2611.34612](https://arxiv.org/abs/2611.34612)), it will repair or adapt a trained network by solving for its new weights in one step of linear algebra, with no backpropagation, then keep the change only if it does better on examples it has not seen.
+**A few numbers for a whole model.** A gas is billions of molecules, yet temperature and pressure describe it. Does a language model have numbers like that? Representational Effective Theory ([arXiv 2605.09294](https://arxiv.org/abs/2605.09294)) says it may. In the [RET explorer](https://softwarewrighter.github.io/X_eTaL-RET/explore/), a model reads a story of three scenes. All 768 numbers it holds for each word blur the scenes; boiled down to 128, the three scenes stand out, as the paper found. On a simulated gas, though, it did not find the temperature, and that is kept too.
 
-## Faster and smaller: GPU and FPGA
+**Just starting.** [X_eTaL-WSP](https://github.com/softwarewrighter/X_eTaL-WSP), weight-space programming, will repair a network by working out its new weights directly, instead of training it again, following a recent paper ([arXiv 2611.34612](https://arxiv.org/abs/2611.34612)). It is a plan, with no code yet.
 
-The same programs run faster and smaller. [X_eTaL-gpu](https://softwarewrighter.github.io/X_eTaL-gpu/) runs X_eTaL on OpenCL and Metal: a 512 by 512 matrix product is 31 times faster on an M1 Max and 25 times faster on an RTX 5060 Ti, and X_eTaL-ML programs run on both. [X_eTaL-fpga](https://hardwarewrighter.github.io/X_eTaL-fpga/) turns X_eTaL into Verilog: the HEX1000 [calculator](https://hardwarewrighter.github.io/X_eTaL-fpga/calc/) runs on a Tang Nano 9K and in your browser, and a small mixture-of-experts vision transformer is planned. [Array Languages #7](/2026/10/13/array-languages-xetal-gpu/) and [#8](/2026/10/14/array-languages-xetal-fpga/) cover both.
+## One language, three machines
 
-## In short, and next time
+X_eTaL runs on an ordinary computer. [X_eTaL-gpu](https://softwarewrighter.github.io/X_eTaL-gpu/) turns the same program into code for a graphics card: on an M1 Max, a 512 by 512 matrix product ran 31 times faster. [X_eTaL-fpga](https://hardwarewrighter.github.io/X_eTaL-fpga/) turns it into hardware, on a small programmable chip; its first machine is the HEX1000 [calculator](https://hardwarewrighter.github.io/X_eTaL-fpga/calc/). [Array Languages #7](/2026/10/13/array-languages-xetal-gpu/) and [#8](/2026/10/14/array-languages-xetal-fpga/) cover both.
 
-TODO: closing, after the script.
+| Repository | What it explores |
+|---|---|
+| [X_eTaL-ML](https://github.com/softwarewrighter/X_eTaL-ML) | models that run and train in your browser |
+| [X_eTaL-tensors](https://github.com/softwarewrighter/X_eTaL-tensors) | tensors, the arrays of machine learning |
+| [X_eTaL-fine-tuning](https://github.com/softwarewrighter/X_eTaL-fine-tuning) | changing a trained model |
+| [X_eTaL-manifolds](https://github.com/softwarewrighter/X_eTaL-manifolds) | the geometry of learning |
+| [X_eTaL-circuits](https://github.com/softwarewrighter/X_eTaL-circuits) | which parts of GPT-2 do what |
+| [X_eTaL-RSI](https://github.com/softwarewrighter/X_eTaL-RSI) | systems that improve themselves |
+| [X_eTaL-RET](https://github.com/softwarewrighter/X_eTaL-RET) | a few numbers for a whole model |
+| [X_eTaL-WSP](https://github.com/softwarewrighter/X_eTaL-WSP) | new weights, worked out directly (just starting) |
+| [X_eTaL-gpu](https://github.com/softwarewrighter/X_eTaL-gpu) | the same programs on a graphics card |
 
-Next time: what else you can do with X_eTaL: demonstrations, games and extensions.
+## So, why X_eTaL
 
-TODO: the episode's exercise, from its script.
+To study machine learning by seeing every array, and to show it in pages you can run yourself. When it needs something new, I add a library.
+
+Next time: demonstrations, games and extensions. Future episodes cover math, flow-based programming, microservices and graphics.
+
+Before the next episode, the exercise: open the [tiny GPT](https://softwarewrighter.github.io/X_eTaL-ML/micro-gpt/), turn the temperature up, then down, and see what happens to the names.
