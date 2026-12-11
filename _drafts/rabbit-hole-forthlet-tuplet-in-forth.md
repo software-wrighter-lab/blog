@@ -158,6 +158,10 @@ Over 3 1 4 1 5, `TOTAL` gives 14 and `SQUARES` 52. Today, (1) and (2) are writte
 
 ## Forth all the way down
 
+<figure class="zoomable outdent-left">
+<img src="{{ '/assets/images/posts/block-escher-forths.webp' | relative_url }}" class="no-invert" alt="An Escher-like drawing of staircases and corridors spiraling inward, around the word FORTH repeated in smaller and smaller rings toward the center">
+</figure>
+
 The goal is that the lexer, parser, registry, checker and runtime are Forth, not scripts that print expected output, and Forthlet's Forth is its own:
 
 - **A small VM in Rust**: 32-bit cells, token threading, 73 primitives. Forthlet started on the COR24, an embedded CPU (the `cor24-v0.1` tag), but it isn't embedded any more: it is a hosted Forth, for a command line on Linux, macOS and Windows, and for WebAssembly in the browser. Its host crates and number handling came from [reva-fork](https://github.com/softwarewrighter/reva-fork), my Rust port of Reva Forth ([Saw #16](/2026/10/25/saw-reva-fork-cosy/)).
