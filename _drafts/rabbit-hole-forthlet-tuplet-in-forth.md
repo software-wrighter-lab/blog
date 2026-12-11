@@ -68,6 +68,11 @@ Here is the whole of `Power`, as Tuplet source:
 
 That mapping is also a Forth stack effect: `( n e -- p )`. That is the idea Forthlet is built on. A tuple's values live on the data stack, a minted verb is a dictionary entry, and when Tuplet needs something it doesn't have, it can drop into Forth.
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## Tuples first
 
 Tuplet doesn't stop at multiple return values. A tuple can have named fields and a position for each, and a tuple variable names a tuple while staying unboxed: it is a verb with no inputs and a tuple of outputs. The `₂` marks how many values it contributes, so you can see it at a glance:
@@ -79,6 +84,11 @@ a , b ⟵ coord₂
 ```
 
 `coord₂` is set to 3 and 9, then destructured into `a` and `b`. Every expression has an arity the checker knows, so assigning a two-value result to one name is an error. Forthlet's parser, written in Forth, reads tuple variables, their assignments and destructuring today; the tuple word set that operates on them is a later step in the plan.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
 
 ## Forth inside Tuplet
 {: .pos-left}
@@ -133,6 +143,11 @@ VARIABLE N
 27 COLLATZ .                     \ 111
 ```
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## From source to compiled code
 
 Every definition goes through four stages, and the live demo's Stages page shows each one for a macro. A macro is a verb whose name ends in `?`, run at compile time, which takes syntax and gives code. `Fold?` makes a folding verb with its operator inlined; the second call passes inline Forth as the operator:
@@ -156,6 +171,11 @@ Fold? Squares ⟦ DUP * + ⟧ 0
 
 Over 3 1 4 1 5, `TOTAL` gives 14 and `SQUARES` 52. Today, (1) and (2) are written by hand, and Forth produces (3) with `EXPAND` and (4) with `SEE`. The macro steps will make (2) from (1). The live demo has two more macro pages: `Enum?`, which generates constants, a count, a successor and a printer from a list of names (a traffic light, days of the week, rock paper scissors), and `Fold?` with a family of folds.
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## Forth all the way down
 
 <figure class="zoomable outdent-left">
@@ -171,6 +191,11 @@ The goal is that the lexer, parser, registry, checker and runtime are Forth, not
 
 What's being built now is the next step: `Power` compiled from its own 2D source, with the rail's rows (a seed, a loop, a flow, a guard) lowered to Forth text that is either compiled or printed as stage (3). After that come inline Forth, the checker, the tuple word set and the macros. Later, the plan is for Forthlet to be written in Forthlet.
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## Writing 2D source: a line, or a screen
 
 At a classic Forth prompt, the unit you type is a line: `: SQ DUP * ;` is compiled when you press Enter, and `SQ` works on the next line. But classic Forth had a 2D unit too: the block, or screen, a 16 by 64 grid you edited in a screen editor and then `LOAD`ed. Forthlet will work the same way:
@@ -182,9 +207,19 @@ The 2D editor is what I most want to show next. It rests on the step being built
 
 There is one improvement on classic Forth in the design. Redefine a Forth word, and the words already compiled keep calling the old one. A call to a 2D verb goes through its registry entry, so recompiling can repoint the entry, and every caller gets the new code: fix a definition, press Ctrl-Enter, and the program you are running changes.
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## Typing glyphs
 
 `⎛`, `ː`, `ℤ` and `───‣` aren't on a keyboard. Every glyph has a short alias starting with a colon, which becomes the glyph as soon as it is complete: `:mint` for `▪`, `::` for `ː`, `:Z` for `ℤ`, `:maps` for `───‣`, `:[` and `:]` for `⟦ ⟧`. The goal is input methods where you write Forthlet, and one table drives them all: the `forthlet` REPL expands aliases as you type, an Emacs mode does the same (and keeps a `.flt` file's columns where they are), and so does the live demo's input line. [Espanso](/2026/05/03/saw-espanso-kate-sharex-cor24-i2c-pluggable/) is an option for everywhere else.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
 
 ## Closing
 
