@@ -7,6 +7,7 @@ keywords: "X_eTaL machine learning, X_eTaL-ML, dense layer, softmax, attention, 
 abstract: "Thirty-fourth in the Array Languages series: the December 11th episode of the video series that teaches array programming with X_eTaL says why the language was made, to study and visualize machine learning. A layer, softmax and attention are a line each; small models run and train in your browser; and the research done with X_eTaL so far, each with a page you can open: fine-tuning, manifolds, circuits in GPT-2 Small, self-improvement, a few numbers for a whole model, and the same programs on a graphics card and in hardware."
 series: "Array Languages"
 series_part: 34
+video_url: "https://www.youtube.com/watch?v=eS9DqAVtQYE"
 video_title: "Why X_eTaL: Machine Learning You Can Watch: Array Languages #14"
 date: 2026-12-11 00:15:00 -0800
 repo_urls:
@@ -40,7 +41,7 @@ The December 11th episode of my video series on array programming answers a ques
 
 | Resource | Link |
 |----------|------|
-| **Video** | Why X_eTaL: Machine Learning You Can Watch: Array Languages #14 (TODO: link and thumbnail) |
+| **Video** | [Why X_eTaL: Machine Learning You Can Watch: Array Languages #14](https://www.youtube.com/watch?v=eS9DqAVtQYE)<br>[![Video](https://img.youtube.com/vi/eS9DqAVtQYE/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=eS9DqAVtQYE) |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Try X_eTaL** | [In your browser](https://softwarewrighter.github.io/X_eTaL/) |
 | **The research** | [X_eTaL-ML](https://softwarewrighter.github.io/X_eTaL-ML/), [fine-tuning](https://softwarewrighter.github.io/X_eTaL-fine-tuning/), [manifolds](https://softwarewrighter.github.io/X_eTaL-manifolds/), [circuits](https://softwarewrighter.github.io/X_eTaL-circuits/), [RSI](https://softwarewrighter.github.io/X_eTaL-RSI/), [RET](https://softwarewrighter.github.io/X_eTaL-RET/), [WSP](https://github.com/softwarewrighter/X_eTaL-WSP) (just starting), [GPU](https://softwarewrighter.github.io/X_eTaL-gpu/), [FPGA](https://hardwarewrighter.github.io/X_eTaL-fpga/) |
