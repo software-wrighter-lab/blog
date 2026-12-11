@@ -90,7 +90,13 @@ A verb can be minted with Forth as its body. The signature is the contract: inpu
 
 `Square` lowers to `: Square ( x -- y ) DUP * ;`, and the checker still rejects `Square(7, 8)`, because the shape comes from the signature, not from the Forth. Longer Forth goes in a `gen do` block, after [PL/SW](https://github.com/sw-embed/sw-cor24-plsw)'s `GEN DO` (inline assembly, as in C or PL/M), where `{name}` fetches a named slot so the Forth doesn't need to know the stack order.
 
-For example, the Collatz sequence: start from a positive whole number; if it is even, halve it, and if it is odd, triple it and add 1; repeat until you reach 1. Every number tried so far gets there, but nobody has proved that every number does. `Collatz` counts the steps. Here one step is Forth, and Tuplet keeps the loop, the guard (`n` must be positive) and the count:
+<div class="aside-box" markdown="1">
+
+**The Collatz sequence** --- Start from a positive whole number. If it is even, halve it; if it is odd, triple it and add 1. Repeat until you reach 1. Every number tried so far gets there, but nobody has proved that every number does. 27 takes 111 steps, climbing as high as 9232 on the way.
+
+</div>
+
+For example, `Collatz` counts the steps to 1. Here one step is Forth, and Tuplet keeps the loop, the guard (`n` must be positive) and the count:
 
 ```
                                             ╭
