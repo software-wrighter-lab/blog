@@ -180,7 +180,7 @@ There is more: `xetal doc` documents a program and runs its examples, which a fu
 
 ## In short, and next time
 
-Mike: TODO, a closing in your words, if you want one beyond the table.
+I would rather ask the program than remember what it does. Each of these tools answers one question about the code, and together they make a new and concise language easier to read than it looks. More tools are planned.
 
 Next time: machine learning, with X_eTaL. Future episodes cover demos and games, math, flow-based programming and microservices, and graphics.
 
