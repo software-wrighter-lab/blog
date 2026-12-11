@@ -176,3 +176,5 @@ There is one improvement on classic Forth in the design. Redefine a Forth word, 
 ## Closing
 
 Being a contrarian, I have gone opposite ways with two of these old languages. From APL I took the glyphs out: [X_eTaL](/series/#array-languages) is typed in plain ASCII, and only its drawn form brings a few of them back. To Forth I added glyphs: Forthlet source is typed through short aliases, drawn with glyphs, and shown with them too.
+
+And two dimensions isn't where I want the idea to stop. I'd like to take it to three, or to N, as [Bucket List #3](/2026/04/30/bucket-list-3d-source-new-languages-visible-compilers/) began to imagine, and Forthlet could grow into the place to try it: aspects of a program, as in aspect-oriented programming, each kept in a dimension of its own, and many-dimensional source projected into 2D or 3D views that show the aspects that matter most and hide the ones you rarely need.
