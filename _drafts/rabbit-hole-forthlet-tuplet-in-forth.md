@@ -27,19 +27,19 @@ repo_urls:
 
 <img src="{{ '/assets/images/posts/block-forth-to-the-forth.webp' | relative_url }}" class="post-marker no-invert" alt="A machine room at night: a glowing cube of Forth words (IF, ELSE, THEN, DO, LOOP, DUP, SWAP, DROP) wired by streams of light to floating blocks labeled OVER, CREATE, VARIABLE and @, among old terminals and vacuum tubes" style="width: 205px;">
 
-I'm interested in some (not all) of the earliest programming languages, mainly assembler, Lisp, APL and Forth, and in how they can be used or improved upon today. They take very different approaches, yet each works really well on limited hardware: microcontrollers, FPGAs, GPU compute nodes. My recent Forth explorations started with the COR24 emulator and development board, and more recently with updating Reva Forth to move beyond 32-bit Windows. I have used Forth to implement other languages, and **Forthlet** is my latest new language experiment: [tuplet-rs](https://github.com/sw-vibe-coding/tuplet-rs), implemented in Forth instead of Rust.
+A few of the earliest programming languages still interest me more than most: assembler, Lisp, APL and Forth. They take very different approaches, yet each does a lot with very little, which is why they still suit limited hardware such as microcontrollers, FPGAs and GPU compute nodes. What I keep exploring is how they can be used, or improved upon, today. For Forth, that began with the COR24 emulator and development board, and more recently with moving Reva Forth beyond 32-bit Windows. I've also used Forth to implement other languages, and **Forthlet** is my latest language experiment: Tuplet, which [tuplet-rs](https://github.com/sw-vibe-coding/tuplet-rs) implements in Rust, implemented in Forth instead.
 
 <!--more-->
 
-Tuplet is the 2D language I introduced in [Saw #8](/2026/04/26/saw-tuplet-smalltalk-forth-from-forth/) and [Bucket List #3](/2026/04/30/bucket-list-3d-source-new-languages-visible-compilers/): source you draw as well as type, where a verb is minted on an anchor row and its branches run down a rail beside it, and where tuples, not single values, are the main unit. It is inspired by an unpublished language, being developed by someone else, who described some aspects of it, enough for me to want to explore parsing a new kind of syntax. Tuplet doesn't attempt to compete with that language.
+Tuplet is the 2D language I introduced in [Saw #8](/2026/04/26/saw-tuplet-smalltalk-forth-from-forth/) and [Bucket List #3](/2026/04/30/bucket-list-3d-source-new-languages-visible-compilers/): source you draw as well as type, where a verb is minted on an anchor row and its branches run down a rail beside it, and where tuples, not single values, are the main unit. It was inspired by an unpublished language that someone else is developing. They described enough of it to make me want to explore parsing a new kind of syntax; Tuplet is that exploration, and it doesn't try to compete with their language.
 
-Forthlet's goals:
+Forthlet has five goals:
 
-- **Implemented in Forth.**
-- **Tuples as a first-class datatype.**
-- **Interoperates with Forth:** Forth inline, inside Tuplet source.
-- **Lowers to Forth.**
-- **Self-hosting:** once bootstrapped, it builds itself.
+- **Implemented in Forth:** the lexer, parser, checker and runtime are Forth.
+- **Tuples as a first-class datatype**, not just multiple return values.
+- **Interoperates with Forth:** Tuplet source can drop into Forth inline.
+- **Lowers to Forth:** every definition becomes ordinary Forth words.
+- **Self-hosting:** once bootstrapped, Forthlet builds itself.
 
 <div class="resource-box" markdown="1">
 
