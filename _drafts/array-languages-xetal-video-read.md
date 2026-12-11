@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "Array Languages #33: Read and Understand It, Every Tool for Reading an X_eTaL Program"
+title: "Array Languages #33: Read and Understand It, Many Tools for Reading an X_eTaL Program"
 categories: [programming-languages, array-languages, video]
 tags: [array-languages, xetal, x-etal, tools, pretty-print, formatter, repl, notebook, lint, macros, macro-expansion, explorer, debugger, reverse-debugging, editor, video, teaching]
 keywords: "X_eTaL tools, xetal render, just pp, xetal fmt, xetal --box, xetal repl, just show, notebook, xetal type, xetal lint, Lint and Fix, xetal expand, xetal explore, expression tree, xetal debug, step back, reverse debugging, watches, xetal edit, xetal doc, xetal dap, array languages video series"
-abstract: "Thirty-third in the Array Languages series: the December 10th episode of the video series that teaches array programming with X_eTaL. One seven-line program goes through every tool for reading it, at the command line and in the browser: pretty print, format and box to see it; a session, show and the notebook to try it; type and lint to check it; expand to see what a macro wrote; explore for the value of every part of an expression; a debugger that steps back; and an editor that draws each line as you type it."
+abstract: "Thirty-third in the Array Languages series: the December 10th episode of the video series that teaches array programming with X_eTaL. One seven-line program goes through many of the tools for reading it, at the command line and in the browser: pretty print, format and box to see it; a session, show and the notebook to try it; type and lint to check it; expand to see what a macro wrote; explore for the value of every part of an expression; a debugger that steps back; and an editor that draws each line as you type it."
 series: "Array Languages"
 series_part: 33
 date: 2026-12-10 00:15:00 -0800
@@ -20,11 +20,11 @@ repo_urls:
 <!-- DRAFT (2026-12-10), for the episode 13 video (lessons/al-13-read in X_eTaL-video, rendered 2026-12-10 19:00; title.txt
      "Read and Understand It: Every Tool for Reading a Program: Array Languages #13"). Video NRn5s3FZ0VA (Mike, 2026-12-10; unlisted, public soon). Every listing below was run at the video repo's pin dec771ee (bin/xetal): run, render,
      fmt, --box, repl, type, lint, expand. The explore tree and the show notebook are the video's slides (interactive tools). No
-     episode numbers for later videos (Mike). Lead image: Mike's block-brazil-term-white.jpg (Dropbox, 2026-12-10), green keyed out. -->
+     episode numbers in the text (Mike). "Many tools", not "every tool" (Mike): LSP, IDE plug-ins, editor modes are not covered. Lead image: Mike's block-brazil-term-white.jpg (Dropbox, 2026-12-10), green keyed out. -->
 
 <img src="{{ '/assets/images/posts/block-brazil-terminal.webp' | relative_url }}" class="post-marker no-invert" alt="An old teleprinter rebuilt as a terminal: a typewriter keyboard and its mechanism under two small screens reading OK and X_eTaL, with a framed magnifying glass in front of one" style="width: 205px;">
 
-The December 10th episode of my video series on array programming is about reading a program you didn't write, or wrote a while ago. X_eTaL has a tool for each question you might ask of it: how is this grouped, what shape is that, which line printed this, what did the macro write, what was the value of this part, and how did it get here? This episode takes one small program through all of them, at the command line and in the browser.
+The December 10th episode of my video series on array programming is about reading a program you didn't write, or wrote a while ago. X_eTaL has tools for the questions you might ask of it: how is this grouped, what shape is that, which line printed this, what did the macro write, what was the value of this part, and how did it get here? This episode takes one small program through many of them, at the command line and in the browser.
 
 <!--more-->
 
@@ -176,7 +176,7 @@ In the browser it is the Debug page: step over, and each variable appears as it 
 | one part's value | `xetal explore`, Explore |
 | each step, and back | `xetal debug`, Debug |
 
-There is more: `xetal doc` documents a program and runs its examples, which a future episode uses.
+There is more: `xetal doc` documents a program and runs its examples, which a future episode uses. And these are not all the tools: the X_eTaL repository has an Emacs mode and a VS Code extension, and a language server (LSP), so any editor can show types, lints and fixes as you type, is planned. More are possible.
 
 ## In short, and next time
 
