@@ -148,7 +148,7 @@ The second half follows a path through linear algebra toward machine learning. E
 <figcaption>A rank-3 tensor, shape 2 3 4, strides 12 4 1, as a 3D model: X_eTaL works out the blocks, and Forma builds them. <a href="https://softwarewrighter.github.io/try-forma/xetal.html#tensor_rank3">See it live, with its program</a>.</figcaption>
 </figure>
 
-[X_eTaL-tensors](https://softwarewrighter.github.io/X_eTaL-tensors/) are tensors in the machine learning sense, with no new type. Dot, outer, matrix product, einsum and tensordot are one idea: multiply along paired axes and sum them away. A tensor is one flat row of numbers with a stride for each axis, so a transpose moves no data, only the strides; the [tensor playground](https://softwarewrighter.github.io/X_eTaL-tensors/play/#playground) shows it.
+[X_eTaL-tensors](https://softwarewrighter.github.io/X_eTaL-tensors/) are tensors in the machine learning sense, with no new type. Dot, outer, matrix product, einsum and tensordot are one idea: multiply along paired axes and sum them away. A tensor is one flat row of numbers with a stride for each axis, so a transpose moves no data, only the strides; the [tensor playground](https://softwarewrighter.github.io/X_eTaL-tensors/play/#playground) shows it. And in try-forma, [tensors are built as blocks](https://softwarewrighter.github.io/try-forma/xetal.html#g-tensors), as 3D models: a rank-3 tensor, its layouts under reshape and transpose, and a matrix product.
 
 <mark>TODO (remove?)</mark> LoRA: a frozen 4096 × 4096 matrix has 16,777,216 numbers, and at rank 16 the update trains 131,072 of them, under 1%.
 
