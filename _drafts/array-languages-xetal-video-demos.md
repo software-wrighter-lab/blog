@@ -19,6 +19,14 @@ repo_urls:
     title: "X_eTaL-games"
   - url: "https://github.com/softwarewrighter/X_eTaL-extensions"
     title: "X_eTaL-extensions"
+  - url: "https://github.com/softwarewrighter/try-forma"
+    title: "try-forma"
+  - url: "https://github.com/softwarewrighter/X_eTaL-algorithms"
+    title: "X_eTaL-algorithms"
+  - url: "https://github.com/softwarewrighter/X_eTaL-data-structures"
+    title: "X_eTaL-data-structures"
+  - url: "https://github.com/softwarewrighter/X_eTaL-libraries"
+    title: "X_eTaL-libraries"
 ---
 
 <!-- DRAFT (2026-12-11), Mike: "for next video post (tomorrow) image: block-demo.jpg and see -video repo"; then "the
@@ -26,8 +34,9 @@ repo_urls:
      preview, lessons/al-14b-more (uncommitted, 2026-12-11): its scenes, narration, pages and code; each page's details
      checked against its repo's README. The sort code was rendered with bin/xetal render (it needs the pipes library, so
      it is shown, not run, as in the video). Forma is a third party's engine (wrong-nebula/forma): described neutrally, its
-     author not named. No episode numbers in prose. Lead image: Mike's block-demo.jpg (Dropbox, 2026-12-11). Before
-     publishing: video_url, video_title (verbatim, from title.txt once written) and the resource box; re-check the preview
+     author not named. No episode numbers in prose. Lead image: Mike's block-demo.jpg (Dropbox, 2026-12-11). Final txt files
+     (out/al-14b-more-youtube, a6268de, 2026-12-12) checked: narration matches; repo table and Code row now list all
+     eight repos the description names. Before publishing: video_url, video_title (verbatim from title.txt) and the resource box; re-check the preview
      for late changes; Mike's go. -->
 
 <img src="{{ '/assets/images/posts/block-demo.webp' | relative_url }}" class="post-marker no-invert" alt="A workshop at night in blue and teal: a framed poster of a robot built from gauges and gears hangs over desks of monitors, tools, shelves of parts and a circuit board" style="width: 205px;">
@@ -40,11 +49,11 @@ The December 12th episode of my video series on array programming shows what els
 
 | Resource | Link |
 |----------|------|
-| **Video** | TODO: the video's title and link |
+| **Video** | TODO: link for "What Else You Can Do with X_eTaL: Array Languages #15" |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Try X_eTaL** | [In your browser](https://softwarewrighter.github.io/X_eTaL/) |
 | **Live pages** | [demos](https://softwarewrighter.github.io/X_eTaL-demos/), [games](https://softwarewrighter.github.io/X_eTaL-games/), [extensions](https://softwarewrighter.github.io/X_eTaL-extensions/), [try-forma](https://softwarewrighter.github.io/try-forma/), [algorithms](https://softwarewrighter.github.io/X_eTaL-algorithms/), [data structures](https://softwarewrighter.github.io/X_eTaL-data-structures/) |
-| **Code** | [X_eTaL](https://github.com/softwarewrighter/X_eTaL), [X_eTaL-video](https://github.com/softwarewrighter/X_eTaL-video), [X_eTaL-demos](https://github.com/softwarewrighter/X_eTaL-demos), [X_eTaL-games](https://github.com/softwarewrighter/X_eTaL-games), [X_eTaL-extensions](https://github.com/softwarewrighter/X_eTaL-extensions) |
+| **Code** | [X_eTaL](https://github.com/softwarewrighter/X_eTaL), [X_eTaL-video](https://github.com/softwarewrighter/X_eTaL-video), [X_eTaL-demos](https://github.com/softwarewrighter/X_eTaL-demos), [X_eTaL-games](https://github.com/softwarewrighter/X_eTaL-games), [X_eTaL-extensions](https://github.com/softwarewrighter/X_eTaL-extensions), [try-forma](https://github.com/softwarewrighter/try-forma), [X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms), [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures), [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries) |
 | **Related posts** | [Why X_eTaL, to Study Machine Learning](/2026/12/11/array-languages-xetal-video-ml/), [X_eTaL-extensions, Extending the Machine](/2026/10/10/array-languages-xetal-extensions/), [X_eTaL-games, Rules That Are Arrays](/2026/10/12/array-languages-xetal-games/), [X_eTaL and Blender](/2026/10/15/array-languages-xetal-blender/) |
 | **The series** | [Array Languages: every post](/series/#array-languages) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
@@ -113,6 +122,7 @@ And [data structures](https://softwarewrighter.github.io/X_eTaL-data-structures/
 | [try-forma](https://github.com/softwarewrighter/try-forma) | 3D models, computed |
 | [X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms) | algorithms, written out and traced |
 | [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures) | persistent data structures |
+| [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries) | reusable libraries and macros |
 
 ## In short, and next time
 
