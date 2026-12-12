@@ -31,16 +31,6 @@ repo_urls:
     title: "X_eTaL-libraries"
 ---
 
-<!-- DRAFT (2026-12-11), Mike: "for next video post (tomorrow) image: block-demo.jpg and see -video repo"; then "the
-     -video outline/preview is complete (except for final render) on track to publish tomorrow". From X_eTaL-video's
-     preview, lessons/al-14b-more (uncommitted, 2026-12-11): its scenes, narration, pages and code; each page's details
-     checked against its repo's README. The sort code was rendered with bin/xetal render (it needs the pipes library, so
-     it is shown, not run, as in the video). Forma is a third party's engine (wrong-nebula/forma): described neutrally, its
-     author not named. No episode numbers in prose. Lead image: Mike's block-demo.jpg (Dropbox, 2026-12-11). Final txt files
-     (out/al-14b-more-youtube, a6268de, 2026-12-12) checked: narration matches; repo table and Code row now list all
-     eight repos the description names. Before publishing: video_url, video_title (verbatim from title.txt) and the resource box; re-check the preview
-     for late changes; Mike's go. -->
-
 <img src="{{ '/assets/images/posts/block-demo.webp' | relative_url }}" class="post-marker no-invert" alt="A workshop at night in blue and teal: a framed poster of a robot built from gauges and gears hangs over desks of monitors, tools, shelves of parts and a circuit board" style="width: 205px;">
 
 The December 12th episode of my video series on array programming shows what else you can do with X_eTaL, besides machine learning: demonstrations, games, extensions, 3D models, and algorithms and data structures. Every page runs in your browser.
