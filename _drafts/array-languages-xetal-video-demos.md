@@ -8,6 +8,8 @@ abstract: "Thirty-fifth in the Array Languages series: the December 12th episode
 series: "Array Languages"
 series_part: 35
 date: 2026-12-12 00:15:00 -0800
+video_url: "https://www.youtube.com/watch?v=cWPbl2BHC1c"
+video_title: "What Else You Can Do with X_eTaL: Array Languages #15"
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL"
     title: "X_eTaL"
@@ -49,7 +51,7 @@ The December 12th episode of my video series on array programming shows what els
 
 | Resource | Link |
 |----------|------|
-| **Video** | TODO: link for "What Else You Can Do with X_eTaL: Array Languages #15" |
+| **Video** | [What Else You Can Do with X_eTaL: Array Languages #15](https://www.youtube.com/watch?v=cWPbl2BHC1c)<br>[![Video](https://img.youtube.com/vi/cWPbl2BHC1c/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=cWPbl2BHC1c) |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Try X_eTaL** | [In your browser](https://softwarewrighter.github.io/X_eTaL/) |
 | **Live pages** | [demos](https://softwarewrighter.github.io/X_eTaL-demos/), [games](https://softwarewrighter.github.io/X_eTaL-games/), [extensions](https://softwarewrighter.github.io/X_eTaL-extensions/), [try-forma](https://softwarewrighter.github.io/try-forma/), [algorithms](https://softwarewrighter.github.io/X_eTaL-algorithms/), [data structures](https://softwarewrighter.github.io/X_eTaL-data-structures/) |
