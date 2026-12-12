@@ -3,7 +3,7 @@ layout: post
 title: "Array Languages #36: Math in X_eTaL, from Polynomials to a Linear Algebra Path for Machine Learning"
 categories: [programming-languages, array-languages, video]
 tags: [array-languages, xetal, x-etal, math, linear-algebra, polynomials, equations, matrices, geometry, graphs, tensors, lora, attention, machine-learning, video, teaching]
-keywords: "X_eTaL math, X_eTaL-libraries, Matrix library, Polynomials macro, Equations macro, typeset math, Geometry, Trig, Graphs, linear algebra for machine learning, dot product, matrix multiplication, transpose, LoRA, attention, X_eTaL-tensors, einsum, strides, X_eTaL-manifolds, sphere-hello, Eigencube, attention microscope, sw-MLPL, demo-linear-algebra, array languages video series"
+keywords: "X_eTaL math, X_eTaL-libraries, Matrix library, Polynomials macro, Equations macro, typeset math, Geometry, Trig, Graphs, linear algebra for machine learning, dot product, matrix multiplication, transpose, LoRA, attention, X_eTaL-tensors, einsum, strides, X_eTaL-manifolds, sphere-hello, Eigencube, attention microscope, array languages video series"
 abstract: "Thirty-sixth in the Array Languages series: the December 13th episode of the video series that teaches array programming with X_eTaL covers math. First the math libraries (a polynomial written the way you write it in math, an equation written as a paper prints it, matrices, shapes and graphs), then a linear algebra path for machine learning, from the dot product to LoRA and attention, with each step's X_eTaL equivalent running in the browser."
 series: "Array Languages"
 series_part: 36
@@ -19,15 +19,15 @@ repo_urls:
     title: "X_eTaL-tensors"
   - url: "https://github.com/softwarewrighter/X_eTaL-manifolds"
     title: "X_eTaL-manifolds"
+  - url: "https://github.com/softwarewrighter/X_eTaL-demos"
+    title: "X_eTaL-demos"
   - url: "https://github.com/softwarewrighter/X_eTaL-ML"
     title: "X_eTaL-ML"
-  - url: "https://github.com/sw-ml-study/demo-linear-algebra"
-    title: "demo-linear-algebra"
 ---
 
 <!-- DRAFT (2026-12-12), Mike: "start on the next al draft for the currently being built -video 14c"; lead image
      block-linear-algebra.jpg (Dropbox, 2026-12-12), line art, so it auto-inverts in dark mode (no no-invert).
-     Written from X_eTaL-video's plan (docs/array-languages-video-series-plan.md, row 14c, uncommitted 2026-12-12; step
+     Mike (2026-12-12): do not mention the sw-MLPL repos (the path's steps follow one; it is not named or linked). Written from X_eTaL-video's plan (docs/array-languages-video-series-plan.md, row 14c, uncommitted 2026-12-12; step
      024-al-14c-script in progress): no lesson.json yet, so no narration, scenes or title to check against. Rewrite from
      the preview once lessons/al-14c-* exists. Facts from X_eTaL-libraries 1f4cb9d (libs/*/docs/README.md),
      demo-linear-algebra dffb297 (catalog/lessons.tsv), X_eTaL-tensors 84ad20f, X_eTaL-manifolds b0c6343, X_eTaL-ML
@@ -39,7 +39,7 @@ repo_urls:
 
 <img src="{{ '/assets/images/posts/block-linear-algebra.webp' | relative_url }}" class="post-marker" alt="Black line art: arrows fanning out from centers, grids bent into curves and boxes seen in perspective, like vectors and transformed planes" style="width: 205px;">
 
-The December 13th episode of my video series on array programming is about math. First the math libraries: a polynomial written the way you write it in math, an equation written as a paper prints it, matrices, shapes and graphs. Then a linear algebra path for machine learning, from the dot product to LoRA and attention, each step with an X_eTaL page you can run.
+The December 13th episode of my video series on array programming is about math. First the math libraries: a polynomial written the way you write it in math, an equation written as a paper prints it, matrices, shapes and graphs. Then a linear algebra path for machine learning, from the dot product to LoRA and attention <mark>TODO (remove? also in the abstract)</mark>, each step with an X_eTaL page you can run.
 
 <!--more-->
 
@@ -51,7 +51,7 @@ The December 13th episode of my video series on array programming is about math.
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Try X_eTaL** | [In your browser](https://softwarewrighter.github.io/X_eTaL/) |
 | **Live pages** | [libraries](https://softwarewrighter.github.io/X_eTaL-libraries/), [tensors](https://softwarewrighter.github.io/X_eTaL-tensors/play/), [sphere-hello](https://softwarewrighter.github.io/X_eTaL-manifolds/sphere-hello/), [Eigencube](https://softwarewrighter.github.io/X_eTaL-demos/eigencube/), [attention](https://softwarewrighter.github.io/X_eTaL-ML/attention/) |
-| **Code** | [X_eTaL](https://github.com/softwarewrighter/X_eTaL), [X_eTaL-video](https://github.com/softwarewrighter/X_eTaL-video), [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries), [X_eTaL-tensors](https://github.com/softwarewrighter/X_eTaL-tensors), [X_eTaL-manifolds](https://github.com/softwarewrighter/X_eTaL-manifolds), [X_eTaL-ML](https://github.com/softwarewrighter/X_eTaL-ML), [demo-linear-algebra](https://github.com/sw-ml-study/demo-linear-algebra) |
+| **Code** | [X_eTaL](https://github.com/softwarewrighter/X_eTaL), [X_eTaL-video](https://github.com/softwarewrighter/X_eTaL-video), [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries), [X_eTaL-tensors](https://github.com/softwarewrighter/X_eTaL-tensors), [X_eTaL-manifolds](https://github.com/softwarewrighter/X_eTaL-manifolds), [X_eTaL-demos](https://github.com/softwarewrighter/X_eTaL-demos), [X_eTaL-ML](https://github.com/softwarewrighter/X_eTaL-ML) |
 | **Related posts** | [What Else Can You Do with X_eTaL?](/2026/12/12/array-languages-xetal-video-demos/), [Why X_eTaL, to Study Machine Learning](/2026/12/11/array-languages-xetal-video-ml/) |
 | **The series** | [Array Languages: every post](/series/#array-languages) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
@@ -75,7 +75,14 @@ The December 13th episode of my video series on array programming is about math.
 | Graphs | graphs as adjacency matrices: degrees, reachability, shortest paths, components |
 | Bits, Random | binary digits, popcount, Gray codes; shuffles, deals and samples |
 
-Two of them are macro libraries, and they are the surprise. `p_oly<` reads a polynomial written the way you write it in math, when the program is compiled, and puts its coefficients in its place. `e_q<` reads an equation as a paper prints it, sums and subscripts and all, and turns it into the array computation; in the live demo, the call is drawn as typeset math.
+## Math, as it is written
+
+<figure class="zoomable" style="float: right; width: 44%; margin: 0.2em 0 0.8em 1.5em;">
+<img src="{{ '/assets/images/posts/xetal-math-equations-typeset.webp' | relative_url }}" alt="The X_eTaL-libraries live demo running the program below: in the drawn program, the both macro call shows as typeset math, z sub i equals the sum over j from 0 to 2 of W sub i j times x sub j, plus b sub i; in the output, p of x equals 3x squared minus 2x plus 1, and the same equation, drawn as display math, with the results 1.0 2.0 9.0 and 16 35">
+<figcaption>The live demo, running these lines: the macro call is drawn as typeset math, and a line printed between <code>$$</code> is drawn as an equation.</figcaption>
+</figure>
+
+Two of the libraries are macro libraries, and they are the surprise. `p_oly<` reads a polynomial written the way you write it in math, when the program is compiled, and puts its coefficients in its place. `e_q<` reads an equation as a paper prints it, sums and subscripts and all, and turns it into the array computation; `b_oth<` also gives its LaTeX. In the [live demo](https://softwarewrighter.github.io/X_eTaL-libraries/#Equations/cnn), the call is drawn as typeset math.
 
 ```xetal
 "pl:" u̲se< "Polynomials"
@@ -96,26 +103,51 @@ m ← 5 ᵍa̲djacency 2 4 r̲eshape 1 2 3 3 2 3 1 4
 ᵍc̲omponents m                            ⍝ 1 1 1 1 2
 ```
 
-The roots of x³ − 6x² + 11x − 6 are 1, 2 and 3. The equation is one dense layer, z = Wx + b, written with its sum. The triangle with corners (0,0), (4,0) and (0,3) has area 6. And in the five-node graph, nodes 1 to 4 are connected and node 5 stands alone.
+p(x) = 3x² − 2x + 1 gives 1, 2 and 9 at 0, 1 and 2. The roots of x³ − 6x² + 11x − 6 are 1, 2 and 3. The equation is one dense layer, z = Wx + b, written with its sum. The triangle with corners (0,0), (4,0) and (0,3) has area 6. And in the five-node graph, nodes 1 to 4 are connected and node 5 stands alone.
 
 ## A linear algebra path for machine learning
+{: .pos-center}
 
-The second half follows a path through linear algebra toward machine learning. Its steps come from [demo-linear-algebra](https://github.com/sw-ml-study/demo-linear-algebra), a set of executable, visual lessons in sw-MLPL, and each one has an X_eTaL page that does the same thing:
+The second half follows a path through linear algebra toward machine learning. Each step has an X_eTaL page you can run:
 
 | Step | What it teaches | In X_eTaL |
 |---|---|---|
 | The dot product | multiply matching parts and add: the sign tells aligned, right-angle and opposed vectors apart (logits, embedding scores) | [sphere-hello](https://softwarewrighter.github.io/X_eTaL-manifolds/sphere-hello/) |
 | Length and distance | the norm is the square root of a vector's dot with itself; normalizing divides by it | sphere-hello |
-| Matrices are transformations | column j is where basis vector j lands; a weight matrix moves the whole grid | [Eigencube](https://softwarewrighter.github.io/X_eTaL-demos/eigencube/) |
+| Matrices are transformations | column j is where basis vector j lands; a matrix turns the whole space | [Eigencube](https://softwarewrighter.github.io/X_eTaL-demos/eigencube/) |
 | Matrix multiplication | each output cell is one row-column dot product (a dense layer) | [X_eTaL-tensors](https://softwarewrighter.github.io/X_eTaL-tensors/play/) |
 | Composition and transpose | A(Bx) = (AB)x, order matters, and transpose reverses a product's order | X_eTaL-tensors |
-| LoRA | a frozen matrix plus a low-rank product: few numbers to train | X_eTaL-tensors |
-| Attention | score queries against keys, softmax each row, mix the values | [the attention microscope](https://softwarewrighter.github.io/X_eTaL-ML/attention/) |
+| LoRA <mark>TODO (remove?)</mark> | a frozen matrix plus a low-rank product: few numbers to train | X_eTaL-tensors |
+| Attention <mark>TODO (remove?)</mark> | score queries against keys, softmax each row, mix the values | [the attention microscope](https://softwarewrighter.github.io/X_eTaL-ML/attention/) |
 
-- **[sphere-hello](https://softwarewrighter.github.io/X_eTaL-manifolds/sphere-hello/).** Six points on the unit sphere. Pick a pair, and read the straight line through the sphere and the great circle along it; the two order every point's neighbors the same way. The plain average of the points is inside the sphere, and the mean along it is a different point.
-- **[Eigencube](https://softwarewrighter.github.io/X_eTaL-demos/eigencube/).** A Rubik's cube solved with linear algebra, ported from a small open-source Python solver. Each cubelet carries a rotation matrix; a move picks its cubelets with a dot product and multiplies their matrices. In X_eTaL a batch of cubes is one array, so each turn is two matrix products. Turn, scramble, solve, and step through the solution.
-- **[X_eTaL-tensors](https://softwarewrighter.github.io/X_eTaL-tensors/).** Tensors in the machine learning sense, with no new type. Dot, outer, matrix product, einsum and tensordot are one idea: multiply along paired axes and sum them away. A transpose moves no data, only the strides. And LoRA: a frozen 4096 × 4096 matrix has 16,777,216 numbers, and at rank 16 the update trains 131,072 of them, under 1%.
-- **[The attention microscope](https://softwarewrighter.github.io/X_eTaL-ML/attention/).** One head of attention: every word's query meets every word's key in one matrix product, softmax turns each row into weights, and each word's output is the weighted mix. Type a sentence, turn the causal mask on and off, and click a word. The scores are one line:
+## Points on a sphere
+{: .pos-left}
+
+<figure class="zoomable outdent-right">
+<img src="{{ '/assets/images/posts/xetal-math-sphere-hello.webp' | relative_url }}" alt="sphere-hello: a wireframe unit sphere with six numbered points; an orange arrow from the center to the plain mean, inside the sphere, and a blue arrow to the mean on the sphere, on its surface">
+<figcaption>sphere-hello: the plain mean of six points on the sphere falls inside it (orange); the mean on the sphere is a different point (blue). Drag to turn it.</figcaption>
+</figure>
+
+[sphere-hello](https://softwarewrighter.github.io/X_eTaL-manifolds/sphere-hello/) puts six points on the unit sphere, the way a model keeps its representations as unit vectors: the direction carries the meaning, and the length carries nothing. Pick a pair, and read two distances: the straight line through the sphere, and the great circle along it. Both order every point's neighbors the same way, checked on the numbers. But the plain average of the points is inside the sphere, and the mean along it is a different point.
+
+## A Rubik's cube, in linear algebra
+{: .pos-right}
+
+<figure class="zoomable outdent-left">
+<img src="{{ '/assets/images/posts/xetal-math-eigencube.webp' | relative_url }}" alt="Eigencube: on the left, the unfolded cube after a 25-move scramble, its faces mixed colors; on the right, a 3D cube mid-turn, a layer twisted, with the turns so far and 30 of 152 solution moves made">
+<figcaption>Eigencube: the cube after a scramble, unfolded (left), and the same library solving a cube in 3D, one turn at a time (right).</figcaption>
+</figure>
+
+[Eigencube](https://softwarewrighter.github.io/X_eTaL-demos/eigencube/) solves a Rubik's cube with linear algebra, ported from a small open-source Python solver. Each of the 26 cubelets is a point with coordinates of −1, 0 or 1, and carries a rotation matrix. A turn picks the cubelets on the turning side with a dot product and multiplies their matrices by one rotation. In X_eTaL a batch of cubes is one array, so every turn of every cube in a search is two matrix products. Turn the faces, scramble, solve, and step through the solution.
+
+## Tensors
+{: .pos-center}
+
+[X_eTaL-tensors](https://softwarewrighter.github.io/X_eTaL-tensors/) are tensors in the machine learning sense, with no new type. Dot, outer, matrix product, einsum and tensordot are one idea: multiply along paired axes and sum them away. A tensor is one flat row of numbers with a stride for each axis, so a transpose moves no data, only the strides; the [tensor playground](https://softwarewrighter.github.io/X_eTaL-tensors/play/#playground) shows it.
+
+<mark>TODO (remove?)</mark> LoRA: a frozen 4096 × 4096 matrix has 16,777,216 numbers, and at rank 16 the update trains 131,072 of them, under 1%.
+
+<mark>TODO (remove?)</mark> [The attention microscope](https://softwarewrighter.github.io/X_eTaL-ML/attention/): one head of attention. Every word's query meets every word's key in one matrix product, softmax turns each row into weights, and each word's output is the weighted mix. Type a sentence, turn the causal mask on and off, and click a word. The scores are one line:
 
 ```xetal
 (Q '+ '× i̲nner o̲\ K) ÷ 2.0 ^ 0.5
@@ -124,10 +156,10 @@ The second half follows a path through linear algebra toward machine learning. I
 | Repository | What it holds |
 |---|---|
 | [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries) | the math libraries, and the rest |
-| [demo-linear-algebra](https://github.com/sw-ml-study/demo-linear-algebra) | the path's lessons, in sw-MLPL |
 | [X_eTaL-tensors](https://github.com/softwarewrighter/X_eTaL-tensors) | contraction, strides, LoRA, transformer tensors |
 | [X_eTaL-manifolds](https://github.com/softwarewrighter/X_eTaL-manifolds) | the geometry of machine learning, from sphere-hello up |
-| [X_eTaL-ML](https://github.com/softwarewrighter/X_eTaL-ML) | the attention microscope, and models you can watch |
+| [X_eTaL-demos](https://github.com/softwarewrighter/X_eTaL-demos) | Eigencube, and the other demonstrations |
+| [X_eTaL-ML](https://github.com/softwarewrighter/X_eTaL-ML) | the attention microscope, and models you can watch <mark>TODO (remove?)</mark> |
 
 ## In short
 
