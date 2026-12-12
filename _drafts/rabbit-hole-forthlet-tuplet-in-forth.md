@@ -229,7 +229,7 @@ There is one improvement on classic Forth in the design. Redefine a Forth word, 
 ## Closing
 
 <figure class="outdent-left">
-<img src="{{ '/assets/images/posts/forthlet-dragon.webp' | relative_url }}" class="no-invert" alt="The Forthlet Dragon: an iridescent green-and-gold dragon coiled against a starry spiral galaxy">
+<img src="{{ '/assets/images/posts/forthlet-dragon.webp' | relative_url }}" class="no-invert" style="display: block; max-height: 240px; width: auto; margin-left: auto;" alt="The Forthlet Dragon: an iridescent green-and-gold dragon coiled against a starry spiral galaxy">
 </figure>
 
 Being a contrarian, I have gone opposite ways with two of these old languages. From APL I took the glyphs out: [X_eTaL](/series/#array-languages) is typed in plain ASCII, and only its drawn form brings a few of them back. To Forth I added glyphs: Forthlet source is typed through short aliases, drawn with glyphs, and shown with them too.
