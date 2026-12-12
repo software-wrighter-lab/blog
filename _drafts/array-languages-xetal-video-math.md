@@ -4,10 +4,10 @@ title: "Array Languages #36: Math in X_eTaL, from Polynomials to a Linear Algebr
 categories: [programming-languages, array-languages, video]
 tags: [array-languages, xetal, x-etal, math, linear-algebra, polynomials, equations, matrices, geometry, graphs, tensors, lora, attention, machine-learning, video, teaching]
 keywords: "X_eTaL math, X_eTaL-libraries, Matrix library, Polynomials macro, Equations macro, typeset math, Geometry, Trig, Graphs, linear algebra for machine learning, dot product, matrix multiplication, transpose, LoRA, attention, X_eTaL-tensors, einsum, strides, X_eTaL-manifolds, sphere-hello, Eigencube, attention microscope, sw-MLPL, demo-linear-algebra, array languages video series"
-abstract: "Thirty-sixth in the Array Languages series: the next episode of the video series that teaches array programming with X_eTaL covers math. First the math libraries (a polynomial written the way you write it in math, an equation written as a paper prints it, matrices, shapes and graphs), then a linear algebra path for machine learning, from the dot product to LoRA and attention, with each step's X_eTaL equivalent running in the browser."
+abstract: "Thirty-sixth in the Array Languages series: the December 13th episode of the video series that teaches array programming with X_eTaL covers math. First the math libraries (a polynomial written the way you write it in math, an equation written as a paper prints it, matrices, shapes and graphs), then a linear algebra path for machine learning, from the dot product to LoRA and attention, with each step's X_eTaL equivalent running in the browser."
 series: "Array Languages"
 series_part: 36
-date: 2026-12-14 00:15:00 -0800
+date: 2026-12-13 00:15:00 -0800
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL"
     title: "X_eTaL"
@@ -34,12 +34,12 @@ repo_urls:
      9e41b79, X_eTaL-demos e3a0fb3 (eigencube). The math block was rendered with bin/xetal render and run against
      X_eTaL-libraries (XETAL_PATH = libs/*/src): every ⍝ result checked. Eigencube upstream is a third party's Python
      solver: not named. The plan's "Eigencube and X_eTaL lines run for 2D transforms" is not found in any repo yet;
-     the post says only what the eigencube page does. Which X_eTaL page pairs with which LA lesson is my guess from the plan row; check it against the preview. Date 12/14 is a guess (first open day). Before publishing:
+     the post says only what the eigencube page does. Which X_eTaL page pairs with which LA lesson is my guess from the plan row; check it against the preview. Date: Mike, 2026-12-12, "scheduled for tomorrow" (12/13). Before publishing:
      video_url, video_title (verbatim, from title.txt), the resource box, Mike's go. -->
 
 <img src="{{ '/assets/images/posts/block-linear-algebra.webp' | relative_url }}" class="post-marker" alt="Black line art: arrows fanning out from centers, grids bent into curves and boxes seen in perspective, like vectors and transformed planes" style="width: 205px;">
 
-The next episode of my video series on array programming is about math. First the math libraries: a polynomial written the way you write it in math, an equation written as a paper prints it, matrices, shapes and graphs. Then a linear algebra path for machine learning, from the dot product to LoRA and attention, each step with an X_eTaL page you can run.
+The December 13th episode of my video series on array programming is about math. First the math libraries: a polynomial written the way you write it in math, an equation written as a paper prints it, matrices, shapes and graphs. Then a linear algebra path for machine learning, from the dot product to LoRA and attention, each step with an X_eTaL page you can run.
 
 <!--more-->
 
