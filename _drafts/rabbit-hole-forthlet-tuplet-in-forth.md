@@ -4,7 +4,7 @@ title: "Rabbit-hole #10: Forthlet --- Tuplet, a 2D Tuple Language, Lowered to Fo
 categories: [programming-languages, forth]
 tags: [rabbit-hole, forth, forthlet, tuplet, programming-languages, 2d-syntax, tuples, stack-effects, inline-forth, macros, metaprogramming, code-generation, glyphs, espanso, webassembly, rust, language-design]
 keywords: "Forthlet, Tuplet, 2D source code, glyph source, tuple-first language, stack effect, minted verbs, rails, inline Forth, gen do, PL/SW GEN DO, lowering to Forth, Forth dictionary, token-threaded VM, Forth-in-Forth, Rust, macros, compile-time code generation, Fold, Enum, hygiene, live demo, WebAssembly"
-abstract: "Tenth in the rabbit-hole series, and back to Forth. Tuplet, my 2D tuple-first language, now has a new home: Forthlet, an implementation written in Forth, running on a small Forth of its own. A Tuplet signature that maps a tuple to a tuple is also a Forth stack effect, so a minted verb can become a Forth word, and Tuplet source can drop into Forth where it needs to. What runs today, what is designed and lowered by hand, what is being built now, and how you will write 2D source: a line at the prompt, or a screen in an editor."
+abstract: "Tenth in the rabbit-hole series, and back to Forth. Tuplet, my 2D tuple-first language, now has a new home: Forthlet, an implementation written in Forth, running on a small Forth of its own. A Tuplet signature that maps a tuple to a tuple is also a Forth stack effect, so a minted verb can become a Forth word, and Tuplet source can drop into Forth where it needs to. What runs today, what is designed and lowered by hand, and how you write 2D source: a line at the prompt, or a screen in an editor, now live in the browser."
 series: "Down the Rabbit-Hole"
 series_part: 10
 date: 2026-12-12 00:15:00 -0800
@@ -20,7 +20,7 @@ repo_urls:
      (2D glyph source) yes; tuples: tuple-first by design, the Forth parser reads tuple variables, the tuple word set is a pending
      step (23); inline Forth: designed, in examples, and run in the live demo lowered by hand (steps 13-14 pending); lowering to
      Forth: the Stages demo lowers macro output with EXPAND, and compiling a verb from its own 2D source is step 12, in progress
-     (uncommitted src/compiler.fth). scripts/test.sh: 115 PASS. The Power SVGs are the repo's README images. Tuplet is not new:
+     (uncommitted src/compiler.fth). scripts/test.sh: 115 PASS. Re-checked 2026-12-11 at d8e484f: step 12 done (71e7f9e, Power compiles from its 2D source in Forth), step 13 done (214f739, the browser 2D editor, Ctrl-Enter; the remainder is step 42); step 14 (gallery row kinds) in progress; inline Forth now steps 15-16, TUI 17, multi-line prompt 18, Emacs 38; scripts/test.sh 121 PASS, 0 FAIL. The editor figure is a capture of the live demo (2026-12-11): Ctrl-Enter gave 1024 from the call row and Power(3, 4) 81; after x to + and seed 1 to 0, Power(3, 4) gave 12 (checked). The Power SVGs are the repo's README images. Tuplet is not new:
      Saw #8 and Bucket List #3 (April) introduced it, on OCaml; Forthlet is the new implementation. Reva Forth's author is named
      in the repo's acknowledgements; not here without Mike's go. Not embedded any more (Mike): started on COR24, now a Rust-hosted Forth for the Linux, macOS, Windows CLI and WASM. Lead image: Mike's block-forth-to-the-forth.jpg (Dropbox,
      2026-12-10). Intro from Mike's words (2026-12-10): earliest languages, COR24, Reva, Forthlet is tuplet-rs in Forth, the unpublished inspiration (not named), the five goals. Defining words (2026-12-10): from Mike's exchange with the forthlet agent, the editor steps (browser, Emacs, TUI, multi-line prompt) to be added after step 12; written as plans. Closing waits on how far the repo gets before publishing (Mike, 2026-12-10: publish in a day or two with as much implemented and demonstrable as possible; a follow-on post closes it out). Before publishing: re-check forthlet (steps 12-15, the 2D editor) and update every status sentence. Closing: Mike's (2026-12-10), reworded; may grow with what the repo shows by publishing. Mike: TODO, check the date. -->
@@ -128,7 +128,7 @@ Inline Forth also fits in the middle of an ordinary body. This is `Power` again,
 <img src="{{ '/assets/images/posts/forthlet-power-inline-forth-dark.svg' | relative_url }}" class="theme-dark-only no-invert" alt="The Power definition with inline Forth, on a dark background">
 </figure>
 
-This part is designed, not built: the plan's inline-Forth steps are next. The live demo's "Hybrid" page runs these examples lowered by hand, the way the compiler will lower them. `Collatz` of 27 takes 111 steps:
+This part is designed, not built yet: inline Forth is among the plan's next steps. The live demo's "Hybrid" page runs these examples lowered by hand, the way the compiler will lower them. `Collatz` of 27 takes 111 steps:
 
 ```forth
 VARIABLE N
@@ -186,10 +186,10 @@ The goal is that the lexer, parser, registry, checker and runtime are Forth, not
 
 - **A small VM in Rust**: 32-bit cells, token threading, 73 primitives. Forthlet started on the COR24, an embedded CPU (the `cor24-v0.1` tag), but it isn't embedded any more: it is a hosted Forth, for a command line on Linux, macOS and Windows, and for WebAssembly in the browser. Its host crates and number handling came from [reva-fork](https://github.com/softwarewrighter/reva-fork), my Rust port of Reva Forth ([Saw #16](/2026/10/25/saw-reva-fork-cosy/)).
 - **A kernel that Forth cross-compiles from Forth source**, then the Forth-in-Forth layers of [sw-cor24-forth](https://github.com/sw-embed/sw-cor24-forth) ([Embedded #3](/2026/04/20/embedded-forth-self-hosting-spectrum/), [Embedded #4](/2026/10/24/embedded-forth-from-forth/)) loaded on top, to a working REPL. The live demo's last page rebuilds the kernel from its Forth source in your browser.
-- **Tuplet in Forth:** the lexer fills token records with row and column; the registry mints real Forth words with `CREATE … DOES>`; and the 2D parser reads mint definitions, tuple rows and rails from `.flt` files, and reports an error by row and column. 115 tests pass.
+- **Tuplet in Forth:** the lexer fills token records with row and column; the registry mints real Forth words with `CREATE … DOES>`; and the 2D parser reads mint definitions, tuple rows and rails from `.flt` files, and reports an error by row and column. 121 tests pass.
 - **One core, two front ends:** the `forthlet` command and the WebAssembly live demo share it.
 
-What's being built now is the next step: `Power` compiled from its own 2D source, with the rail's rows (a seed, a loop, a flow, a guard) lowered to Forth text that is either compiled or printed as stage (3). After that come inline Forth, the checker, the tuple word set and the macros. Later, the plan is for Forthlet to be written in Forthlet.
+`Power` now compiles from its own 2D source, in Forth: the rail's rows (a seed, a loop, a flow, a guard) are lowered to Forth text, which is either compiled or printed as stage (3). Next, the editor learns the other row kinds the gallery uses, so it compiles more than Power; then come inline Forth, the checker, the tuple word set and the macros. Later, the plan is for Forthlet to be written in Forthlet.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -198,12 +198,17 @@ What's being built now is the next step: `Power` compiled from its own 2D source
 
 ## Writing 2D source: a line, or a screen
 
-At a classic Forth prompt, the unit you type is a line: `: SQ DUP * ;` is compiled when you press Enter, and `SQ` works on the next line. But classic Forth had a 2D unit too: the block, or screen, a 16 by 64 grid you edited in a screen editor and then `LOAD`ed. Forthlet will work the same way:
+<figure class="zoomable outdent-right">
+<img src="{{ '/assets/images/posts/forthlet-2d-editor-power.webp' | relative_url }}" alt="The Forthlet live demo: the 2D editor above, holding Power's 2D source and a call row, Power(2, 10); below, the terminal after Ctrl-Enter, showing the Forth that Power lowered to, its compiled threaded code, 1024 from the call row, and 81 from Power(3, 4) typed at the prompt">
+<figcaption>The live demo's 2D editor: Ctrl-Enter compiles Power from its 2D source; the terminal shows the Forth it lowered to, the compiled code, and the calls.</figcaption>
+</figure>
+
+At a classic Forth prompt, the unit you type is a line: `: SQ DUP * ;` is compiled when you press Enter, and `SQ` works on the next line. But classic Forth had a 2D unit too: the block, or screen, a 16 by 64 grid you edited in a screen editor and then `LOAD`ed. Forthlet works the same way:
 
 - **The prompt** is for calling words (`Power(2, 10)`), running plain Forth, and one-row definitions, which fit on a line.
 - **A 2D editor** is for definitions with rails: in the browser, in Emacs, or in a terminal UI. One key (Ctrl-Enter, or C-c C-c in Emacs) sends the definition to the same Forth the prompt talks to, where it is lexed, parsed and compiled, and the new verb can be called from the prompt at once. A parse error puts the cursor on its row and column.
 
-The 2D editor is what I most want to show next. It rests on the step being built now: the 2D compiler is Forth, running inside the VM, and the browser already runs that VM as WebAssembly, so it needs only a place to type. The plan, after that step: an editable 2D area above the browser's prompt (type `Power`, compile it, run it, break a rail, see the error, fix it); an Emacs mode that runs `forthlet` in a buffer and sends a definition or a region to it; a terminal UI with an editor pane above a REPL pane; and a plain prompt that keeps reading lines until every rail it opened is closed, so a pasted definition works.
+The browser's 2D editor works now, in the [live demo](https://sw-vibe-coding.github.io/forthlet/). The 2D compiler is Forth, running inside the VM, and the browser runs that VM as WebAssembly, so the editor needed only a place to type. Press Ctrl-Enter, and Power compiles from its 2D source: the terminal shows the Forth it lowered to and the compiled code, and its call row prints 1024. Then call it at the prompt: `Power(3, 4)` gives 81. Its demo script walks on from there: break a rail and the error moves the cursor to the cell; fix it, change `×` to `+`, compile again, and `Power(3, 4)` gives 12. Glyphs are typed with aliases, and Enter on a rail row starts the next row on the rail. Still planned: an Emacs mode that runs `forthlet` in a buffer and sends a definition or a region to it; a terminal UI with an editor pane above a REPL pane; and a plain prompt that keeps reading lines until every rail it opened is closed, so a pasted definition works.
 
 There is one improvement on classic Forth in the design. Redefine a Forth word, and the words already compiled keep calling the old one. A call to a 2D verb goes through its registry entry, so recompiling can repoint the entry, and every caller gets the new code: fix a definition, press Ctrl-Enter, and the program you are running changes.
 
@@ -222,6 +227,10 @@ There is one improvement on classic Forth in the design. Redefine a Forth word, 
 </div>
 
 ## Closing
+
+<figure class="outdent-left">
+<img src="{{ '/assets/images/posts/forthlet-dragon.webp' | relative_url }}" class="no-invert" alt="The Forthlet Dragon: an iridescent green-and-gold dragon coiled against a starry spiral galaxy">
+</figure>
 
 Being a contrarian, I have gone opposite ways with two of these old languages. From APL I took the glyphs out: [X_eTaL](/series/#array-languages) is typed in plain ASCII, and only its drawn form brings a few of them back. To Forth I added glyphs: Forthlet source is typed through short aliases, drawn with glyphs, and shown with them too.
 
