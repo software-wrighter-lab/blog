@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Saw #23: Repairing a Network on a CPU, a Week of X_eTaL Features, and Managing It All"
+title: "Saw #23: Repairing a Network Without a GPU, a Week of X_eTaL Features, and Managing It All"
 categories: [tools]
 tags: [sharpen-the-saw, x-etal, xetal, array-languages, fine-tuning, weight-space-programming, fwsp, forward-only, linear-algebra, cpu, fault-injection, bit-flips, pruning, composition, checked-indexing, lint, bitwise, byte-type, upstream-asks]
 keywords: "Sharpen the Saw, Forward Weight-Space Programming, FWSP, weight-space programming, fine-tuning on a CPU, repair a neural network without backpropagation, closed-form weight edits, ridge regression, fault injection, bit flips, pruning, X_eTaL-WSP, X_eTaL features, t_hen, checked indexing, idiom lints, bitwise operations, Byte type, upstream asks, reasoning-from-scratch"
