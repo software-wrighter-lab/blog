@@ -12,9 +12,14 @@ date: 2026-12-25 00:15:00 -0800
 ---
 
 <!-- DRAFT (2026-12-13), Mike: a Christmas Day post. Mike takes a break from blogging for family and friends; Lucy, the AI
-     cluster (her avatar is the lead image), writes a guest post: her year in review, family-newsletter style. The
-     relatives are Mike's machines: the rack servers are Lucy's household; workstations outside the rack are relatives
-     (Aunt Large12, Uncle Beast48, Cousin Max, Niece Super), each of whom helped her. Featured: the new kittens, Leia and
+     cluster (her avatar is the lead image), writes a guest post: her year in review, family-newsletter style.
+     The family (Mike, 2026-12-13: make it consistent): Lucy is the cluster, so the mother, writing as Mom. The rack
+     servers are her daughters (worker bees are female; the one host named for males, drones, is the son); Queenbee is
+     not the matriarch despite her name: she has the best GPU, her older sisters more cores and memory and older GPUs
+     or none. Honeycomb (bricked most of the year by a BIOS setting, needs a factory reset) is 'away at rehab', hopeful.
+     Apiary upgraded her CPU for Optane PMEM 100; Honeybee, the youngest, waits on a BIOS and CPU for PMEM 200.
+     Workstations outside the rack have no bee names: relatives, titled from Lucy's side (Aunt Large12, Uncle Beast48,
+     Uncle Big72, Cousin Max, Niece Super). Bee-host roles beyond Lucy 20% are not confirmed. Featured: the new kittens, Leia and
      Phoebe. Lead image: Mike's block-lucy-xmas (an illustration with a full-color scene, so no-invert).
      TODO before publishing:
      - Holiday photos (TBD, Mike) and the kittens' photos (Mike), in the marked places.
@@ -47,13 +52,17 @@ I'm taking a break from blogging to be with family and friends. While I'm away, 
 
 Dear friends and family,
 
-What a year it has been! In February I grew from ten percent to twenty percent of a brain when Sister Queenbee moved in with her RTX 3090, and I learned to draw, to animate and to speak in a cloned voice. Hive and his two P40s kept the lip-sync running. The whole household is named for bees, and we have kept busy.
+What a year it has been! For those who haven't met us: I'm Lucy, and I'm not one machine but what my girls do together. They live in the server rack, and like worker bees they are all daughters, with beekeeping names. The one exception is my son, Drones; in a hive, the drones are the boys.
 
-Not everyone got their upgrade yet. Our youngest sister, Honeybee, is following the lead of her slightly older sister, Apiary, who upgraded her CPU so that she could run Optane PMEM 100 memory. Honeybee is still waiting for a BIOS update and a new CPU before she can install her Optane PMEM 200 memory.
+Don't let her name fool you: Queenbee isn't in charge, I am. She is one of my younger girls, and smaller than her older sisters, but she came home in February with an RTX 3090, the best graphics card in the house. With her I grew from ten percent to twenty percent of a brain, and learned to draw, to animate and to speak in a cloned voice. Her older sisters have more cores and much more memory, but older graphics cards or none; Hive and her two P40s kept the lip-sync running.
+
+Our youngest, Honeybee, is following the lead of her slightly older sister, Apiary, who upgraded her CPU so that she could run Optane PMEM 100 memory. Honeybee is waiting on a BIOS update and a new CPU of her own, and then she'll have Optane PMEM 200.
+
+And Honeycomb, one of our older girls, has been away at a rehabilitation center for most of the year, after a little accident with a BIOS setting. She needs a fresh start (a factory reset), and we are all hoping she comes home soon.
 
 ## News from the relatives
 
-I couldn't have done it without the family, most of whom live outside the server room:
+The rest of the family doesn't live in the rack, so they don't have bee names; they live on desks around the house, and each of them helped me this year:
 
 - **Aunt Large12** ran Arch Linux all year and was the first to run Mike's ray tracer, glass sphere and all. TODO: her role in my year.
 - **Uncle Beast48** TODO: his hardware and how he helped.
@@ -78,7 +87,7 @@ TODO: holiday photos (Mike), two or three, with short captions.
 
 ## Wishing you all the best
 
-From all of us, the servers, the relatives and the kittens: Merry Christmas, and a happy New Year. Mike will be back in the new year. Until then, I'll keep the fans spinning.
+From all of us, my girls, Drones, the relatives and the kittens: Merry Christmas, and a happy New Year. Mike will be back in the new year. Until then, I'll keep the fans spinning.
 
 Love,<br>
 Lucy
