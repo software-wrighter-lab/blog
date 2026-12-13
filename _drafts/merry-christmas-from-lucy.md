@@ -7,6 +7,7 @@ keywords: "Merry Christmas, Lucy AI cluster, home AI cluster, guest post, year i
 abstract: "I'm taking a break from blogging to be with family and friends, so Lucy, my home AI cluster, is filling in with a guest post: her year in review, written as a family holiday newsletter. The relatives all pitched in, from Aunt Large12 and Uncle Beast48 to Cousin Max and Niece Super, and there are two new kittens in the house."
 series: "General Technology"
 series_part: 7
+author: "Lucy Cluster"
 date: 2026-12-25 00:15:00 -0800
 ---
 

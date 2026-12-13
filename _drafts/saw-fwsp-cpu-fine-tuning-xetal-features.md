@@ -4,7 +4,7 @@ title: "Saw #23: Repairing a Network on a CPU, Without Training It, and a Week o
 categories: [tools]
 tags: [sharpen-the-saw, x-etal, xetal, array-languages, fine-tuning, weight-space-programming, fwsp, forward-only, linear-algebra, cpu, fault-injection, bit-flips, pruning, composition, checked-indexing, lint, bitwise, byte-type, upstream-asks]
 keywords: "Sharpen the Saw, Forward Weight-Space Programming, FWSP, weight-space programming, fine-tuning on a CPU, repair a neural network without backpropagation, closed-form weight edits, ridge regression, fault injection, bit flips, pruning, X_eTaL-WSP, X_eTaL features, t_hen, checked indexing, idiom lints, bitwise operations, Byte type, upstream asks, reasoning-from-scratch"
-abstract: "Two saws this week. X_eTaL-WSP starts on Forward Weight-Space Programming, a recent paper's way of repairing a trained network by solving for its new weights directly, from a few forward passes and some linear algebra, with no backpropagation and no language model; at small scale it runs on an ordinary CPU. So far: the paper as a specification, a small model and a library of seeded damage. And the language took a week of features, most of them asked for by the repositories built on it, several by a port of a reasoning model to X_eTaL."
+abstract: "Two saws this week. X_eTaL-WSP starts on Forward Weight-Space Programming, a recent paper's way of repairing a trained network by solving for its new weights directly, from a few forward passes and some linear algebra, with no backpropagation and no language model; at small scale it runs on an ordinary CPU. So far: the paper as a specification, a small model and a library of seeded damage. And the language took a week of features, half of them asked for by the repositories built on it; a new port of a reasoning model to X_eTaL filed asks of its own, across four repositories."
 series: "Sharpen the Saw Sundays"
 series_part: 23
 date: 2026-12-13 00:15:00 -0800
@@ -43,11 +43,14 @@ books:
      Names: the FWSP paper's author is not named (in the repo's README and plan); the reasoning book's author is not
      named (in that repo's README); Mike's go needed for either. The Sparks link was in Saw #18 already.
      Code block: rendered with X_eTaL b43a5346's xetal and every line run (i_nBounds? takes the indices on the left).
-     TODO: the asks section (survey running); Mike's go. -->
+     Asks: surveyed from docs/*asks*.md and the upstream ledgers at origin/main (spot-checked: libraries 891e78b, ce4d208;
+     extensions b97bb03; graphics 8a20223; ML 9739757; X_eTaL a691088f). Bitwise ops were X_eTaL-libraries' ask X24 (for
+     WSP's L1), not the reasoning port's; the port's Byte type (T12) and byte reads (RX1) are planned, not landed.
+     TODO: Mike's go. -->
 
 <img src="{{ '/assets/images/posts/block-wsp-saws.webp' | relative_url }}" class="post-marker no-invert" alt="A woodworker in a plaid shirt and leather apron leaps across a cluttered workshop while handsaws, a circular saw, a drill and blocks of wood fly through the air around him">
 
-Two saws this week. The first is fine-tuning without training: a new repository, X_eTaL-WSP, implements Forward Weight-Space Programming, a recent paper's way of repairing a trained network by computing its new weights directly. The networks are small, and it all runs on an ordinary CPU. The second is the language itself, which took a week of new features, most of them asked for by the repositories built on it.
+Two saws this week. The first is fine-tuning without training: a new repository, X_eTaL-WSP, implements Forward Weight-Space Programming, a recent paper's way of repairing a trained network by computing its new weights directly. The networks are small, and it all runs on an ordinary CPU. The second is the language itself, which took a week of new features, half of them asked for by the repositories built on it.
 
 <!--more-->
 
@@ -118,7 +121,7 @@ Next is the first operator, O1, with the verifier: find a hidden fault in a 50-t
 
 ## A week of X_eTaL features
 
-Most of the language's changes this week came from the repositories built on it:
+The first three below were decisions about the language; the rest were asked for by the repositories built on it:
 
 ```xetal
 'a̲bs 'n̲eg t̲hen -5              ⍝ -5: a̲bs, then n̲eg
@@ -130,18 +133,27 @@ r̲ound 2.5 3.5                    ⍝ 2 4, a half to even
 12 b̲itXor 10                     ⍝ 6
 ```
 
-- **Composition in pipeline order.** `t̲hen`{:.language-xetal} composes the way a pipeline reads, f then g, as Haskell's `>>>` does, beside `c̲ompose`{:.language-xetal}, which applies the nearer function last. A new lint warns when either is given a function on its wrong side, the order trap [last week's saw](/2026/12/06/saw-xetal-functions-idiom-finder/) described. And the Combinators library's birds now read in Smullyan's order, as `c̲ompose`{:.language-xetal} does: a breaking change; each repository that uses them is fixed as it moves to the new version, and this blog's posts on the birds get an editor's note.
+- **Composition in pipeline order.** `t̲hen`{:.language-xetal} composes the way a pipeline reads, f then g, as Haskell's `>>>` does, beside `c̲ompose`{:.language-xetal}, which applies the nearer function last. A new lint warns when either is given a function on its wrong side, the order trap [last week's saw](/2026/12/06/saw-xetal-functions-idiom-finder/) described. And the Combinators library's birds now read in Smullyan's order, as `c̲ompose`{:.language-xetal} does: a breaking change, so the repositories that use them are being fixed as they move to the new version.
 - **Indexing that fails rather than guesses.** `t̲ake`{:.language-xetal} and `d̲rop`{:.language-xetal} keep APL's padding and emptying; the new `t̲akeExact`{:.language-xetal} and `d̲ropExact`{:.language-xetal} stop with an error instead, `i̲nBounds?`{:.language-xetal} tests indices first, and the shape lint now reports an index it can prove out of range.
 - **Idiom lints**, off by default: number literals joined with `c̲at`{:.language-xetal}, a literal count to `p̲ower`{:.language-xetal}, and `e̲ach`{:.language-xetal} over a function that already works item by item.
 - **For X_eTaL-tensors:** `r̲ankOf`{:.language-xetal} and `r̲ound`{:.language-xetal}, a fix to how a branch that stops is typed inside a tuple, and a notebook that reports what each statement bound: name, type, shape and, for small arrays, the value.
 - **For X_eTaL-ML:** a lambda's parameter list may break across lines, as a 13-parameter training step needed.
-- **Bits and bytes.** Bitwise operations on integers, about 70 times faster than computing them with arithmetic, which made X_eTaL-libraries' random numbers about 17 times faster. And a Byte type is designed, for reading files byte by byte.
+- **For X_eTaL-libraries:** bitwise operations on integers, about 70 times faster than computing them with arithmetic. Its random-number generator, which mixes bits, got about 17 times faster, which X_eTaL-WSP had asked of it. And for the reasoning port, a Byte type is designed, for reading part of a file as bytes; it has not landed yet.
 
 ## Asks, from a port and from the family
 
-TODO: from the asks survey: reasoning-from-scratch's asks (a ranged byte read, planned on the Byte type; three more planned with their sagas), the X_eTaL-tensors asks (four landed, one declined), and the asks across the other X_eTaL repositories this week: landed, declined, planned, still to do.
+Every X_eTaL repository keeps a file of asks: what it needs from the repositories it builds on, and the bugs it finds in them, each with an example and the workaround it uses meanwhile. A repository never edits its upstream; it files the ask, and the upstream keeps a ledger of what it received and what it decided. This week, across the repositories cloned on this Mac (some work happens on another one, so this may not be all of it):
 
-The port is [reasoning-from-scratch](https://github.com/sw-ml-study/reasoning-from-scratch): a reasoning language model built step by step in X_eTaL, following the method of the book *Build a Reasoning Model (From Scratch)*, starting from a small pretrained Qwen3 model, with no Python and no machine-learning framework. An earlier implementation is kept beside it as a correctness oracle. This week it pinned the X_eTaL toolchain, probed what the language can do for it, and loaded its first test data; what it could not do became asks.
+| Status | Asks |
+|--------|------|
+| **Landed** | in X_eTaL: X_eTaL-tensors' `r̲ankOf`{:.language-xetal}, `r̲ound`{:.language-xetal}, the tuple typing fix and the notebook's bindings; X_eTaL-ML's lambda parameters across lines; X_eTaL-libraries' bitwise operations. In X_eTaL-libraries: X_eTaL-WSP's faster random numbers (32,000 draws, 6.2 s to 0.4 s); X_eTaL-data-structures' `g̲cd`{:.language-xetal} on whole arrays (1.6 s to 0.24 s for 128,000 pairs). In X_eTaL-graphics: try-forma's 32-bit mesh indices, glow and transforms. In X_eTaL-extensions, one landed earlier and now in use: selecting from an array no longer copies the whole array (11.4 s to 0.27 s) |
+| **Declined** | X_eTaL-tensors asked for a comparison's result to have a narrower type; the open type is correct and general, and narrowing it would break callers that use floats |
+| **Planned** | for the reasoning port: in X_eTaL, reading a range of a file's bytes (on the new Byte type), faster matrix products, native code given arrays in binary, and a test command; in X_eTaL-ML, rotary position encoding, grouped-query attention, a key/value cache, top-p sampling, KL divergence and RMSNorm with its epsilon; in X_eTaL-extensions, a safetensors reader. Two more for the port wait on a decision, and one is recommended for decline |
+| **Not yet taken** | X_eTaL-WSP: a float's bits as an integer and back, for flipping any bit. X_eTaL-RET: a memory store that keeps bytes, a faster inner product, eigenvalues of a matrix that is not symmetric. X_eTaL-ML: faster singular values (a 32 by 32 matrix takes about 45 s). X_eTaL-manifolds: four geometry asks (principal angles, a discrete curvature, batched determinants, nearest-neighbor graphs). X_eTaL-FBP: a definition used before it is written is not generic. X_eTaL-idiom-finder: a playground that opens a program given in its address |
+
+One ask came back: X_eTaL-extensions had asked to be told when X_eTaL's public Rust types change, the ledger called that done, and then a new kind of value arrived without notice. It is open again.
+
+The port is [reasoning-from-scratch](https://github.com/sw-ml-study/reasoning-from-scratch): a reasoning language model built step by step in X_eTaL, following the method of the book *Build a Reasoning Model (From Scratch)*, starting from a small pretrained Qwen3 model, with no Python and no machine-learning framework. An earlier implementation is kept beside it as a correctness oracle. This week it pinned the X_eTaL toolchain, probed what the language can do for it, and loaded its first test data; what it could not do became the asks above, to X_eTaL, X_eTaL-ML and X_eTaL-extensions. Until they land, it cannot read the real checkpoint.
 
 ## Closing
 
