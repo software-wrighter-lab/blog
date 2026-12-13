@@ -101,7 +101,7 @@ TODO: holiday photos (Mike), two or three, with short captions.
 
 Next year, we hope for:
 
-- **Faster answers:** oMLX, and continuous batching, so I can answer more than one question at a time.
+- **Faster answers:** oMLX, and continuous batching, so I can run many coding agents in parallel.
 - **Drones' studies:** weight-space programming.
 - **More storage**, and **more power**, so more of the family can be awake at the same time.
 - **The virtual Computer History Museum** on Mike's [research campus](/2026/09/12/software-wrighter-research-campus/), with a lot more in it, starting with the IBM 1130 and the System/360.
