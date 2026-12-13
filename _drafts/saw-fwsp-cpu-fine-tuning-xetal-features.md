@@ -26,6 +26,8 @@ repo_urls:
 papers:
   - title: "Do We Really Need an LLM for Weight-Space Programming? A Unified Forward-Only Optimization Framework and Its Capability Boundaries"
     url: "https://arxiv.org/abs/2611.34612"
+  - title: "Plato's Key"
+    url: "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key"
   - title: "Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights"
     url: "https://rikiyat.github.io/blog/weight-space-programming/"
 books:
@@ -50,6 +52,9 @@ books:
      WSP's L1), not the reasoning port's; the port's Byte type (T12) and byte reads (RX1) are planned, not landed.
      X_eTaL-overview (Mike, 2026-12-13): first commit 51715fc only (empty README); repos.toml (32 repos), scripts/collect.py
      were uncommitted when read; reasoning-from-scratch (sw-ml-study) was NOT in repos.toml. Re-check before publishing.
+     The goal section (Mike, 2026-12-13): Plato's Key numbers from X_eTaL-manifolds docs/papers.md (read at source
+     2026-12-02); its authors are not named. Proxy-tuning / emulated fine-tuning (from memory) is described as a
+     question, not cited; verify before citing.
      TODO: Mike's go. -->
 
 <img src="{{ '/assets/images/posts/block-wsp-saws.webp' | relative_url }}" class="post-marker no-invert" alt="A woodworker in a plaid shirt and leather apron leaps across a cluttered workshop while handsaws, a circular saw, a drill and blocks of wood fly through the air around him">
@@ -159,6 +164,20 @@ Every X_eTaL repository keeps a file of asks: what it needs from the repositorie
 One ask came back: X_eTaL-extensions had asked to be told when X_eTaL's public Rust types change, the ledger called that done, and then a new kind of value arrived without notice. It is open again.
 
 The port is [reasoning-from-scratch](https://github.com/sw-ml-study/reasoning-from-scratch): a reasoning language model built step by step in X_eTaL, following the method of the book *Build a Reasoning Model (From Scratch)*, starting from a small pretrained Qwen3 model, with no Python and no machine-learning framework. An earlier implementation is kept beside it as a correctness oracle. This week it pinned the X_eTaL toolchain, probed what the language can do for it, and loaded its first test data; what it could not do became the asks above, to X_eTaL, X_eTaL-ML and X_eTaL-extensions. Until they land, it cannot read the real checkpoint.
+
+## The goal: teaching a model something new, cheaply
+
+Weight-space programming is one piece of a larger goal. Several of this year's repositories each implement a recent paper, and together they point at one question: can a model be taught something new, such as a new programming language, a library, a process or a tool, without the cost of training it again on large GPUs? X_eTaL itself is the test case, a language no model has seen.
+
+| Piece | What it gives | Where |
+|-------|---------------|-------|
+| Circuits | where in a model a capability lives, so a change can go there and nowhere else | [Deep Learning #1](/2026/11/27/deep-learning-xetal-circuits/), X_eTaL-circuits |
+| Shared spaces | whether one model's representation of a fact can be turned into another's, even between models of different sizes, with no training | [Plato's Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key), in X_eTaL-manifolds |
+| Forward weight-space programming | the change itself, worked out in one step of linear algebra and checked before it is kept | X_eTaL-WSP, above |
+| Small models, cheaply trained | a small model taught the new thing by ordinary backpropagation, on a small or old GPU, as the teacher for a larger one | a question, not yet a repository |
+| Recursive self-improvement | an agent that notices what it keeps doing and builds itself a tool, so what it learns is kept | [Deep Learning #3](/2026/12/10/deep-learning-xetal-rsi/), X_eTaL-RSI |
+
+None of them does it alone, and each has a known limit. In the Plato's Key post, a donor model's keys turned into the recipient's space brought back 18% of the facts the recipient knew but could not recall, and that was for facts, not skills; X_eTaL-manifolds' small version recovered facts only when the answers had been seen already. The paper behind X_eTaL-WSP says an edit to one layer can only use what the layers before it already compute, and past that, the earlier layers must change. So the plan is to try them together, small first: find where the change belongs, carry what a small model learned across, write it in with a closed-form edit, verify it, and keep what works.
 
 ## A new saw: one place for the asks
 
