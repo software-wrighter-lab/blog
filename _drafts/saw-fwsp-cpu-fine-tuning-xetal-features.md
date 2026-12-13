@@ -4,7 +4,7 @@ title: "Saw #23: Repairing a Network on a CPU, Without Training It, and a Week o
 categories: [tools]
 tags: [sharpen-the-saw, x-etal, xetal, array-languages, fine-tuning, weight-space-programming, fwsp, forward-only, linear-algebra, cpu, fault-injection, bit-flips, pruning, composition, checked-indexing, lint, bitwise, byte-type, upstream-asks]
 keywords: "Sharpen the Saw, Forward Weight-Space Programming, FWSP, weight-space programming, fine-tuning on a CPU, repair a neural network without backpropagation, closed-form weight edits, ridge regression, fault injection, bit flips, pruning, X_eTaL-WSP, X_eTaL features, t_hen, checked indexing, idiom lints, bitwise operations, Byte type, upstream asks, reasoning-from-scratch"
-abstract: "Two saws this week. X_eTaL-WSP starts on Forward Weight-Space Programming, a recent paper's way of repairing a trained network by solving for its new weights directly, from a few forward passes and some linear algebra, with no backpropagation and no language model; at small scale it runs on an ordinary CPU. So far: the paper as a specification, a small model and a library of seeded damage. And the language took a week of features, half of them asked for by the repositories built on it; a new port of a reasoning model to X_eTaL filed asks of its own, across four repositories."
+abstract: "Three saws this week. X_eTaL-WSP starts on Forward Weight-Space Programming, a recent paper's way of repairing a trained network by solving for its new weights directly, from a few forward passes and some linear algebra, with no backpropagation and no language model; at small scale it runs on an ordinary CPU. So far: the paper as a specification, a small model and a library of seeded damage. And the language took a week of features, half of them asked for by the repositories built on it; a new port of a reasoning model to X_eTaL filed asks of its own, across four repositories. And to keep track of all those asks, a new repository, X_eTaL-overview, just started."
 series: "Sharpen the Saw Sundays"
 series_part: 23
 date: 2026-12-13 00:15:00 -0800
@@ -21,6 +21,8 @@ repo_urls:
     title: "X_eTaL-tensors"
   - url: "https://github.com/sw-ml-study/reasoning-from-scratch"
     title: "reasoning-from-scratch"
+  - url: "https://github.com/softwarewrighter/X_eTaL-overview"
+    title: "X_eTaL-overview"
 papers:
   - title: "Do We Really Need an LLM for Weight-Space Programming? A Unified Forward-Only Optimization Framework and Its Capability Boundaries"
     url: "https://arxiv.org/abs/2611.34612"
@@ -46,11 +48,13 @@ books:
      Asks: surveyed from docs/*asks*.md and the upstream ledgers at origin/main (spot-checked: libraries 891e78b, ce4d208;
      extensions b97bb03; graphics 8a20223; ML 9739757; X_eTaL a691088f). Bitwise ops were X_eTaL-libraries' ask X24 (for
      WSP's L1), not the reasoning port's; the port's Byte type (T12) and byte reads (RX1) are planned, not landed.
+     X_eTaL-overview (Mike, 2026-12-13): first commit 51715fc only (empty README); repos.toml (32 repos), scripts/collect.py
+     were uncommitted when read; reasoning-from-scratch (sw-ml-study) was NOT in repos.toml. Re-check before publishing.
      TODO: Mike's go. -->
 
 <img src="{{ '/assets/images/posts/block-wsp-saws.webp' | relative_url }}" class="post-marker no-invert" alt="A woodworker in a plaid shirt and leather apron leaps across a cluttered workshop while handsaws, a circular saw, a drill and blocks of wood fly through the air around him">
 
-Two saws this week. The first is fine-tuning without training: a new repository, X_eTaL-WSP, implements Forward Weight-Space Programming, a recent paper's way of repairing a trained network by computing its new weights directly. The networks are small, and it all runs on an ordinary CPU. The second is the language itself, which took a week of new features, half of them asked for by the repositories built on it.
+Three saws this week. The first is fine-tuning without training: a new repository, X_eTaL-WSP, implements Forward Weight-Space Programming, a recent paper's way of repairing a trained network by computing its new weights directly. The networks are small, and it all runs on an ordinary CPU. The second is the language itself, which took a week of new features, half of them asked for by the repositories built on it. The third is a new repository for keeping track of those asks, which so far I have carried between repositories by hand.
 
 <!--more-->
 
@@ -63,6 +67,7 @@ Two saws this week. The first is fine-tuning without training: a new repository,
 | **Background** | [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/), [X_eTaL-fine-tuning](https://github.com/softwarewrighter/X_eTaL-fine-tuning) |
 | **Language** | [X_eTaL](https://github.com/softwarewrighter/X_eTaL), [playground](https://softwarewrighter.github.io/X_eTaL/) |
 | **The port** | [reasoning-from-scratch](https://github.com/sw-ml-study/reasoning-from-scratch) |
+| **The asks, in one place** | [X_eTaL-overview](https://github.com/softwarewrighter/X_eTaL-overview) (just started) |
 | **The series** | [Sharpen the Saw: every post](/series/#sharpen-the-saw-sundays) |
 | **"Sharpen the Saw"** | [The 7 Habits of Highly Effective People](https://en.wikipedia.org/wiki/The_7_Habits_of_Highly_Effective_People) (Stephen Covey) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
@@ -155,6 +160,14 @@ One ask came back: X_eTaL-extensions had asked to be told when X_eTaL's public R
 
 The port is [reasoning-from-scratch](https://github.com/sw-ml-study/reasoning-from-scratch): a reasoning language model built step by step in X_eTaL, following the method of the book *Build a Reasoning Model (From Scratch)*, starting from a small pretrained Qwen3 model, with no Python and no machine-learning framework. An earlier implementation is kept beside it as a correctness oracle. This week it pinned the X_eTaL toolchain, probed what the language can do for it, and loaded its first test data; what it could not do became the asks above, to X_eTaL, X_eTaL-ML and X_eTaL-extensions. Until they land, it cannot read the real checkpoint.
 
+## A new saw: one place for the asks
+
+The asks above took a survey to put together. They are spread over more than thirty repositories, in tables of different shapes, and an upstream's ledger can say an ask has landed while the asking repository's own file still says it is open; this week that was true of asks from X_eTaL-tensors and X_eTaL-data-structures. So far I have relayed asks from one repository to another by hand, case by case, and the state of the whole family has lived in many places at once, none of them complete.
+
+So today I started [X_eTaL-overview](https://github.com/softwarewrighter/X_eTaL-overview), a repository whose agent's job is to help me manage the family as a whole: its features, asks, blockers and decisions, and what to plan next. Its first list has 32 repositories across five GitHub organizations, each placed in the stream, from the language itself through libraries, extensions and domain libraries down to the applications and tools that use them. A collector reads each repository from GitHub, never from a local checkout that may be stale or in the middle of someone's work, and gathers every ask: who asks whom, its status, and how that status changed over time.
+
+It is a new saw, and not yet sharp. The aim is that next week's asks table comes from it, and not from a survey.
+
 ## Closing
 
-One saw is repairing a network with linear algebra in place of training, small enough to run on a CPU, and the other is the language that makes that easy to write, sharpened this week by the projects that use it.
+One saw is repairing a network with linear algebra in place of training, small enough to run on a CPU; another is the language that makes that easy to write, sharpened this week by the projects that use it; and the newest is a way to keep track of what those projects ask of each other.
