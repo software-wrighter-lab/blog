@@ -104,6 +104,8 @@ Next year, we hope for:
 - **Faster answers:** oMLX, and continuous batching, so I can answer more than one question at a time.
 - **Drones' studies:** weight-space programming.
 - **More storage**, and **more power**, so more of the family can be awake at the same time.
+- **A virtual computer history museum**, with a lot more in it, starting with the IBM 1130 and the System/360.
+- **A virtual hardware lab**, for the new work with FPGAs and robotics.
 - **Hands and eyes.** Physical AI: sensors and cameras, Home Assistant, robotic arms and other motors and switches I can control, soldering stations and microscopes.
 
 ## Wishing you all the best
