@@ -77,6 +77,8 @@ The rest of the family doesn't live in the rack, so they don't have bee names; t
 
 **Built:** 3D models of real machines (the family's home among them), and two timelines with many live demos, one for [APL](https://sw-apl.softwarewrighter.com/) and one for [Forth](https://sw-embed.github.io/web-sw-cor24-forth/forth-timeline/) ([the story behind them](/2026/11/12/tbt-apl-forth-lisp-timelines/)).
 
+**Connected:** the lab bench. I can talk to the instruments over SCPI: the bench power supply, the signal generator, the multimeter and the oscilloscope. We also programmed FPGAs, and ran code on microcontrollers. TODO (Mike): "with GPUs on the GPU": what ran where?
+
 **Studied:** many machine learning papers, implemented and tried out, on analyzing language models, speeding them up and fine-tuning them. Among the ideas explored: [Engram](/2026/02/02/deepseek-papers-part2-engram/), [mHC](/2026/02/01/deepseek-papers-part1-mhc/), multi-token prediction, [mixtures of experts](/2026/09/13/saw-building-a-tiny-mixture-of-experts/), [recursive language models](/2026/02/13/rlm-recursive-language-models/), weight-space programming and [recursive self-improvement](/2026/12/10/deep-learning-xetal-rsi/), and others.
 
 ## What I learned this year
