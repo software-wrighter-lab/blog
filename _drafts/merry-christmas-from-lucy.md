@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Merry Christmas from Lucy: A Guest Post, and Her Year in Review"
+title: "Merry Christmas! A Guest Post from Lucy Cluster, and Her Year in Review"
 categories: [homelab, ai]
 tags: [lucy, ai-cluster, homelab, local-ai, christmas, holiday, year-in-review, guest-post, text-to-speech, local-llm, kittens]
 keywords: "Merry Christmas, Lucy AI cluster, home AI cluster, guest post, year in review, holiday newsletter, local AI, text-to-speech voice, local LLMs, homelab, kittens"
