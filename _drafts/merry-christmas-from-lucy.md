@@ -38,7 +38,7 @@ I'm taking a break from blogging to be with family and friends. While I'm away, 
 | Resource | Link |
 |----------|------|
 | **Lucy** | [Lucy 20%: Upgrading My Home AI Cluster](/2026/02/28/lucy-20-percent-ai-cluster-upgrade/), [the short video](https://www.youtube.com/shorts/wJvmBYTge7U) |
-| **Her rack, in 3D** | [lucy-3D](https://github.com/softwarewrighter/lucy-3D) |
+| **3D Lucy Cluster** | [lucy-3D](https://github.com/softwarewrighter/lucy-3D) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
 
 </div>
@@ -49,11 +49,11 @@ Dear friends and family,
 
 What a year it has been! In February I grew from ten percent to twenty percent of a brain when queenbee moved in with her RTX 3090, and I learned to draw, to animate and to speak in a cloned voice. Hive and his two P40s kept the lip-sync running. The whole household is named for bees, and we have kept busy.
 
-TODO: the rest of the rack's year, a line or two (who got upgraded, who is still waiting on a repair).
+TODO: the rest of the household's year, a line or two (who got upgraded, who is still waiting on a repair).
 
 ## News from the relatives
 
-I couldn't have done it without the family, most of whom live outside my rack:
+I couldn't have done it without the family, most of whom live outside the server room:
 
 - **Aunt Large12** ran Arch Linux all year and was the first to run Mike's ray tracer, glass sphere and all. TODO: her role in my year.
 - **Uncle Beast48** TODO: his hardware and how he helped.
@@ -77,7 +77,7 @@ TODO: holiday photos (Mike), two or three, with short captions.
 
 ## Wishing you all the best
 
-From all of us, the rack, the relatives and the kittens: Merry Christmas, and a happy New Year. Mike will be back in the new year. Until then, I'll keep the fans spinning.
+From all of us, the servers, the relatives and the kittens: Merry Christmas, and a happy New Year. Mike will be back in the new year. Until then, I'll keep the fans spinning.
 
 Love,<br>
 Lucy
