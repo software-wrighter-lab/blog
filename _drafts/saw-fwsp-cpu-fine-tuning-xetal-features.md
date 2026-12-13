@@ -49,7 +49,8 @@ books:
      Code block: rendered with X_eTaL b43a5346's xetal and every line run (i_nBounds? takes the indices on the left).
      Asks: surveyed from docs/*asks*.md and the upstream ledgers at origin/main (spot-checked: libraries 891e78b, ce4d208;
      extensions b97bb03; graphics 8a20223; ML 9739757; X_eTaL a691088f). Bitwise ops were X_eTaL-libraries' ask X24 (for
-     WSP's L1), not the reasoning port's; the port's Byte type (T12) and byte reads (RX1) are planned, not landed.
+     WSP's L1), not the reasoning port's; the port's Byte type (T12) LANDED 2026-12-13 13:26 (b38e2740, step 279,
+     after the survey); its byte reads (RX1, step 280) are planned.
      X_eTaL-overview (Mike, 2026-12-13): first commit 51715fc only (empty README); repos.toml (32 repos), scripts/collect.py
      were uncommitted when read; reasoning-from-scratch (sw-ml-study) was NOT in repos.toml. Re-check before publishing.
      The goal section (Mike, 2026-12-13): Plato's Key numbers from X_eTaL-manifolds docs/papers.md (read at source
@@ -148,7 +149,7 @@ r̲ound 2.5 3.5                    ⍝ 2 4, a half to even
 - **Idiom lints**, off by default: number literals joined with `c̲at`{:.language-xetal}, a literal count to `p̲ower`{:.language-xetal}, and `e̲ach`{:.language-xetal} over a function that already works item by item.
 - **For X_eTaL-tensors:** `r̲ankOf`{:.language-xetal} and `r̲ound`{:.language-xetal}, a fix to how a branch that stops is typed inside a tuple, and a notebook that reports what each statement bound: name, type, shape and, for small arrays, the value.
 - **For X_eTaL-ML:** a lambda's parameter list may break across lines, as a 13-parameter training step needed.
-- **For X_eTaL-libraries:** bitwise operations on integers, about 70 times faster than computing them with arithmetic. Its random-number generator, which mixes bits, got about 17 times faster, which X_eTaL-WSP had asked of it. And for the reasoning port, a Byte type is designed, for reading part of a file as bytes; it has not landed yet.
+- **For X_eTaL-libraries:** bitwise operations on integers, about 70 times faster than computing them with arithmetic. Its random-number generator, which mixes bits, got about 17 times faster, which X_eTaL-WSP had asked of it. And for the reasoning port, a Byte type, which landed today: a number from 0 to 255 with its own kind of array, printed as two hex digits, compared and combined bit by bit but not used in arithmetic. Reading part of a file into one is next.
 
 ## Asks, from a port and from the family
 
@@ -156,9 +157,9 @@ Every X_eTaL repository keeps a file of asks: what it needs from the repositorie
 
 | Status | Asks |
 |--------|------|
-| **Landed** | in X_eTaL: X_eTaL-tensors' `r̲ankOf`{:.language-xetal}, `r̲ound`{:.language-xetal}, the tuple typing fix and the notebook's bindings; X_eTaL-ML's lambda parameters across lines; X_eTaL-libraries' bitwise operations. In X_eTaL-libraries: X_eTaL-WSP's faster random numbers (32,000 draws, 6.2 s to 0.4 s); X_eTaL-data-structures' `g̲cd`{:.language-xetal} on whole arrays (1.6 s to 0.24 s for 128,000 pairs). In X_eTaL-graphics: try-forma's 32-bit mesh indices, glow and transforms. In X_eTaL-extensions, one landed earlier and now in use: selecting from an array no longer copies the whole array (11.4 s to 0.27 s) |
+| **Landed** | in X_eTaL: X_eTaL-tensors' `r̲ankOf`{:.language-xetal}, `r̲ound`{:.language-xetal}, the tuple typing fix and the notebook's bindings; X_eTaL-ML's lambda parameters across lines; X_eTaL-libraries' bitwise operations; and today, the reasoning port's Byte type. In X_eTaL-libraries: X_eTaL-WSP's faster random numbers (32,000 draws, 6.2 s to 0.4 s); X_eTaL-data-structures' `g̲cd`{:.language-xetal} on whole arrays (1.6 s to 0.24 s for 128,000 pairs). In X_eTaL-graphics: try-forma's 32-bit mesh indices, glow and transforms. In X_eTaL-extensions, one landed earlier and now in use: selecting from an array no longer copies the whole array (11.4 s to 0.27 s) |
 | **Declined** | X_eTaL-tensors asked for a comparison's result to have a narrower type; the open type is correct and general, and narrowing it would break callers that use floats |
-| **Planned** | for the reasoning port: in X_eTaL, reading a range of a file's bytes (on the new Byte type), faster matrix products, native code given arrays in binary, and a test command; in X_eTaL-ML, rotary position encoding, grouped-query attention, a key/value cache, top-p sampling, KL divergence and RMSNorm with its epsilon; in X_eTaL-extensions, a safetensors reader. Two more for the port wait on a decision, and one is recommended for decline |
+| **Planned** | for the reasoning port: in X_eTaL, reading a range of a file's bytes into the new Byte type (next), faster matrix products, native code given arrays in binary, and a test command; in X_eTaL-ML, rotary position encoding, grouped-query attention, a key/value cache, top-p sampling, KL divergence and RMSNorm with its epsilon; in X_eTaL-extensions, a safetensors reader. Two more for the port wait on a decision, and one is recommended for decline |
 | **Not yet taken** | X_eTaL-WSP: a float's bits as an integer and back, for flipping any bit. X_eTaL-RET: a memory store that keeps bytes, a faster inner product, eigenvalues of a matrix that is not symmetric. X_eTaL-ML: faster singular values (a 32 by 32 matrix takes about 45 s). X_eTaL-manifolds: four geometry asks (principal angles, a discrete curvature, batched determinants, nearest-neighbor graphs). X_eTaL-FBP: a definition used before it is written is not generic. X_eTaL-idiom-finder: a playground that opens a program given in its address |
 
 One ask came back: X_eTaL-extensions had asked to be told when X_eTaL's public Rust types change, the ledger called that done, and then a new kind of value arrived without notice. It is open again.
