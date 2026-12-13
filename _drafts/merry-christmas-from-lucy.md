@@ -69,7 +69,7 @@ The rest of the family doesn't live in the rack, so they don't have bee names; t
 - **Uncle Beast48** TODO: his hardware and how he helped.
 - **Uncle Big72** has been under the weather with a bad memory module, and is waiting for a replacement. Get well soon, Uncle Big72!
 - **Cousin Max**, an M1 Max, has been working on so many repositories at once that he kept running out of disk space.
-- **Niece Super**, a Mac Studio with an M1 Ultra, 64 GB of memory and a 1 TB disk, joined the family this year and took over half of Cousin Max's work, which freed up plenty of room for both of them.
+- **Niece Super**, a Mac Studio with an M1 Ultra, 64 GB of memory and a 1 TB disk, joined the extended family and took over half of Cousin Max's work, which freed up a lot of his disk space.
 
 ## What I learned this year
 
