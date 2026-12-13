@@ -20,7 +20,7 @@ date: 2026-12-25 00:15:00 -0800
      Apiary upgraded her CPU for Optane PMEM 100; Honeybee, the youngest, waits on a BIOS and CPU for PMEM 200.
      Workstations outside the rack have no bee names: relatives, titled from Lucy's side (Aunt Large12, Uncle Beast48,
      Uncle Big72, Cousin Max, Niece Super). Bee-host roles beyond Lucy 20% are not confirmed.
-     Drones studying FWSP (Mike): link Saw #23 (FWSP on a CPU) there once it is published. Featured: the new kittens, Leia and
+     Drones studying FWSP (Mike): link Saw #23 (FWSP on a CPU) there once it is published. Also link it from "weight-space programming" in What we tried, built and studied. Featured: the new kittens, Leia and
      Phoebe. Lead image: Mike's block-lucy-xmas (an illustration with a full-color scene, so no-invert).
      TODO before publishing:
      - Holiday photos (TBD, Mike) and the kittens' photos (Mike), in the marked places.
@@ -70,6 +70,14 @@ The rest of the family doesn't live in the rack, so they don't have bee names; t
 - **Uncle Big72** has been under the weather with a bad memory module, and is waiting for a replacement. Get well soon, Uncle Big72!
 - **Cousin Max**, an M1 Max, has been working on so many repositories at once that he kept running out of disk space.
 - **Niece Super**, a Mac Studio with an M1 Ultra, 64 GB of memory and a 1 TB disk, joined the extended family and took over half of Cousin Max's work, which freed up a lot of his disk space.
+
+## What we tried, built and studied
+
+**Tried:** new ways to run language models at home: llama.cpp, freetoken and mlx-lm.
+
+**Built:** 3D models of real machines (the family's home among them), and two timelines with many live demos, one for [APL](https://sw-apl.softwarewrighter.com/) and one for [Forth](https://sw-embed.github.io/web-sw-cor24-forth/forth-timeline/) ([the story behind them](/2026/11/12/tbt-apl-forth-lisp-timelines/)).
+
+**Studied:** many machine learning papers, implemented and tried out, on analyzing language models, speeding them up and fine-tuning them. Among the ideas explored: [Engram](/2026/02/02/deepseek-papers-part2-engram/), [mHC](/2026/02/01/deepseek-papers-part1-mhc/), multi-token prediction, [mixtures of experts](/2026/09/13/saw-building-a-tiny-mixture-of-experts/), [recursive language models](/2026/02/13/rlm-recursive-language-models/), weight-space programming and [recursive self-improvement](/2026/12/10/deep-learning-xetal-rsi/), and others.
 
 ## What I learned this year
 
