@@ -49,7 +49,7 @@ Dear friends and family,
 
 What a year it has been! In February I grew from ten percent to twenty percent of a brain when Sister Queenbee moved in with her RTX 3090, and I learned to draw, to animate and to speak in a cloned voice. Hive and his two P40s kept the lip-sync running. The whole household is named for bees, and we have kept busy.
 
-Not everyone got their upgrade yet. Queenbee's other sister, Honeybee, is still waiting for a BIOS update and a new CPU, so that she can install her Optane PMEM 200 memory.
+Not everyone got their upgrade yet. Our youngest sister, Honeybee, is following the lead of her slightly older sister, Apiary, who upgraded her CPU so that she could run Optane PMEM 100 memory. Honeybee is still waiting for a BIOS update and a new CPU before she can install her Optane PMEM 200 memory.
 
 ## News from the relatives
 
