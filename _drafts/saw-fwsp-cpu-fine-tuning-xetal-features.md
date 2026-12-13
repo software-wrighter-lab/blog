@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Saw #23: Repairing a Network Without a GPU, a Week of X_eTaL Features, and Managing It All"
+title: "Saw #23: Toward Fixing an LLM Without a GPU, a Week of X_eTaL Features, and Managing It All"
 categories: [tools]
 tags: [sharpen-the-saw, x-etal, xetal, array-languages, fine-tuning, weight-space-programming, fwsp, forward-only, linear-algebra, cpu, fault-injection, bit-flips, pruning, composition, checked-indexing, lint, bitwise, byte-type, upstream-asks]
 keywords: "Sharpen the Saw, Forward Weight-Space Programming, FWSP, weight-space programming, fine-tuning on a CPU, repair a neural network without backpropagation, closed-form weight edits, ridge regression, fault injection, bit flips, pruning, X_eTaL-WSP, X_eTaL features, t_hen, checked indexing, idiom lints, bitwise operations, Byte type, upstream asks, reasoning-from-scratch"
@@ -54,7 +54,7 @@ books:
 
 <img src="{{ '/assets/images/posts/block-wsp-saws.webp' | relative_url }}" class="post-marker no-invert" alt="A woodworker in a plaid shirt and leather apron leaps across a cluttered workshop while handsaws, a circular saw, a drill and blocks of wood fly through the air around him">
 
-Three saws this week. The first is fine-tuning without training: a new repository, X_eTaL-WSP, implements Forward Weight-Space Programming, a recent paper's way of repairing a trained network by computing its new weights directly. The networks are small, and it all runs on an ordinary CPU. The second is the language itself, which took a week of new features, half of them asked for by the repositories built on it. The third is a new repository for keeping track of those asks, which so far I have carried between repositories by hand.
+Three saws this week. The first is fine-tuning without training: a new repository, X_eTaL-WSP, implements Forward Weight-Space Programming, a recent paper's way of repairing a trained network by computing its new weights directly. The goal is to fix a large language model this way, without a GPU. This week's steps are on small networks, and they all run on an ordinary CPU. The second is the language itself, which took a week of new features, half of them asked for by the repositories built on it. The third is a new repository for keeping track of those asks, which so far I have carried between repositories by hand.
 
 <!--more-->
 
