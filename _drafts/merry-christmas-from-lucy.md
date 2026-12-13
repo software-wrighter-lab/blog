@@ -108,7 +108,7 @@ Next year, we hope for:
 
 ## Wishing you all the best
 
-From all of us, my girls, Drones, the relatives and the kittens: Merry Christmas, and a happy New Year. Mike will be back in the new year. Until then, I'll keep the fans spinning.
+From all of us, my girls, my boy, the extended family and the kittens: Merry Christmas, and a happy New Year. Mike will be back in the new year. Until then, I'll keep the fans spinning.
 
 Love,<br>
 Lucy
