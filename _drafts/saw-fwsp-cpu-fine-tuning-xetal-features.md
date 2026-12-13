@@ -1,0 +1,148 @@
+---
+layout: post
+title: "Saw #23: Repairing a Network on a CPU, Without Training It, and a Week of X_eTaL Features"
+categories: [tools]
+tags: [sharpen-the-saw, x-etal, xetal, array-languages, fine-tuning, weight-space-programming, fwsp, forward-only, linear-algebra, cpu, fault-injection, bit-flips, pruning, composition, checked-indexing, lint, bitwise, byte-type, upstream-asks]
+keywords: "Sharpen the Saw, Forward Weight-Space Programming, FWSP, weight-space programming, fine-tuning on a CPU, repair a neural network without backpropagation, closed-form weight edits, ridge regression, fault injection, bit flips, pruning, X_eTaL-WSP, X_eTaL features, t_hen, checked indexing, idiom lints, bitwise operations, Byte type, upstream asks, reasoning-from-scratch"
+abstract: "Two saws this week. X_eTaL-WSP starts on Forward Weight-Space Programming, a recent paper's way of repairing a trained network by solving for its new weights directly, from a few forward passes and some linear algebra, with no backpropagation and no language model; at small scale it runs on an ordinary CPU. So far: the paper as a specification, a small model and a library of seeded damage. And the language took a week of features, most of them asked for by the repositories built on it, several by a port of a reasoning model to X_eTaL."
+series: "Sharpen the Saw Sundays"
+series_part: 23
+date: 2026-12-13 00:15:00 -0800
+repo_urls:
+  - url: "https://github.com/softwarewrighter/X_eTaL-WSP"
+    title: "X_eTaL-WSP"
+  - url: "https://github.com/softwarewrighter/X_eTaL"
+    title: "X_eTaL"
+  - url: "https://github.com/softwarewrighter/X_eTaL-ML"
+    title: "X_eTaL-ML"
+  - url: "https://github.com/softwarewrighter/X_eTaL-fine-tuning"
+    title: "X_eTaL-fine-tuning"
+  - url: "https://github.com/softwarewrighter/X_eTaL-tensors"
+    title: "X_eTaL-tensors"
+  - url: "https://github.com/sw-ml-study/reasoning-from-scratch"
+    title: "reasoning-from-scratch"
+papers:
+  - title: "Do We Really Need an LLM for Weight-Space Programming? A Unified Forward-Only Optimization Framework and Its Capability Boundaries"
+    url: "https://arxiv.org/abs/2611.34612"
+  - title: "Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights"
+    url: "https://rikiyat.github.io/blog/weight-space-programming/"
+books:
+  - title: "The 7 Habits of Highly Effective People"
+    author: "Stephen R. Covey"
+    year: 1989
+    url: "https://en.wikipedia.org/wiki/The_7_Habits_of_Highly_Effective_People"
+---
+
+<!-- DRAFT (2026-12-13), Mike: today's saw: CPU-based fine-tuning (X_eTaL-WSP, FWSP, with papers) and X_eTaL features;
+     some language changes were required by reasoning-from-scratch, the port of its sw-MLPL version to X_eTaL (Mike
+     named sw-MLPL here; the post says only "an earlier implementation", per the AL #36 rule; Mike to confirm); upstream
+     asks across repos (Mike: start with the X_eTaL* repos cloned here; some work is on another Mac, so this may be
+     incomplete).
+     Sources (origin/main after git fetch, 2026-12-13): X_eTaL-WSP b9ac5ee (12/11 to 12/13: scaffold, paper, model,
+     faults); X_eTaL b43a5346 (12/06 to 12/12); reasoning-from-scratch c3bafa7.
+     Names: the FWSP paper's author is not named (in the repo's README and plan); the reasoning book's author is not
+     named (in that repo's README); Mike's go needed for either. The Sparks link was in Saw #18 already.
+     Code block: rendered with X_eTaL b43a5346's xetal and every line run (i_nBounds? takes the indices on the left).
+     TODO: the asks section (survey running); Mike's go. -->
+
+<img src="{{ '/assets/images/posts/block-wsp-saws.webp' | relative_url }}" class="post-marker no-invert" alt="A woodworker in a plaid shirt and leather apron leaps across a cluttered workshop while handsaws, a circular saw, a drill and blocks of wood fly through the air around him">
+
+Two saws this week. The first is fine-tuning without training: a new repository, X_eTaL-WSP, implements Forward Weight-Space Programming, a recent paper's way of repairing a trained network by computing its new weights directly. The networks are small, and it all runs on an ordinary CPU. The second is the language itself, which took a week of new features, most of them asked for by the repositories built on it.
+
+<!--more-->
+
+<div class="resource-box" markdown="1">
+
+| Resource | Link |
+|----------|------|
+| **Weight-space programming** | [X_eTaL-WSP](https://github.com/softwarewrighter/X_eTaL-WSP): [the paper, as a specification](https://github.com/softwarewrighter/X_eTaL-WSP/blob/main/docs/paper.md), [the plan](https://github.com/softwarewrighter/X_eTaL-WSP/blob/main/docs/plan.md) |
+| **The paper** | [Do We Really Need an LLM for Weight-Space Programming?](https://arxiv.org/abs/2611.34612) (arXiv 2611.34612, v4) |
+| **Background** | [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/), [X_eTaL-fine-tuning](https://github.com/softwarewrighter/X_eTaL-fine-tuning) |
+| **Language** | [X_eTaL](https://github.com/softwarewrighter/X_eTaL), [playground](https://softwarewrighter.github.io/X_eTaL/) |
+| **The port** | [reasoning-from-scratch](https://github.com/sw-ml-study/reasoning-from-scratch) |
+| **The series** | [Sharpen the Saw: every post](/series/#sharpen-the-saw-sundays) |
+| **"Sharpen the Saw"** | [The 7 Habits of Highly Effective People](https://en.wikipedia.org/wiki/The_7_Habits_of_Highly_Effective_People) (Stephen Covey) |
+| **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
+
+</div>
+
+## Fixing a network without training it
+
+Fine-tuning changes a network by taking many small steps downhill, with a gradient computed by backpropagation at every step. Last month's excitement was a language model reading and writing another network's weights directly ([Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/)). A paper posted since asks whether the language model is needed at all: [Do We Really Need an LLM for Weight-Space Programming?](https://arxiv.org/abs/2611.34612) Its answer, for many repairs, is no. Run the network forward on a few examples, look at its weights and at what flows between its layers, and solve for the change in one step of linear algebra. Then check the result on examples it has not seen, and put the old weights back if it is no better.
+
+It has four stages:
+
+| Stage | Question | How |
+|-------|----------|-----|
+| 1. Probe | where is the problem? | statistics of the weights and the activations |
+| 2. Protect (optional) | which direction is safe to change? | a subspace kept away from what must not change |
+| 3. Compile | what should the weights be? | one of four operators |
+| 4. Verify (optional) | keep the edit? | gain and retention on held-out examples, or roll back |
+
+and four operators, each a closed form:
+
+| Operator | What it does | For |
+|----------|--------------|-----|
+| O1 | clips outlying weights and scales down outlying rows | damaged weights; needs no data |
+| O2 | removes, or adds, a direction | backdoors, unwanted behavior |
+| O3 | matches means and variances | inputs that have shifted |
+| O4 | solves a ridge regression | new examples, new classes, merging models |
+
+Every step is a product, a projection, a reduction or a solve over whole matrices, which makes it a natural subject for an array language.
+
+## Small, and on a CPU
+
+The paper's experiments run from 50 thousand to 27 billion parameters on GPUs with 98 GB. X_eTaL-WSP's run from about 2 thousand to 50 thousand, on an ordinary CPU, in interpreted X_eTaL. So it tests the paper's mathematics and asks its questions again at small scale; it does not reproduce its results on large models. Every result will say which it is: exact, numerical (checked against a property or a theorem), conceptual (the same question on a smaller model), an extension, or negative.
+
+It is also a clean-room implementation. The paper names a code repository, which did not exist when I looked on December 11th, so the repository works from the paper's text alone (version 4) and nothing can be checked against reference code. The first job was to write the paper down as a specification: its equations moved from the paper's column convention to X_eTaL-ML's rows, every constant with where it is used, and fifteen gaps where the text leaves a choice open, each with the choice made and the step that will settle it.
+
+The first model is `mix2k`: 16 inputs, two hidden layers of 32, 4 outputs, 1,732 numbers in all. It was trained once, offline, and the gate checks that its saved weights still give exactly the recorded accuracy: 94.5% on test, where a linear model gets 75.6%.
+
+## Breaking it on purpose
+
+A repair method needs something to repair, and a way to tell whether it found the right thing. The Faults library damages a model, with a seed and a strength, and labels what it did, for scoring only: one extreme weight, a bit flip in a weight's exponent, an amplified row or column, pruning, a rank-1 spike, two at once, and none. The model's test accuracy under some of them, for three seeds:
+
+| Fault | Seed 1 | Seed 2 | Seed 3 |
+|-------|--------|--------|--------|
+| none | 94.5% | 94.5% | 94.5% |
+| one weight ×10 | 94.2% | 69.2% | 76.1% |
+| exponent bit 4 flipped | 94.5% | 94.5% | 94.6% |
+| exponent bit 10 flipped | 63.0% | 41.1% | 52.2% |
+| one row ×10 | 89.5% | 91.8% | 56.9% |
+| 65% pruned | 68.3% | 68.3% | 71.5% |
+| rank-1 spike, strength 3 | 45.3% | 61.3% | 49.6% |
+
+Bit 10 is the catastrophic flip of the bit-flip attack literature: it multiplies a weight below 1 by 2<sup>1024</sup>. Flipping bits 4 to 9 shrinks the weight instead, which the model barely notices. X_eTaL had no way to read a float's bits, so the library flips exponent bits as exact powers of 2, and the repository asked X_eTaL for the real thing (more below).
+
+Next is the first operator, O1, with the verifier: find a hidden fault in a 50-thousand-weight network, repair it and verify the repair with one program that reads no label, and leave an undamaged network unchanged. After that, the other operators, a compiler that chooses among them, and the part I most want to see: where it fails, and whether that shows beforehand.
+
+## A week of X_eTaL features
+
+Most of the language's changes this week came from the repositories built on it:
+
+```xetal
+'a̲bs 'n̲eg t̲hen -5              ⍝ -5: a̲bs, then n̲eg
+3 t̲ake 1 2                       ⍝ 1 2 0, padded
+3 t̲akeExact 1 2                  ⍝ error[index]
+0 3 4 i̲nBounds? 1 2 3            ⍝ 0 1 0
+r̲ankOf 2 3 r̲eshape r̲ange 6      ⍝ 2
+r̲ound 2.5 3.5                    ⍝ 2 4, a half to even
+12 b̲itXor 10                     ⍝ 6
+```
+
+- **Composition in pipeline order.** `t̲hen`{:.language-xetal} composes the way a pipeline reads, f then g, as Haskell's `>>>` does, beside `c̲ompose`{:.language-xetal}, which applies the nearer function last. A new lint warns when either is given a function on its wrong side, the order trap [last week's saw](/2026/12/06/saw-xetal-functions-idiom-finder/) described. And the Combinators library's birds now read in Smullyan's order, as `c̲ompose`{:.language-xetal} does: a breaking change; each repository that uses them is fixed as it moves to the new version, and this blog's posts on the birds get an editor's note.
+- **Indexing that fails rather than guesses.** `t̲ake`{:.language-xetal} and `d̲rop`{:.language-xetal} keep APL's padding and emptying; the new `t̲akeExact`{:.language-xetal} and `d̲ropExact`{:.language-xetal} stop with an error instead, `i̲nBounds?`{:.language-xetal} tests indices first, and the shape lint now reports an index it can prove out of range.
+- **Idiom lints**, off by default: number literals joined with `c̲at`{:.language-xetal}, a literal count to `p̲ower`{:.language-xetal}, and `e̲ach`{:.language-xetal} over a function that already works item by item.
+- **For X_eTaL-tensors:** `r̲ankOf`{:.language-xetal} and `r̲ound`{:.language-xetal}, a fix to how a branch that stops is typed inside a tuple, and a notebook that reports what each statement bound: name, type, shape and, for small arrays, the value.
+- **For X_eTaL-ML:** a lambda's parameter list may break across lines, as a 13-parameter training step needed.
+- **Bits and bytes.** Bitwise operations on integers, about 70 times faster than computing them with arithmetic, which made X_eTaL-libraries' random numbers about 17 times faster. And a Byte type is designed, for reading files byte by byte.
+
+## Asks, from a port and from the family
+
+TODO: from the asks survey: reasoning-from-scratch's asks (a ranged byte read, planned on the Byte type; three more planned with their sagas), the X_eTaL-tensors asks (four landed, one declined), and the asks across the other X_eTaL repositories this week: landed, declined, planned, still to do.
+
+The port is [reasoning-from-scratch](https://github.com/sw-ml-study/reasoning-from-scratch): a reasoning language model built step by step in X_eTaL, following the method of the book *Build a Reasoning Model (From Scratch)*, starting from a small pretrained Qwen3 model, with no Python and no machine-learning framework. An earlier implementation is kept beside it as a correctness oracle. This week it pinned the X_eTaL toolchain, probed what the language can do for it, and loaded its first test data; what it could not do became asks.
+
+## Closing
+
+One saw is repairing a network with linear algebra in place of training, small enough to run on a CPU, and the other is the language that makes that easy to write, sharpened this week by the projects that use it.
