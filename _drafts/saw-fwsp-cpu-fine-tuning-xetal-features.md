@@ -30,6 +30,8 @@ papers:
     url: "https://arxiv.org/abs/2611.34612"
   - title: "Plato's Key"
     url: "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key"
+  - title: "Introducing Theta: the first foundation model of neural networks"
+    url: "https://weightspacelabs.ai/theta/"
   - title: "Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights"
     url: "https://rikiyat.github.io/blog/weight-space-programming/"
 books:
@@ -53,7 +55,7 @@ books:
      extensions b97bb03; graphics 8a20223; ML 9739757; X_eTaL a691088f). Bitwise ops were X_eTaL-libraries' ask X24 (for
      WSP's L1), not the reasoning port's; the port's Byte type (T12) LANDED 2026-12-13 13:26 (b38e2740, step 279,
      after the survey); its byte reads (RX1, step 280) are planned.
-     X_eTaL-WSL (Mike, 2026-12-13: "created to pursue CPU only weight training and sharing (w/limited GPU where absolutely required). Complements X_eTaL-WSP"; "so 4 saws"): on GitHub only 0df99de "1st"; README, docs/plan.md, docs/asks.md uncommitted locally (read 2026-12-13); the section follows the local README and plan; push before publishing. Plan names papers (Git Re-Basin, TIES, SANE, Theta) as unverified: not cited here.
+     X_eTaL-WSL (Mike, 2026-12-13: "created to pursue CPU only weight training and sharing (w/limited GPU where absolutely required). Complements X_eTaL-WSP"; "so 4 saws"): on GitHub only 0df99de "1st"; README, docs/plan.md, docs/asks.md uncommitted locally (read 2026-12-13); the section follows the local README and plan; push before publishing. Plan names papers (Git Re-Basin, TIES, SANE) as unverified: not cited here. Theta (Mike, 2026-12-13: "no very-recent paper, but there is this link"): page read 2026-12-13, release December 8, 2026, Weight Space Labs (with University of St. Gallen), 3B/1B/200M, 50,000 curated open-weight models from 3.2M+ on Hugging Face, a transformer VAE; 11 authors named on the page, not here; no paper link found. Its results numbers are not quoted.
      X_eTaL-overview (Mike, 2026-12-13): first commit 51715fc only (empty README); repos.toml (32 repos), scripts/collect.py
      were uncommitted when read; reasoning-from-scratch (sw-ml-study) was NOT in repos.toml. Re-check before publishing.
      The goal section (Mike, 2026-12-13): Plato's Key numbers from X_eTaL-manifolds docs/papers.md (read at source
@@ -74,7 +76,7 @@ Four saws this week. The first is fine-tuning without training: a new repository
 | **Weight-space programming** | [X_eTaL-WSP](https://github.com/softwarewrighter/X_eTaL-WSP): [the paper, as a specification](https://github.com/softwarewrighter/X_eTaL-WSP/blob/main/docs/paper.md), [the plan](https://github.com/softwarewrighter/X_eTaL-WSP/blob/main/docs/plan.md) |
 | **The paper** | [Do We Really Need an LLM for Weight-Space Programming?](https://arxiv.org/abs/2611.34612) (arXiv 2611.34612, v4) |
 | **Background** | [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/), [X_eTaL-fine-tuning](https://github.com/softwarewrighter/X_eTaL-fine-tuning) |
-| **Weight-space learning** | [X_eTaL-WSL](https://github.com/softwarewrighter/X_eTaL-WSL) (just started) |
+| **Weight-space learning** | [X_eTaL-WSL](https://github.com/softwarewrighter/X_eTaL-WSL) (just started), [Theta](https://weightspacelabs.ai/theta/) |
 | **Language** | [X_eTaL](https://github.com/softwarewrighter/X_eTaL), [playground](https://softwarewrighter.github.io/X_eTaL/) |
 | **The port** | [reasoning-from-scratch](https://github.com/sw-ml-study/reasoning-from-scratch) |
 | **The asks, in one place** | [X_eTaL-overview](https://github.com/softwarewrighter/X_eTaL-overview) (just started) |
@@ -197,6 +199,8 @@ X_eTaL-WSP repairs one network. Its new companion, [X_eTaL-WSL](https://github.c
 | merge | can trained networks be combined without training? |
 | share | do specialists share structure, so a new one is a few coefficients? |
 | represent | can weights be encoded, and decoded into new networks? |
+
+I found no recent paper on sharing weights this way. The nearest recent work is the last track at full scale: [Theta](https://weightspacelabs.ai/theta/), released December 8th by Weight Space Labs, a model of 3 billion parameters trained on the weights of 50,000 open-weight networks, which encodes a network into a latent space and decodes it back into working weights. X_eTaL-WSL's version, if it gets that far, is a small weight autoencoder over its own zoo.
 
 It is planned for CPUs only, with a GPU only where one is truly needed. A population of small networks suits a server with many cores, a lot of memory and no GPU: one network per core, all of their weights in memory at once, and the candidates (a merge, an average, a set of coefficients) checked by forward passes, side by side. Each method's cost is measured against simply training. Nothing is built yet; the plan is written.
 
