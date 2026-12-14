@@ -91,7 +91,7 @@ Four saws this week. The goal behind the first two is to fix a large language mo
 
 </div>
 
-## ❶ Fixing a network without training it
+## ❶ Fixing a network without training it {#fixing-a-network}
 
 Fine-tuning changes a network by taking many small steps downhill, with a gradient computed by backpropagation at every step. Last month's excitement was a language model reading and writing another network's weights directly ([Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/)). A paper posted since asks whether the language model is needed at all: [Do We Really Need an LLM for Weight-Space Programming?](https://arxiv.org/abs/2611.34612) Its answer, for many repairs, is no. Run the network forward on a few examples, look at its weights and at what flows between its layers, and solve for the change in one step of linear algebra. Then check the result on examples it has not seen, and put the old weights back if it is no better.
 
@@ -141,7 +141,7 @@ Bit 10 is the catastrophic flip of the bit-flip attack literature: it multiplies
 
 Next is the first operator, O1, with the verifier: find a hidden fault in a 50-thousand-weight network, repair it and verify the repair with one program that reads no label, and leave an undamaged network unchanged. After that, the other operators, a compiler that chooses among them, and the part I most want to see: where it fails, and whether that shows beforehand.
 
-## ❷ Learning from many networks' weights
+## ❷ Learning from many networks' weights {#learning-from-many-networks}
 
 The first saw, X_eTaL-WSP, repairs one network. The second, its new companion, [X_eTaL-WSL](https://github.com/softwarewrighter/X_eTaL-WSL), started today, asks what can be learned from many: train hundreds or thousands of small networks, and treat their weights as data. Two networks that compute the same function may differ only in the order of their hidden units; put in the same order, they can often be averaged. Specialists fine-tuned from one base differ by changes that may share a few directions, so a new specialist might be a handful of coefficients, not a whole model.
 
@@ -173,7 +173,7 @@ Weight-space programming is one piece of a larger goal. Several of this year's r
 
 None of them does it alone, and each has a known limit. In the Plato's Key post, a donor model's keys turned into the recipient's space brought back 18% of the facts the recipient knew but could not recall, and that was for facts, not skills; X_eTaL-manifolds' small version recovered facts only when the answers had been seen already. The paper behind X_eTaL-WSP says an edit to one layer can only use what the layers before it already compute, and past that, the earlier layers must change. So the plan is to try them together, small first: find where the change belongs, carry what a small model learned across, write it in with a closed-form edit, verify it, and keep what works.
 
-## ❸ A week of X_eTaL features
+## ❸ A week of X_eTaL features {#a-week-of-xetal-features}
 
 The first three below were decisions about the language; the rest were asked for by the repositories built on it:
 
@@ -209,7 +209,7 @@ One ask came back: X_eTaL-extensions had asked to be told when X_eTaL's public R
 
 The port is [reasoning-from-scratch](https://github.com/sw-ml-study/reasoning-from-scratch): a reasoning language model built step by step in X_eTaL, following the method of the book *Build a Reasoning Model (From Scratch)*, starting from a small pretrained Qwen3 model, with no Python and no machine-learning framework. An earlier implementation is kept beside it as a correctness oracle. This week it pinned the X_eTaL toolchain, probed what the language can do for it, and loaded its first test data; what it could not do became the asks above, to X_eTaL, X_eTaL-ML and X_eTaL-extensions. Until they land, it cannot read the real checkpoint.
 
-## ❹ One place for the asks
+## ❹ One place for the asks {#one-place-for-the-asks}
 
 The asks above took a survey to put together. They are spread over more than thirty repositories, in tables of different shapes, and an upstream's ledger can say an ask has landed while the asking repository's own file still says it is open; this week that was true of asks from X_eTaL-tensors and X_eTaL-data-structures. So far I have relayed asks from one repository to another by hand, case by case, and the state of the whole family has lived in many places at once, none of them complete.
 
