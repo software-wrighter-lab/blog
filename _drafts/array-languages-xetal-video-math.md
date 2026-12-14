@@ -8,6 +8,8 @@ abstract: "Thirty-sixth in the Array Languages series: the December 13th episode
 series: "Array Languages"
 series_part: 36
 date: 2026-12-13 00:15:00 -0800
+video_url: "https://www.youtube.com/watch?v=8QTpAPzRZxw"
+video_title: "Math in X_eTaL: Array Languages #16"
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL"
     title: "X_eTaL"
@@ -36,7 +38,7 @@ repo_urls:
      X_eTaL-libraries (XETAL_PATH = libs/*/src): every ⍝ result checked. Eigencube upstream is a third party's Python
      solver: not named. The plan's "Eigencube and X_eTaL lines run for 2D transforms" is not found in any repo yet;
      the post says only what the eigencube page does. Which X_eTaL page pairs with which LA lesson is my guess from the plan row; check it against the preview. Date: Mike, 2026-12-12, "scheduled for tomorrow" (12/13). Before publishing:
-     video_url, video_title (verbatim, from title.txt), the resource box, Mike's go. -->
+     video_url, video_title (verbatim, from title.txt), the resource box, Mike's go. Video: Mike 2026-12-13, https://youtu.be/8QTpAPzRZxw; title from lessons/al-14c-math/title.txt. Remaining: Mike's go. -->
 
 <img src="{{ '/assets/images/posts/block-linear-algebra.webp' | relative_url }}" class="post-marker" alt="Black line art: arrows fanning out from centers, grids bent into curves and boxes seen in perspective, like vectors and transformed planes" style="width: 205px;">
 
@@ -48,7 +50,7 @@ The December 13th episode of my video series on array programming is about math.
 
 | Resource | Link |
 |----------|------|
-| **Video** | TODO: the video's title and link |
+| **Video** | [Math in X_eTaL: Array Languages #16](https://www.youtube.com/watch?v=8QTpAPzRZxw)<br>[![Video](https://img.youtube.com/vi/8QTpAPzRZxw/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=8QTpAPzRZxw) |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Try X_eTaL** | [In your browser](https://softwarewrighter.github.io/X_eTaL/) |
 | **Live pages** | [libraries](https://softwarewrighter.github.io/X_eTaL-libraries/), [the same layer, four ways](https://softwarewrighter.github.io/X_eTaL-ML/pipelines/), [tensors](https://softwarewrighter.github.io/X_eTaL-tensors/play/), [sphere-hello](https://softwarewrighter.github.io/X_eTaL-manifolds/sphere-hello/), [Eigencube](https://softwarewrighter.github.io/X_eTaL-demos/eigencube/) |
