@@ -41,29 +41,6 @@ books:
     url: "https://en.wikipedia.org/wiki/The_7_Habits_of_Highly_Effective_People"
 ---
 
-<!-- DRAFT (2026-12-13), Mike: today's saw: CPU-based fine-tuning (X_eTaL-WSP, FWSP, with papers) and X_eTaL features;
-     some language changes were required by reasoning-from-scratch, the port of its sw-MLPL version to X_eTaL (Mike
-     named sw-MLPL here; the post says only "an earlier implementation", per the AL #36 rule; Mike to confirm); upstream
-     asks across repos (Mike: start with the X_eTaL* repos cloned here; some work is on another Mac, so this may be
-     incomplete).
-     Sources (origin/main after git fetch, 2026-12-13): X_eTaL-WSP b9ac5ee (12/11 to 12/13: scaffold, paper, model,
-     faults); X_eTaL b43a5346 (12/06 to 12/12); reasoning-from-scratch c3bafa7.
-     Names: the FWSP paper's author is not named (in the repo's README and plan); the reasoning book's author is not
-     named (in that repo's README); Mike's go needed for either. The Sparks link was in Saw #18 already.
-     Code block: rendered with X_eTaL b43a5346's xetal and every line run (i_nBounds? takes the indices on the left).
-     Asks: surveyed from docs/*asks*.md and the upstream ledgers at origin/main (spot-checked: libraries 891e78b, ce4d208;
-     extensions b97bb03; graphics 8a20223; ML 9739757; X_eTaL a691088f). Bitwise ops were X_eTaL-libraries' ask X24 (for
-     WSP's L1), not the reasoning port's; the port's Byte type (T12) LANDED 2026-12-13 13:26 (b38e2740, step 279,
-     after the survey); its byte reads (RX1, step 280) are planned.
-     X_eTaL-WSL (Mike, 2026-12-13: "created to pursue CPU only weight training and sharing (w/limited GPU where absolutely required). Complements X_eTaL-WSP"; "so 4 saws"): on GitHub only 0df99de "1st"; README, docs/plan.md, docs/asks.md uncommitted locally (read 2026-12-13); the section follows the local README and plan; push before publishing. Plan names papers (Git Re-Basin, TIES, SANE) as unverified: not cited here. Theta (Mike, 2026-12-13: "no very-recent paper, but there is this link"): page read 2026-12-13, release December 8, 2026, Weight Space Labs (with University of St. Gallen), 3B/1B/200M, 50,000 curated open-weight models from 3.2M+ on Hugging Face, a transformer VAE; 11 authors named on the page, not here; no paper link found. Its results numbers are not quoted. Hardware (page and README, read 2026-12-13): 8 x H100 80 GB per run; README examples .to("cuda"); nothing about CPUs. X_eTaL-overview and X_eTaL-WSL pushed 2026-12-13 (overview 878330d, repos.toml 33 repos: softwarewrighter 28, hardwarewrighter 2, sw-embed, sw-fun, sw-vibe-coding; WSL 98a7023, README tracks match).
-     Fonts (Mike, 2026-12-13: "another saw?" JuliaMono first, Noto Sans Mono the only other tier 1; tier 2 DejaVu Sans Mono, Hasklig, Source Code Pro, Sauce Code Pro; the rest probably not usable): X_eTaL fc90987b (PR #219), docs/fonts.md; picture images/fonts-complete.png, resized to xetal-fonts-complete.webp; page 200 on 2026-12-13. Lacks counts from docs/fonts.md's Measured table (27 JetBrains Mono to 53 Roboto Mono). Title does not mention fonts: Mike's call.
-     X_eTaL-overview (Mike, 2026-12-13): first commit 51715fc only (empty README); repos.toml (32 repos), scripts/collect.py
-     were uncommitted when read; reasoning-from-scratch (sw-ml-study) was NOT in repos.toml. Re-check before publishing.
-     The goal section (Mike, 2026-12-13): Plato's Key numbers from X_eTaL-manifolds docs/papers.md (read at source
-     2026-12-02); its authors are not named. Proxy-tuning / emulated fine-tuning (from memory) is described as a
-     question, not cited; verify before citing.
-     TODO: Mike's go. -->
-
 <img src="{{ '/assets/images/posts/block-wsp-saws.webp' | relative_url }}" class="post-marker no-invert" alt="A woodworker in a plaid shirt and leather apron leaps across a cluttered workshop while handsaws, a circular saw, a drill and blocks of wood fly through the air around him">
 
 Five saws this week. The goal behind the first two is to fix a large language model without a GPU; this week's steps are on small networks, and they all run on an ordinary CPU.
