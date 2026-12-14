@@ -27,19 +27,6 @@ repo_urls:
     title: "X_eTaL-demos"
 ---
 
-<!-- DRAFT (2026-12-13 rewrite): rewritten from the -video agent's finished lesson, lessons/al-14c-math (lesson.json, 26 scenes, 9705 frames = 5:23; uncommitted in X_eTaL-video 2026-12-13 16:00; final render in progress). The narration names Eigencube's author and GELU's authors (Hendrycks and Gimpel) and Paul Morrison (FBP, next time); the post names none of them: Mike's go needed. The video does not frame the second half as a path for machine learning (the earlier sw-ml-study plan row), so the post no longer does. Every code line was run (bin/xetal run, XETAL_PATH = X_eTaL-libraries libs/*/src, origin/main 2026-12-13) and rendered with bin/xetal render. Earlier note follows.
-     DRAFT (2026-12-12), Mike: "start on the next al draft for the currently being built -video 14c"; lead image
-     block-linear-algebra.jpg (Dropbox, 2026-12-12), line art, so it auto-inverts in dark mode (no no-invert).
-     Mike (2026-12-12): LoRA and attention removed (the video drops them; lessons/al-14c-math has neither). Mike (2026-12-12): do not mention the sw-MLPL repos (the path's steps follow one; it is not named or linked). Written from X_eTaL-video's plan (docs/array-languages-video-series-plan.md, row 14c, uncommitted 2026-12-12; step
-     024-al-14c-script in progress): no lesson.json yet, so no narration, scenes or title to check against. Rewrite from
-     the preview once lessons/al-14c-* exists. Facts from X_eTaL-libraries 1f4cb9d (libs/*/docs/README.md),
-     demo-linear-algebra dffb297 (catalog/lessons.tsv), X_eTaL-tensors 84ad20f, X_eTaL-manifolds b0c6343, X_eTaL-ML
-     9e41b79, X_eTaL-demos e3a0fb3 (eigencube). The math block was rendered with bin/xetal render and run against
-     X_eTaL-libraries (XETAL_PATH = libs/*/src): every ⍝ result checked. Eigencube upstream is a third party's Python
-     solver: not named. The plan's "Eigencube and X_eTaL lines run for 2D transforms" is not found in any repo yet;
-     the post says only what the eigencube page does. Which X_eTaL page pairs with which LA lesson is my guess from the plan row; check it against the preview. Date: Mike, 2026-12-12, "scheduled for tomorrow" (12/13). Before publishing:
-     video_url, video_title (verbatim, from title.txt), the resource box, Mike's go. Video: Mike 2026-12-13, https://youtu.be/8QTpAPzRZxw; title from lessons/al-14c-math/title.txt. Remaining: Mike's go. -->
-
 <img src="{{ '/assets/images/posts/block-linear-algebra.webp' | relative_url }}" class="post-marker" alt="Black line art: arrows fanning out from centers, grids bent into curves and boxes seen in perspective, like vectors and transformed planes" style="width: 205px;">
 
 The December 13th episode of my video series on array programming is about math. First the math libraries: a polynomial written the way you write it in math, an equation written as a paper prints it, matrices, geometry, trigonometry and graphs. Then the linear algebra underneath them, from the dot product to the transpose. Every page runs in your browser.
