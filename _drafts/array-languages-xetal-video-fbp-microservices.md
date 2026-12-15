@@ -25,27 +25,6 @@ books:
     year: 1994
 ---
 
-<!-- DRAFT (2026-12-14, second pass): checked against the final lesson, X_eTaL-video lessons/al-14d-fbp (lesson.json 14:49,
-     27 scenes, 10497 frames = 5:50; uncommitted) and its review render (out/al-14d-fbp-landscape-remotion.mp4). Its numbers
-     (backpressure 12 offered, 8 taken, 16 slots, full by second 4; bottleneck; balance 5 instances, 40 requests, stale least
-     cost all to one; canary a fifth of traffic; poc stalls on 5% of calls, withdrawn in window 4 above 2%) are the narration's,
-     checked against the render's frames and the READMEs. Images: three frames of the review render (frames 3800, 6800, 7800),
-     cropped; the chart's colors checked against the run's table (blue generate->transform, red transform->filter, green
-     filter->collect). The video names Paul Morrison. Earlier note follows.
-     DRAFT (2026-12-14), Mike: the Monday array languages post, on the next video (flow-based programming and
-     microservices, YouTube #17, plan row 14d). Written from the -video agent's outline (its session, 2026-12-14),
-     which Mike approved there: "1 as planned; 2. y studio if it works; 50/50 split is okay". So: about half FBP,
-     half microservices; the studio is in "if it works"; Next time is graphics (plan row 14e), previewing the GPU
-     ray tracer and try-forma. No lesson.json, narration or title yet (step 025 in progress): check every section
-     against the lesson once it exists, and drop the studio paragraph if the video drops it.
-     Facts from X_eTaL-FBP 62795a7 and X_eTaL-microservices 4f95443 (READMEs). The FBP code block was run and rendered
-     with X_eTaL-FBP's bin/xetal (XETAL_COMMIT bcdd3530) and XETAL_PATH = its libs plus work/libraries: every ⍝ result
-     checked, including "capacity 12: upstream done by tick 6, the run still 16 ticks".
-     Names: J. Paul Morrison and Chris Richardson are named as book authors already in Worth Reading #4 (2026-11-25),
-     and in the repositories' READMEs; Morrison is named here, Richardson is not. Mike's go either way.
-     Before publishing: video_url, video_title (verbatim, from title.txt), the Video row, the date if the video moves,
-     Mike's go. Lead image: Mike's block-fbp-pipes (no-invert; not saw21-block-fbp, which Saw #21 uses). -->
-
 <img src="{{ '/assets/images/posts/block-fbp-pipes.webp' | relative_url }}" class="post-marker no-invert" alt="Brass manifolds with pressure gauges and valves on a rusted workbench, joined by copper and steel pipes, some lit from inside with flowing amber and blue light">
 
 The December 14th episode of my video series on array programming is about flow-based programming and microservices. First, J. Paul Morrison's classical flow-based programming, written in X_eTaL: processes passing packets through bounded connections, run tick by tick so every run repeats. Then microservices built on it: a whole distributed system described as data, its policies written as X_eTaL functions, and run in the browser.
