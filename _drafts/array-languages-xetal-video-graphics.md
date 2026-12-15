@@ -109,7 +109,7 @@ The video also shows a whole computer room, from [s1130-3D](https://github.com/s
 ## A world of voxels
 {: .pos-right}
 
-X_eTaL-extensions has a world of voxels too. An island of 32 chunks: X_eTaL builds it from noise, plants the trees, and finds the faces to draw, and Rust draws them. Then an endless world, made a column at a time as you go, to walk on or fly over. [Voxels: 3D Worlds in Array Languages](/2026/10/09/voxels-3d-worlds-array-languages/) has the background.
+X_eTaL-extensions has a world of voxels too. An island of 32 chunks: X_eTaL builds it from noise, plants the trees, and finds the faces to draw, and Rust draws them. Then an endless world, made a column at a time as you go, to walk on or fly over. [Voxels in an Array Language](/2026/10/09/voxels-3d-worlds-array-languages/) has the background.
 
 And a Rubik's cube, made of voxels. The cube itself is arrays: its 54 stickers, and each quarter turn a permutation of them. Scramble it, and solve it: the Eigencube library holds the cube as rotation matrices and finds the turns by search, and then each turn is played on the voxel cube.
 
