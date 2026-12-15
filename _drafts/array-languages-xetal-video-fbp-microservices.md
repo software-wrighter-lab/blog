@@ -8,6 +8,8 @@ abstract: "Thirty-seventh in the Array Languages series: the December 14th episo
 series: "Array Languages"
 series_part: 37
 date: 2026-12-14 00:15:00 -0800
+video_url: "https://www.youtube.com/watch?v=-TVyYnnAfXQ"
+video_title: "Flow-Based Programming and Microservices in X_eTaL: Array Languages #17"
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL"
     title: "X_eTaL"
@@ -54,7 +56,7 @@ The December 14th episode of my video series on array programming is about flow-
 
 | Resource | Link |
 |----------|------|
-| **Video** | TODO: the video's title and link |
+| **Video** | [Flow-Based Programming and Microservices in X_eTaL: Array Languages #17](https://www.youtube.com/watch?v=-TVyYnnAfXQ)<br>[![Video](https://img.youtube.com/vi/-TVyYnnAfXQ/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=-TVyYnnAfXQ) |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Live pages** | [X_eTaL-FBP](https://softwarewrighter.github.io/X_eTaL-FBP/), [X_eTaL-microservices](https://softwarewrighter.github.io/X_eTaL-microservices/): the [simulator](https://softwarewrighter.github.io/X_eTaL-microservices/#simulator), the [proof of concept](https://softwarewrighter.github.io/X_eTaL-microservices/#poc), the [studio](https://softwarewrighter.github.io/X_eTaL-microservices/#studio) |
 | **Code** | [X_eTaL](https://github.com/softwarewrighter/X_eTaL), [X_eTaL-video](https://github.com/softwarewrighter/X_eTaL-video), [X_eTaL-FBP](https://github.com/softwarewrighter/X_eTaL-FBP), [X_eTaL-microservices](https://github.com/softwarewrighter/X_eTaL-microservices) |
