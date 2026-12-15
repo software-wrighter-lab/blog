@@ -3,7 +3,7 @@ layout: post
 title: "Array Languages #38: Graphics in X_eTaL, on the GPU, Ray Traced, and Built as 3D Models"
 categories: [programming-languages, array-languages, video]
 tags: [array-languages, x-etal, xetal, graphics, gpu, voxels, rubiks-cube, wgpu, webgpu, metal, vulkan, ray-tracing, 3d-models, forma, blender, retro-computing, video, teaching]
-keywords: "X_eTaL graphics, X_eTaL-graphics, wgpu, WGSL, WebGPU, Metal, Vulkan, Direct3D 12, instancing, shadows, bloom, RayTrace library, Glass library, X_eTaL-gpu, ray tracing on the GPU, try-forma, Forma, Forma-Pipe, 3D models from arrays, animation, console-3D, Blender extension, X_eTaL-extensions, IBM 2741, IBM 1053, IBM 029, s1130-3D, lucy-3D, array languages video series"
+keywords: "X_eTaL graphics, X_eTaL-graphics, wgpu, WGSL, WebGPU, Metal, Vulkan, Direct3D 12, instancing, shadows, bloom, RayTrace library, Glass library, X_eTaL-gpu, ray tracing on the GPU, X_eTaL-shaders, shaders in X_eTaL, try-forma, Forma, Forma-Pipe, 3D models from arrays, animation, console-3D, Blender extension, X_eTaL-extensions, IBM 2741, IBM 1053, IBM 029, s1130-3D, lucy-3D, array languages video series"
 abstract: "Thirty-eighth in the Array Languages series: the episode of the video series that teaches array programming with X_eTaL on graphics. A small Rust renderer draws an X_eTaL scene on Metal, Vulkan, Direct3D 12 or WebGPU, up to a hundred thousand cubes and rooms of moving lights and shadows; ray tracing with the RayTrace and Glass libraries, and on graphics cards with X_eTaL-gpu; 3D models computed as arrays for Forma, down to a goblin that follows your pointer; old machines rebuilt in Blender; and a world of voxels, with a Rubik's cube made of them, scrambled and solved."
 series: "Array Languages"
 series_part: 38
@@ -17,6 +17,8 @@ repo_urls:
     title: "X_eTaL-graphics"
   - url: "https://github.com/softwarewrighter/X_eTaL-gpu"
     title: "X_eTaL-gpu"
+  - url: "https://github.com/softwarewrighter/X_eTaL-shaders"
+    title: "X_eTaL-shaders"
   - url: "https://github.com/softwarewrighter/try-forma"
     title: "try-forma"
   - url: "https://github.com/softwarewrighter/console-3D"
@@ -53,7 +55,7 @@ The next episode of my video series on array programming is about graphics. Firs
 | **Video** | TODO: the video's title and link |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Live pages** | [X_eTaL-graphics](https://softwarewrighter.github.io/X_eTaL-graphics/), [RayTrace](https://softwarewrighter.github.io/X_eTaL-libraries/#RayTrace/sphere), [Glass](https://softwarewrighter.github.io/X_eTaL-libraries/#Glass/example), [X_eTaL-gpu](https://softwarewrighter.github.io/X_eTaL-gpu/), [try-forma](https://softwarewrighter.github.io/try-forma/xetal.html), [the goblin](https://softwarewrighter.github.io/try-forma/anim.html), [console-3D](https://softwarewrighter.github.io/console-3D/live/) |
-| **Code** | [X_eTaL-graphics](https://github.com/softwarewrighter/X_eTaL-graphics), [X_eTaL-gpu](https://github.com/softwarewrighter/X_eTaL-gpu), [try-forma](https://github.com/softwarewrighter/try-forma), [console-3D](https://github.com/softwarewrighter/console-3D), [X_eTaL-extensions](https://github.com/softwarewrighter/X_eTaL-extensions), [s1130-3D](https://github.com/softwarewrighter/s1130-3D), [lucy-3D](https://github.com/softwarewrighter/lucy-3D) |
+| **Code** | [X_eTaL-graphics](https://github.com/softwarewrighter/X_eTaL-graphics), [X_eTaL-gpu](https://github.com/softwarewrighter/X_eTaL-gpu), [X_eTaL-shaders](https://github.com/softwarewrighter/X_eTaL-shaders), [try-forma](https://github.com/softwarewrighter/try-forma), [console-3D](https://github.com/softwarewrighter/console-3D), [X_eTaL-extensions](https://github.com/softwarewrighter/X_eTaL-extensions), [s1130-3D](https://github.com/softwarewrighter/s1130-3D), [lucy-3D](https://github.com/softwarewrighter/lucy-3D) |
 | **Related posts** | [Voxels](/2026/10/09/voxels-3d-worlds-array-languages/), [X_eTaL-extensions](/2026/10/10/array-languages-xetal-extensions/), [X_eTaL-gpu](/2026/10/13/array-languages-xetal-gpu/), [X_eTaL and Blender](/2026/10/15/array-languages-xetal-blender/), [A ray tracer in X_eTaL](/2026/11/07/array-languages-xetal-ray-tracer/) |
 | **The series** | [Array Languages: every post](/series/#array-languages) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
@@ -75,6 +77,14 @@ The next episode of my video series on array programming is about graphics. Firs
 | Walk, Maze | walk through a small textured level, or a maze whose walls stop you; the maze is also written in X_eTaL |
 | Instancing | a field of moving cubes in one draw: a hundred, a thousand, ten thousand, a hundred thousand |
 | Rooms | rooms lit by up to 1,024 moving lights; then shadows; then the finishing touches, bloom, ambient occlusion and tone mapping |
+
+Those shaders are written by hand in WGSL. A new repository, [X_eTaL-shaders](https://github.com/softwarewrighter/X_eTaL-shaders), is to write them in X_eTaL instead: ordinary array functions, kept to a checked subset of the language a GPU can run, compiled to WGSL and from there to Metal, Vulkan, Direct3D and OpenGL. A shader is mostly arithmetic on short arrays (a position, a direction, a color), which is what an array language is for. The light falling on a surface of color `c`{:.language-xetal} with normal `n`{:.language-xetal}, from direction `l`{:.language-xetal}, is one line:
+
+```xetal
+c × 0.0 m̲ax '+ r̲/ n × l
+```
+
+The same function also runs in X_eTaL itself, without a GPU, so it can be tested there, and the GPU's answer must match it. X_eTaL-gpu's translator does the first half of the compiling, and X_eTaL-graphics is to load the result. It has only just begun: the plan is written, and nothing is built yet.
 
 ## Ray tracing
 
