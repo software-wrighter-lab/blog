@@ -19,7 +19,7 @@ repo_urls:
 
 <img src="{{ '/assets/images/posts/block-glass-dice.webp' | relative_url }}" class="post-marker no-invert" alt="Two clear glass dice, their pips cut into the glass, on a transparent background" style="width: 205px;">
 
-The next episode of my video series on array programming writes a whole program, one step at a time: two dice. The faces of a die are an array. Every sum of two dice is an outer product. Ten thousand rolls take one line, and the program ends by checking itself. Each step is typed and run in the editor on the libraries page, in your browser.
+The next episode of my video series on array programming writes a whole program, one step at a time: two dice. The faces of a die are an array. Every sum of two dice is an outer product. Ten thousand rolls take one line, and the program ends by checking itself. Each step is typed and run in the editor on the libraries page, in your browser, and then the finished program is checked from the command line.
 
 <!--more-->
 
@@ -32,8 +32,10 @@ The next episode of my video series on array programming writes a whole program,
      libs/*/src, --seed 1): the type error (step 4, m_ap), the failing check (step 8, 5 for 6), the sums table,
      the bars, the seeded counts, 4 checks passed, and the doc test (1 passed).
      Lead image: Mike, 2026-12-15: block-glass-dice.jpg, then block-glass-dice-green.jpg with the green keyed out to transparency (despilled); no-invert.
-     TODO: body images from the render (the animated roll, the bars, the chart); the title, the exercise and the
-     next-time section from the final lesson; video_url, video_title and the Video row; the date by the upload; Mike's go. -->
+     2026-12-15 19:43 lesson.json, outline.md, draft.xtl: editor, file, doctest, types and lint scenes added; next time (Args) and
+     the exercise (three dice) taken from it; xetal type and xetal lint run on dice.xtl and draft.xtl. The roll figure is
+     X_eTaL's own []S_HOW output for steps 1-2 at seed 1 (an SVG animated with SMIL), unedited.
+     TODO: the bars and chart images from the render if wanted; video_url, video_title and the Video row; the date by the upload; Mike's go. -->
 
 <div class="resource-box" markdown="1">
 
@@ -51,6 +53,8 @@ The next episode of my video series on array programming writes a whole program,
 
 ## A die, as an array
 
+The program is written on the [libraries page](https://softwarewrighter.github.io/X_eTaL-libraries/): press Edit, type plain text on the left, and the same program is drawn on the right as X_eTaL shows it. Run runs it. The random numbers change from run to run; Seed 1 makes them repeat.
+
 A die has six faces, and each face is a 3 by 3 grid where 1 is a pip. Six of them make an array of shape 6 3 3:
 
 ```xetal
@@ -58,13 +62,20 @@ faces ← 6 3 3 r̲eshape 0 0 0 0 1 0 0 0 0  1 0 0 0 0 0 0 0 1  1 0 0 0 1 0 0 0 
 _ ← ⎕S̲HOW ⎕G̲RID faces
 ```
 
-`⎕G̲RID`{:.language-xetal} draws an array as a grid of cells, and `⎕S̲HOW`{:.language-xetal} shows it. A roll is twelve tumbles of each die, the last one the throw: `r̲oll! 12 r̲eshape 6`{:.language-xetal} picks twelve faces at random, `s̲elect`{:.language-xetal} turns them into pictures, and the two dice, with a gap between them, play as frames:
+`⎕G̲RID`{:.language-xetal} draws an array as a grid of cells, and `⎕S̲HOW`{:.language-xetal} shows it. A rank-3 array is a stack of grids, so it is drawn as frames shown in turn: the six faces, one after another. A roll is twelve tumbles of each die, the last one the throw: `r̲oll! 12 r̲eshape 6`{:.language-xetal} picks twelve faces at random, `s̲elect`{:.language-xetal} turns them into pictures, and the two dice, with a gap between them, play as frames:
 
 ```xetal
 a ← r̲oll! 12 r̲eshape 6
 b ← r̲oll! 12 r̲eshape 6
 _ ← ⎕S̲HOW ⎕G̲RID (a s̲elect faces) c̲at₃ (12 3 1 r̲eshape 0) c̲at₃ b s̲elect faces
 ```
+
+<figure style="float: right; width: 252px; margin: 0.2em 0 0.8em 1.5em;">
+<img src="{{ '/assets/images/posts/xetal-dice-roll.svg' | relative_url }}" class="no-invert" alt="Two dice drawn as 3 by 3 grids of square pips, side by side, tumbling through twelve random faces and repeating" style="width: 100%; border: 1px solid #94a3b8;">
+<figcaption>The roll, as X_eTaL draws it: twelve frames, the last one the throw (seed 1).</figcaption>
+</figure>
+
+The dice tumble, and land. The animation is just an array, of shape 12 3 7.
 
 The `!` says that `r̲oll!`{:.language-xetal} is not a pure function: it can give a different answer each time.
 
@@ -174,7 +185,9 @@ ok: 7 is the most common
 
 The report names the failing check and both values. With 6 in place of 5, all four pass. The last one asks the simulation: sort the counts from most to fewest, and the first total should be 7.
 
-In the finished program, the counting becomes a function of its own, and its comment carries an example that is also a test:
+## As a file, checked
+
+The finished program is a file, `dice.xtl`, run with `xetal run dice.xtl`. Counting the ways is now a function of its own, and its comment carries an example that is also a test:
 
 ```xetal
 ⍝│ u:w_ays sums: how many of the sums make each total, 2 to 12.
@@ -183,10 +196,29 @@ In the finished program, the counting becomes a function of its own, and its com
 ᵘw̲ays ← { sums → '{ s → '+ r̲/ s = sums } e̲ach 1 + r̲ange 11 }
 ```
 
-`xetal doc --test` runs the example and compares the answer: `1 passed; 0 failed`. The documentation and the test are the same lines, so they cannot drift apart.
+`xetal doc --test dice.xtl` runs every example in the file and compares the answers: `1 passed; 0 failed`. The documentation and the test are the same lines, so they cannot drift apart.
+
+`xetal type dice.xtl` lists the type of every definition, and none of them was written; all were worked out:
+
+```
+u:w_ays : Int -> Int
+ways : Int
+exact : Float
+u:p_oints : Float -> Box Float
+```
+
+`xetal lint` looks for code that could be simpler. In the draft, the program as it stood after the steps, it finds one thing:
+
+```
+warning[redundant-lambda]: this lambda only passes its arguments to `f_ormat`: write `'f_ormat`
+```
+
+`'{ s → f̲ormat s }`{:.language-xetal} becomes `'f̲ormat`{:.language-xetal}, and the finished file has no findings.
 
 ## In short
 
-A first complete X_eTaL program: data as arrays, every case at once with an outer product, a simulation in one line, a chart from a library, and checks that make the program test itself. When something was wrong, X_eTaL said so before it ran, or the checks did after.
+A first complete X_eTaL program: data as arrays, every case at once with an outer product, a simulation in one line, a chart from a library, and checks that make the program test itself. Built a few lines at a time and run after every step. The types caught a mistake before it ran; checks, doc tests and lints keep it right.
 
-TODO: the exercise and the next-time section, from the final lesson.
+Before the next episode, open the [libraries page](https://softwarewrighter.github.io/X_eTaL-libraries/) and change the program to three dice. Which sums are now the most common?
+
+Next time: a second program, a small command-line tool, with the Args library.
