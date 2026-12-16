@@ -879,6 +879,20 @@ article.post .resource-box,
     margin: 0.3em 1.5em 1.2em -66.667%;
   }
 
+  // A links-box panel in a right-hand section's open left side, holding a
+  // real table (class gutter-table): cells side by side with the header shown,
+  // not the links box's stacked label-over-link rows, and none of its
+  // hero-float minimum height. Right-aligned against the text, like a figure.
+  .stagger-2 > .resource-box.gutter-table.outdent-left {
+    float: left;
+    clear: left;
+    width: 60%;
+    max-width: none;
+    min-height: 0;
+    padding-bottom: 0.4em;
+    margin: 0.3em 1.5em 1.2em -66.667%;
+  }
+
   // The same, opt-in (class wide), for an aside in a left-hand section, out in
   // its open right side; plain outdent-right asides keep the narrow house width.
   .stagger-0 > .aside-box.outdent-right.wide {
@@ -903,6 +917,7 @@ article.post .resource-box,
     .stagger-0 > figure.outdent-right,
     .stagger-2 > figure.outdent-left,
     .stagger-0 > .aside-box.outdent-right.wide,
+    .stagger-2 > .resource-box.gutter-table.outdent-left,
     .stagger-2 > .aside-box.outdent-left {
       float: none;
       width: auto;
@@ -1495,6 +1510,18 @@ hr.stagger-break {
 }
 
 // Video thumbnail in resource box
+// A real table in a links-box panel (see .gutter-table above): undo the
+// stacked rows, show the header, right-align the numbers.
+.resource-box.gutter-table table {
+  thead { display: table-header-group; }
+  tbody { display: table-row-group; }
+  tr { display: table-row; }
+  th, td { display: table-cell; width: auto; padding: 0.15em 0.6em; }
+  td:last-child, th:last-child { text-align: right; padding-left: 1.2em; white-space: nowrap; }
+  th { font-weight: 700; border-bottom: 1px solid rgba(30, 58, 95, 0.35); }
+  tr:last-child td { font-weight: 700; border-top: 1px solid rgba(30, 58, 95, 0.35); }
+}
+
 .resource-box .video-thumb {
   display: block;
   max-width: 120px;
