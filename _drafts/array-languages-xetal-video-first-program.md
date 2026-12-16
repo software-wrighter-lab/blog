@@ -219,6 +219,11 @@ The report names the failing check and both values. With 6 in place of 5, all fo
 
 ## As a file, checked
 
+<figure class="zoomable outdent-right">
+<img src="{{ '/assets/images/posts/xetal-dice-xtl-rendered.webp' | relative_url }}" class="no-invert" alt="The whole of dice.xtl as X_eTaL draws it, in its colors on a dark background: the comments, the two library imports, the faces, the roll, the documented ways function, the sums, the simulation, the chart and the four checks">
+<figcaption>All of dice.xtl, as X_eTaL draws it: 37 lines. Click to enlarge.</figcaption>
+</figure>
+
 The finished program is a file, `dice.xtl`, run with `xetal run dice.xtl`. The whole program is under 40 lines, comments and blank lines included, and 20 of them are code. Counting the ways is now a function of its own, and its comment carries an example that is also a test:
 
 ```xetal
