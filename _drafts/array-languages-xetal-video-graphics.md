@@ -78,7 +78,7 @@ The next episode of my video series on array programming is about graphics. Firs
 | Instancing | a field of moving cubes in one draw: a hundred, a thousand, ten thousand, a hundred thousand |
 | Rooms | rooms lit by up to 1,024 moving lights; then shadows; then the finishing touches, bloom, ambient occlusion and tone mapping |
 
-Those shaders are written by hand in WGSL. A new repository, [X_eTaL-shaders](https://github.com/softwarewrighter/X_eTaL-shaders), is to write them in X_eTaL instead: ordinary array functions, kept to a checked subset of the language a GPU can run, compiled to WGSL and from there to Metal, Vulkan, Direct3D and OpenGL. A shader is mostly arithmetic on short arrays (a position, a direction, a color), which is what an array language is for. The light falling on a surface of color `c`{:.language-xetal} with normal `n`{:.language-xetal}, from direction `l`{:.language-xetal}, is one line:
+So far, those shaders are written by hand in WGSL. A new repository, [X_eTaL-shaders](https://github.com/softwarewrighter/X_eTaL-shaders), is to write them in X_eTaL instead: ordinary array functions, kept to a checked subset of the language a GPU can run, compiled to WGSL and from there to Metal, Vulkan, Direct3D and OpenGL. A shader is mostly arithmetic on short arrays (a position, a direction, a color), which is what an array language is for. The light falling on a surface of color `c`{:.language-xetal} with normal `n`{:.language-xetal}, from direction `l`{:.language-xetal}, is one line:
 
 ```xetal
 c × 0.0 m̲ax '+ r̲/ n × l
