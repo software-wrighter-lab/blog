@@ -8,6 +8,8 @@ abstract: "Thirty-eighth in the Array Languages series: the episode of the video
 series: "Array Languages"
 series_part: 38
 date: 2026-12-15 00:15:00 -0800
+video_url: "https://www.youtube.com/watch?v=7Btm-ihegBo"
+video_title: "Graphics in X_eTaL: Array Languages #18"
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL"
     title: "X_eTaL"
@@ -40,7 +42,8 @@ repo_urls:
      docs/images/live-anim.png, console-3D images/live-2741-shading.jpg), resized; swap for video frames if Mike prefers.
      Sculta is a third party's (github.com/wrong-nebula/sculta): linked, its author not named.
      Check every section against the final lesson and render; the "models" scene shows s1130-3D and lucy-3D pictures.
-     Before publishing: video_url, video_title, the Video row, the lead image, the date, Mike's go. -->
+     2026-12-15: video 7Btm-ihegBo ("Graphics in X_eTaL: Array Languages #18", = title.txt); final lesson 18:45 re-read: its shaders scenes match the X_eTaL-shaders paragraph.
+     Before publishing: Mike's go. -->
 
 <img src="{{ '/assets/images/posts/xetal-graphics-rt.webp' | relative_url }}" class="post-marker no-invert" alt="A ray-traced scene: an orange cube and a blue octahedron on a gray floor that reflects them, casting hard shadows, under a dark blue sky" style="width: 205px;">
 
@@ -52,7 +55,7 @@ The next episode of my video series on array programming is about graphics. Firs
 
 | Resource | Link |
 |----------|------|
-| **Video** | TODO: the video's title and link |
+| **Video** | [Graphics in X_eTaL: Array Languages #18](https://www.youtube.com/watch?v=7Btm-ihegBo)<br>[![Video](https://img.youtube.com/vi/7Btm-ihegBo/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=7Btm-ihegBo) |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Live pages** | [X_eTaL-graphics](https://softwarewrighter.github.io/X_eTaL-graphics/), [RayTrace](https://softwarewrighter.github.io/X_eTaL-libraries/#RayTrace/sphere), [Glass](https://softwarewrighter.github.io/X_eTaL-libraries/#Glass/example), [X_eTaL-gpu](https://softwarewrighter.github.io/X_eTaL-gpu/), [try-sculta](https://softwarewrighter.github.io/try-sculta/xetal.html), [the goblin](https://softwarewrighter.github.io/try-sculta/anim.html), [console-3D](https://softwarewrighter.github.io/console-3D/live/) |
 | **Code** | [X_eTaL-graphics](https://github.com/softwarewrighter/X_eTaL-graphics), [X_eTaL-gpu](https://github.com/softwarewrighter/X_eTaL-gpu), [X_eTaL-shaders](https://github.com/softwarewrighter/X_eTaL-shaders), [try-sculta](https://github.com/softwarewrighter/try-sculta), [console-3D](https://github.com/softwarewrighter/console-3D), [X_eTaL-extensions](https://github.com/softwarewrighter/X_eTaL-extensions), [s1130-3D](https://github.com/softwarewrighter/s1130-3D), [lucy-3D](https://github.com/softwarewrighter/lucy-3D) |
