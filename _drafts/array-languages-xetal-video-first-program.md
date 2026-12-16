@@ -35,6 +35,8 @@ The next episode of my video series on array programming writes a whole program,
      2026-12-15 19:43 lesson.json, outline.md, draft.xtl: editor, file, doctest, types and lint scenes added; next time (Args) and
      the exercise (three dice) taken from it; xetal type and xetal lint run on dice.xtl and draft.xtl. The roll figure is
      X_eTaL's own []S_HOW output for steps 1-2 at seed 1 (an SVG animated with SMIL), unedited.
+     "Every stage": made by scratchpad stages-md.sh from stages composed of steps/ (05 and 09 replace 04 and 08; 09 = draft.xtl),
+     each run with --seed 1; regenerate from X_eTaL-video stages/ when pushed (its links 404 until then). Chart = stage 7's SVG.
      TODO: the bars and chart images from the render if wanted; video_url, video_title and the Video row; the date by the upload; Mike's go. -->
 
 <div class="resource-box" markdown="1">
@@ -152,13 +154,18 @@ rolls ← (r̲oll! n r̲eshape 6) + r̲oll! n r̲eshape 6
 seen ← '{ s → '+ r̲/ s = rolls } e̲ach totals
 ```
 
-One run (seed 1) gave `271 536 849 1131 1437 1658 1382 1118 810 569 239`; the exact expectation for 7 is 10000 × 6 ÷ 36, about 1,667. The Plot library charts the two together, exact against simulated:
+With `--seed 1`, the counts come out `271 538 850 1128 1440 1658 1382 1117 808 569 239`; the exact expectation for 7 is 10000 × 6 ÷ 36, about 1,667. The Plot library charts the two together, exact against simulated:
 
 ```xetal
 exact ← (f̲loat n) × (f̲loat ways) ÷ 36.0
 ᵘp̲oints ← { y → e̲nclose 2 11 r̲eshape (f̲loat totals) c̲at y }
 _ ← ("Two dice" "sum" "rolls" "exact" "simulated") ᵖf̲unctionChart! (ᵘp̲oints exact) c̲at ᵘp̲oints f̲loat seen
 ```
+
+<figure class="zoomable">
+<img src="{{ '/assets/images/posts/xetal-dice-chart.svg' | relative_url }}" class="no-invert" alt="A line chart titled Two dice: rolls against the sum, 2 to 12, with two lines rising to a peak at 7 and falling again, exact and simulated, nearly on top of each other" style="width: 100%; max-width: 480px;">
+<figcaption>Exact against simulated, as the Plot library draws it (seed 1).</figcaption>
+</figure>
 
 `ᵘp̲oints`{:.language-xetal} is the program's own function (the `u:` prefix marks it as the user's): it pairs the totals with a row of values, the shape the chart wants.
 
@@ -219,6 +226,468 @@ warning[redundant-lambda]: this lambda only passes its arguments to `f_ormat`: w
 
 A first complete X_eTaL program: data as arrays, every case at once with an outer product, a simulation in one line, a chart from a library, and checks that make the program test itself. Built a few lines at a time and run after every step. The types caught a mistake before it ran; checks, doc tests and lints keep it right.
 
+The whole program, as it stands after each step, is below: drawn for reading, with a link to the as-typed file for pasting and running.
+
 Before the next episode, open the [libraries page](https://softwarewrighter.github.io/X_eTaL-libraries/) and change the program to three dice. Which sums are now the most common?
 
 Next time: a second program, a small command-line tool, with the Args library.
+
+## Every stage, to read or to run
+{: .pos-center}
+
+Each stage is the whole program after that step, drawn as X_eTaL shows it, with what it prints. The drawn form is for reading; to run a stage, copy its as-typed file (the plain-text spelling, `:=` for `←`) into the editor or a file.
+
+<details markdown="1">
+<summary>Stage 1: the faces</summary>
+
+```xetal
+⍝ Two dice, step by step. The six faces of a die: 1 is a pip.
+faces ← 6 3 3 r̲eshape 0 0 0 0 1 0 0 0 0  1 0 0 0 0 0 0 0 1  1 0 0 0 1 0 0 0 1  1 0 1 0 0 0 1 0 1  1 0 1 0 1 0 1 0 1  1 0 1 1 0 1 1 0 1
+_ ← ⎕S̲HOW ⎕G̲RID faces
+```
+
+Output, with `--seed 1`:
+
+```
+(picture 1 drawn as an SVG)
+```
+
+To run it, copy the as-typed file: [stages/01.xtl](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-15-first-program/stages/01.xtl).
+
+</details>
+
+<details markdown="1">
+<summary>Stage 2: a roll</summary>
+
+```xetal
+⍝ Two dice, step by step. The six faces of a die: 1 is a pip.
+faces ← 6 3 3 r̲eshape 0 0 0 0 1 0 0 0 0  1 0 0 0 0 0 0 0 1  1 0 0 0 1 0 0 0 1  1 0 1 0 0 0 1 0 1  1 0 1 0 1 0 1 0 1  1 0 1 1 0 1 1 0 1
+_ ← ⎕S̲HOW ⎕G̲RID faces
+
+⍝ A roll: twelve tumbles of each die, the last one the throw.
+a ← r̲oll! 12 r̲eshape 6
+b ← r̲oll! 12 r̲eshape 6
+_ ← ⎕S̲HOW ⎕G̲RID (a s̲elect faces) c̲at₃ (12 3 1 r̲eshape 0) c̲at₃ b s̲elect faces
+```
+
+Output, with `--seed 1`:
+
+```
+(picture 1 drawn as an SVG)
+(picture 2 drawn as an SVG)
+```
+
+To run it, copy the as-typed file: [stages/02.xtl](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-15-first-program/stages/02.xtl).
+
+</details>
+
+<details markdown="1">
+<summary>Stage 3: every sum</summary>
+
+```xetal
+⍝ Two dice, step by step. The six faces of a die: 1 is a pip.
+faces ← 6 3 3 r̲eshape 0 0 0 0 1 0 0 0 0  1 0 0 0 0 0 0 0 1  1 0 0 0 1 0 0 0 1  1 0 1 0 0 0 1 0 1  1 0 1 0 1 0 1 0 1  1 0 1 1 0 1 1 0 1
+_ ← ⎕S̲HOW ⎕G̲RID faces
+
+⍝ A roll: twelve tumbles of each die, the last one the throw.
+a ← r̲oll! 12 r̲eshape 6
+b ← r̲oll! 12 r̲eshape 6
+_ ← ⎕S̲HOW ⎕G̲RID (a s̲elect faces) c̲at₃ (12 3 1 r̲eshape 0) c̲at₃ b s̲elect faces
+
+⍝ Every sum of two dice: an outer product.
+sums ← (r̲ange 6) '+ t̲able r̲ange 6
+sums
+```
+
+Output, with `--seed 1`:
+
+```
+(picture 1 drawn as an SVG)
+(picture 2 drawn as an SVG)
+2 3 4  5  6  7
+3 4 5  6  7  8
+4 5 6  7  8  9
+5 6 7  8  9 10
+6 7 8  9 10 11
+7 8 9 10 11 12
+```
+
+To run it, copy the as-typed file: [stages/03.xtl](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-15-first-program/stages/03.xtl).
+
+</details>
+
+<details markdown="1">
+<summary>Stage 4: how many ways, with a type error (on purpose)</summary>
+
+```xetal
+⍝ Two dice, step by step. The six faces of a die: 1 is a pip.
+faces ← 6 3 3 r̲eshape 0 0 0 0 1 0 0 0 0  1 0 0 0 0 0 0 0 1  1 0 0 0 1 0 0 0 1  1 0 1 0 0 0 1 0 1  1 0 1 0 1 0 1 0 1  1 0 1 1 0 1 1 0 1
+_ ← ⎕S̲HOW ⎕G̲RID faces
+
+⍝ A roll: twelve tumbles of each die, the last one the throw.
+a ← r̲oll! 12 r̲eshape 6
+b ← r̲oll! 12 r̲eshape 6
+_ ← ⎕S̲HOW ⎕G̲RID (a s̲elect faces) c̲at₃ (12 3 1 r̲eshape 0) c̲at₃ b s̲elect faces
+
+⍝ Every sum of two dice: an outer product.
+sums ← (r̲ange 6) '+ t̲able r̲ange 6
+sums
+
+⍝ How many ways to make each total, 2 to 12.
+"p:" u̲se< "Plot"
+totals ← 1 + r̲ange 11
+ways ← '{ s → '+ r̲/ r̲avel s = sums } m̲ap totals
+_ ← p̲rint! ('{ s → f̲ormat s } m̲ap totals) ᵖb̲ars ways
+```
+
+Output, with `--seed 1`:
+
+```
+error[type-mismatch]: expected a number, found Box Int
+  --> stages/04.xtl:18:15
+   |
+18 | _ := p_rint! ('{ s -> f_ormat s } m_ap totals) p:b_ars ways
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |               ------------------------------- this is a Box Char
+   |                                                        ---- `ways` is a Box Int
+   |
+17 | ways := '{ s -> '+ r_/ r_avel s = sums } m_ap totals
+   |         -------------------------------------------- `ways` gets its type here
+   = help: `d_isclose b` opens a box to get the value inside
+```
+
+To run it, copy the as-typed file: [stages/04.xtl](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-15-first-program/stages/04.xtl).
+
+</details>
+
+<details markdown="1">
+<summary>Stage 5: fixed: the bars</summary>
+
+```xetal
+⍝ Two dice, step by step. The six faces of a die: 1 is a pip.
+faces ← 6 3 3 r̲eshape 0 0 0 0 1 0 0 0 0  1 0 0 0 0 0 0 0 1  1 0 0 0 1 0 0 0 1  1 0 1 0 0 0 1 0 1  1 0 1 0 1 0 1 0 1  1 0 1 1 0 1 1 0 1
+_ ← ⎕S̲HOW ⎕G̲RID faces
+
+⍝ A roll: twelve tumbles of each die, the last one the throw.
+a ← r̲oll! 12 r̲eshape 6
+b ← r̲oll! 12 r̲eshape 6
+_ ← ⎕S̲HOW ⎕G̲RID (a s̲elect faces) c̲at₃ (12 3 1 r̲eshape 0) c̲at₃ b s̲elect faces
+
+⍝ Every sum of two dice: an outer product.
+sums ← (r̲ange 6) '+ t̲able r̲ange 6
+sums
+
+⍝ How many ways to make each total, 2 to 12.
+"p:" u̲se< "Plot"
+totals ← 1 + r̲ange 11
+ways ← '{ s → '+ r̲/ r̲avel s = sums } e̲ach totals
+_ ← p̲rint! ('{ s → f̲ormat s } m̲ap totals) ᵖb̲ars ways
+```
+
+Output, with `--seed 1`:
+
+```
+(picture 1 drawn as an SVG)
+(picture 2 drawn as an SVG)
+2 3 4  5  6  7
+3 4 5  6  7  8
+4 5 6  7  8  9
+5 6 7  8  9 10
+6 7 8  9 10 11
+7 8 9 10 11 12
+2  |####### 1
+3  |############# 2
+4  |#################### 3
+5  |########################### 4
+6  |################################# 5
+7  |######################################## 6
+8  |################################# 5
+9  |########################### 4
+10 |#################### 3
+11 |############# 2
+12 |####### 1
+```
+
+To run it, copy the as-typed file: [stages/05.xtl](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-15-first-program/stages/05.xtl).
+
+</details>
+
+<details markdown="1">
+<summary>Stage 6: ten thousand rolls</summary>
+
+```xetal
+⍝ Two dice, step by step. The six faces of a die: 1 is a pip.
+faces ← 6 3 3 r̲eshape 0 0 0 0 1 0 0 0 0  1 0 0 0 0 0 0 0 1  1 0 0 0 1 0 0 0 1  1 0 1 0 0 0 1 0 1  1 0 1 0 1 0 1 0 1  1 0 1 1 0 1 1 0 1
+_ ← ⎕S̲HOW ⎕G̲RID faces
+
+⍝ A roll: twelve tumbles of each die, the last one the throw.
+a ← r̲oll! 12 r̲eshape 6
+b ← r̲oll! 12 r̲eshape 6
+_ ← ⎕S̲HOW ⎕G̲RID (a s̲elect faces) c̲at₃ (12 3 1 r̲eshape 0) c̲at₃ b s̲elect faces
+
+⍝ Every sum of two dice: an outer product.
+sums ← (r̲ange 6) '+ t̲able r̲ange 6
+sums
+
+⍝ How many ways to make each total, 2 to 12.
+"p:" u̲se< "Plot"
+totals ← 1 + r̲ange 11
+ways ← '{ s → '+ r̲/ r̲avel s = sums } e̲ach totals
+_ ← p̲rint! ('{ s → f̲ormat s } m̲ap totals) ᵖb̲ars ways
+
+⍝ Ten thousand rolls, simulated.
+n ← 10000
+rolls ← (r̲oll! n r̲eshape 6) + r̲oll! n r̲eshape 6
+seen ← '{ s → '+ r̲/ s = rolls } e̲ach totals
+seen
+```
+
+Output, with `--seed 1`:
+
+```
+(picture 1 drawn as an SVG)
+(picture 2 drawn as an SVG)
+2 3 4  5  6  7
+3 4 5  6  7  8
+4 5 6  7  8  9
+5 6 7  8  9 10
+6 7 8  9 10 11
+7 8 9 10 11 12
+2  |####### 1
+3  |############# 2
+4  |#################### 3
+5  |########################### 4
+6  |################################# 5
+7  |######################################## 6
+8  |################################# 5
+9  |########################### 4
+10 |#################### 3
+11 |############# 2
+12 |####### 1
+271 538 850 1128 1440 1658 1382 1117 808 569 239
+```
+
+To run it, copy the as-typed file: [stages/06.xtl](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-15-first-program/stages/06.xtl).
+
+</details>
+
+<details markdown="1">
+<summary>Stage 7: the chart</summary>
+
+```xetal
+⍝ Two dice, step by step. The six faces of a die: 1 is a pip.
+faces ← 6 3 3 r̲eshape 0 0 0 0 1 0 0 0 0  1 0 0 0 0 0 0 0 1  1 0 0 0 1 0 0 0 1  1 0 1 0 0 0 1 0 1  1 0 1 0 1 0 1 0 1  1 0 1 1 0 1 1 0 1
+_ ← ⎕S̲HOW ⎕G̲RID faces
+
+⍝ A roll: twelve tumbles of each die, the last one the throw.
+a ← r̲oll! 12 r̲eshape 6
+b ← r̲oll! 12 r̲eshape 6
+_ ← ⎕S̲HOW ⎕G̲RID (a s̲elect faces) c̲at₃ (12 3 1 r̲eshape 0) c̲at₃ b s̲elect faces
+
+⍝ Every sum of two dice: an outer product.
+sums ← (r̲ange 6) '+ t̲able r̲ange 6
+sums
+
+⍝ How many ways to make each total, 2 to 12.
+"p:" u̲se< "Plot"
+totals ← 1 + r̲ange 11
+ways ← '{ s → '+ r̲/ r̲avel s = sums } e̲ach totals
+_ ← p̲rint! ('{ s → f̲ormat s } m̲ap totals) ᵖb̲ars ways
+
+⍝ Ten thousand rolls, simulated.
+n ← 10000
+rolls ← (r̲oll! n r̲eshape 6) + r̲oll! n r̲eshape 6
+seen ← '{ s → '+ r̲/ s = rolls } e̲ach totals
+seen
+
+⍝ Exact against simulated, as a chart.
+exact ← (f̲loat n) × (f̲loat ways) ÷ 36.0
+ᵘp̲oints ← { y → e̲nclose 2 11 r̲eshape (f̲loat totals) c̲at y }
+_ ← ("Two dice" "sum" "rolls" "exact" "simulated") ᵖf̲unctionChart! (ᵘp̲oints exact) c̲at ᵘp̲oints f̲loat seen
+```
+
+Output, with `--seed 1`:
+
+```
+(picture 1 drawn as an SVG)
+(picture 2 drawn as an SVG)
+2 3 4  5  6  7
+3 4 5  6  7  8
+4 5 6  7  8  9
+5 6 7  8  9 10
+6 7 8  9 10 11
+7 8 9 10 11 12
+2  |####### 1
+3  |############# 2
+4  |#################### 3
+5  |########################### 4
+6  |################################# 5
+7  |######################################## 6
+8  |################################# 5
+9  |########################### 4
+10 |#################### 3
+11 |############# 2
+12 |####### 1
+271 538 850 1128 1440 1658 1382 1117 808 569 239
+(picture 3 drawn as an SVG)
+```
+
+To run it, copy the as-typed file: [stages/07.xtl](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-15-first-program/stages/07.xtl).
+
+</details>
+
+<details markdown="1">
+<summary>Stage 8: checks, one wrong on purpose</summary>
+
+```xetal
+⍝ Two dice, step by step. The six faces of a die: 1 is a pip.
+faces ← 6 3 3 r̲eshape 0 0 0 0 1 0 0 0 0  1 0 0 0 0 0 0 0 1  1 0 0 0 1 0 0 0 1  1 0 1 0 0 0 1 0 1  1 0 1 0 1 0 1 0 1  1 0 1 1 0 1 1 0 1
+_ ← ⎕S̲HOW ⎕G̲RID faces
+
+⍝ A roll: twelve tumbles of each die, the last one the throw.
+a ← r̲oll! 12 r̲eshape 6
+b ← r̲oll! 12 r̲eshape 6
+_ ← ⎕S̲HOW ⎕G̲RID (a s̲elect faces) c̲at₃ (12 3 1 r̲eshape 0) c̲at₃ b s̲elect faces
+
+⍝ Every sum of two dice: an outer product.
+sums ← (r̲ange 6) '+ t̲able r̲ange 6
+sums
+
+⍝ How many ways to make each total, 2 to 12.
+"p:" u̲se< "Plot"
+totals ← 1 + r̲ange 11
+ways ← '{ s → '+ r̲/ r̲avel s = sums } e̲ach totals
+_ ← p̲rint! ('{ s → f̲ormat s } m̲ap totals) ᵖb̲ars ways
+
+⍝ Ten thousand rolls, simulated.
+n ← 10000
+rolls ← (r̲oll! n r̲eshape 6) + r̲oll! n r̲eshape 6
+seen ← '{ s → '+ r̲/ s = rolls } e̲ach totals
+seen
+
+⍝ Exact against simulated, as a chart.
+exact ← (f̲loat n) × (f̲loat ways) ÷ 36.0
+ᵘp̲oints ← { y → e̲nclose 2 11 r̲eshape (f̲loat totals) c̲at y }
+_ ← ("Two dice" "sum" "rolls" "exact" "simulated") ᵖf̲unctionChart! (ᵘp̲oints exact) c̲at ᵘp̲oints f̲loat seen
+
+⍝ The program checks itself.
+"ch:" u̲se< "Check"
+c1 ← "36 outcomes" ᶜʰt̲est 36 ᶜʰi̲s '+ r̲/ ways
+c3 ← "symmetric" ᶜʰt̲est ways ᶜʰi̲s r̲ev ways
+c4 ← "7 is the most common" ᶜʰt̲est 7 ᶜʰi̲s f̲irst (g̲rade n̲eg seen) s̲elect totals
+c2 ← "six ways to make 7" ᶜʰt̲est 5 ᶜʰi̲s 6 s̲elect ways
+ᶜʰr̲eport c1 ᶜʰa̲nd c2 ᶜʰa̲nd c3 ᶜʰa̲nd c4
+```
+
+Output, with `--seed 1`:
+
+```
+(picture 1 drawn as an SVG)
+(picture 2 drawn as an SVG)
+2 3 4  5  6  7
+3 4 5  6  7  8
+4 5 6  7  8  9
+5 6 7  8  9 10
+6 7 8  9 10 11
+7 8 9 10 11 12
+2  |####### 1
+3  |############# 2
+4  |#################### 3
+5  |########################### 4
+6  |################################# 5
+7  |######################################## 6
+8  |################################# 5
+9  |########################### 4
+10 |#################### 3
+11 |############# 2
+12 |####### 1
+271 538 850 1128 1440 1658 1382 1117 808 569 239
+(picture 3 drawn as an SVG)
+ok: 36 outcomes
+FAIL: six ways to make 7: expected 5, got 6
+ok: symmetric
+ok: 7 is the most common
+4 checks, 1 FAILED
+```
+
+To run it, copy the as-typed file: [stages/08.xtl](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-15-first-program/stages/08.xtl).
+
+</details>
+
+<details markdown="1">
+<summary>Stage 9: all passed</summary>
+
+```xetal
+⍝ Two dice, step by step. The six faces of a die: 1 is a pip.
+faces ← 6 3 3 r̲eshape 0 0 0 0 1 0 0 0 0  1 0 0 0 0 0 0 0 1  1 0 0 0 1 0 0 0 1  1 0 1 0 0 0 1 0 1  1 0 1 0 1 0 1 0 1  1 0 1 1 0 1 1 0 1
+_ ← ⎕S̲HOW ⎕G̲RID faces
+
+⍝ A roll: twelve tumbles of each die, the last one the throw.
+a ← r̲oll! 12 r̲eshape 6
+b ← r̲oll! 12 r̲eshape 6
+_ ← ⎕S̲HOW ⎕G̲RID (a s̲elect faces) c̲at₃ (12 3 1 r̲eshape 0) c̲at₃ b s̲elect faces
+
+⍝ Every sum of two dice: an outer product.
+sums ← (r̲ange 6) '+ t̲able r̲ange 6
+sums
+
+⍝ How many ways to make each total, 2 to 12.
+"p:" u̲se< "Plot"
+totals ← 1 + r̲ange 11
+ways ← '{ s → '+ r̲/ r̲avel s = sums } e̲ach totals
+_ ← p̲rint! ('{ s → f̲ormat s } m̲ap totals) ᵖb̲ars ways
+
+⍝ Ten thousand rolls, simulated.
+n ← 10000
+rolls ← (r̲oll! n r̲eshape 6) + r̲oll! n r̲eshape 6
+seen ← '{ s → '+ r̲/ s = rolls } e̲ach totals
+seen
+
+⍝ Exact against simulated, as a chart.
+exact ← (f̲loat n) × (f̲loat ways) ÷ 36.0
+ᵘp̲oints ← { y → e̲nclose 2 11 r̲eshape (f̲loat totals) c̲at y }
+_ ← ("Two dice" "sum" "rolls" "exact" "simulated") ᵖf̲unctionChart! (ᵘp̲oints exact) c̲at ᵘp̲oints f̲loat seen
+
+⍝ The program checks itself.
+"ch:" u̲se< "Check"
+c1 ← "36 outcomes" ᶜʰt̲est 36 ᶜʰi̲s '+ r̲/ ways
+c2 ← "six ways to make 7" ᶜʰt̲est 6 ᶜʰi̲s 6 s̲elect ways
+c3 ← "symmetric" ᶜʰt̲est ways ᶜʰi̲s r̲ev ways
+c4 ← "7 is the most common" ᶜʰt̲est 7 ᶜʰi̲s f̲irst (g̲rade n̲eg seen) s̲elect totals
+ᶜʰr̲eport c1 ᶜʰa̲nd c2 ᶜʰa̲nd c3 ᶜʰa̲nd c4
+```
+
+Output, with `--seed 1`:
+
+```
+(picture 1 drawn as an SVG)
+(picture 2 drawn as an SVG)
+2 3 4  5  6  7
+3 4 5  6  7  8
+4 5 6  7  8  9
+5 6 7  8  9 10
+6 7 8  9 10 11
+7 8 9 10 11 12
+2  |####### 1
+3  |############# 2
+4  |#################### 3
+5  |########################### 4
+6  |################################# 5
+7  |######################################## 6
+8  |################################# 5
+9  |########################### 4
+10 |#################### 3
+11 |############# 2
+12 |####### 1
+271 538 850 1128 1440 1658 1382 1117 808 569 239
+(picture 3 drawn as an SVG)
+ok: 36 outcomes
+ok: six ways to make 7
+ok: symmetric
+ok: 7 is the most common
+4 checks, all passed
+```
+
+To run it, copy the as-typed file: [stages/09.xtl](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-15-first-program/stages/09.xtl).
+
+</details>
