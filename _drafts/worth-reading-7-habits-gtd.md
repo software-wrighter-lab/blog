@@ -115,6 +115,8 @@ I came to see myself as my most important investment, and I have worked on self-
 5. **Most actively managed mutual funds trail the market after their fees.** A low-cost index fund is a fine default, and the bar any stock you pick yourself has to beat.
 6. **You can do this yourself.** Learn the basics, research companies before you buy, keep costs low and be skeptical of Wall Street's professionals and their advice.
 
+I have been skeptical of many professional investment products, strategies and advice; I'm a bit of a contrarian. I have made it a point to study investment risks (and there are many, many risks). My investment approach isn't perfect and isn't simple, and many others get better results, but I feel comfortable with my informed choices.
+
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
 <img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
