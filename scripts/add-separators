@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Insert the block-print section separator (block-hr-rule, light and dark) before
+# every top-level ## heading but the first, outside code fences. Idempotent.
+#   scripts/add-separators _drafts/my-draft.md [more.md ...]
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+for f in "$@"; do perl "$here/add-separators.pl" "$f"; done
