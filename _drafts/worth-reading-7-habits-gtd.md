@@ -54,7 +54,17 @@ The [prior post](/2026/12/09/worth-reading-tils-sicp-amop/) in this series was a
 
 Stephen R. Covey (1989). Habit 7, sharpen the saw, named [Sharpen the Saw Sundays](/series/#sharpen-the-saw-sundays).
 
-Mike: TODO, what else in it stuck with you.
+I attended a professional development course that covered this book. I took it to heart and tried to apply its principles to most of my endeavors. The seven habits:
+
+1. **Be proactive.** You choose how to respond to what happens; work on what you can influence, not on what you can't.
+2. **Begin with the end in mind.** Know what you are aiming for before you start, from a day's work to a life's.
+3. **Put first things first.** Spend your time on what is important, not just on what is urgent.
+4. **Think win-win.** Look for agreements that work for everyone involved.
+5. **Seek first to understand, then to be understood.** Listen before you argue your case.
+6. **Synergize.** Work together so the result is better than what anyone would have made alone.
+7. **Sharpen the saw.** Take time to renew yourself (body, mind, heart and spirit), so you stay effective.
+
+The first three are about mastering yourself, the next three about working with others, and the seventh keeps the other six going.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
