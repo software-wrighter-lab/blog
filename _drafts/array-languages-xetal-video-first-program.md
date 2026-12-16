@@ -219,7 +219,7 @@ The report names the failing check and both values. With 6 in place of 5, all fo
 
 ## As a file, checked
 
-The finished program is a file, `dice.xtl`, run with `xetal run dice.xtl`. The whole program is 37 lines, under 40 even counting comments and blank lines; 20 of them are code. Counting the ways is now a function of its own, and its comment carries an example that is also a test:
+The finished program is a file, `dice.xtl`, run with `xetal run dice.xtl`. The whole program is under 40 lines, comments and blank lines included, and 20 of them are code. Counting the ways is now a function of its own, and its comment carries an example that is also a test:
 
 ```xetal
 ⍝│ u:w_ays sums: how many of the sums make each total, 2 to 12.
@@ -268,7 +268,20 @@ Next time: a second program, a small command-line tool, with the Args library.
 </div>
 
 ## Every stage, to read or to run
-{: .pos-center}
+{: .pos-right}
+
+<div class="resource-box gutter-table outdent-left" markdown="1">
+
+| The finished program, under 40 lines | Lines |
+|---|---:|
+| Code: the program itself | 13 |
+| Code: loading Plot and Check | 2 |
+| Code: the checks | 5 |
+| Comments | 11 |
+| Blank | 6 |
+| In all | 37 |
+
+</div>
 
 Each stage is the whole program after that step, drawn as X_eTaL shows it, with what it prints. The drawn form is for reading; to run a stage, copy its as-typed file (the plain-text spelling, `:=` for `←`) into the editor or a file.
 
