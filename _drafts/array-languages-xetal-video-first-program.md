@@ -272,12 +272,10 @@ Next time: a second program, a small command-line tool, with the Args library.
 
 <div class="resource-box gutter-table outdent-left" markdown="1">
 
-| The finished program, under 40 lines | Lines |
+| The finished program (Stage 9) | Lines |
 |---|---:|
-| Code: the program itself | 13 |
-| Code: loading Plot and Check | 2 |
-| Code: the checks | 5 |
-| Comments | 11 |
+| Code | 24 |
+| Comments | 7 |
 | Blank | 6 |
 | In all | 37 |
 
