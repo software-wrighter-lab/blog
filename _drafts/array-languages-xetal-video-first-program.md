@@ -1,0 +1,192 @@
+---
+layout: post
+title: "Array Languages #39: Your First X_eTaL Program, Two Dice, Step by Step"
+categories: [programming-languages, array-languages, video]
+tags: [array-languages, x-etal, xetal, dice, probability, outer-product, simulation, testing, doc-tests, plot, video, teaching]
+keywords: "first X_eTaL program, two dice, dice faces as arrays, animated roll, GRID, outer product, table, every sum of two dice, ways to make 7, each vs map, type error, Plot library, bars, functionChart, simulation, ten thousand rolls, Check library, assertions, doc tests, xetal doc --test, array languages video series"
+abstract: "Thirty-ninth in the Array Languages series: the episode of the video series that teaches array programming with X_eTaL builds a first complete program, step by step. Two dice: the six faces as arrays and a roll animated; every sum of two dice by an outer product; how many ways make each total, charted as bars; ten thousand rolls simulated and charted against the exact counts; and checks, so the program tests itself. Two mistakes are made on purpose along the way, and X_eTaL catches both."
+series: "Array Languages"
+series_part: 39
+date: 2026-12-16 00:15:00 -0800
+repo_urls:
+  - url: "https://github.com/softwarewrighter/X_eTaL"
+    title: "X_eTaL"
+  - url: "https://github.com/softwarewrighter/X_eTaL-video"
+    title: "X_eTaL-video"
+  - url: "https://github.com/softwarewrighter/X_eTaL-libraries"
+    title: "X_eTaL-libraries"
+---
+
+<img src="{{ '/assets/images/posts/block-glass-dice.webp' | relative_url }}" class="post-marker no-invert" alt="Two clear glass dice on a sunlit marble counter, their pips cut into the glass, with their reflections below" style="width: 205px;">
+
+The next episode of my video series on array programming writes a whole program, one step at a time: two dice. The faces of a die are an array. Every sum of two dice is an outer product. Ten thousand rolls take one line, and the program ends by checking itself. Each step is typed and run in the editor on the libraries page, in your browser.
+
+<!--more-->
+
+<!-- DRAFT (2026-12-15), Mike: "start a draft for tomorrow's video on "your first X_eTaL" program, look at -video repo
+     outline (in progress)". Written from X_eTaL-video lessons/al-15-first-program (uncommitted, 2026-12-15 19:21):
+     dice.xtl and steps/01-09.xtl; no lesson.json, narration or title.txt yet (saga step 027 in progress).
+     Plan row 15 (YouTube episode 19): typed in the libraries page editor; also types and lints as you go, doc tests,
+     xetal doc. The committed copy is lessons/al-14e-graphics/dice/ (s1-s4), linked below.
+     Every block below is rendered with X_eTaL-video's bin/xetal render and run (XETAL_PATH = X_eTaL-libraries
+     libs/*/src, --seed 1): the type error (step 4, m_ap), the failing check (step 8, 5 for 6), the sums table,
+     the bars, the seeded counts, 4 checks passed, and the doc test (1 passed).
+     Lead image: Mike, 2026-12-15: block-glass-dice.jpg; a photo-like render, so no-invert.
+     TODO: body images from the render (the animated roll, the bars, the chart); the title, the exercise and the
+     next-time section from the final lesson; video_url, video_title and the Video row; the date by the upload; Mike's go. -->
+
+<div class="resource-box" markdown="1">
+
+| Resource | Link |
+|----------|------|
+| **Video** | TODO: the video's title and link |
+| **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
+| **Live pages** | [the libraries page and its editor](https://softwarewrighter.github.io/X_eTaL-libraries/), [Plot](https://softwarewrighter.github.io/X_eTaL-libraries/#Plot/example), [Check](https://softwarewrighter.github.io/X_eTaL-libraries/#Check/example) |
+| **Code** | [the dice program](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/al-14e-graphics/dice), [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries), [X_eTaL](https://github.com/softwarewrighter/X_eTaL) |
+| **Related posts** | [Check It, Types and Lints](/2026/12/08/array-languages-xetal-video-check/), [X_eTaL Tools](/2026/12/04/programming-language-tools-xetal/), [X_eTaL-libraries](/2026/10/09/array-languages-xetal-libraries/) |
+| **The series** | [Array Languages: every post](/series/#array-languages) |
+| **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
+
+</div>
+
+## A die, as an array
+
+A die has six faces, and each face is a 3 by 3 grid where 1 is a pip. Six of them make an array of shape 6 3 3:
+
+```xetal
+faces ← 6 3 3 r̲eshape 0 0 0 0 1 0 0 0 0  1 0 0 0 0 0 0 0 1  1 0 0 0 1 0 0 0 1  1 0 1 0 0 0 1 0 1  1 0 1 0 1 0 1 0 1  1 0 1 1 0 1 1 0 1
+_ ← ⎕S̲HOW ⎕G̲RID faces
+```
+
+`⎕G̲RID`{:.language-xetal} draws an array as a grid of cells, and `⎕S̲HOW`{:.language-xetal} shows it. A roll is twelve tumbles of each die, the last one the throw: `r̲oll! 12 r̲eshape 6`{:.language-xetal} picks twelve faces at random, `s̲elect`{:.language-xetal} turns them into pictures, and the two dice, with a gap between them, play as frames:
+
+```xetal
+a ← r̲oll! 12 r̲eshape 6
+b ← r̲oll! 12 r̲eshape 6
+_ ← ⎕S̲HOW ⎕G̲RID (a s̲elect faces) c̲at₃ (12 3 1 r̲eshape 0) c̲at₃ b s̲elect faces
+```
+
+The `!` says that `r̲oll!`{:.language-xetal} is not a pure function: it gives a different answer each time.
+
+## Every sum, at once
+
+Every sum of two dice is an outer product: each face of one die added to each face of the other.
+
+```xetal
+sums ← (r̲ange 6) '+ t̲able r̲ange 6
+```
+
+```
+2 3 4  5  6  7
+3 4 5  6  7  8
+4 5 6  7  8  9
+5 6 7  8  9 10
+6 7 8  9 10 11
+7 8 9 10 11 12
+```
+
+All 36 outcomes, with no loop. The diagonal of sevens is already visible.
+
+## Counting the ways
+
+How many of the 36 make each total, 2 to 12? For each total, compare it with every sum and add up the matches. The first try uses `m̲ap`{:.language-xetal}:
+
+```xetal
+"p:" u̲se< "Plot"
+totals ← 1 + r̲ange 11
+ways ← '{ s → '+ r̲/ r̲avel s = sums } m̲ap totals
+_ ← p̲rint! ('{ s → f̲ormat s } m̲ap totals) ᵖb̲ars ways
+```
+
+X_eTaL refuses to run it:
+
+```
+error[type-mismatch]: expected a number, found Box Int
+   |
+11 | _ := p_rint! ('{ s -> f_ormat s } m_ap totals) p:b_ars ways
+   |                                                        ---- `ways` is a Box Int
+10 | ways := '{ s -> '+ r_/ r_avel s = sums } m_ap totals
+   |         -------------------------------------------- `ways` gets its type here
+```
+
+`m̲ap`{:.language-xetal} keeps each result in a box, which suits results of different shapes; here every result is a single number. `e̲ach`{:.language-xetal} gives the numbers themselves, and the bars appear:
+
+```xetal
+ways ← '{ s → '+ r̲/ r̲avel s = sums } e̲ach totals
+```
+
+```
+2  |####### 1
+3  |############# 2
+4  |#################### 3
+5  |########################### 4
+6  |################################# 5
+7  |######################################## 6
+8  |################################# 5
+9  |########################### 4
+10 |#################### 3
+11 |############# 2
+12 |####### 1
+```
+
+Six ways to make 7, one way each to make 2 and 12.
+
+## Ten thousand rolls
+
+Exact counts are one thing; does a simulation agree? Ten thousand rolls of two dice, and the same count:
+
+```xetal
+n ← 10000
+rolls ← (r̲oll! n r̲eshape 6) + r̲oll! n r̲eshape 6
+seen ← '{ s → '+ r̲/ s = rolls } e̲ach totals
+```
+
+One run (seed 1) gave `271 536 849 1131 1437 1658 1382 1118 810 569 239`; the exact expectation for 7 is 10000 × 6 ÷ 36, about 1,667. The Plot library charts the two together, exact against simulated:
+
+```xetal
+exact ← (f̲loat n) × (f̲loat ways) ÷ 36.0
+ᵘp̲oints ← { y → e̲nclose 2 11 r̲eshape (f̲loat totals) c̲at y }
+_ ← ("Two dice" "sum" "rolls" "exact" "simulated") ᵖf̲unctionChart! (ᵘp̲oints exact) c̲at ᵘp̲oints f̲loat seen
+```
+
+`ᵘp̲oints`{:.language-xetal} is the program's own function (the `u:` prefix marks it as the user's): it pairs the totals with a row of values, the shape the chart wants.
+
+## The program checks itself
+
+Last, the Check library turns what we believe about two dice into tests. One of them is wrong on purpose:
+
+```xetal
+"ch:" u̲se< "Check"
+c1 ← "36 outcomes" ᶜʰt̲est 36 ᶜʰi̲s '+ r̲/ ways
+c2 ← "six ways to make 7" ᶜʰt̲est 5 ᶜʰi̲s 6 s̲elect ways
+c3 ← "symmetric" ᶜʰt̲est ways ᶜʰi̲s r̲ev ways
+c4 ← "7 is the most common" ᶜʰt̲est 7 ᶜʰi̲s f̲irst (g̲rade n̲eg seen) s̲elect totals
+ᶜʰr̲eport c1 ᶜʰa̲nd c2 ᶜʰa̲nd c3 ᶜʰa̲nd c4
+```
+
+```
+ok: 36 outcomes
+FAIL: six ways to make 7: expected 5, got 6
+ok: symmetric
+ok: 7 is the most common
+4 checks, 1 FAILED
+```
+
+The report names the failing check and both values. With 6 in place of 5, all four pass. The last one asks the simulation: sort the counts from most to fewest, and the first total should be 7.
+
+In the finished program, the counting becomes a function of its own, and its comment carries an example that is also a test:
+
+```xetal
+⍝│ u:w_ays sums: how many of the sums make each total, 2 to 12.
+⍝│ >> u:w_ays 2 7 7 12
+⍝│ 1 0 0 0 0 2 0 0 0 0 1
+ᵘw̲ays ← { sums → '{ s → '+ r̲/ s = sums } e̲ach 1 + r̲ange 11 }
+```
+
+`xetal doc --test` runs the example and compares the answer: `1 passed; 0 failed`. The documentation and the test are the same lines, so they cannot drift apart.
+
+## In short
+
+A first complete X_eTaL program: data as arrays, every case at once with an outer product, a simulation in one line, a chart from a library, and checks that make the program test itself. When something was wrong, X_eTaL said so before it ran, or the checks did after.
+
+TODO: the exercise and the next-time section, from the final lesson.
