@@ -42,11 +42,21 @@ Fred Brooks, "No Silver Bullet --- Essence and Accident in Software Engineering"
 
 Mike: TODO, what it taught you.
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## Out of the Tar Pit
 
 Ben Moseley and Peter Marks, "Out of the Tar Pit" (2006). Takes Brooks's split further: most accidental complexity comes from state, and from control flow the problem never asked for. Its answer is Functional Relational Programming, which keeps essential state in relations and derives everything else.
 
 Mike: TODO, what it taught you.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
 
 ## Closing
 

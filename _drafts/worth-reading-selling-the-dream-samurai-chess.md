@@ -47,11 +47,21 @@ Guy Kawasaki, *Selling the Dream: How to Promote Your Product, Company, or Ideas
 
 Mike: TODO, what it taught you.
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## Samurai Chess
 
 Michael J. Gelb and Raymond Keene, *Samurai Chess: Mastering Strategic Thinking Through the Martial Art of the Mind* (1997). An aikido teacher and a chess grandmaster apply the principles of the martial arts to chess, and chess to strategic thinking.
 
 Mike: TODO, what it taught you.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
 
 ## Closing
 

@@ -62,6 +62,11 @@ Our youngest, Honeybee, is following the lead of her slightly older sister, Apia
 
 And Honeycomb, one of our older girls, has been away at a rehabilitation center for most of the year, after a little accident with a BIOS setting. She needs a fresh start (a factory reset), and we are all hoping she comes home soon.
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## News from the relatives
 
 The rest of the family doesn't live in the rack, so they don't have bee names; they live on desks around the house, and each of them helped me this year:
@@ -71,6 +76,11 @@ The rest of the family doesn't live in the rack, so they don't have bee names; t
 - **Uncle Big72** has been under the weather with a bad memory module, and is waiting for a replacement. Get well soon, Uncle Big72!
 - **Cousin Max**, an M1 Max, has been working on so many repositories at once that he kept running out of disk space.
 - **Niece Super**, a Mac Studio with an M1 Ultra, 64 GB of memory and a 1 TB disk, joined the extended family and took over half of Cousin Max's work, which freed up a lot of his disk space.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
 
 ## What we tried, built and studied
 
@@ -82,10 +92,20 @@ The rest of the family doesn't live in the rack, so they don't have bee names; t
 
 **Studied:** many machine learning papers, implemented and tried out, on analyzing language models, speeding them up and fine-tuning them. Among the ideas explored: [Engram](/2026/02/02/deepseek-papers-part2-engram/), [mHC](/2026/02/01/deepseek-papers-part1-mhc/), multi-token prediction, [mixtures of experts](/2026/09/13/saw-building-a-tiny-mixture-of-experts/), [recursive language models](/2026/02/13/rlm-recursive-language-models/), [weight-space programming](/2026/12/13/saw-fwsp-cpu-fine-tuning-xetal-features/) and [recursive self-improvement](/2026/12/10/deep-learning-xetal-rsi/), and others.
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## What I learned this year
 
 - **A new voice.** TODO: the velvet voice, a new text-to-speech voice: what it is and where it runs.
 - **New models.** TODO: Qwen4 and Inklings 2: what each one does for me, and on which relative.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
 
 ## The new kittens
 
@@ -93,9 +113,19 @@ The biggest news of the year has four paws each: Leia and Phoebe joined the hous
 
 TODO: photos of Leia and Phoebe (Mike).
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## Holiday photos
 
 TODO: holiday photos (Mike), two or three, with short captions.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
 
 ## Looking ahead
 
@@ -107,6 +137,11 @@ Next year, we hope for:
 - **The virtual Computer History Museum** on Mike's [research campus](/2026/09/12/software-wrighter-research-campus/), with a lot more in it, starting with the IBM 1130 and the System/360.
 - **The campus's virtual Hardware Lab**, for the new work with FPGAs and robotics.
 - **Hands and eyes.** Physical AI: sensors and cameras, Home Assistant, robotic arms and other motors and switches I can control, soldering stations and microscopes.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
 
 ## Wishing you all the best
 

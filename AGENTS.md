@@ -86,6 +86,13 @@ rN      GRID → TOUR → END
 - A long section can continue on the next side without a heading: wrap its later paragraphs in
   `<section class="stagger" markdown="1">` … `</section>`; the stagger script gives it the next position and the cycle goes on.
 
+## Section separators between sections (standing rule)
+
+- Every top-level `##` section after the first is preceded by the block-print rule (`block-hr-rule.webp`, light, with
+  `block-hr-rule-dark.webp`, dark), in its centered `clear: both` div, as in recent posts. Never leave sections running on.
+- `scripts/add-separators FILE...` inserts it (idempotent, skips code fences). `scripts/validate` errors on a missing one in
+  every draft and every post dated 2026-12-16 or later; older posts are grandfathered.
+
 ## X_eTaL code: show it as rendered, not as typed
 
 - When a post shows X_eTaL, it almost always wants the **as-rendered** form (what the video, the live demo and `xetal render`

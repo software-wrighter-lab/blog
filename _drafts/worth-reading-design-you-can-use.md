@@ -48,17 +48,32 @@ Donald A. Norman (1988, first as *The Psychology of Everyday Things*; revised 20
 
 Mike: TODO, what it taught you.
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## Don't Make Me Think
 
 Steve Krug, *Don't Make Me Think: A Common Sense Approach to Web Usability* (2000; later editions 2005 and 2014). A web page should be self-evident; people scan rather than read, and a little usability testing beats a lot of argument.
 
 Mike: TODO.
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## The Zen of CSS Design
 
 Dave Shea and Molly E. Holzschlag, *The Zen of CSS Design: Visual Enlightenment for the Web* (2005). The designs of the CSS Zen Garden, where one HTML page is restyled by many designers with CSS alone, explained one by one.
 
 Mike: TODO.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
 
 ## Closing
 

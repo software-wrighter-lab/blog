@@ -59,6 +59,11 @@ Because every request goes through the gateway, it can keep score:
 
 Mike: TODO, how you use it day to day (which models through it, and whether the budgets have caught anything).
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## An agent inside Emacs
 
 Chat in Emacs is easy with gptel. [emacs-agent](https://github.com/softwarewrighter/emacs-agent) aims at more: a coding agent that works in Emacs buffers rather than a terminal, with file operations, git, MCP tools and several agents at once, and that keeps every conversation, saved to disk as an Org transcript, so nothing is lost when a context fills up. Its design pairs an Emacs Lisp front end with a Rust back end, a fork of an open agent CLI; today the working prototype is Emacs Lisp alone, talking to Gemini, with the Rust back end in progress.
@@ -66,6 +71,11 @@ Chat in Emacs is easy with gptel. [emacs-agent](https://github.com/softwarewrigh
 Building it taught some lessons worth keeping, written up in the repository: a model remembers nothing between calls, so the client must resend the system prompt, the tools and any context every time; and a user can suggest a tool, but the model decides whether to use it.
 
 Mike: TODO, where emacs-agent stands now, and whether it, mlplcode and an X_eTaL agent will meet.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
 
 ## Why Emacs
 {: .pos-center}

@@ -81,6 +81,11 @@ The dice tumble, and land. The animation is just an array, of shape 12 3 7.
 
 The `!` says that `r̲oll!`{:.language-xetal} is not a pure function: it can give a different answer each time.
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## Every sum, at once
 
 Every sum of two dice is an outer product: each face of one die added to each face of the other.
@@ -99,6 +104,11 @@ sums ← (r̲ange 6) '+ t̲able r̲ange 6
 ```
 
 All 36 outcomes, with no loop. The diagonal of sevens is already visible.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
 
 ## Counting the ways
 
@@ -144,6 +154,11 @@ ways ← '{ s → '+ r̲/ r̲avel s = sums } e̲ach totals
 
 Six ways to make 7, one way each to make 2 and 12.
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## Ten thousand rolls
 
 Exact counts are one thing; does a simulation agree? Ten thousand rolls of two dice, and the same count:
@@ -169,6 +184,11 @@ _ ← ("Two dice" "sum" "rolls" "exact" "simulated") ᵖf̲unctionChart! (ᵘp̲
 
 `ᵘp̲oints`{:.language-xetal} is the program's own function (the `u:` prefix marks it as the user's): it pairs the totals with a row of values, the shape the chart wants.
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## The program checks itself
 
 Last, the Check library turns what we believe about two dice into tests. One of them is wrong on purpose:
@@ -191,6 +211,11 @@ ok: 7 is the most common
 ```
 
 The report names the failing check and both values. With 6 in place of 5, all four pass. The last one asks the simulation: sort the counts from most to fewest, and the first total should be 7.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
 
 ## As a file, checked
 
@@ -222,6 +247,11 @@ warning[redundant-lambda]: this lambda only passes its arguments to `f_ormat`: w
 
 `'{ s → f̲ormat s }`{:.language-xetal} becomes `'f̲ormat`{:.language-xetal}, and the finished file has no findings.
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## In short
 
 A first complete X_eTaL program: data as arrays, every case at once with an outer product, a simulation in one line, a chart from a library, and checks that make the program test itself. Built a few lines at a time and run after every step. The types caught a mistake before it ran; checks, doc tests and lints keep it right.
@@ -231,6 +261,11 @@ The whole program, as it stands after each step, is below: drawn for reading, wi
 Before the next episode, open the [libraries page](https://softwarewrighter.github.io/X_eTaL-libraries/) and change the program to three dice. Which sums are now the most common?
 
 Next time: a second program, a small command-line tool, with the Args library.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
 
 ## Every stage, to read or to run
 {: .pos-center}

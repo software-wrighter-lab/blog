@@ -42,11 +42,21 @@ Richard P. Gabriel, ["The Rise of Worse Is Better"](https://www.dreamsongs.com/W
 
 Mike: TODO, what it taught you.
 
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## Big Ball of Mud
 
 Brian Foote and Joseph Yoder, ["Big Ball of Mud"](http://www.laputan.org/mud/) (PLoP '97; in *Pattern Languages of Program Design 4*, 1999). The most common software architecture is none at all: sprawling, unstructured systems that grow under deadlines and survive because they work well enough. The paper treats it as a pattern, with the forces that produce it.
 
 Mike: TODO, what it taught you.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
 
 ## Closing
 
