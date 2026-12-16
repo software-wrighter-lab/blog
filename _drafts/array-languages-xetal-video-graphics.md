@@ -64,12 +64,12 @@ The next episode of my video series on array programming is about graphics. Firs
 
 ## Drawing on the GPU
 
+[X_eTaL-graphics](https://github.com/softwarewrighter/X_eTaL-graphics) is a small renderer, written in Rust on [wgpu](https://wgpu.rs) with WGSL shaders. An X_eTaL program describes a scene as arrays, and it is drawn on Metal, Vulkan, Direct3D 12 or WebGPU, without adding graphics to the language itself. On the [live page](https://softwarewrighter.github.io/X_eTaL-graphics/), it runs in your browser (current Chrome or Edge, or Safari 26 and later).
+
 <figure class="zoomable" style="float: right; width: 48%; margin: 0.2em 0 0.8em 1.5em;">
 <img src="{{ '/assets/images/posts/xetal-graphics-rooms-webgpu.webp' | relative_url }}" alt="The X_eTaL-graphics live page in Chrome, its Rooms demo drawn through WebGPU: a corridor of gray and red walls between golden pillars, lit by colored moving lights, with the frame timing below">
 <figcaption>X_eTaL-graphics, live: the rooms, drawn through WebGPU in the browser.</figcaption>
 </figure>
-
-[X_eTaL-graphics](https://github.com/softwarewrighter/X_eTaL-graphics) is a small renderer, written in Rust on [wgpu](https://wgpu.rs) with WGSL shaders. An X_eTaL program describes a scene as arrays, and it is drawn on Metal, Vulkan, Direct3D 12 or WebGPU, without adding graphics to the language itself. On the [live page](https://softwarewrighter.github.io/X_eTaL-graphics/), it runs in your browser (current Chrome or Edge, or Safari 26 and later).
 
 | Demo | What it shows |
 |---|---|
