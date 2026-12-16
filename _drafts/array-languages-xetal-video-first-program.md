@@ -35,8 +35,8 @@ The next episode of my video series on array programming writes a whole program,
      2026-12-15 19:43 lesson.json, outline.md, draft.xtl: editor, file, doctest, types and lint scenes added; next time (Args) and
      the exercise (three dice) taken from it; xetal type and xetal lint run on dice.xtl and draft.xtl. The roll figure is
      X_eTaL's own []S_HOW output for steps 1-2 at seed 1 (an SVG animated with SMIL), unedited.
-     "Every stage": made by scratchpad stages-md.sh from stages composed of steps/ (05 and 09 replace 04 and 08; 09 = draft.xtl),
-     each run with --seed 1; regenerate from X_eTaL-video stages/ when pushed (its links 404 until then). Chart = stage 7's SVG.
+     "Every stage": made by scratchpad stages-md.sh from stages regenerated from X_eTaL-video stages/ (a46d4ee),
+     each run with --seed 1; links 200. Chart = stage 7's SVG.
      TODO: the bars and chart images from the render if wanted; video_url, video_title and the Video row; the date by the upload; Mike's go. -->
 
 <div class="resource-box" markdown="1">
@@ -651,9 +651,9 @@ _ ← ("Two dice" "sum" "rolls" "exact" "simulated") ᵖf̲unctionChart! (ᵘp̲
 ⍝ The program checks itself.
 "ch:" u̲se< "Check"
 c1 ← "36 outcomes" ᶜʰt̲est 36 ᶜʰi̲s '+ r̲/ ways
-c2 ← "six ways to make 7" ᶜʰt̲est 6 ᶜʰi̲s 6 s̲elect ways
 c3 ← "symmetric" ᶜʰt̲est ways ᶜʰi̲s r̲ev ways
 c4 ← "7 is the most common" ᶜʰt̲est 7 ᶜʰi̲s f̲irst (g̲rade n̲eg seen) s̲elect totals
+c2 ← "six ways to make 7" ᶜʰt̲est 6 ᶜʰi̲s 6 s̲elect ways
 ᶜʰr̲eport c1 ᶜʰa̲nd c2 ᶜʰa̲nd c3 ᶜʰa̲nd c4
 ```
 
