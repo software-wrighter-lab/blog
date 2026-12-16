@@ -79,7 +79,15 @@ The first three are about mastering yourself, the next three about working with 
 
 David Allen (2001; revised 2015). A system for getting every open commitment out of your head and into a trusted list, sorted by next action.
 
-Mike: TODO, what it taught you, and whether you still run it.
+I love to procrastinate. I love to start new projects. What I've never been great at is completing things. AI coding agents have helped me a lot with getting to completion, or at least moving things forward.
+
+I tried the GTD approach for a while: to get my inbox to zero unread, to avoid handling things more than once (act on it, schedule it, file it or discard it), and to avoid having multiple inboxes. I won't claim to have mastered it, but it has helped my perspective and made me feel less overwhelmed. I don't swear by it or follow it faithfully, but I have benefited from understanding the approach the book recommends. Its main ideas:
+
+1. **Capture** everything that has your attention (tasks, ideas, promises) in as few inboxes as you can, so your head doesn't have to hold it.
+2. **Clarify** each item once: is it actionable? If not, trash it, file it as reference, or put it on a someday/maybe list. If it is, and it takes less than two minutes, do it now; otherwise delegate it or defer it.
+3. **Organize** what's left: a list of projects (anything that takes more than one step), the next physical action for each, a calendar for what must happen on a given day, and a waiting-for list for what you've handed off.
+4. **Reflect** with a weekly review: empty the inboxes, update the lists and make sure every project has a next action.
+5. **Engage**: choose what to do next by where you are, the time and energy you have and what matters most, trusting that nothing is falling through the cracks.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
