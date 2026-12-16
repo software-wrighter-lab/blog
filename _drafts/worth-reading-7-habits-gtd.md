@@ -30,7 +30,7 @@ books:
 
 <img src="{{ '/assets/images/posts/logo-seven-done.webp' | relative_url }}" class="post-marker no-invert" alt="Two halves: people planning and planting on a sunlit hillside beside a saw, and a man at a desk with folders, lists and a calendar flowing into an inbox" style="width: 205px;">
 
-The [prior post](/2026/12/09/worth-reading-tils-sicp-amop/) in this series was about building languages from a small core. Mike: TODO, an intro in your words for these books.
+The [prior post](/2026/12/09/worth-reading-tils-sicp-amop/) in this series was about building languages from a small core. Today, three books that are not technical at all: they are about personal development, self-improvement and how to manage your life.
 
 <!--more-->
 
