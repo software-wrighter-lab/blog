@@ -66,7 +66,7 @@ b ← r̲oll! 12 r̲eshape 6
 _ ← ⎕S̲HOW ⎕G̲RID (a s̲elect faces) c̲at₃ (12 3 1 r̲eshape 0) c̲at₃ b s̲elect faces
 ```
 
-The `!` says that `r̲oll!`{:.language-xetal} is not a pure function: it gives a different answer each time.
+The `!` says that `r̲oll!`{:.language-xetal} is not a pure function: it can give a different answer each time.
 
 ## Every sum, at once
 
