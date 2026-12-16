@@ -219,7 +219,7 @@ The report names the failing check and both values. With 6 in place of 5, all fo
 
 ## As a file, checked
 
-The finished program is a file, `dice.xtl`, run with `xetal run dice.xtl`. Counting the ways is now a function of its own, and its comment carries an example that is also a test:
+The finished program is a file, `dice.xtl`, run with `xetal run dice.xtl`. The whole program is 37 lines, under 40 even counting comments and blank lines; 20 of them are code. Counting the ways is now a function of its own, and its comment carries an example that is also a test:
 
 ```xetal
 ⍝│ u:w_ays sums: how many of the sums make each total, 2 to 12.
