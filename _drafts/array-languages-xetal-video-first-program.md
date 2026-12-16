@@ -8,6 +8,8 @@ abstract: "Thirty-ninth in the Array Languages series: the episode of the video 
 series: "Array Languages"
 series_part: 39
 date: 2026-12-16 00:15:00 -0800
+video_url: "https://www.youtube.com/watch?v=jBNMhoGnNcQ"
+video_title: "Your First X_eTaL Program: Array Languages #19"
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL"
     title: "X_eTaL"
@@ -37,13 +39,13 @@ The next episode of my video series on array programming writes a whole program,
      X_eTaL's own []S_HOW output for steps 1-2 at seed 1 (an SVG animated with SMIL), unedited.
      "Every stage": made by scratchpad stages-md.sh from stages regenerated from X_eTaL-video stages/ (a46d4ee),
      each run with --seed 1; links 200. Chart = stage 7's SVG.
-     TODO: the bars and chart images from the render if wanted; video_url, video_title and the Video row; the date by the upload; Mike's go. -->
+     TODO: the bars and chart images from the render if wanted; video set 2026-12-16 (jBNMhoGnNcQ); Mike's go. -->
 
 <div class="resource-box" markdown="1">
 
 | Resource | Link |
 |----------|------|
-| **Video** | TODO: the video's title and link |
+| **Video** | [Your First X_eTaL Program: Array Languages #19](https://www.youtube.com/watch?v=jBNMhoGnNcQ)<br>[![Video](https://img.youtube.com/vi/jBNMhoGnNcQ/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=jBNMhoGnNcQ) |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Live pages** | [the libraries page and its editor](https://softwarewrighter.github.io/X_eTaL-libraries/), [Plot](https://softwarewrighter.github.io/X_eTaL-libraries/#Plot/example), [Check](https://softwarewrighter.github.io/X_eTaL-libraries/#Check/example) |
 | **Code** | [the finished program](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-15-first-program/dice.xtl) (as typed; [drawn](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-15-first-program/dice-xtl-rendered.md)), [the stages](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/al-15-first-program/stages), [the steps](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/al-15-first-program/steps), [the draft](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-15-first-program/draft.xtl), [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries), [X_eTaL](https://github.com/softwarewrighter/X_eTaL) |
