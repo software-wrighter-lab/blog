@@ -106,7 +106,7 @@ The same array programs run on graphics cards, old and new, with [X_eTaL-gpu](ht
 {: .pos-right}
 
 <figure class="zoomable outdent-left">
-<img src="{{ '/assets/images/posts/try-sculta-goblin-reach.webp' | relative_url }}" alt="try-sculta's animation page: a green goblin on a castle wall walk reaching toward a clicked point, marked by a yellow dot, with the page's controls and X_eTaL running in the page as WebAssembly">
+<img src="{{ '/assets/images/posts/try-sculta-goblin-reach.webp' | relative_url }}" style="display: block; max-height: 125px; width: auto;" alt="try-sculta's animation page: a green goblin on a castle wall walk reaching toward a clicked point, marked by a yellow dot, with the page's controls and X_eTaL running in the page as WebAssembly">
 <figcaption>try-sculta's animation page: the goblin reaches where you click, each pose worked out by X_eTaL in the page.</figcaption>
 </figure>
 
