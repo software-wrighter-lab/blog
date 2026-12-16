@@ -79,7 +79,7 @@ The first three are about mastering yourself, the next three about working with 
 
 David Allen (2001; revised 2015). A system for getting every open commitment out of your head and into a trusted list, sorted by next action.
 
-I love to procrastinate. I love to start new projects. What I've never been great at is completing things. AI coding agents have helped me a lot with getting to completion, or at least moving things forward.
+I love to procrastinate. I love to start new projects. What I've never been great at is completing things. AI coding agents have only recently helped me a lot with getting to completion, or at least moving things forward.
 
 I tried the GTD approach for a while: to get my inbox to zero unread, to avoid handling things more than once (act on it, schedule it, file it or discard it), and to avoid having multiple inboxes. I won't claim to have mastered it, but it has helped my perspective and made me feel less overwhelmed. I don't swear by it or follow it faithfully, but I have benefited from understanding the approach the book recommends. Its main ideas:
 
