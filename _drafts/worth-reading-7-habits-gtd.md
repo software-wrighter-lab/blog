@@ -122,4 +122,4 @@ I came to see myself as my most important investment, and I have worked on self-
 
 ## Closing
 
-Mike: TODO, a closing in your words: what these books have in common, or where they disagree.
+So, in addition to reading many technical books over my career, I've also tried to get better at life. It is good to have some principles to follow, techniques to apply and rules of thumb.
