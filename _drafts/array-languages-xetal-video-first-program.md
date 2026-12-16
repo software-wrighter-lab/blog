@@ -17,7 +17,7 @@ repo_urls:
     title: "X_eTaL-libraries"
 ---
 
-<img src="{{ '/assets/images/posts/block-glass-dice.webp' | relative_url }}" class="post-marker no-invert" alt="Two clear glass dice on a sunlit marble counter, their pips cut into the glass, with their reflections below" style="width: 205px;">
+<img src="{{ '/assets/images/posts/block-glass-dice.webp' | relative_url }}" class="post-marker no-invert" alt="Two clear glass dice, their pips cut into the glass, on a transparent background" style="width: 205px;">
 
 The next episode of my video series on array programming writes a whole program, one step at a time: two dice. The faces of a die are an array. Every sum of two dice is an outer product. Ten thousand rolls take one line, and the program ends by checking itself. Each step is typed and run in the editor on the libraries page, in your browser.
 
@@ -31,7 +31,7 @@ The next episode of my video series on array programming writes a whole program,
      Every block below is rendered with X_eTaL-video's bin/xetal render and run (XETAL_PATH = X_eTaL-libraries
      libs/*/src, --seed 1): the type error (step 4, m_ap), the failing check (step 8, 5 for 6), the sums table,
      the bars, the seeded counts, 4 checks passed, and the doc test (1 passed).
-     Lead image: Mike, 2026-12-15: block-glass-dice.jpg; a photo-like render, so no-invert.
+     Lead image: Mike, 2026-12-15: block-glass-dice.jpg, then block-glass-dice-green.jpg with the green keyed out to transparency (despilled); no-invert.
      TODO: body images from the render (the animated roll, the bars, the chart); the title, the exercise and the
      next-time section from the final lesson; video_url, video_title and the Video row; the date by the upload; Mike's go. -->
 
