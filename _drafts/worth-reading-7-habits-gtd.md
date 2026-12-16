@@ -102,7 +102,16 @@ I tried the GTD approach for a while: to get my inbox to zero unread, to avoid h
 
 David and Tom Gardner, *You Have More Than You Think: The Motley Fool Guide to Investing What You Have* (Simon & Schuster, 1998). On running your own money.
 
-Mike: TODO, what it taught you.
+I started my investing back in the days of passbook savings and Christmas clubs. I discovered that I could buy fractional shares of dividend-paying stocks directly from the companies, without paying the huge brokerage fees of the time. I learned about dividend reinvestment programs, compounding and how to analyze publicly traded companies. And then I read this book.
+
+I came to see myself as my most important investment, and I have worked on self-improvement ever since. I've learned to pay off debt very quickly, to avoid spending more than I can afford, to defer gratification, to pay myself first, to save, and to keep raising the percentage I save. I took the time to learn about all different kinds of investments: options trading, alternative investments, high-income investments and passive income. I bought copies of this book for each of my children, and I recommend it to young people. Its main ideas:
+
+1. **You have more than you think.** Small amounts, saved and invested early, grow by compounding into large ones; time is the biggest asset a young investor has.
+2. **Get out of high-interest debt first.** Paying off a credit card is a guaranteed return at its interest rate, better than any investment is likely to give.
+3. **Spend less than you earn, and pay yourself first.** Save before you spend, not from what is left over.
+4. **Over the long run, stocks have beaten savings accounts and bonds.** Money you won't need for years belongs in the market, held through its ups and downs.
+5. **Most actively managed mutual funds trail the market after their fees.** A low-cost index fund is a fine default, and the bar any stock you pick yourself has to beat.
+6. **You can do this yourself.** Learn the basics, research companies before you buy, keep costs low and be skeptical of Wall Street's professionals and their advice.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
