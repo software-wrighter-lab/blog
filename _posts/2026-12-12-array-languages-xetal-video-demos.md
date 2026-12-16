@@ -3,8 +3,8 @@ layout: post
 title: "Array Languages #35: What Else Can You Do with X_eTaL? Demos, Games and Extensions"
 categories: [programming-languages, array-languages, video]
 tags: [array-languages, xetal, x-etal, demos, games, game-of-life, mandelbrot, extensions, graphics, three-js, audio, 3d-modeling, algorithms, data-structures, video, teaching]
-keywords: "X_eTaL demos, X_eTaL-demos, Game of Life, life microscope, torus, Mandelbrot, reaction-diffusion, n-body, Fourier epicycles, sandpile, Unix tools in X_eTaL, X_eTaL-games, 2048, Minesweeper, raycaster, tower defense, X_eTaL-extensions, music visualizer, neon city, assembly cell, try-forma, Forma, X_eTaL-algorithms, sorting traced, X_eTaL-data-structures, persistent data structures, array languages video series"
-abstract: "Thirty-fifth in the Array Languages series: the December 12th episode of the video series that teaches array programming with X_eTaL shows what else the language does besides machine learning: demonstrations (Life in one line, on a board that wraps like a donut; the Mandelbrot set; gravity; a sandpile; the Unix tools), games built around one array idea each, extensions in Rust (a music visualizer, a neon city, a robot assembly cell), 3D models computed for Forma, and algorithms and data structures, written out and traced."
+keywords: "X_eTaL demos, X_eTaL-demos, Game of Life, life microscope, torus, Mandelbrot, reaction-diffusion, n-body, Fourier epicycles, sandpile, Unix tools in X_eTaL, X_eTaL-games, 2048, Minesweeper, raycaster, tower defense, X_eTaL-extensions, music visualizer, neon city, assembly cell, try-sculta, Sculta, Forma, X_eTaL-algorithms, sorting traced, X_eTaL-data-structures, persistent data structures, array languages video series"
+abstract: "Thirty-fifth in the Array Languages series: the December 12th episode of the video series that teaches array programming with X_eTaL shows what else the language does besides machine learning: demonstrations (Life in one line, on a board that wraps like a donut; the Mandelbrot set; gravity; a sandpile; the Unix tools), games built around one array idea each, extensions in Rust (a music visualizer, a neon city, a robot assembly cell), 3D models computed for Sculta, and algorithms and data structures, written out and traced."
 series: "Array Languages"
 series_part: 35
 date: 2026-12-12 00:15:00 -0800
@@ -21,8 +21,8 @@ repo_urls:
     title: "X_eTaL-games"
   - url: "https://github.com/softwarewrighter/X_eTaL-extensions"
     title: "X_eTaL-extensions"
-  - url: "https://github.com/softwarewrighter/try-forma"
-    title: "try-forma"
+  - url: "https://github.com/softwarewrighter/try-sculta"
+    title: "try-sculta"
   - url: "https://github.com/softwarewrighter/X_eTaL-algorithms"
     title: "X_eTaL-algorithms"
   - url: "https://github.com/softwarewrighter/X_eTaL-data-structures"
@@ -44,8 +44,8 @@ The December 12th episode of my video series on array programming shows what els
 | **Video** | [What Else You Can Do with X_eTaL: Array Languages #15](https://www.youtube.com/watch?v=cWPbl2BHC1c)<br>[![Video](https://img.youtube.com/vi/cWPbl2BHC1c/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=cWPbl2BHC1c) |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Try X_eTaL** | [In your browser](https://softwarewrighter.github.io/X_eTaL/) |
-| **Live pages** | [demos](https://softwarewrighter.github.io/X_eTaL-demos/), [games](https://softwarewrighter.github.io/X_eTaL-games/), [extensions](https://softwarewrighter.github.io/X_eTaL-extensions/), [try-forma](https://softwarewrighter.github.io/try-forma/), [algorithms](https://softwarewrighter.github.io/X_eTaL-algorithms/), [data structures](https://softwarewrighter.github.io/X_eTaL-data-structures/) |
-| **Code** | [X_eTaL](https://github.com/softwarewrighter/X_eTaL), [X_eTaL-video](https://github.com/softwarewrighter/X_eTaL-video), [X_eTaL-demos](https://github.com/softwarewrighter/X_eTaL-demos), [X_eTaL-games](https://github.com/softwarewrighter/X_eTaL-games), [X_eTaL-extensions](https://github.com/softwarewrighter/X_eTaL-extensions), [try-forma](https://github.com/softwarewrighter/try-forma), [X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms), [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures), [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries) |
+| **Live pages** | [demos](https://softwarewrighter.github.io/X_eTaL-demos/), [games](https://softwarewrighter.github.io/X_eTaL-games/), [extensions](https://softwarewrighter.github.io/X_eTaL-extensions/), [try-sculta](https://softwarewrighter.github.io/try-sculta/), [algorithms](https://softwarewrighter.github.io/X_eTaL-algorithms/), [data structures](https://softwarewrighter.github.io/X_eTaL-data-structures/) |
+| **Code** | [X_eTaL](https://github.com/softwarewrighter/X_eTaL), [X_eTaL-video](https://github.com/softwarewrighter/X_eTaL-video), [X_eTaL-demos](https://github.com/softwarewrighter/X_eTaL-demos), [X_eTaL-games](https://github.com/softwarewrighter/X_eTaL-games), [X_eTaL-extensions](https://github.com/softwarewrighter/X_eTaL-extensions), [try-sculta](https://github.com/softwarewrighter/try-sculta), [X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms), [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures), [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries) |
 | **Related posts** | [Why X_eTaL, to Study Machine Learning](/2026/12/11/array-languages-xetal-video-ml/), [X_eTaL-extensions, Extending the Machine](/2026/10/10/array-languages-xetal-extensions/), [X_eTaL-games, Rules That Are Arrays](/2026/10/12/array-languages-xetal-games/), [X_eTaL and Blender](/2026/10/15/array-languages-xetal-blender/) |
 | **The series** | [Array Languages: every post](/series/#array-languages) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
@@ -98,7 +98,7 @@ Some things need more than X_eTaL: a window, sound, a database or the web. [X_eT
 
 ## 3D models, computed
 
-[Forma](https://github.com/wrong-nebula/forma) is a small 3D modeling engine, written in Rust. In [try-forma](https://softwarewrighter.github.io/try-forma/xetal.html), X_eTaL works out the shapes as arrays and writes the model for Forma to build: a castle, a matrix product, a dome, a robot arm, gears, and a goblin.
+[Sculta](https://github.com/wrong-nebula/sculta) (originally named Forma) is a small 3D modeling engine, written in Rust. In [try-sculta](https://softwarewrighter.github.io/try-sculta/xetal.html), X_eTaL works out the shapes as arrays and writes the model for Sculta to build: a castle, a matrix product, a dome, a robot arm, gears, and a goblin.
 
 ## Algorithms and data structures
 
@@ -111,7 +111,7 @@ And [data structures](https://softwarewrighter.github.io/X_eTaL-data-structures/
 | [X_eTaL-demos](https://github.com/softwarewrighter/X_eTaL-demos) | programs worth watching |
 | [X_eTaL-games](https://github.com/softwarewrighter/X_eTaL-games) | games, one array idea each |
 | [X_eTaL-extensions](https://github.com/softwarewrighter/X_eTaL-extensions) | native code: sound, 3D, data, the web |
-| [try-forma](https://github.com/softwarewrighter/try-forma) | 3D models, computed |
+| [try-sculta](https://github.com/softwarewrighter/try-sculta) | 3D models, computed |
 | [X_eTaL-algorithms](https://github.com/softwarewrighter/X_eTaL-algorithms) | algorithms, written out and traced |
 | [X_eTaL-data-structures](https://github.com/softwarewrighter/X_eTaL-data-structures) | persistent data structures |
 | [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries) | reusable libraries and macros |
@@ -123,3 +123,7 @@ X_eTaL is not only for machine learning. Pictures, games, sound, 3D and algorith
 Next time: math. A polynomial written the way you write it in math, an equation written as a paper prints it, matrices with solve, inverse and determinant, shapes with areas and convex hulls, and graphs with shortest paths. Future episodes cover flow-based programming, microservices and graphics.
 
 Before the next episode, the exercise: open the [Life page](https://softwarewrighter.github.io/X_eTaL-demos/life-microscope/), put a glider near an edge, and watch it go off one side and come back on the other.
+
+---
+
+<p class="ed-note" style="font-size: 0.85em;"><em>[Ed. 2026/12/15: Forma, the 3D modeling engine, was renamed Sculta, and try-forma became try-sculta (<a href="https://github.com/softwarewrighter/try-sculta/commit/fd9efc5">fd9efc5</a>); names and links updated, since the old try-forma pages no longer load. <a href="https://github.com/software-wrighter-lab/blog/commits/main/_posts/2026-12-12-array-languages-xetal-video-demos.md">Post history</a>.]</em></p>

@@ -141,4 +141,8 @@ In X_eTaL, a network, or a whole distributed application, is data: checked as it
 
 Before the next episode, open the [Explorer](https://softwarewrighter.github.io/X_eTaL-FBP/), change a rate or a capacity, and guess when Collect finishes. Then run it.
 
-Next time: graphics on the GPU and ray tracing, written in X_eTaL and running in your browser, and 3D models built with Forma.
+Next time: graphics on the GPU and ray tracing, written in X_eTaL and running in your browser, and 3D models built with Sculta.
+
+---
+
+<p class="ed-note" style="font-size: 0.85em;"><em>[Ed. 2026/12/15: Forma, the 3D modeling engine, was renamed Sculta, and try-forma became try-sculta (<a href="https://github.com/softwarewrighter/try-sculta/commit/fd9efc5">fd9efc5</a>); the name updated. <a href="https://github.com/software-wrighter-lab/blog/commits/main/_posts/2026-12-14-array-languages-xetal-video-fbp-microservices.md">Post history</a>.]</em></p>
