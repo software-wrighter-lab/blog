@@ -89,6 +89,8 @@ I tried the GTD approach for a while: to get my inbox to zero unread, to avoid h
 4. **Reflect** with a weekly review: empty the inboxes, update the lists and make sure every project has a next action.
 5. **Engage**: choose what to do next by where you are, the time and energy you have and what matters most, trusting that nothing is falling through the cracks.
 
+Inspired by this book, I've created tools to help me quickly switch between projects, and I use many tools to keep track of next steps. LLMs have helped with this too.
+
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
 <img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
