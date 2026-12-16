@@ -21,25 +21,9 @@ repo_urls:
 
 <img src="{{ '/assets/images/posts/block-glass-dice.webp' | relative_url }}" class="post-marker no-invert" alt="Two clear glass dice, their pips cut into the glass, on a transparent background" style="width: 205px;">
 
-The next episode of my video series on array programming writes a whole program, one step at a time: two dice. The faces of a die are an array. Every sum of two dice is an outer product. Ten thousand rolls take one line, and the program ends by checking itself. Each step is typed and run in the editor on the libraries page, in your browser, and then the finished program is checked from the command line.
+The latest episode of my video series on array programming writes a whole program, one step at a time: two dice. The faces of a die are an array. Every sum of two dice is an outer product. Ten thousand rolls take one line, and the program ends by checking itself. Each step is typed and run in the editor on the libraries page, in your browser, and then the finished program is checked from the command line.
 
 <!--more-->
-
-<!-- DRAFT (2026-12-15), Mike: "start a draft for tomorrow's video on "your first X_eTaL" program, look at -video repo
-     outline (in progress)". Written from X_eTaL-video lessons/al-15-first-program (uncommitted, 2026-12-15 19:21):
-     dice.xtl and steps/01-09.xtl; no lesson.json, narration or title.txt yet (saga step 027 in progress).
-     Plan row 15 (YouTube episode 19): typed in the libraries page editor; also types and lints as you go, doc tests,
-     xetal doc. Pushed at X_eTaL-video 8137c4e: dice.xtl, steps/, draft.xtl linked in the box; stages/ (the whole program after each step) requested 2026-12-15.
-     Every block below is rendered with X_eTaL-video's bin/xetal render and run (XETAL_PATH = X_eTaL-libraries
-     libs/*/src, --seed 1): the type error (step 4, m_ap), the failing check (step 8, 5 for 6), the sums table,
-     the bars, the seeded counts, 4 checks passed, and the doc test (1 passed).
-     Lead image: Mike, 2026-12-15: block-glass-dice.jpg, then block-glass-dice-green.jpg with the green keyed out to transparency (despilled); no-invert.
-     2026-12-15 19:43 lesson.json, outline.md, draft.xtl: editor, file, doctest, types and lint scenes added; next time (Args) and
-     the exercise (three dice) taken from it; xetal type and xetal lint run on dice.xtl and draft.xtl. The roll figure is
-     X_eTaL's own []S_HOW output for steps 1-2 at seed 1 (an SVG animated with SMIL), unedited.
-     "Every stage": made by scratchpad stages-md.sh from stages regenerated from X_eTaL-video stages/ (a46d4ee),
-     each run with --seed 1; links 200. Chart = stage 7's SVG.
-     TODO: the bars and chart images from the render if wanted; video set 2026-12-16 (jBNMhoGnNcQ); Mike's go. -->
 
 <div class="resource-box" markdown="1">
 
