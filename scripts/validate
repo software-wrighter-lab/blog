@@ -222,6 +222,34 @@ if [[ -n "$placeholder_hits" ]]; then
   err "images: placeholder first-paragraph image must be replaced before publishing --- $placeholder_hits"
 fi
 
+# Section separators (Mike, 2026-12-16: a standing rule): every top-level `## `
+# section after the first is preceded by the block-print rule
+# (block-hr-rule.webp, with its dark twin), not left to run on. Checked on every
+# draft and on posts dated 2026-12-16 or later, so publish checks it on main;
+# older posts are grandfathered. Headings inside code fences do not count.
+sep_hits=$(perl -e '
+  my @bad;
+  for my $f (@ARGV) {
+    next if $f =~ m{/README\.md$};
+    if ($f =~ m{^_posts/(\d{4}-\d{2}-\d{2})-}) { next if $1 lt "2026-12-16" }
+    open my $h, "<", $f or next; my @l = <$h>; close $h;
+    my ($i, $fm, $fence, $seen, @miss) = (0, 0, 0, 0);
+    if (@l && $l[0] =~ /^---/) { $i = 1; $i++ while $i < @l && $l[$i] !~ /^---/; $i++ }
+    for (; $i < @l; $i++) {
+      $fence = !$fence if $l[$i] =~ /^(```|~~~)/;
+      next if $fence || $l[$i] !~ /^## /;
+      next unless $seen++;
+      my $before = join "", @l[($i > 8 ? $i - 8 : 0) .. $i - 1];
+      push @miss, $i + 1 unless $before =~ /block-hr-rule\.webp/;
+    }
+    push @bad, "$f (line " . join(", ", @miss) . ")" if @miss;
+  }
+  print join("; ", @bad);
+' _posts/*.md _drafts/*.md 2>/dev/null)
+if [[ -n "$sep_hits" ]]; then
+  err "separators: a ## section without the block-print rule before it (see a recent post, e.g. _posts/2026-12-15-*; or scripts/add-separators) --- $sep_hits"
+fi
+
 # Dark-mode contrast guard: a CSS rule that hardcodes a background colour must
 # pin a text colour in the same rule. Panels like .resource-box are fixed warm
 # cards in BOTH themes; when the text colour is left to the theme, dark mode
