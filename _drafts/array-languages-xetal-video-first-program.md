@@ -27,7 +27,7 @@ The next episode of my video series on array programming writes a whole program,
      outline (in progress)". Written from X_eTaL-video lessons/al-15-first-program (uncommitted, 2026-12-15 19:21):
      dice.xtl and steps/01-09.xtl; no lesson.json, narration or title.txt yet (saga step 027 in progress).
      Plan row 15 (YouTube episode 19): typed in the libraries page editor; also types and lints as you go, doc tests,
-     xetal doc. The committed copy is lessons/al-14e-graphics/dice/ (s1-s4), linked below.
+     xetal doc. Pushed at X_eTaL-video 8137c4e: dice.xtl, steps/, draft.xtl linked in the box; stages/ (the whole program after each step) requested 2026-12-15.
      Every block below is rendered with X_eTaL-video's bin/xetal render and run (XETAL_PATH = X_eTaL-libraries
      libs/*/src, --seed 1): the type error (step 4, m_ap), the failing check (step 8, 5 for 6), the sums table,
      the bars, the seeded counts, 4 checks passed, and the doc test (1 passed).
@@ -44,7 +44,7 @@ The next episode of my video series on array programming writes a whole program,
 | **Video** | TODO: the video's title and link |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Live pages** | [the libraries page and its editor](https://softwarewrighter.github.io/X_eTaL-libraries/), [Plot](https://softwarewrighter.github.io/X_eTaL-libraries/#Plot/example), [Check](https://softwarewrighter.github.io/X_eTaL-libraries/#Check/example) |
-| **Code** | [the dice program](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/al-14e-graphics/dice), [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries), [X_eTaL](https://github.com/softwarewrighter/X_eTaL) |
+| **Code** | [the finished program](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-15-first-program/dice.xtl), [the steps](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/al-15-first-program/steps), [the draft](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-15-first-program/draft.xtl), [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries), [X_eTaL](https://github.com/softwarewrighter/X_eTaL) |
 | **Related posts** | [Check It, Types and Lints](/2026/12/08/array-languages-xetal-video-check/), [X_eTaL Tools](/2026/12/04/programming-language-tools-xetal/), [X_eTaL-libraries](/2026/10/09/array-languages-xetal-libraries/) |
 | **The series** | [Array Languages: every post](/series/#array-languages) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
