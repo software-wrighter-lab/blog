@@ -272,10 +272,10 @@ Next time: a second program, a small command-line tool, with the Args library.
 
 <div class="resource-box gutter-table outdent-left" markdown="1">
 
-| The finished program (Stage 9) | Lines |
+| The finished program (dice.xtl) | Lines |
 |---|---:|
-| Code | 24 |
-| Comments | 7 |
+| Code | 20 |
+| Comments | 11 |
 | Blank | 6 |
 | In all | 37 |
 
