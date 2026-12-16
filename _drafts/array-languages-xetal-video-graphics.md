@@ -29,22 +29,6 @@ repo_urls:
     title: "X_eTaL-extensions"
 ---
 
-<!-- DRAFT (2026-12-14), Mike: "start a draft for the next video on X_eTaL-graphics, and try-sculta, console-3D,
-     X_eTaL-extensions". Written from the -video agent's lesson, lessons/al-14e-graphics (lesson.json 2026-12-14 20:38,
-     uncommitted; step 026-al-14e-script in progress; YouTube "episode 18", plan row 14e): its scenes, narration and pages.
-     No title.txt yet: the post title is a working title; video_title must be the uploaded one, verbatim.
-     Lead image: Mike, 2026-12-14: "use ~/Downloads/rt.jpg for the 1st para image" (the same file as the video's title card,
-     work/al-14e-graphics/title-rt.jpg), as xetal-graphics-rt.webp; a render, so no-invert. Final outline re-read 2026-12-14 21:45:
-     voxels, the endless world, the Rubik cube of voxels and its solve added; the next-time scenes preview the dice program.
-     github.com/wrong-nebula/forma was renamed wrong-nebula/sculta, and try-forma try-sculta (2026-12-15, try-sculta fd9efc5): Sculta throughout, with one "originally named Forma" aside. Date 12/15 is a guess: date it by the upload.
-     Facts from the READMEs at X_eTaL-graphics e6f6702, try-sculta 3d0c8b7, console-3D 3911d0f, X_eTaL-extensions 873deda.
-     Body images are those repositories' own README screenshots (X_eTaL-graphics images/live-demo.png, try-sculta
-     docs/images/live-anim.png, console-3D images/live-2741-shading.jpg), resized; swap for video frames if Mike prefers.
-     Sculta is a third party's (github.com/wrong-nebula/sculta): linked, its author not named.
-     Check every section against the final lesson and render; the "models" scene shows s1130-3D and lucy-3D pictures.
-     2026-12-15: video 7Btm-ihegBo ("Graphics in X_eTaL: Array Languages #18", = title.txt); final lesson 18:45 re-read: its shaders scenes match the X_eTaL-shaders paragraph.
-     Before publishing: Mike's go. -->
-
 <img src="{{ '/assets/images/posts/xetal-graphics-rt.webp' | relative_url }}" class="post-marker no-invert" alt="A ray-traced scene: an orange cube and a blue octahedron on a gray floor that reflects them, casting hard shadows, under a dark blue sky" style="width: 205px;">
 
 The next episode of my video series on array programming is about graphics. First, drawing on the graphics card: a small Rust renderer draws a scene that an X_eTaL program describes as arrays. Then ray tracing, pixel by pixel and on GPUs. Then 3D models built from arrays, old machines rebuilt in Blender, and a world of voxels. Most of it runs in your browser.
