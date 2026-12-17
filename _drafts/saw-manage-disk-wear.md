@@ -54,7 +54,7 @@ An SSD can be written only so many times before it wears out, and its maker rate
 
 On a MacBook Pro the SSD is soldered to the board; on a Mac Studio it is a proprietary module. When it wears out, the repair is expensive. The Linux machines take ordinary drives that I can swap in an afternoon. So the cheap drives should take the heavy writing: build output, agent logs, scratch workspaces and downloads. The Macs keep what only they can do: native Apple builds and the work that needs Apple Silicon's GPU.
 
-My measurements are unscientific estimates. The first month, I used less than 2% of my SSD's estimated life. As my usage increased, I used more than 12% in five months, so I am averaging over 2% a month. A Mac should last more than eight years, and I want to make sure the wear on its expensive-to-replace SSD stays under 2% a month.
+My measurements are unscientific estimates. The first month, I used less than 2% of my SSD's estimated life. As my usage increased, I used more than 12% in five months, so I am averaging over 2% a month. At 2% a month, a Mac's SSD would last about four years, and I want to make sure the wear on its expensive-to-replace SSD stays under 2% a month.
 
 It will be interesting to see how much life is left on all my other Linux server drives. You cannot manage what you cannot measure, so this tool will provide the measurements I need and the tools to let me control which drives get used.
 
