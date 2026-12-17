@@ -25,7 +25,7 @@ repo_urls:
      stage 10 = head.xtl. head.xtl: 47 lines = 28 code, 12 comments, 7 blank. UPDATED 2026-12-17 ~10:00 for the 11-step lesson
      (help and version as raw strings, mistakes, standard input, pipes), run at the pin 530594b8, which has X_eTaL dfa83942 (pipes read
      again; the regression the stdin step found, docs/xetal-asks.md). lesson.json, lesson.mjs and stages 06-10 still uncommitted then.
-     REDONE at X_eTaL-video d35ae92 (outline.md, stages 01-10, head.xtl 41 lines = 24 code, 11 comments, 6 blank), all re-run here at
+     REDONE at X_eTaL-video d35ae92 (outline.md, stages 01-10, head.xtl 41 lines = 24 code, 11 comments, 6 blank; then the four-line help, uncommitted at 11:03, 42 = 25+11+6), all re-run here at
      530594b8 and the sections rewritten in the new order. Was: PENDING REDO (Mike to the -video agent, 2026-12-17): help first as a ONE-LINE string; later a multi-line raw-string help that holds
      nested quotes (the point of the raw string), with -h/--help and -v/--version on one line; the version a one-line string, not raw;
      a more compact final listing (one page). Rewrite the Help, Version and finished-program sections from the redone stages.
@@ -276,12 +276,13 @@ Adding this step found a regression in X_eTaL: a recent change read every file b
 
 ## Help on several lines, and a version
 
-The help grows to three lines, and one of them quotes an example command, quotes and all. A raw string holds both: an `r` before the opening quote, and the text runs over as many lines as it needs, exactly as typed. Since this one holds double quotes of its own, it is marked with a `#` at both ends, and it ends only at a quote followed by a `#`. The version is a plain string again, on one line, printed for `-v` or `--version`:
+The help grows to four lines, and the last quotes an example command, quotes and all. A raw string holds both: an `r` before the opening quote, and the text runs over as many lines as it needs, exactly as typed. Since this one holds double quotes of its own, it is marked with a `#` at both ends, and it ends only at a quote followed by a `#`. The version is a plain string again, on one line, printed for `-v` or `--version`:
 
 ```xetal
-usage ← r#"usage: head.xtl [-N | -n N] [FILE]  (the first N lines, 10 by default)
-  -h, --help  this help      -v, --version  the version
-With no FILE, standard input: "seq 100 | head.xtl -3"."#
+usage ← r#"usage: head.xtl [-N | -n N] [FILE]
+  -N, -n N  the first N lines (10 by default)
+  -h, --help  -v, --version  this help, the version
+With no FILE, standard input: "seq 9 | head.xtl -3"."#
 
 version ← "head.xtl 1.0 (2026-12-17)"
 
@@ -290,9 +291,10 @@ version ← "head.xtl 1.0 (2026-12-17)"
 
 ```
 $ xetal run head.xtl --help
-usage: head.xtl [-N | -n N] [FILE]  (the first N lines, 10 by default)
-  -h, --help  this help      -v, --version  the version
-With no FILE, standard input: "seq 100 | head.xtl -3".
+usage: head.xtl [-N | -n N] [FILE]
+  -N, -n N  the first N lines (10 by default)
+  -h, --help  -v, --version  this help, the version
+With no FILE, standard input: "seq 9 | head.xtl -3".
 $ xetal run head.xtl --version
 head.xtl 1.0 (2026-12-17)
 ```
@@ -342,7 +344,7 @@ u:m_ain : Box Char -> Char
 Char
 ```
 
-The finished head.xtl is 41 lines: 24 of code, 11 of comments and 6 blank.
+The finished head.xtl is 42 lines: 25 of code, 11 of comments and 6 blank.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -358,6 +360,37 @@ A second X_eTaL program: a command-line tool, built step by step and run from th
 <img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
 </div>
 
+## Takeaways
+
+- **A real tool, small.** Head takes a count, `-n`, help and a version; it says clearly when it is used wrong, exits with 1 when it fails, and works in a pipe, in 25 lines of code.
+- **One step at a time.** Each step is the whole program, run from the shell; two mistakes are made on purpose, and X_eTaL's messages say what went wrong and where.
+- **Text is an array.** Finding the lines takes no loop: compare every character with a newline at once, find where they are, pick the Nth and take up to it.
+- **Let a library read the words.** Args turns the command line into a count, options, help and the files, so main stays a few lines long.
+- **A tool among tools.** Standard input, pipes, redirects, a `#!` line and `chmod +x`.
+
+The X_eTaL it shows:
+
+| Feature | In head.xtl |
+|---------|-------------|
+| Running a program | `xetal run FILE words…`; `⎕ARGS`{:.language-xetal}, the words, as boxed texts |
+| Files | `⎕N̲GET`{:.language-xetal} reads a whole file as text, and `/dev/stdin` reads standard input |
+| Functions | `{ n t → … }`{:.language-xetal}, user names with the `u:` prefix, local names with `←` |
+| Returning early | a guard, `condition ? value` |
+| Arrays of text | `=` against every character at once; `w̲here`{:.language-xetal}, `s̲elect`{:.language-xetal}, `t̲ake`{:.language-xetal}, `t̲ally`{:.language-xetal}, `f̲irst`{:.language-xetal} |
+| Boxes and conversions | `e̲nclose`{:.language-xetal}, `d̲isclose`{:.language-xetal}; `f̲ormat`{:.language-xetal} (number to text), `n̲umbers`{:.language-xetal} (text to numbers), `f̲loor`{:.language-xetal} |
+| Booleans are numbers | `0 < (-v given) + (--version given)` is an "or" |
+| Libraries | `"ar:" u̲se< "Args"`{:.language-xetal}, a prefix; searched beside the file, in `userlibs/`, in `XETAL_PATH` and among the standard libraries |
+| Args | `ᵃʳc̲ount`{:.language-xetal}, `ᵃʳr̲est`{:.language-xetal}, `ᵃʳo̲r`{:.language-xetal}, `ᵃʳh̲elp?`{:.language-xetal}, `ᵃʳf̲lag?`{:.language-xetal} |
+| Strings | one line in double quotes; a raw string, `r"…"`, over several lines exactly as typed; `r#"…"#` holding quotes of its own |
+| Errors | `error[io]`, `error[library-not-found]`, with the place in the source; `⎕P̲ANIC`{:.language-xetal} stops with a message and exit code 1 |
+| A command | `#!/usr/bin/env xetal`, then `chmod +x` |
+| Checking | doc tests in comments (`xetal doc --test`); types worked out, none written (`xetal type`); `xetal lint` clean |
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## The finished program
 
 ```xetal
@@ -366,9 +399,10 @@ A second X_eTaL program: a command-line tool, built step by step and run from th
 "ar:" u̲se< "Args"
 
 ⍝│ Printed for -h or --help.
-usage ← r#"usage: head.xtl [-N | -n N] [FILE]  (the first N lines, 10 by default)
-  -h, --help  this help      -v, --version  the version
-With no FILE, standard input: "seq 100 | head.xtl -3"."#
+usage ← r#"usage: head.xtl [-N | -n N] [FILE]
+  -N, -n N  the first N lines (10 by default)
+  -h, --help  -v, --version  this help, the version
+With no FILE, standard input: "seq 9 | head.xtl -3"."#
 
 ⍝│ Printed for -v or --version.
 version ← "head.xtl 1.0 (2026-12-17)"
