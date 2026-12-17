@@ -25,6 +25,9 @@ repo_urls:
      stage 10 = head.xtl. head.xtl: 47 lines = 28 code, 12 comments, 7 blank. UPDATED 2026-12-17 ~10:00 for the 11-step lesson
      (help and version as raw strings, mistakes, standard input, pipes), run at the pin 530594b8, which has X_eTaL dfa83942 (pipes read
      again; the regression the stdin step found, docs/xetal-asks.md). lesson.json, lesson.mjs and stages 06-10 still uncommitted then.
+     PENDING REDO (Mike to the -video agent, 2026-12-17): help first as a ONE-LINE string; later a multi-line raw-string help that holds
+     nested quotes (the point of the raw string), with -h/--help and -v/--version on one line; the version a one-line string, not raw;
+     a more compact final listing (one page). Rewrite the Help, Version and finished-program sections from the redone stages.
      Lead image: Mike's block-glass-prompt.jpg (Dropbox), green keyed to transparency, clipped to the window (no shadow), contrast raised and edges made more opaque; a dark-mode pair (-dark, luminance inverted) so the prompt shows on both. no-invert.
      TODO: the Code links (head.xtl, stages/) 404 until the lesson is pushed; the Args anchor on the libraries page; the "Every stage"
      details (stages-md.sh) once pushed; video_url, video_title, the Video row; the date by the upload (12/18 a guess); re-check
