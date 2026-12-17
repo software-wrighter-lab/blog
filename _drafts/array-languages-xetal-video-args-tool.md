@@ -23,12 +23,13 @@ repo_urls:
      rendered with X_eTaL-video's bin/xetal render; every run repeated as lesson.mjs does (each stage copied to head.xtl, notes.txt
      one..twelve, XETAL_PATH = X_eTaL-libraries/libs/Args/src). stages/NN is the program after a step; stage 04 serves steps 4 and 5,
      stage 08 = head.xtl. head.xtl: 30 lines = 16 code, 9 comments, 5 blank.
-     Lead image: Mike's block-glass-prompt.jpg (Dropbox), green keyed to transparency, clipped to the window (no shadow), no-invert.
+     Lead image: Mike's block-glass-prompt.jpg (Dropbox), green keyed to transparency, clipped to the window (no shadow), contrast raised and edges made more opaque; a dark-mode pair (-dark, luminance inverted) so the prompt shows on both. no-invert.
      TODO: the Code links (head.xtl, stages/) 404 until the lesson is pushed; the Args anchor on the libraries page; the "Every stage"
      details (stages-md.sh) once pushed; video_url, video_title, the Video row; the date by the upload (12/18 a guess); re-check
      against the final lesson; Mike's go. -->
 
-<img src="{{ '/assets/images/posts/block-glass-prompt.webp' | relative_url }}" class="post-marker no-invert" alt="A terminal window made of clear glass: a title bar with three small buttons, and a prompt, a greater-than sign and a cursor, raised in the glass, on a transparent background" style="width: 205px;">
+<img src="{{ '/assets/images/posts/block-glass-prompt.webp' | relative_url }}" class="post-marker no-invert theme-light-only" alt="A terminal window made of clear glass: a title bar with three small buttons, and a prompt, a greater-than sign and a cursor, raised in the glass, on a transparent background" style="width: 205px;">
+<img src="{{ '/assets/images/posts/block-glass-prompt-dark.webp' | relative_url }}" class="post-marker no-invert theme-dark-only" alt="" style="width: 205px;">
 
 The latest episode of my video series on array programming writes a second program, a small command-line tool: head, which prints the first lines of a file, ten unless you ask for more or fewer. It has help, and it says clearly when it is used wrong. It is built in the shell, one step at a time, and run after every step. A library reads the words on the command line, and at the end the file runs like any other command.
 
