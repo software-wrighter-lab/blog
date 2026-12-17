@@ -27,12 +27,12 @@ repo_urls:
      stage 10 = head.xtl. head.xtl: 47 lines = 28 code, 12 comments, 7 blank. UPDATED 2026-12-17 ~10:00 for the 11-step lesson
      (help and version as raw strings, mistakes, standard input, pipes), run at the pin 530594b8, which has X_eTaL dfa83942 (pipes read
      again; the regression the stdin step found, docs/xetal-asks.md). lesson.json, lesson.mjs and stages 06-10 still uncommitted then.
-     REDONE at X_eTaL-video d35ae92 (outline.md, stages 01-10, head.xtl 41 lines = 24 code, 11 comments, 6 blank; then the four-line help, uncommitted at 11:03, 42 = 25+11+6), all re-run here at
+     REDONE at X_eTaL-video d35ae92 (outline.md, stages 01-10, head.xtl 41 lines = 24 code, 11 comments, 6 blank; then the four-line help, pushed in 349ea0d, 42 = 25+11+6), all re-run here at
      530594b8 and the sections rewritten in the new order. Was: PENDING REDO (Mike to the -video agent, 2026-12-17): help first as a ONE-LINE string; later a multi-line raw-string help that holds
      nested quotes (the point of the raw string), with -h/--help and -v/--version on one line; the version a one-line string, not raw;
      a more compact final listing (one page). Rewrite the Help, Version and finished-program sections from the redone stages.
      Lead image: Mike's block-glass-prompt.jpg (Dropbox), green keyed to transparency, clipped to the window (no shadow), contrast raised and edges made more opaque; a dark-mode pair (-dark, luminance inverted) so the prompt shows on both. no-invert.
-     TODO: the Code links are live (d35ae92); the Args anchor on the libraries page; the "Every stage"
+     TODO: the Code links are live (d35ae92); the "Every stage"
      details (stages-md.sh) once pushed; the date by the upload (12/18 a guess); re-check
      against the final lesson; Mike's go. -->
 
@@ -49,7 +49,7 @@ The latest episode of my video series on array programming writes a second progr
 |----------|------|
 | **Video** | [A Command-Line Tool in X_eTaL: Array Languages #20](https://www.youtube.com/watch?v=wdnYm4t_FjM)<br>[![Video](https://img.youtube.com/vi/wdnYm4t_FjM/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=wdnYm4t_FjM) |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
-| **Live pages** | [the libraries page](https://softwarewrighter.github.io/X_eTaL-libraries/), [Args](https://softwarewrighter.github.io/X_eTaL-libraries/#Args/example) |
+| **Live pages** | [the libraries page](https://softwarewrighter.github.io/X_eTaL-libraries/), [Args, its head demo](https://softwarewrighter.github.io/X_eTaL-libraries/#Args/head) |
 | **Code** | [the finished program](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-16-args-tool/head.xtl) (as typed), [the stages](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/al-16-args-tool/stages), [Args](https://github.com/softwarewrighter/X_eTaL-libraries/tree/main/libs/Args), [X_eTaL](https://github.com/softwarewrighter/X_eTaL) |
 | **Related posts** | [Your First X_eTaL Program](/2026/12/16/array-languages-xetal-video-first-program/), [X_eTaL Tools](/2026/12/04/programming-language-tools-xetal/), [X_eTaL-libraries](/2026/10/09/array-languages-xetal-libraries/) |
 | **The series** | [Array Languages: every post](/series/#array-languages) |
