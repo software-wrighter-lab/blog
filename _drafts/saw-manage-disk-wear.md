@@ -54,6 +54,8 @@ An SSD can be written only so many times before it wears out, and its maker rate
 
 On a MacBook Pro the SSD is soldered to the board; on a Mac Studio it is a proprietary module. When it wears out, the repair is expensive. The Linux machines take ordinary drives that I can swap in an afternoon. So the cheap drives should take the heavy writing: build output, agent logs, scratch workspaces and downloads. The Macs keep what only they can do: native Apple builds and the work that needs Apple Silicon's GPU.
 
+My measurements are unscientific estimates. The first month, I used less than 2% of my SSD's estimated life. As my usage increased, I used more than 12% in five months, so I am averaging over 2% a month. A Mac should last more than eight years, and I want to make sure the wear on its expensive-to-replace SSD stays under 2% a month.
+
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
 <img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
