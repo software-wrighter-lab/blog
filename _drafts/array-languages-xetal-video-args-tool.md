@@ -7,7 +7,7 @@ keywords: "X_eTaL command-line tool, head in X_eTaL, ARGS, command-line argument
 abstract: "Fortieth in the Array Languages series: the episode of the video series that teaches array programming with X_eTaL builds a second program, a small command-line tool: head, the first lines of a file. It is built step by step in the shell and run after every step: the words on the command line, reading a file, the first ten lines by where its newlines are, the Args library for counts and options, help as a one-line string, a clear mistake with exit code 1, standard input so it works in a pipe, then help on several lines as a raw string that quotes an example, and a version, and last, a file that runs like any other command. Adding the pipe found a regression in X_eTaL, since fixed."
 series: "Array Languages"
 series_part: 40
-date: 2026-12-18 00:15:00 -0800
+date: 2026-12-17 00:15:00 -0800
 video_url: "https://www.youtube.com/watch?v=wdnYm4t_FjM"
 video_title: "A Command-Line Tool in X_eTaL: Array Languages #20"
 repo_urls:
@@ -18,23 +18,6 @@ repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL-libraries"
     title: "X_eTaL-libraries"
 ---
-
-<!-- DRAFT (2026-12-17), Mike: "start on a draft for the next AL video in the AL series; use block-glass-prompt.jpg".
-     Written from X_eTaL-video lessons/al-16-args-tool, UNCOMMITTED in Mike's checkout on 2026-12-17 08:46 (lesson.json, lesson.mjs,
-     head.xtl, stages/01-08, notes.txt; the review page http://127.0.0.1:8427/X_eTaL-video/review/al-16-args-tool/). Every block
-     rendered with X_eTaL-video's bin/xetal render; every run repeated as lesson.mjs does (each stage copied to head.xtl, notes.txt
-     "first line".."twelfth line", no final newline, from 53e973f; XETAL_PATH = X_eTaL-libraries/libs/Args/src). stages/NN is the program after a step; stage 04 serves steps 4 and 5,
-     stage 10 = head.xtl. head.xtl: 47 lines = 28 code, 12 comments, 7 blank. UPDATED 2026-12-17 ~10:00 for the 11-step lesson
-     (help and version as raw strings, mistakes, standard input, pipes), run at the pin 530594b8, which has X_eTaL dfa83942 (pipes read
-     again; the regression the stdin step found, docs/xetal-asks.md). lesson.json, lesson.mjs and stages 06-10 still uncommitted then.
-     REDONE at X_eTaL-video d35ae92 (outline.md, stages 01-10, head.xtl 41 lines = 24 code, 11 comments, 6 blank; then the four-line help, pushed in 349ea0d, 42 = 25+11+6), all re-run here at
-     530594b8 and the sections rewritten in the new order. Was: PENDING REDO (Mike to the -video agent, 2026-12-17): help first as a ONE-LINE string; later a multi-line raw-string help that holds
-     nested quotes (the point of the raw string), with -h/--help and -v/--version on one line; the version a one-line string, not raw;
-     a more compact final listing (one page). Rewrite the Help, Version and finished-program sections from the redone stages.
-     Lead image: Mike's block-glass-prompt.jpg (Dropbox), green keyed to transparency, clipped to the window (no shadow), contrast raised and edges made more opaque; a dark-mode pair (-dark, luminance inverted) so the prompt shows on both. no-invert.
-     TODO: the Code links are live (d35ae92); the "Every stage"
-     details (stages-md.sh) once pushed; the date by the upload (12/18 a guess); re-check
-     against the final lesson; Mike's go. -->
 
 <img src="{{ '/assets/images/posts/block-glass-prompt.webp' | relative_url }}" class="post-marker no-invert theme-light-only" alt="A terminal window made of clear glass: a title bar with three small buttons, and a prompt, a greater-than sign and a cursor, raised in the glass, on a transparent background" style="width: 205px;">
 <img src="{{ '/assets/images/posts/block-glass-prompt-dark.webp' | relative_url }}" class="post-marker no-invert theme-dark-only" alt="" style="width: 205px;">
