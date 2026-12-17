@@ -56,7 +56,7 @@ On a MacBook Pro the SSD is soldered to the board; on a Mac Studio it is a propr
 
 My measurements are unscientific estimates. The first month, I used less than 2% of my SSD's estimated life. As my usage increased, I used more than 12% in five months, so I am averaging over 2% a month. A Mac should last more than eight years, and I want to make sure the wear on its expensive-to-replace SSD stays under 2% a month.
 
-It will be interesting to see how much life is left on all my other Linux server drives. You cannot manage what you cannot measure, so this tool will provide the measurements I need.
+It will be interesting to see how much life is left on all my other Linux server drives. You cannot manage what you cannot measure, so this tool will provide the measurements I need and the tools to let me control which drives get used.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
