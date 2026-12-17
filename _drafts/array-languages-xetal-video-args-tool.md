@@ -2,9 +2,9 @@
 layout: post
 title: "Array Languages #40: A Command-Line Tool in X_eTaL, head, Step by Step"
 categories: [programming-languages, array-languages, video]
-tags: [array-languages, x-etal, xetal, command-line, cli, head, args, libraries, xetal-path, shebang, doc-tests, types, video, teaching]
+tags: [array-languages, x-etal, xetal, command-line, cli, head, args, libraries, xetal-path, shebang, raw-strings, standard-input, pipes, doc-tests, types, video, teaching]
 keywords: "X_eTaL command-line tool, head in X_eTaL, ARGS, command-line arguments, Args library, options and help, NGET read a file, PANIC exit code, XETAL_PATH, library not found, use a library, shebang, executable script, doc tests, xetal doc --test, xetal type, array languages video series"
-abstract: "Fortieth in the Array Languages series: the episode of the video series that teaches array programming with X_eTaL builds a second program, a small command-line tool: head, the first lines of a file. It is built step by step in the shell and run after every step: the words on the command line, reading a file, the first ten lines by where its newlines are, the Args library for counts, options and help, a clear mistake with exit code 1, and last, a file that runs like any other command."
+abstract: "Fortieth in the Array Languages series: the episode of the video series that teaches array programming with X_eTaL builds a second program, a small command-line tool: head, the first lines of a file. It is built step by step in the shell and run after every step: the words on the command line, reading a file, the first ten lines by where its newlines are, the Args library for counts and options, help and a version as raw strings of several lines, a clear mistake with exit code 1, standard input so it works in a pipe, and last, a file that runs like any other command. Adding the pipe found a regression in X_eTaL, since fixed."
 series: "Array Languages"
 series_part: 40
 date: 2026-12-18 00:15:00 -0800
@@ -22,7 +22,9 @@ repo_urls:
      head.xtl, stages/01-08, notes.txt; the review page http://127.0.0.1:8427/X_eTaL-video/review/al-16-args-tool/). Every block
      rendered with X_eTaL-video's bin/xetal render; every run repeated as lesson.mjs does (each stage copied to head.xtl, notes.txt
      one..twelve, XETAL_PATH = X_eTaL-libraries/libs/Args/src). stages/NN is the program after a step; stage 04 serves steps 4 and 5,
-     stage 08 = head.xtl. head.xtl: 30 lines = 16 code, 9 comments, 5 blank.
+     stage 10 = head.xtl. head.xtl: 47 lines = 28 code, 12 comments, 7 blank. UPDATED 2026-12-17 ~10:00 for the 11-step lesson
+     (help and version as raw strings, mistakes, standard input, pipes), run at the pin 530594b8, which has X_eTaL dfa83942 (pipes read
+     again; the regression the stdin step found, docs/xetal-asks.md). lesson.json, lesson.mjs and stages 06-10 still uncommitted then.
      Lead image: Mike's block-glass-prompt.jpg (Dropbox), green keyed to transparency, clipped to the window (no shadow), contrast raised and edges made more opaque; a dark-mode pair (-dark, luminance inverted) so the prompt shows on both. no-invert.
      TODO: the Code links (head.xtl, stages/) 404 until the lesson is pushed; the Args anchor on the libraries page; the "Every stage"
      details (stages-md.sh) once pushed; video_url, video_title, the Video row; the date by the upload (12/18 a guess); re-check
@@ -31,7 +33,7 @@ repo_urls:
 <img src="{{ '/assets/images/posts/block-glass-prompt.webp' | relative_url }}" class="post-marker no-invert theme-light-only" alt="A terminal window made of clear glass: a title bar with three small buttons, and a prompt, a greater-than sign and a cursor, raised in the glass, on a transparent background" style="width: 205px;">
 <img src="{{ '/assets/images/posts/block-glass-prompt-dark.webp' | relative_url }}" class="post-marker no-invert theme-dark-only" alt="" style="width: 205px;">
 
-The latest episode of my video series on array programming writes a second program, a small command-line tool: head, which prints the first lines of a file, ten unless you ask for more or fewer. It has help, and it says clearly when it is used wrong. It is built in the shell, one step at a time, and run after every step. A library reads the words on the command line, and at the end the file runs like any other command.
+The latest episode of my video series on array programming writes a second program, a small command-line tool: head, which prints the first lines of a file, ten unless you ask for more or fewer. It has help and a version, it works in a pipe, and it says clearly when it is used wrong. It is built in the shell, one step at a time, and run after every step. A library reads the words on the command line, and at the end the file runs like any other command.
 
 <!--more-->
 
@@ -193,33 +195,71 @@ two
 <img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
 </div>
 
-## Help, and mistakes
+## Help, on several lines
 
-`-h` or `--help` prints how to use the tool; `ᵃʳh̲elp?`{:.language-xetal} asks whether either was given, and the `?` returns early with the usage. Two files, or none, is a mistake: `⎕P̲ANIC`{:.language-xetal} stops the program with the usage, and the exit code is 1, so a script can tell that it failed:
+The usage is several lines of text, so it is written as a raw string: an `r` before the quotes, and the text runs over as many lines as it needs, exactly as typed. `-h` or `--help` returns it early; `ᵃʳh̲elp?`{:.language-xetal} asks whether either was given:
 
 ```xetal
-usage ← "usage: head.xtl [-N | -n N] FILE  (the first N lines of FILE, 10 by default)"
+usage ← r"usage: head.xtl [-N | -n N] [FILE]
+  -N, -n N       print the first N lines (10 by default)
+  -h, --help     print this help
+  -v, --version  print the version"
 
 ᵘm̲ain ← { w →
   ᵃʳh̲elp? w ? usage
-  d ← f̲ormat 10 ᵃʳc̲ount w
-  n ← f̲loor f̲irst n̲umbers ("-n", d) ᵃʳo̲r w
-  f ← (e̲nclose "-n") ᵃʳr̲est w
-  1 ≠ t̲ally f ? ⎕P̲ANIC usage
-  n ᵘh̲ead ⎕N̲GET d̲isclose f̲irst f
+  ⋯
 }
 ```
 
 ```
 $ xetal run head.xtl --help
-usage: head.xtl [-N | -n N] FILE  (the first N lines of FILE, 10 by default)
-$ xetal run head.xtl notes.txt notes.txt
-error[panic]: usage: head.xtl [-N | -n N] FILE  (the first N lines of FILE, 10 by default)
-  --> head.xtl:20:19
-   |
-20 |   1 != t_ally f ? []P_ANIC usage
-   |                   ^^^^^^^^^^^^^^
-$ echo $?
+usage: head.xtl [-N | -n N] [FILE]
+  -N, -n N       print the first N lines (10 by default)
+  -h, --help     print this help
+  -v, --version  print the version
+```
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## A version
+
+Three lines again: a name, a version and a date. This text holds double quotes of its own, so the raw string is marked with a `#` at both ends, and it ends only at a quote followed by a `#`. `-v` or `--version` prints it:
+
+```xetal
+version ← r#"head.xtl, "the first lines of a file"
+version 1.0
+2026-12-17"#
+
+  0 < ("-v" ᵃʳf̲lag? w) + "--version" ᵃʳf̲lag? w ? version
+```
+
+```
+$ xetal run head.xtl --version
+head.xtl, "the first lines of a file"
+version 1.0
+2026-12-17
+```
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Mistakes
+
+Two files is a mistake, and so, for now, is none. `⎕P̲ANIC`{:.language-xetal} stops the program with a short message, and the exit code is 1, so a script can tell that it failed:
+
+```xetal
+  1 ≠ t̲ally f ? ⎕P̲ANIC "head.xtl: give one file (see --help)"
+```
+
+```
+$ xetal run head.xtl notes.txt notes.txt 2>&1 | head -1
+error[panic]: head.xtl: give one file (see --help)
+$ xetal run head.xtl notes.txt notes.txt 2>/dev/null; echo $?
 1
 ```
 
@@ -228,16 +268,48 @@ $ echo $?
 <img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
 </div>
 
+## Standard input
+
+Now no file means standard input. `ᵘt̲ext`{:.language-xetal} gets the file, or standard input when no file is named; more than one file is still a mistake:
+
+```xetal
+ᵘt̲ext ← { f →
+  0 = t̲ally f ? ⎕N̲GET "/dev/stdin"
+  ⎕N̲GET d̲isclose f̲irst f
+}
+
+  1 < t̲ally f ? ⎕P̲ANIC "head.xtl: one file at most (see --help)"
+  n ᵘh̲ead ᵘt̲ext f
+```
+
+So head works in a pipe, after `cat`, and with a redirect from a file:
+
+```
+$ cat notes.txt | xetal run head.xtl -2
+one
+two
+$ xetal run head.xtl -2 < notes.txt
+one
+two
+```
+
+Adding this step found a regression in X_eTaL: a recent change read every file by seeking to its end, and a pipe cannot seek, so reading standard input from a pipe failed with "Illegal seek" (a redirect from a file still worked). It is fixed in [dfa83942](https://github.com/softwarewrighter/X_eTaL/commit/dfa83942), with the first tests that read from a pipe.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## A command, checked
 
-Last, make it a command. A first line, `#!/usr/bin/env xetal`, names X_eTaL as the program that runs it. Make the file executable, and run it like any other tool:
+Last, make it a command. A first line, `#!/usr/bin/env xetal`, names X_eTaL as the program that runs it. Make the file executable, and it takes its place in a pipe like any other tool, here the first three of a thousand numbers:
 
 ```
 $ chmod +x head.xtl
-$ ./head.xtl -3 notes.txt
-one
-two
-three
+$ seq 1000 | ./head.xtl -3
+1
+2
+3
 ```
 
 Head has an example in its comment, with the answer, and `xetal doc --test` runs every example in the file:
@@ -256,17 +328,19 @@ u:h_ead >> 2 u:h_ead "a\nb\nc\n" ... ok
 doc test result: ok. 1 passed; 0 failed
 ```
 
-`xetal type` lists the type of every definition. Head takes a whole number and a text and gives a text; main takes the boxed words. None of these types was written down:
+`xetal type` lists the type of every definition. Head takes a whole number and a text and gives a text; text and main take the boxed words. None of these types was written down:
 
 ```
 $ xetal type head.xtl
 usage : Char
+version : Char
 u:h_ead : Int -> Char -> Char
+u:t_ext : Box Char -> Char
 u:m_ain : Box Char -> Char
 Char
 ```
 
-The finished head.xtl is 30 lines: 16 of code, 9 of comments and 5 blank.
+The finished head.xtl is 47 lines: 28 of code, 12 of comments and 7 blank.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -275,7 +349,7 @@ The finished head.xtl is 30 lines: 16 of code, 9 of comments and 5 blank.
 
 ## In short
 
-A second X_eTaL program: a command-line tool, built step by step and run from the shell after every step. A library reads the words, help and mistakes are handled, and it runs like any other command. The exercise: write tail, the last lines of a file, starting from head. Next time: tuples, structured data, and files that hold only data, written in X_eTaL itself.
+A second X_eTaL program: a command-line tool, built step by step and run from the shell after every step. A library reads the words, raw strings hold text of many lines, standard input makes it work in a pipe, and it runs like any other command. The exercise: write tail, the last lines of a file, starting from head. Next time: tuples, structured data, and files that hold only data, written in X_eTaL itself.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -286,12 +360,21 @@ A second X_eTaL program: a command-line tool, built step by step and run from th
 
 ```xetal
 ⍝!/usr/bin/env xetal
-⍝│ head.xtl: the first lines of a file, as head prints them.
+⍝│ head.xtl: the first lines of a file, or of standard input, as head prints them.
 
 "ar:" u̲se< "Args"
 
-⍝│ The text printed for -h or --help, and for a mistake.
-usage ← "usage: head.xtl [-N | -n N] FILE  (the first N lines of FILE, 10 by default)"
+⍝│ The text printed for -h or --help.
+usage ← r"usage: head.xtl [-N | -n N] [FILE]
+  -N, -n N       print the first N lines (10 by default)
+  -h, --help     print this help
+  -v, --version  print the version
+With no FILE, read standard input."
+
+⍝│ The text printed for -v or --version.
+version ← r#"head.xtl, "the first lines of a file"
+version 1.0
+2026-12-17"#
 
 ⍝│ u:h_ead (n, t): the first n lines of the text t.
 ⍝│ >> 2 u:h_ead "a\nb\nc\n"
@@ -303,15 +386,23 @@ usage ← "usage: head.xtl [-N | -n N] FILE  (the first N lines of FILE, 10 by d
   ((n s̲elect e) − 1) t̲ake t
 }
 
-⍝│ u:m_ain w: the usage for -h or --help, else the head of the one
-⍝│ file the words w name; anything else is a mistake.
+⍝│ u:t_ext f: the text of the file named in f, or of standard input
+⍝│ when f is empty.
+ᵘt̲ext ← { f →
+  0 = t̲ally f ? ⎕N̲GET "/dev/stdin"
+  ⎕N̲GET d̲isclose f̲irst f
+}
+
+⍝│ u:m_ain w: the usage or the version when asked for, else the head
+⍝│ of the file the words w name, or of standard input.
 ᵘm̲ain ← { w →
   ᵃʳh̲elp? w ? usage
+  0 < ("-v" ᵃʳf̲lag? w) + "--version" ᵃʳf̲lag? w ? version
   d ← f̲ormat 10 ᵃʳc̲ount w
   n ← f̲loor f̲irst n̲umbers ("-n", d) ᵃʳo̲r w
   f ← (e̲nclose "-n") ᵃʳr̲est w
-  1 ≠ t̲ally f ? ⎕P̲ANIC usage
-  n ᵘh̲ead ⎕N̲GET d̲isclose f̲irst f
+  1 < t̲ally f ? ⎕P̲ANIC "head.xtl: one file at most (see --help)"
+  n ᵘh̲ead ᵘt̲ext f
 }
 
 ᵘm̲ain ⎕ARGS
