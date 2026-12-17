@@ -21,7 +21,7 @@ repo_urls:
      Written from X_eTaL-video lessons/al-16-args-tool, UNCOMMITTED in Mike's checkout on 2026-12-17 08:46 (lesson.json, lesson.mjs,
      head.xtl, stages/01-08, notes.txt; the review page http://127.0.0.1:8427/X_eTaL-video/review/al-16-args-tool/). Every block
      rendered with X_eTaL-video's bin/xetal render; every run repeated as lesson.mjs does (each stage copied to head.xtl, notes.txt
-     one..twelve, XETAL_PATH = X_eTaL-libraries/libs/Args/src). stages/NN is the program after a step; stage 04 serves steps 4 and 5,
+     "first line".."twelfth line", no final newline, from 53e973f; XETAL_PATH = X_eTaL-libraries/libs/Args/src). stages/NN is the program after a step; stage 04 serves steps 4 and 5,
      stage 10 = head.xtl. head.xtl: 47 lines = 28 code, 12 comments, 7 blank. UPDATED 2026-12-17 ~10:00 for the 11-step lesson
      (help and version as raw strings, mistakes, standard input, pipes), run at the pin 530594b8, which has X_eTaL dfa83942 (pipes read
      again; the regression the stdin step found, docs/xetal-asks.md). lesson.json, lesson.mjs and stages 06-10 still uncommitted then.
@@ -57,7 +57,7 @@ The latest episode of my video series on array programming writes a second progr
 
 ## The words on the command line
 
-The test file, notes.txt, has twelve lines: one, two, three, up to twelve. Each step is the whole program, saved as head.xtl and run with `xetal run head.xtl` and the tool's own words after it.
+The test file, notes.txt, has twelve lines: "first line", "second line" and so on, down to "twelfth line". Each step is the whole program, saved as head.xtl and run with `xetal run head.xtl` and the tool's own words after it.
 
 The first program is one name. `⎕ARGS`{:.language-xetal} is the words on the command line, as a list of boxed texts:
 
@@ -82,12 +82,12 @@ Next, open the file the first word names. `⎕N̲GET`{:.language-xetal} reads a 
 
 ```
 $ xetal run head.xtl notes.txt | tail -3
-eleven
-twelve
-
+tenth line
+eleventh line
+twelfth line
 ```
 
-The whole file, down to twelve.
+The whole file, down to the twelfth line.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -111,9 +111,9 @@ Head finds where each line ends, the positions of the newlines, and takes the te
 
 ```
 $ xetal run head.xtl notes.txt | tail -3
-eight
-nine
-ten
+eighth line
+ninth line
+tenth line
 ```
 
 `w̲here`{:.language-xetal} gives the positions where a comparison is true; `?` returns early, here the whole text when it has no more than `n` lines. Now ask for three lines, and `-3` is taken as the name of the file:
@@ -165,9 +165,9 @@ Main takes the words. `ᵃʳc̲ount`{:.language-xetal} gives the number after a 
 
 ```
 $ xetal run head.xtl -3 notes.txt
-one
-two
-three
+first line
+second line
+third line
 ```
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
@@ -190,8 +190,8 @@ Head also takes `-n` and a number. `ᵃʳo̲r`{:.language-xetal} gives the value
 
 ```
 $ xetal run head.xtl -n 2 notes.txt
-one
-two
+first line
+second line
 ```
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
@@ -260,11 +260,11 @@ So head works in a pipe, after `cat`, and with a redirect from a file:
 
 ```
 $ cat notes.txt | xetal run head.xtl -2
-one
-two
+first line
+second line
 $ xetal run head.xtl -2 < notes.txt
-one
-two
+first line
+second line
 ```
 
 Adding this step found a regression in X_eTaL: a recent change read every file by seeking to its end, and a pipe cannot seek, so reading standard input from a pipe failed with "Illegal seek" (a redirect from a file still worked). It is fixed in [dfa83942](https://github.com/softwarewrighter/X_eTaL/commit/dfa83942), with the first tests that read from a pipe.
