@@ -8,6 +8,8 @@ abstract: "Fortieth in the Array Languages series: the episode of the video seri
 series: "Array Languages"
 series_part: 40
 date: 2026-12-18 00:15:00 -0800
+video_url: "https://www.youtube.com/watch?v=wdnYm4t_FjM"
+video_title: "A Command-Line Tool in X_eTaL: Array Languages #20"
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL"
     title: "X_eTaL"
@@ -31,7 +33,7 @@ repo_urls:
      a more compact final listing (one page). Rewrite the Help, Version and finished-program sections from the redone stages.
      Lead image: Mike's block-glass-prompt.jpg (Dropbox), green keyed to transparency, clipped to the window (no shadow), contrast raised and edges made more opaque; a dark-mode pair (-dark, luminance inverted) so the prompt shows on both. no-invert.
      TODO: the Code links are live (d35ae92); the Args anchor on the libraries page; the "Every stage"
-     details (stages-md.sh) once pushed; video_url, video_title, the Video row; the date by the upload (12/18 a guess); re-check
+     details (stages-md.sh) once pushed; the date by the upload (12/18 a guess); re-check
      against the final lesson; Mike's go. -->
 
 <img src="{{ '/assets/images/posts/block-glass-prompt.webp' | relative_url }}" class="post-marker no-invert theme-light-only" alt="A terminal window made of clear glass: a title bar with three small buttons, and a prompt, a greater-than sign and a cursor, raised in the glass, on a transparent background" style="width: 205px;">
@@ -45,7 +47,7 @@ The latest episode of my video series on array programming writes a second progr
 
 | Resource | Link |
 |----------|------|
-| **Video** | TODO: the video's title and link |
+| **Video** | [A Command-Line Tool in X_eTaL: Array Languages #20](https://www.youtube.com/watch?v=wdnYm4t_FjM)<br>[![Video](https://img.youtube.com/vi/wdnYm4t_FjM/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=wdnYm4t_FjM) |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Live pages** | [the libraries page](https://softwarewrighter.github.io/X_eTaL-libraries/), [Args](https://softwarewrighter.github.io/X_eTaL-libraries/#Args/example) |
 | **Code** | [the finished program](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-16-args-tool/head.xtl) (as typed), [the stages](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/al-16-args-tool/stages), [Args](https://github.com/softwarewrighter/X_eTaL-libraries/tree/main/libs/Args), [X_eTaL](https://github.com/softwarewrighter/X_eTaL) |
