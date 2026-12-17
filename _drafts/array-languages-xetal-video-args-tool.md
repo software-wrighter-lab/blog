@@ -1,0 +1,319 @@
+---
+layout: post
+title: "Array Languages #40: A Command-Line Tool in X_eTaL, head, Step by Step"
+categories: [programming-languages, array-languages, video]
+tags: [array-languages, x-etal, xetal, command-line, cli, head, args, libraries, xetal-path, shebang, doc-tests, types, video, teaching]
+keywords: "X_eTaL command-line tool, head in X_eTaL, ARGS, command-line arguments, Args library, options and help, NGET read a file, PANIC exit code, XETAL_PATH, library not found, use a library, shebang, executable script, doc tests, xetal doc --test, xetal type, array languages video series"
+abstract: "Fortieth in the Array Languages series: the episode of the video series that teaches array programming with X_eTaL builds a second program, a small command-line tool: head, the first lines of a file. It is built step by step in the shell and run after every step: the words on the command line, reading a file, the first ten lines by where its newlines are, the Args library for counts, options and help, a clear mistake with exit code 1, and last, a file that runs like any other command."
+series: "Array Languages"
+series_part: 40
+date: 2026-12-18 00:15:00 -0800
+repo_urls:
+  - url: "https://github.com/softwarewrighter/X_eTaL"
+    title: "X_eTaL"
+  - url: "https://github.com/softwarewrighter/X_eTaL-video"
+    title: "X_eTaL-video"
+  - url: "https://github.com/softwarewrighter/X_eTaL-libraries"
+    title: "X_eTaL-libraries"
+---
+
+<!-- DRAFT (2026-12-17), Mike: "start on a draft for the next AL video in the AL series; use block-glass-prompt.jpg".
+     Written from X_eTaL-video lessons/al-16-args-tool, UNCOMMITTED in Mike's checkout on 2026-12-17 08:46 (lesson.json, lesson.mjs,
+     head.xtl, stages/01-08, notes.txt; the review page http://127.0.0.1:8427/X_eTaL-video/review/al-16-args-tool/). Every block
+     rendered with X_eTaL-video's bin/xetal render; every run repeated as lesson.mjs does (each stage copied to head.xtl, notes.txt
+     one..twelve, XETAL_PATH = X_eTaL-libraries/libs/Args/src). stages/NN is the program after a step; stage 04 serves steps 4 and 5,
+     stage 08 = head.xtl. head.xtl: 30 lines = 16 code, 9 comments, 5 blank.
+     Lead image: Mike's block-glass-prompt.jpg (Dropbox), green keyed to transparency, clipped to the window (no shadow), no-invert.
+     TODO: the Code links (head.xtl, stages/) 404 until the lesson is pushed; the Args anchor on the libraries page; the "Every stage"
+     details (stages-md.sh) once pushed; video_url, video_title, the Video row; the date by the upload (12/18 a guess); re-check
+     against the final lesson; Mike's go. -->
+
+<img src="{{ '/assets/images/posts/block-glass-prompt.webp' | relative_url }}" class="post-marker no-invert" alt="A terminal window made of clear glass: a title bar with three small buttons, and a prompt, a greater-than sign and a cursor, raised in the glass, on a transparent background" style="width: 205px;">
+
+The latest episode of my video series on array programming writes a second program, a small command-line tool: head, which prints the first lines of a file, ten unless you ask for more or fewer. It has help, and it says clearly when it is used wrong. It is built in the shell, one step at a time, and run after every step. A library reads the words on the command line, and at the end the file runs like any other command.
+
+<!--more-->
+
+<div class="resource-box" markdown="1">
+
+| Resource | Link |
+|----------|------|
+| **Video** | TODO: the video's title and link |
+| **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
+| **Live pages** | [the libraries page](https://softwarewrighter.github.io/X_eTaL-libraries/), [Args](https://softwarewrighter.github.io/X_eTaL-libraries/#Args/example) |
+| **Code** | [the finished program](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-16-args-tool/head.xtl) (as typed), [the stages](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/al-16-args-tool/stages), [Args](https://github.com/softwarewrighter/X_eTaL-libraries/tree/main/libs/Args), [X_eTaL](https://github.com/softwarewrighter/X_eTaL) |
+| **Related posts** | [Your First X_eTaL Program](/2026/12/16/array-languages-xetal-video-first-program/), [X_eTaL Tools](/2026/12/04/programming-language-tools-xetal/), [X_eTaL-libraries](/2026/10/09/array-languages-xetal-libraries/) |
+| **The series** | [Array Languages: every post](/series/#array-languages) |
+| **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
+
+</div>
+
+## The words on the command line
+
+The test file, notes.txt, has twelve lines: one, two, three, up to twelve. Each step is the whole program, saved as head.xtl and run with `xetal run head.xtl` and the tool's own words after it.
+
+The first program is one name. `⎕ARGS`{:.language-xetal} is the words on the command line, as a list of boxed texts:
+
+```xetal
+⎕ARGS
+```
+
+```
+$ xetal run head.xtl -3 notes.txt
+┌→─────────────────┐
+│ ┌→─┐ ┌→────────┐ │
+│ │-3│ │notes.txt│ │
+│ └──┘ └─────────┘ │
+└∊─────────────────┘
+```
+
+Next, open the file the first word names. `⎕N̲GET`{:.language-xetal} reads a whole file as text:
+
+```xetal
+⎕N̲GET d̲isclose f̲irst ⎕ARGS
+```
+
+```
+$ xetal run head.xtl notes.txt | tail -3
+eleven
+twelve
+
+```
+
+The whole file, down to twelve.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## The first ten lines
+
+Head finds where each line ends, the positions of the newlines, and takes the text up to the tenth one. A shorter file is printed whole:
+
+```xetal
+⍝│ u:h_ead (n, t): the first n lines of the text t.
+ᵘh̲ead ← { n t →
+  e ← w̲here t = f̲irst "\n"
+  n ≥ t̲ally e ? t
+  ((n s̲elect e) − 1) t̲ake t
+}
+
+10 ᵘh̲ead ⎕N̲GET d̲isclose f̲irst ⎕ARGS
+```
+
+```
+$ xetal run head.xtl notes.txt | tail -3
+eight
+nine
+ten
+```
+
+`w̲here`{:.language-xetal} gives the positions where a comparison is true; `?` returns early, here the whole text when it has no more than `n` lines. Now ask for three lines, and `-3` is taken as the name of the file:
+
+```
+$ xetal run head.xtl -3 notes.txt
+error[io]: []N_GET: -3: No such file or directory (os error 2)
+ --> head.xtl:8:12
+  |
+8 | 10 u:h_ead []N_GET d_isclose f_irst []ARGS
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+```
+
+Reading the words by hand gets hard fast. A library does it for us.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## A library for the words
+
+`u̲se<`{:.language-xetal} brings in a library, here Args from [X_eTaL-libraries](https://github.com/softwarewrighter/X_eTaL-libraries), with a short prefix, `ar:`. Run it, and the library is not found:
+
+```
+$ xetal run head.xtl -3 notes.txt
+error[library-not-found]: no library "Args" (looked for Args.xtl and Args.xtlm beside head.xtl, in userlibs/, in XETAL_PATH and among the standard libraries)
+```
+
+The message says where X_eTaL looked: beside the file, in a folder of user libraries, in a path variable and among its standard libraries. So add the library's folder to the path:
+
+```
+$ export XETAL_PATH=~/X_eTaL-libraries/libs/Args/src
+```
+
+Main takes the words. `ᵃʳc̲ount`{:.language-xetal} gives the number after a dash, or ten; `ᵃʳr̲est`{:.language-xetal} gives the words that are not options, here the one file:
+
+```xetal
+"ar:" u̲se< "Args"
+
+ᵘm̲ain ← { w →
+  n ← 10 ᵃʳc̲ount w
+  f ← (e̲nclose "-n") ᵃʳr̲est w
+  n ᵘh̲ead ⎕N̲GET d̲isclose f̲irst f
+}
+
+ᵘm̲ain ⎕ARGS
+```
+
+```
+$ xetal run head.xtl -3 notes.txt
+one
+two
+three
+```
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Dash n
+
+Head also takes `-n` and a number. `ᵃʳo̲r`{:.language-xetal} gives the value of `-n`, or a default, here the count, as text; `n̲umbers`{:.language-xetal} turns it into a number:
+
+```xetal
+ᵘm̲ain ← { w →
+  d ← f̲ormat 10 ᵃʳc̲ount w
+  n ← f̲loor f̲irst n̲umbers ("-n", d) ᵃʳo̲r w
+  f ← (e̲nclose "-n") ᵃʳr̲est w
+  n ᵘh̲ead ⎕N̲GET d̲isclose f̲irst f
+}
+```
+
+```
+$ xetal run head.xtl -n 2 notes.txt
+one
+two
+```
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Help, and mistakes
+
+`-h` or `--help` prints how to use the tool; `ᵃʳh̲elp?`{:.language-xetal} asks whether either was given, and the `?` returns early with the usage. Two files, or none, is a mistake: `⎕P̲ANIC`{:.language-xetal} stops the program with the usage, and the exit code is 1, so a script can tell that it failed:
+
+```xetal
+usage ← "usage: head.xtl [-N | -n N] FILE  (the first N lines of FILE, 10 by default)"
+
+ᵘm̲ain ← { w →
+  ᵃʳh̲elp? w ? usage
+  d ← f̲ormat 10 ᵃʳc̲ount w
+  n ← f̲loor f̲irst n̲umbers ("-n", d) ᵃʳo̲r w
+  f ← (e̲nclose "-n") ᵃʳr̲est w
+  1 ≠ t̲ally f ? ⎕P̲ANIC usage
+  n ᵘh̲ead ⎕N̲GET d̲isclose f̲irst f
+}
+```
+
+```
+$ xetal run head.xtl --help
+usage: head.xtl [-N | -n N] FILE  (the first N lines of FILE, 10 by default)
+$ xetal run head.xtl notes.txt notes.txt
+error[panic]: usage: head.xtl [-N | -n N] FILE  (the first N lines of FILE, 10 by default)
+  --> head.xtl:20:19
+   |
+20 |   1 != t_ally f ? []P_ANIC usage
+   |                   ^^^^^^^^^^^^^^
+$ echo $?
+1
+```
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## A command, checked
+
+Last, make it a command. A first line, `#!/usr/bin/env xetal`, names X_eTaL as the program that runs it. Make the file executable, and run it like any other tool:
+
+```
+$ chmod +x head.xtl
+$ ./head.xtl -3 notes.txt
+one
+two
+three
+```
+
+Head has an example in its comment, with the answer, and `xetal doc --test` runs every example in the file:
+
+```xetal
+⍝│ u:h_ead (n, t): the first n lines of the text t.
+⍝│ >> 2 u:h_ead "a\nb\nc\n"
+⍝│ a
+⍝│ b
+```
+
+```
+$ xetal doc --test head.xtl
+doc tests in head.xtl: 1 example
+u:h_ead >> 2 u:h_ead "a\nb\nc\n" ... ok
+doc test result: ok. 1 passed; 0 failed
+```
+
+`xetal type` lists the type of every definition. Head takes a whole number and a text and gives a text; main takes the boxed words. None of these types was written down:
+
+```
+$ xetal type head.xtl
+usage : Char
+u:h_ead : Int -> Char -> Char
+u:m_ain : Box Char -> Char
+Char
+```
+
+The finished head.xtl is 30 lines: 16 of code, 9 of comments and 5 blank.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## In short
+
+A second X_eTaL program: a command-line tool, built step by step and run from the shell after every step. A library reads the words, help and mistakes are handled, and it runs like any other command. The exercise: write tail, the last lines of a file, starting from head. Next time: tuples, structured data, and files that hold only data, written in X_eTaL itself.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## The finished program
+
+```xetal
+⍝!/usr/bin/env xetal
+⍝│ head.xtl: the first lines of a file, as head prints them.
+
+"ar:" u̲se< "Args"
+
+⍝│ The text printed for -h or --help, and for a mistake.
+usage ← "usage: head.xtl [-N | -n N] FILE  (the first N lines of FILE, 10 by default)"
+
+⍝│ u:h_ead (n, t): the first n lines of the text t.
+⍝│ >> 2 u:h_ead "a\nb\nc\n"
+⍝│ a
+⍝│ b
+ᵘh̲ead ← { n t →
+  e ← w̲here t = f̲irst "\n"
+  n ≥ t̲ally e ? t
+  ((n s̲elect e) − 1) t̲ake t
+}
+
+⍝│ u:m_ain w: the usage for -h or --help, else the head of the one
+⍝│ file the words w name; anything else is a mistake.
+ᵘm̲ain ← { w →
+  ᵃʳh̲elp? w ? usage
+  d ← f̲ormat 10 ᵃʳc̲ount w
+  n ← f̲loor f̲irst n̲umbers ("-n", d) ᵃʳo̲r w
+  f ← (e̲nclose "-n") ᵃʳr̲est w
+  1 ≠ t̲ally f ? ⎕P̲ANIC usage
+  n ᵘh̲ead ⎕N̲GET d̲isclose f̲irst f
+}
+
+ᵘm̲ain ⎕ARGS
+```
+
+To run it, copy the as-typed file: [head.xtl](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-16-args-tool/head.xtl).
