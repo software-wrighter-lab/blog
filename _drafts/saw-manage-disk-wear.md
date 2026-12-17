@@ -24,10 +24,11 @@ books:
      manage the wear by moving work from Mac to Linux where possible, keeping Apple Silicon GPU-related work tied to Macs."
      Written from sw-cli-tools/manage-disk-wear at ece0ee2 (docs/plan.md; Saga 1, step 1 of 6 done). Agents are not named (Mike's
      "certain AI coding agents"); no write volumes are quoted until Mike measures them. Hostnames from the plan left out.
-     TODO: Mike's lead image (placeholder now); any measured numbers (bytes written per request, a drive's wear rate); other saws this
+     Lead image: Mike's block-glass-disk.jpg (Dropbox), green keyed to transparency, no-invert.
+     TODO: any measured numbers (bytes written per request, a drive's wear rate); other saws this
      week, if any; re-check the repo's progress before Sunday; Mike's go. -->
 
-<img src="{{ '/assets/images/posts/placeholder-saw-manage-disk-wear.webp' | relative_url }}" class="post-marker no-invert" alt="" style="width: 205px;">
+<img src="{{ '/assets/images/posts/block-glass-disk.webp' | relative_url }}" class="post-marker no-invert" alt="A hard disk drive made of clear glass: its platter, the hub with six holes, and the arm that reaches across the platter, all transparent" style="width: 205px;">
 
 I recently learned that certain AI coding agents write huge amounts of data on every request, enough to wear out an SSD before its time. My Macs don't have removable SSDs, so this is concerning. My Linux systems all have replaceable hard drives and SSDs. It makes more sense to manage the wear by moving work from the Macs to Linux where possible, and to keep the work that needs Apple Silicon's GPU on the Macs.
 
