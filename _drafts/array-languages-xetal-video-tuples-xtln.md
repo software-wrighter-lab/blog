@@ -8,6 +8,8 @@ abstract: "Forty-first in the Array Languages series: the episode of the video s
 series: "Array Languages"
 series_part: 41
 date: 2026-12-18 00:15:00 -0800
+video_url: "https://www.youtube.com/watch?v=KyMOgbmSgB4"
+video_title: "Tuples and Data Files in X_eTaL: Array Languages #21"
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL"
     title: "X_eTaL"
@@ -23,7 +25,7 @@ repo_urls:
      as lesson.mjs does (stage copied in, fresh settings.xtln and settings.toml, XETAL_PATH unset; roundtrip.xtl from work/xetal/demos/xtln
      with XETAL_PATH there). All outputs match the lesson: 04 and 08-wrong exit 1, the second adduser exits 1; adduser lint clean.
      Lead image: Mike's block-notations.jpg (Dropbox), a full drawing, used as-is (800px WebP), no-invert.
-     TODO: video_url, video_title, the Video row and the title (from the video's); the date by the upload (12/18 a guess); re-check after upload; Mike's go. -->
+     TODO: the date by the upload (12/18 a guess); re-check after upload; Mike's go. -->
 
 <img src="{{ '/assets/images/posts/block-notations.webp' | relative_url }}" class="post-marker no-invert" alt="A drawing on old paper: an exploded view of a set of nested wooden boxes with a latch, gears and a spring, each part labeled with its size and material, a chart of opening force, a checklist of things to test, and a woman sketched at the bottom, thinking" style="width: 205px;">
 
@@ -35,7 +37,7 @@ The latest episode of my video series on array programming is about tuples and d
 
 | Resource | Link |
 |----------|------|
-| **Video** | TODO: the video's title and link |
+| **Video** | [Tuples and Data Files in X_eTaL: Array Languages #21](https://www.youtube.com/watch?v=KyMOgbmSgB4)<br>[![Video](https://img.youtube.com/vi/KyMOgbmSgB4/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=KyMOgbmSgB4) |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Code** | [adduser.xtl](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-17-tuples/adduser.xtl) (as typed), [settings.xtln](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-17-tuples/settings.xtln), [the steps](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/al-17-tuples/stages), [the converters](https://github.com/softwarewrighter/X_eTaL/tree/main/demos/xtln), [X_eTaL](https://github.com/softwarewrighter/X_eTaL) |
 | **Related posts** | [A Command-Line Tool in X_eTaL](/2026/12/17/array-languages-xetal-video-args-tool/), [Your First X_eTaL Program](/2026/12/16/array-languages-xetal-video-first-program/), [X_eTaL Tools](/2026/12/04/programming-language-tools-xetal/) |
