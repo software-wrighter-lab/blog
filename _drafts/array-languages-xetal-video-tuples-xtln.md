@@ -3,8 +3,8 @@ layout: post
 title: "Array Languages #41: Tuples and Data Files in X_eTaL"
 categories: [programming-languages, array-languages, video]
 tags: [array-languages, x-etal, xetal, tuples, records, structured-data, xtln, data-files, pattern-matching, types, json, toml, yaml, command-line, video, teaching]
-keywords: "X_eTaL tuples, tuple types, tuple patterns, records, structured data, .xtln files, X_eTaL notation, data only, xetal data, data --types, data --json, data import, field, XGET, XPUT, typed read, JSON TOML YAML conversion, serde, adduser, array languages video series"
-abstract: "Forty-first in the Array Languages series: the episode of the video series that teaches array programming with X_eTaL takes up tuples and data files. It starts with a pair, (\"port\", 8080), and is run after every step: a tuple's type, patterns that take it apart, a function that gives back two values, the type error of a tuple used as an array, and a record of name-value pairs. Then the same record in a .xtln file, X_eTaL notation that holds only data: printed with its types and as JSON, converted to TOML and YAML and back, imported by a program that finds the port, read with a type check, and changed by a small tool, adduser, that refuses a name already there."
+keywords: "X_eTaL tuples, tuple types, tuple patterns, records, structured data, .xtln files, X_eTaL Notation, data only, xetal data, data --types, data --json, data import, field, XGET, XPUT, typed read, JSON TOML YAML conversion, serde, adduser, array languages video series"
+abstract: "Forty-first in the Array Languages series: the episode of the video series that teaches array programming with X_eTaL takes up tuples and data files. It starts with a pair, (\"port\", 8080), and is run after every step: a tuple's type, patterns that take it apart, a function that gives back two values, the type error of a tuple used as an array, and a record of name-value pairs. Then the same record in a .xtln file (.xtln is short for X_eTaL Notation), which holds only data: printed with its types and as JSON, converted to TOML and YAML and back, imported by a program that finds the port, read with a type check, and changed by a small tool, adduser, that refuses a name already there."
 series: "Array Languages"
 series_part: 41
 date: 2026-12-18 00:15:00 -0800
@@ -18,17 +18,16 @@ repo_urls:
 <!-- DRAFT (2026-12-17), Mike: "start draft for tomorrows al video al series post, using block-notations.jpg"; "see -video repo for topic, outline later";
      "check -video for updated file, outline, preview".
      Written from X_eTaL-video lessons/al-17-tuples: outline.md, stages 01-09 and 08-wrong, adduser.xtl, settings.xtln, next/ at 4999100,
-     plus UNCOMMITTED in Mike's checkout at 20:48: the conversion scenes (conv, conv-yaml, conv-back, toml, serde) in lesson.mjs/lesson.json,
-     stages/06-toml.xtl and settings.toml (not in outline.md yet). Every block rendered with X_eTaL-video's bin/xetal render; every run repeated
+     and 8aca2eb (the conversion scenes, stages/06-toml.xtl, settings.toml, outline 13a-13e). Final render out/al-17-tuples-youtube (12:50; lesson.json 11:45,
+     only narration wording uncommitted); title "Tuples and Data Files in X_eTaL: Array Languages #21"; the post follows its 27 chapters. Every block rendered with X_eTaL-video's bin/xetal render; every run repeated
      as lesson.mjs does (stage copied in, fresh settings.xtln and settings.toml, XETAL_PATH unset; roundtrip.xtl from work/xetal/demos/xtln
      with XETAL_PATH there). All outputs match the lesson: 04 and 08-wrong exit 1, the second adduser exits 1; adduser lint clean.
      Lead image: Mike's block-notations.jpg (Dropbox), a full drawing, used as-is (800px WebP), no-invert.
-     TODO: video_url, video_title, the Video row and the title (from the video's); the date by the upload (12/18 a guess); the 06-toml stage
-     and settings.toml links once pushed (the Code row links only what is on main); re-check against the final lesson; Mike's go. -->
+     TODO: video_url, video_title, the Video row and the title (from the video's); the date by the upload (12/18 a guess); re-check after upload; Mike's go. -->
 
 <img src="{{ '/assets/images/posts/block-notations.webp' | relative_url }}" class="post-marker no-invert" alt="A drawing on old paper: an exploded view of a set of nested wooden boxes with a latch, gears and a spring, each part labeled with its size and material, a chart of opening force, a checklist of things to test, and a woman sketched at the bottom, thinking" style="width: 205px;">
 
-The latest episode of my video series on array programming is about tuples and data files. A tuple holds a few values of different types together, like a name and a number. A `.xtln` file holds only data, written as X_eTaL values: settings a program can read with their types checked, and change. It starts with one pair, ("port", 8080), and ends with a small tool that adds a user to a settings file. As before, it is built one step at a time and run after every step.
+The latest episode of my video series on array programming is about tuples and data files. A tuple holds a few values of different types together, like a name and a number. A `.xtln` file, for X_eTaL Notation, holds only data, written as X_eTaL values: settings a program can read with their types checked, and change. It starts with one pair, ("port", 8080), and ends with a small tool that adds a user to a settings file. As before, it is built one step at a time and run after every step.
 
 <!--more-->
 
@@ -38,7 +37,7 @@ The latest episode of my video series on array programming is about tuples and d
 |----------|------|
 | **Video** | TODO: the video's title and link |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
-| **Code** | [adduser.xtl](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-17-tuples/adduser.xtl) (as typed), [settings.xtln](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-17-tuples/settings.xtln), [the steps](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/al-17-tuples/stages), [X_eTaL](https://github.com/softwarewrighter/X_eTaL) |
+| **Code** | [adduser.xtl](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-17-tuples/adduser.xtl) (as typed), [settings.xtln](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-17-tuples/settings.xtln), [the steps](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/al-17-tuples/stages), [the converters](https://github.com/softwarewrighter/X_eTaL/tree/main/demos/xtln), [X_eTaL](https://github.com/softwarewrighter/X_eTaL) |
 | **Related posts** | [A Command-Line Tool in X_eTaL](/2026/12/17/array-languages-xetal-video-args-tool/), [Your First X_eTaL Program](/2026/12/16/array-languages-xetal-video-first-program/), [X_eTaL Tools](/2026/12/04/programming-language-tools-xetal/) |
 | **The series** | [Array Languages: every post](/series/#array-languages) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
@@ -168,7 +167,7 @@ server : ((Char, Char), (Char, Int), (Char, Bool))
 
 ## A data file
 
-Now the settings go in a file of their own. A file ending in `.xtln` (X_eTaL notation) holds only data: X_eTaL values with comments, and no code. This one holds the server and a list of users:
+Now the settings go in a file of their own. A file ending in `.xtln`, short for **X_eTaL Notation**, holds only data: X_eTaL values with comments, and no code. This one holds the server and a list of users:
 
 ```xetal
 ⍝│ The settings of a small server.
@@ -214,7 +213,7 @@ $ xetal data --json settings.xtln
 
 ## Other formats
 
-X_eTaL comes with a demonstration program, `roundtrip.xtl` in its `demos/xtln`, that converts data from one form to another. It reads JSON, TOML, YAML or `.xtln` data and writes all four. From the JSON of the settings, here they are as TOML and as YAML:
+X_eTaL comes with a demonstration program, [`roundtrip.xtl` in its `demos/xtln`](https://github.com/softwarewrighter/X_eTaL/tree/main/demos/xtln), that converts data from one form to another. It is written in X_eTaL with built-ins only, about 1,350 lines with its parts for each format, and it reads JSON, TOML, YAML or `.xtln` data and writes all four. From the JSON of the settings, here they are as TOML and as YAML:
 
 ```
 $ xetal data --json settings.xtln > settings.json
@@ -242,9 +241,9 @@ yaml: same
 xtln: same
 ```
 
-On the way, though, the values have no types: the program holds each one as text with its kind (a string, a number, true or false) in a table of nodes.
+On the way, though, the values have no types: the program holds each one as text with its kind (a string, a number, true or false) in one table of nodes, as `serde_json::Value` does in Rust. The converters are a demonstration, not a library: its JSON has no `\u` escapes, its TOML lacks dotted keys and multi-line strings, and its YAML is a subset.
 
-A TOML list of texts goes straight in. With the same settings as `settings.toml`, `⎕L̲IST`{:.language-xetal} gives the users as boxed texts:
+A TOML list of texts goes straight in, with no conversion. With the same settings as `settings.toml`, `⎕L̲IST`{:.language-xetal} gives the users as boxed texts (it reads lists and tables of text only):
 
 ```xetal
 users ← "settings.toml" ⎕L̲IST "users"
@@ -255,7 +254,7 @@ t̲ally users
 3
 ```
 
-Rust programmers will know the serde crate, which turns typed values into many formats and back. In X_eTaL today, `.xtln` files keep their types both ways; JSON, TOML and YAML work too, but for now without types. Reading JSON straight into a typed value is the next step, and it has been asked of X_eTaL.
+Rust programmers will know the serde crate, which turns typed values into many formats and back. In X_eTaL today, `.xtln` files keep their types both ways; JSON, TOML and YAML work too, but for now without types. Reading JSON straight into a typed value, as `serde_json::from_str` does into a Rust struct, is the next step, and it has been asked of X_eTaL: reading `.xtln` from text, not only from a file, with the same type checks.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
