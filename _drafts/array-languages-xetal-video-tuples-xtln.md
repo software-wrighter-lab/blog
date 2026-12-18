@@ -318,6 +318,10 @@ error[xtln-type]: settings.xtln: entry `users`: the file has type Box Char, the 
 
 ## A tool that writes
 
+<figure class="outdent-right">
+<img src="{{ '/assets/images/posts/block-box-wrenches.webp' | relative_url }}" class="no-invert" alt="Two chrome box wrenches, crossed, each with a six-sided opening at both ends" style="width: 260px;">
+</figure>
+
 Last, a tool that adds a user. It wants exactly one name, and it gets the users typed. A name already there is a mistake (`⎕P̲ANIC`{:.language-xetal}, from the last episode). Otherwise `⎕X̲PUT`{:.language-xetal} writes the list back, with the new name at the end:
 
 ```xetal
