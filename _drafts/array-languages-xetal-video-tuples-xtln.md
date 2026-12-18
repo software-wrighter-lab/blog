@@ -17,16 +17,6 @@ repo_urls:
     title: "X_eTaL-video"
 ---
 
-<!-- DRAFT (2026-12-17), Mike: "start draft for tomorrows al video al series post, using block-notations.jpg"; "see -video repo for topic, outline later";
-     "check -video for updated file, outline, preview".
-     Written from X_eTaL-video lessons/al-17-tuples: outline.md, stages 01-09 and 08-wrong, adduser.xtl, settings.xtln, next/ at 4999100,
-     and 8aca2eb (the conversion scenes, stages/06-toml.xtl, settings.toml, outline 13a-13e). Final render out/al-17-tuples-youtube (12:50; lesson.json 11:45,
-     only narration wording uncommitted); title "Tuples and Data Files in X_eTaL: Array Languages #21"; the post follows its 27 chapters. Every block rendered with X_eTaL-video's bin/xetal render; every run repeated
-     as lesson.mjs does (stage copied in, fresh settings.xtln and settings.toml, XETAL_PATH unset; roundtrip.xtl from work/xetal/demos/xtln
-     with XETAL_PATH there). All outputs match the lesson: 04 and 08-wrong exit 1, the second adduser exits 1; adduser lint clean.
-     Lead image: Mike's block-notations.jpg (Dropbox), a full drawing, used as-is (800px WebP), no-invert.
-     TODO: the date by the upload (12/18 a guess); re-check after upload; Mike's go. -->
-
 <img src="{{ '/assets/images/posts/block-notations.webp' | relative_url }}" class="post-marker no-invert" alt="A drawing on old paper: an exploded view of a set of nested wooden boxes with a latch, gears and a spring, each part labeled with its size and material, a chart of opening force, a checklist of things to test, and a woman sketched at the bottom, thinking" style="width: 205px;">
 
 The latest episode of my video series on array programming is about tuples and data files. A tuple holds a few values of different types together, like a name and a number. A `.xtln` file, for X_eTaL Notation, holds only data, written as X_eTaL values: settings a program can read with their types checked, and change. It starts with one pair, ("port", 8080), and ends with a small tool that adds a user to a settings file. As before, it is built one step at a time and run after every step.
