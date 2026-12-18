@@ -389,6 +389,10 @@ w ← "ada" "grace" "ken"
 
 ## Takeaways
 
+<figure class="outdent-left">
+<img src="{{ '/assets/images/posts/block-takeaways.webp' | relative_url }}" class="no-invert" alt="Two white Chinese takeout boxes with a red pagoda printed on the side and wire handles, open and full of noodles with beef, red pepper and green beans, a pair of wooden chopsticks standing in each" style="width: 280px;">
+</figure>
+
 - **Values that belong together.** A tuple keeps a few values of different types side by side, each with its own type; a record is a tuple of name-value pairs.
 - **Patterns, not indexes.** `(lo, hi) ← …`{:.language-xetal} and `((_, host), (_, port), (_, tls)) ← server`{:.language-xetal} take a tuple apart by its shape.
 - **The types catch it first.** A tuple used as an array, or a data file read as the wrong type, is an error before anything wrong runs, and the message says where.
