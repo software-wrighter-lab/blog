@@ -213,6 +213,10 @@ $ xetal data --json settings.xtln
 
 ## Other formats
 
+<figure class="outdent-right">
+<img src="{{ '/assets/images/posts/block-xtln-wordcloud.webp' | relative_url }}" class="no-invert" alt="A word cloud in many colors: XTLN, JSON, YAML, TOML, serde, serialization, deserialization, configuration, settings, format, notation, restore, save, data, human-readable" style="width: 320px;">
+</figure>
+
 X_eTaL comes with a demonstration program, [`roundtrip.xtl` in its `demos/xtln`](https://github.com/softwarewrighter/X_eTaL/tree/main/demos/xtln), that converts data from one form to another. It is written in X_eTaL with built-ins only, about 1,350 lines with its parts for each format, and it reads JSON, TOML, YAML or `.xtln` data and writes all four. From the JSON of the settings, here they are as TOML and as YAML:
 
 ```
