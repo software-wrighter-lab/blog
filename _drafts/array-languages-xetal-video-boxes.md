@@ -21,11 +21,11 @@ repo_urls:
      stages 01-08 and 02-wrong, words.xtl, next/). Every block rendered with X_eTaL-video's bin/xetal render; every step run at the pin
      530594b8 (02-wrong exits 1, error[rank]; the rest 0); words.xtl: doc test 1 passed, lint clean, 20 lines; stage 08 = words.xtl.
      The mix rows are shown with their trailing spaces trimmed, as the video's panel does.
-     Lead image: Mike's block-escher-array-of-arrays.jpg (Dropbox), a pencil drawing on paper, used as-is (800px WebP), no-invert.
+     Lead image: Mike's block-escher-a-of-a-green.jpg (Dropbox; replaced the white-paper block-escher-array-of-arrays.jpg), green keyed to transparency (k=1.7, despilled), trimmed, 800px WebP, no-invert.
      TODO: the Code links (lessons/al-18-boxes) 404 until the lesson is pushed; the title (from the video's); video_url, video_title,
      the Video row; re-check against the final lesson; Mike's go. -->
 
-<img src="{{ '/assets/images/posts/block-escher-array-of-arrays.webp' | relative_url }}" class="post-marker no-invert" alt="A pencil drawing of a great cube built of smaller open cubes, each a lattice of still smaller cubes, with a cube of cubes nested inside it, shown in an impossible-looking cutaway on pale paper" style="width: 205px;">
+<img src="{{ '/assets/images/posts/block-escher-array-of-arrays.webp' | relative_url }}" class="post-marker no-invert" alt="A pencil drawing of a great cube built of smaller open cubes, each a lattice of still smaller cubes, with a cube of cubes nested inside it, shown in an impossible-looking cutaway" style="width: 205px;">
 
 The latest episode of my video series on array programming is about arrays of arrays: boxes, and how to open them. Last time, a list of users came out of a data file as boxes, each holding a text. This time the boxes are counted, opened, made, mapped over and flattened again, and a text is cut into words, one box each. It ends with a small program that finds how long each word is, and the longest. As before, it is built one step at a time and run after every step.
 
