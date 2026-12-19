@@ -17,17 +17,6 @@ repo_urls:
     title: "X_eTaL-video"
 ---
 
-<!-- DRAFT (2026-12-18), Mike: "prepare a draft for the video in the series; outline in progress, image in progress, just a placeholder for now,
-     planned for publication tomorrow"; 2026-12-19: "check -video for updated outline"; lead image block-escher-array-of-arrays.jpg.
-     Written from X_eTaL-video lessons/al-18-boxes, UNCOMMITTED in Mike's checkout on 2026-12-19 12:59 (outline.md, lesson.mjs, lesson.json,
-     stages 01-08 and 02-wrong, words.xtl, next/). Every block rendered with X_eTaL-video's bin/xetal render; every step run at the pin
-     530594b8 (02-wrong exits 1, error[rank]; the rest 0); words.xtl: doc test 1 passed, lint clean, 20 lines; stage 08 = words.xtl.
-     The mix rows are shown with their trailing spaces trimmed, as the video's panel does.
-     Lead image: Mike's block-escher-a-of-a-green.jpg (Dropbox; replaced the white-paper block-escher-array-of-arrays.jpg), green keyed to transparency (k=1.7, despilled), trimmed, 800px WebP, no-invert.
-     UPDATED 2026-12-19 from X_eTaL-video 87c6c58 (higher rank 09/09b; the README: 10, 11, common.xtl = stage 12, outline 10a-b, 15a-f), each run at the pin;
-     common.xtl doc test passed, lint clean, 6135 words and the same top eight; the each version gave the same counts in 12.3 s here, the table 0.25 s.
-     Video U_9_-nRSwvU. TODO: Mike's go. -->
-
 <img src="{{ '/assets/images/posts/block-escher-array-of-arrays.webp' | relative_url }}" class="post-marker no-invert" alt="A pencil drawing of a great cube built of smaller open cubes, each a lattice of still smaller cubes, with a cube of cubes nested inside it, shown in an impossible-looking cutaway" style="width: 205px;">
 
 The latest episode of my video series on array programming is about arrays of arrays: boxes, and how to open them. Last time, a list of users came out of a data file as boxes, each holding a text. This time the boxes are counted, opened, made, mapped over and flattened again, and a text is cut into words, one box each. A small program finds how long each word is, and the longest. Then a real file: the README of X_eTaL, cut into lines of words, and its most common long words, counted all at once. As before, it is built one step at a time and run after every step.
