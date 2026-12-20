@@ -74,7 +74,8 @@ Four things this week, all works in progress today. Besides the disk wear, a Spo
 | **Repository** | [manage-disk-wear](https://github.com/sw-cli-tools/manage-disk-wear) (just started) |
 | **The plan** | [docs/plan.md](https://github.com/sw-cli-tools/manage-disk-wear/blob/main/docs/plan.md) |
 | **3D models** | [console-3D](https://github.com/softwarewrighter/console-3D), [its live demo](https://softwarewrighter.github.io/console-3D/live/) |
-| **Music** | [music-pipe-rs](https://github.com/softwarewrighter/music-pipe-rs), [the Tonnetz page](https://softwarewrighter.github.io/music-pipe-rs/tonnetz/) |
+| **Music** | [music-pipe-rs](https://github.com/softwarewrighter/music-pipe-rs) |
+| **Tonnetz demo** | [the Tonnetz page](https://softwarewrighter.github.io/music-pipe-rs/tonnetz/) (live, in progress) |
 | **APL in Forthlet** | [docs/apl-repl.md](https://github.com/sw-vibe-coding/forthlet/blob/main/docs/apl-repl.md), [the live demo](https://sw-vibe-coding.github.io/forthlet/), [Forthlet, Tuplet Lowered to Forth](/2026/12/11/rabbit-hole-forthlet-tuplet-in-forth/) |
 | **The series** | [Sharpen the Saw: every post](/series/#sharpen-the-saw-sundays) |
 | **"Sharpen the Saw"** | [The 7 Habits of Highly Effective People](https://en.wikipedia.org/wiki/The_7_Habits_of_Highly_Effective_People) (Stephen Covey) |
@@ -153,7 +154,7 @@ So a Spot The Differences tool, like the puzzle: a model's render beside the ref
 <figcaption>The Tonnetz page playing Pachelbel's Canon (click to enlarge).</figcaption>
 </figure>
 
-The third is for [music-pipe-rs](https://github.com/softwarewrighter/music-pipe-rs), my music pipeline in Rust: a Tonnetz, Euler's lattice of notes and chords, from 1739. Each step to the right is a fifth, and the diagonals are a major third and a minor third. Every triangle is a triad, a major or minor chord, and two triangles that share an edge are chords that share two notes. Moving one note of a chord by a semitone or a tone gets to its neighbors, the three moves music theory calls P, L and R.
+The third is for [music-pipe-rs](https://github.com/softwarewrighter/music-pipe-rs), my music pipeline in Rust: a [Tonnetz](https://softwarewrighter.github.io/music-pipe-rs/tonnetz/) (a new live demo), Euler's lattice of notes and chords, from 1739. Each step to the right is a fifth, and the diagonals are a major third and a minor third. Every triangle is a triad, a major or minor chord, and two triangles that share an edge are chords that share two notes. Moving one note of a chord by a semitone or a tone gets to its neighbors, the three moves music theory calls P, L and R.
 
 With only 12 notes, the lattice repeats both ways: three major thirds, or four minor thirds, or twelve fifths come back to the same note. Glue its repeating edges together and it is a torus, a donut.
 
