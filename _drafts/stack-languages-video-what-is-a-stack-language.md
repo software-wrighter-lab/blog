@@ -7,7 +7,9 @@ keywords: "what is a stack language, Forth tutorial, postfix, reverse Polish not
 abstract: "First in the Stack Languages series, a new video series beside Array Languages: what a stack language is. A stack, a pile of values, last on and first off; postfix, or reverse Polish notation, where 3 4 + puts 3 and 4 on the stack and + replaces them with 7; no parentheses, since the order of the words is the order of the work; .S to see the stack, and DUP, DROP, SWAP and OVER to rearrange it; stack effects; other stack languages in passing; Forth from 1968 on; and COR24 Forth, my Forth for a 24-bit soft CPU, which runs in the browser. Every line is run on COR24 Forth, with what it printed."
 series: "Stack Languages"
 series_part: 1
-date: 2026-12-21 00:15:00 -0800
+date: 2026-12-20 00:15:00 -0800
+video_url: "https://www.youtube.com/watch?v=PvKMSWGNJXw"
+video_title: "What Is a Stack Language?: Stack Languages #1"
 repo_urls:
   - url: "https://github.com/sw-embed/sw-cor24-forth"
     title: "sw-cor24-forth"
@@ -26,9 +28,12 @@ repo_urls:
      Lead image: Mike's block-stacked-dishes.jpg, green keyed out (k=3.0, soft shadows kept), 800px WebP, no-invert.
      Gutter image: Mike's block-1130-green.jpg, left of "Forth, from 1968" (pinned pos-right, stagger-2), green keyed out only where it
      reaches the edges (the console's green keys kept), edge despilled; 280px.
-     Date 12/21 (Monday) is my guess: the day after AL #43; nothing else is dated 12/21. FORTH, Inc. given no year (the plan: the sources
+     Gutter image: Mike's block-cor24-violet.jpg, right of "COR24 Forth, in the browser" (stagger-0), violet keyed out where it
+     reaches the edges (the blue capacitor kept), the shadow under the board despilled to gray; 320px.
+     Date 12/20: Mike, the video is uploaded, "being made public later today" (PvKMSWGNJXw, unlisted until then).
+     2026-12-20 recheck against the built lesson (X_eTaL-video 0545780, 21a65b3): outline unchanged; the narration matches the post. FORTH, Inc. given no year (the plan: the sources
      disagree). Other stack languages named without dates (the plan: dates unchecked).
-     TODO: the video (video_url, video_title, Video row); recheck the outline when the lesson is built; Mike's go. -->
+     TODO: Mike's go, once the video is public. -->
 
 <img src="{{ '/assets/images/posts/block-stacked-dishes.webp' | relative_url }}" class="post-marker no-invert" alt="Stacks of white dishes: a tall stack of dinner plates, a stack of bowls, cups stacked on one another, and two shorter stacks of smaller plates" style="width: 205px;">
 
@@ -40,7 +45,7 @@ This is the first episode of a new video series, on stack languages, beside the 
 
 | Resource | Link |
 |----------|------|
-| **Video** | *coming soon* |
+| **Video** | [What Is a Stack Language?: Stack Languages #1](https://www.youtube.com/watch?v=PvKMSWGNJXw)<br>[![Video](https://img.youtube.com/vi/PvKMSWGNJXw/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=PvKMSWGNJXw) |
 | **Try it** | [COR24 Forth in the browser](https://sw-embed.github.io/web-sw-cor24-forth/) |
 | **Code** | [sw-cor24-forth](https://github.com/sw-embed/sw-cor24-forth), [web-sw-cor24-forth](https://github.com/sw-embed/web-sw-cor24-forth), [the lesson](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/sl-01-stacks) |
 | **History** | [The Forth timeline](https://sw-embed.github.io/web-sw-cor24-forth/forth-timeline/) |
@@ -184,6 +189,10 @@ In 1971 Moore moved to the National Radio Astronomy Observatory, where Forth ran
 </div>
 
 ## COR24 Forth, in the browser
+
+<figure class="outdent-right">
+<img src="{{ '/assets/images/posts/block-cor24-violet.webp' | relative_url }}" class="no-invert" alt="A green circuit board marked COR24-TB, with a large Lattice FPGA chip, an ISSI memory chip, two red buttons, a USB connector and rows of header pins" style="width: 320px;">
+</figure>
 
 COR24 is a 24-bit RISC CPU designed by MakerLisp, a soft CPU for an FPGA, with an emulator written in Rust. [COR24 Forth](https://github.com/sw-embed/sw-cor24-forth) is my Forth for it, and the first of the three Forths in this series: COR24 Forth, [reva-fork](https://github.com/softwarewrighter/reva-fork), and [Forthlet](https://github.com/sw-vibe-coding/forthlet). The examples here ran on its forth-from-forth kernel, the one [that rebuilds itself](/2026/10/24/embedded-forth-from-forth/).
 
