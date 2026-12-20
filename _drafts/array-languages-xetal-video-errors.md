@@ -8,6 +8,8 @@ abstract: "Forty-third in the Array Languages series, and the last of 2026: the 
 series: "Array Languages"
 series_part: 43
 date: 2026-12-20 00:15:00 -0800
+video_url: "https://www.youtube.com/watch?v=3X-2Z4vrxYw"
+video_title: "Errors in X_eTaL: Array Languages #23"
 repo_urls:
   - url: "https://github.com/softwarewrighter/X_eTaL"
     title: "X_eTaL"
@@ -24,7 +26,7 @@ repo_urls:
      Error panels abbreviated after the first of a kind (the 10 and 12 division-by-zero, the no-file panic of ages.xtl).
      Lead image: Mike's block-bosch-chutes.jpg (Dropbox), a full painting, used as-is (800px WebP), no-invert.
      Same date as Saw #24 (Sunday 12/20). The new series is named only as "on stack languages", no link until its first post is out.
-     TODO: video_url, video_title, the Video row; Mike's go. -->
+     Video 3X-2Z4vrxYw. TODO: Mike's go. -->
 
 <img src="{{ '/assets/images/posts/block-bosch-chutes.webp' | relative_url }}" class="post-marker no-invert" alt="A dark, strange painting of a chutes-and-ladders board in green, cream and orange squares, with long orange chutes sliding down it and wooden ladders up, small odd figures climbing and falling, and eyes on stalks and towers with eyes all around" style="width: 205px;">
 
@@ -36,7 +38,7 @@ The latest episode of my video series on array programming, and the last of this
 
 | Resource | Link |
 |----------|------|
-| **Video** | TODO: the video's title and link |
+| **Video** | [Errors in X_eTaL: Array Languages #23](https://www.youtube.com/watch?v=3X-2Z4vrxYw)<br>[![Video](https://img.youtube.com/vi/3X-2Z4vrxYw/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=3X-2Z4vrxYw) |
 | **All the videos** | [X_eTaL-video's page](https://softwarewrighter.github.io/X_eTaL-video/) |
 | **Code** | [ages.xtl](https://github.com/softwarewrighter/X_eTaL-video/blob/main/lessons/al-19-errors/ages.xtl) (as typed), [the steps](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/al-19-errors/stages), [the test files](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/al-19-errors), [X_eTaL](https://github.com/softwarewrighter/X_eTaL) |
 | **Related posts** | [Arrays of Arrays in X_eTaL](/2026/12/19/array-languages-xetal-video-boxes/), [Tuples and Data Files in X_eTaL](/2026/12/18/array-languages-xetal-video-tuples-xtln/), [A Command-Line Tool in X_eTaL](/2026/12/17/array-languages-xetal-video-args-tool/) |
