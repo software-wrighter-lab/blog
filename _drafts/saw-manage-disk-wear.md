@@ -1,16 +1,20 @@
 ---
 layout: post
-title: "Saw #24: Saving the Mac's SSD from AI Coding Agents"
+title: "Saw #24: Saving the Mac's SSD, Spotting the Differences, and Chords on a Donut"
 categories: [tools]
-tags: [sharpen-the-saw, ssd, disk-wear, smart, smartctl, nvme, ai-coding-agents, macos, apple-silicon, arch-linux, rust, cli, agentrail]
-keywords: "Sharpen the Saw, SSD wear, AI coding agents write too much, premature SSD wear, soldered SSD, Mac SSD not replaceable, S.M.A.R.T., smartctl, NVMe percentage used, data units written, wear forecast, move work to Linux, replaceable drives, Arch Linux, RAM disk, cargo target directory, manage-disk-wear"
-abstract: "Some AI coding agents write huge amounts of data on every request, enough to wear out an SSD early. The SSDs in my Macs can't be replaced; the drives in my Linux machines can. So a new repository, manage-disk-wear, is measuring the wear on every drive I have and moving the heavy writing from the Macs to Linux where it can, keeping only the work that needs Apple Silicon's GPU on the Macs. So far: the plan, and the first step of measuring."
+tags: [sharpen-the-saw, ssd, disk-wear, smart, smartctl, nvme, ai-coding-agents, macos, apple-silicon, arch-linux, rust, cli, agentrail, console-3d, 3d-models, blender, reference-photos, spot-the-differences, music-pipe-rs, tonnetz, torus, chords, music-theory, x-etal, sculta]
+keywords: "Sharpen the Saw, SSD wear, AI coding agents write too much, premature SSD wear, soldered SSD, Mac SSD not replaceable, S.M.A.R.T., smartctl, NVMe percentage used, data units written, wear forecast, move work to Linux, replaceable drives, Arch Linux, RAM disk, cargo target directory, manage-disk-wear, spot the differences, compare a 3D model with a reference photo, console-3D, refining 3D models, Tonnetz, chords on a torus, neo-Riemannian P L R, music-pipe-rs"
+abstract: "Three things started this week, both works in progress. Some AI coding agents write huge amounts of data on every request, enough to wear out an SSD early; the SSDs in my Macs can't be replaced, and the drives in my Linux machines can. So a new repository, manage-disk-wear, measures the wear on every drive I have and moves the heavy writing from the Macs to Linux where it can, keeping only the work that needs Apple Silicon's GPU on the Macs. And a Spot The Differences tool, to help refine the 3D models of console-3D: it puts a model's render beside the reference photo it is meant to match, so the differences can be found and fixed one at a time; a browser page first, then a desktop app. And maybe a third: a Tonnetz, the lattice of chords, as a 2D keyboard and on a 3D torus, for music-pipe-rs."
 series: "Sharpen the Saw Sundays"
 series_part: 24
 date: 2026-12-20 00:15:00 -0800
 repo_urls:
   - url: "https://github.com/sw-cli-tools/manage-disk-wear"
     title: "manage-disk-wear"
+  - url: "https://github.com/softwarewrighter/console-3D"
+    title: "console-3D"
+  - url: "https://github.com/softwarewrighter/music-pipe-rs"
+    title: "music-pipe-rs"
 books:
   - title: "The 7 Habits of Highly Effective People"
     author: "Stephen R. Covey"
@@ -25,14 +29,25 @@ books:
      Written from sw-cli-tools/manage-disk-wear at ece0ee2 (docs/plan.md; Saga 1, step 1 of 6 done). Agents are not named (Mike's
      "certain AI coding agents"); no write volumes are quoted until Mike measures them. Hostnames from the plan left out.
      Lead image: Mike's block-glass-disk.jpg (Dropbox), green keyed to transparency, no-invert.
+     2026-12-20, Mike: "for today's saw: two topics, the planned disk wear management tool and a new Spot The Differences tool to help
+     refine 3D modeles in console-3D. use block-spot-differences.jpg"; "spot the differences tool being planned/implemented today, WIP";
+     "disk wear tool will be worked on today WIP". Goals (Mike): today, a catalog of current wear on running systems; Spot The Differences
+     browser-only at first; later, delegating work to less-worn, cheaper-drive systems, and a Rust/Tauri desktop app.
+     Third topic ("possible", Mike): the Tonnetz in music-pipe-rs, from its uncommitted live/tonnetz.xtl and examples/tonnetz-chords.py
+     (2026-12-20 morning); described from their header comments only; no link to the files until pushed. Easy to drop. No Spot The Differences repo or code yet: described from its name and console-3D's
+     refinement workflow (docs/refinement.md, web/compare.html) only; no features claimed. manage-disk-wear still at ece0ee2.
+     Lead image now block-spot-differences.jpg (a full drawing, as-is, 800px); block-glass-disk moved to the right gutter of So far.
+     The drawing's cartoon characters are not named.
      TODO: any measured numbers (bytes written per request, a drive's wear rate); other saws this
      week, if any; re-check the repo's progress before Sunday; Mike's go. -->
 
-<img src="{{ '/assets/images/posts/block-glass-disk.webp' | relative_url }}" class="post-marker no-invert" alt="A hard disk drive made of clear glass: its platter, the hub with six holes, and the arm that reaches across the platter, all transparent" style="width: 205px;">
+<img src="{{ '/assets/images/posts/block-spot-differences.webp' | relative_url }}" class="post-marker no-invert" alt="A spot-the-differences puzzle drawn as an old black-and-white cartoon: two nearly matching panels of a woman sawing a disk drive in half on a workbench, a puppy at her feet, posters on the wall, and five small differences between them" style="width: 205px;">
 
 I recently learned that certain AI coding agents write huge amounts of data on every request, enough to wear out an SSD before its time. My Macs don't have removable SSDs, so this is concerning. My Linux systems all have replaceable hard drives and SSDs. It makes more sense to manage the wear by moving work from the Macs to Linux where possible, and to keep the work that needs Apple Silicon's GPU on the Macs.
 
 A new repository, manage-disk-wear, does that: it measures the wear on every drive I have and moves the heavy writing to drives that are cheap to replace.
+
+Two tools this week, both started and being worked on today. The second is a Spot The Differences tool, to help me refine the 3D models in console-3D. And a third thing, for music: a Tonnetz, the lattice of chords, as a 2D keyboard and a 3D donut.
 
 <!--more-->
 
@@ -42,6 +57,8 @@ A new repository, manage-disk-wear, does that: it measures the wear on every dri
 |----------|------|
 | **Repository** | [manage-disk-wear](https://github.com/sw-cli-tools/manage-disk-wear) (just started) |
 | **The plan** | [docs/plan.md](https://github.com/sw-cli-tools/manage-disk-wear/blob/main/docs/plan.md) |
+| **3D models** | [console-3D](https://github.com/softwarewrighter/console-3D), [its live demo](https://softwarewrighter.github.io/console-3D/live/) |
+| **Music** | [music-pipe-rs](https://github.com/softwarewrighter/music-pipe-rs) |
 | **The series** | [Sharpen the Saw: every post](/series/#sharpen-the-saw-sundays) |
 | **"Sharpen the Saw"** | [The 7 Habits of Highly Effective People](https://en.wikipedia.org/wiki/The_7_Habits_of_Highly_Effective_People) (Stephen Covey) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
@@ -82,7 +99,37 @@ The repository is written in Rust and built in five stages, each a saga of small
 
 ## So far
 
+<figure class="outdent-right">
+<img src="{{ '/assets/images/posts/block-glass-disk.webp' | relative_url }}" class="no-invert" alt="A hard disk drive made of clear glass: its platter, the hub with six holes, and the arm that reaches across the platter, all transparent" style="width: 260px;">
+</figure>
+
 The first step of the first saga is done: the scaffold of the wear-telemetry component, with its four crates (a probe, a store, a forecast and the `wearctl` command) and its configuration, a list of machines and the wear thresholds to alert on. The next step reads a drive's wear with `smartctl` and turns the different formats of NVMe, SATA and USB-attached drives into one report.
+
+Today's goal, still in progress: a catalog of the current wear on every drive of the systems now running. After that comes the point of the tool: handing work to the systems whose drives have the least wear and are the cheapest to replace.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Spot the differences
+
+The second tool is for [console-3D](https://github.com/softwarewrighter/console-3D), my procedural 3D models of old equipment: IBM terminals and consoles, a keypunch, a TRS-80, an IBM PC, the COR24-TB board and a MacBook Pro, all in [the live demo](https://softwarewrighter.github.io/console-3D/live/). Each model is refined against reference photos, one feature at a time: match the photo's camera, compare the views, keep the change only if it is better and nothing else got worse. The hard part is the looking. A render can be close to its photo and still be wrong in a dozen small places.
+
+So a Spot The Differences tool, like the puzzle: a model's render beside the reference photo it is meant to match, to find what differs and fix it, one difference at a time. It is being planned and built today, as a browser page first. Later it becomes a desktop app, in Rust with Tauri.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Chords on a donut
+
+The third is for [music-pipe-rs](https://github.com/softwarewrighter/music-pipe-rs), my music pipeline in Rust: a Tonnetz, the old lattice of notes and chords. Each step to the right is a fifth, and the diagonals are a major third and a minor third. Every triangle is a triad, a major or minor chord, and two triangles that share an edge are chords that share two notes. Moving one note of a chord by a semitone or a tone gets to its neighbors, the three moves music theory calls P, L and R.
+
+With only 12 notes, the lattice wraps around both ways: a step of three major thirds or four minor thirds comes back to the same note. Rolled up, it is a torus, a donut, with all 24 major and minor chords on its surface.
+
+The live page, still in progress, shows both: a flat 2D Tonnetz to play as a keyboard, and the 3D donut. The music theory is an X_eTaL program, compiled to WebAssembly and run in the browser: it answers which notes a chord has, what its neighbors are, the shortest walk from one chord to another, and the mesh of the torus. The page, built on Sculta, only draws the answers and plays the chords, which music-pipe-rs renders ahead of time, one file for each of the 24.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -91,4 +138,4 @@ The first step of the first saga is done: the scaffold of the wear-telemetry com
 
 ## Closing
 
-The point is not to stop using AI coding agents; they have only recently helped me finish many things. It's to let them write where writing is cheap, and to know, from measurements and not guesses, how long each drive has left.
+The point is not to stop using AI coding agents; they have only recently helped me finish many things. It's to let them write where writing is cheap, and to know, from measurements and not guesses, how long each drive has left. For the 3D models it is the same idea: find the differences side by side, not by guessing.
