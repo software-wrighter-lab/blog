@@ -22,14 +22,14 @@ repo_urls:
      al-18-boxes/next). []P_ANIC, []S_IGNAL, []E_XIT, the Never type, traps ([]T_RAP, []R_ECOVER, []H_ALT, []R_ETRY), the System macros
      (t_ry<, c_atch<, f_inally<), assertions as at the pin. The plan (uncommitted in Mike's checkout): the last episode of 2026; its Next time
      says the series pauses and resumes in 2027 with strings and glyphs (g_lyphs), after the Stack Languages series.
-     No lesson files yet (lessons/al-19-errors not in the repo at 1752696). Lead image: placeholder.
+     No lesson files yet (lessons/al-19-errors not in the repo at 1752696). Lead image: Mike's block-bosch-chutes.jpg (Dropbox), a full painting, used as-is (800px WebP), no-invert.
      Same date as Saw #24 (Sunday 12/20).
-     TODO: the lead image; everything below the resource box is a skeleton; rewrite from outline.md, the stages and the finished program
+     TODO: everything below the resource box is a skeleton; rewrite from outline.md, the stages and the finished program
      when pushed, rendered with X_eTaL-video's bin/xetal render and every step run; the Code links (lessons/al-19-errors); the title (from
      the video's); video_url, video_title, the Video row; Takeaways with the feature table; the finished program; the closing (the pause,
      no link to the new series until its first post is out); Mike's go. -->
 
-<img src="{{ '/assets/images/posts/placeholder-array-languages-xetal-video-errors.webp' | relative_url }}" class="post-marker no-invert" alt="" style="width: 205px;">
+<img src="{{ '/assets/images/posts/block-bosch-chutes.webp' | relative_url }}" class="post-marker no-invert" alt="A dark, strange painting of a chutes-and-ladders board in green, cream and orange squares, with long orange chutes sliding down it and wooden ladders up, small odd figures climbing and falling, and eyes on stalks and towers with eyes all around" style="width: 205px;">
 
 The latest episode of my video series on array programming, and the last of this year, is about errors, assertions, and Never: how an X_eTaL program stops when something is wrong, how it catches a failure and carries on, and the type of a value that never arrives. As before, it is built one step at a time and run after every step.
 
