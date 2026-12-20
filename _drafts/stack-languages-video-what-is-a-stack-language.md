@@ -19,21 +19,6 @@ repo_urls:
     title: "X_eTaL-video"
 ---
 
-<!-- DRAFT (2026-12-19), Mike: "start a draft for the first video in the Stack Languages video series (create a new blog series Stack
-     Languages) based on video-repo work recently started. use block-stacked-dishes.jpg with a transparent background".
-     Written from X_eTaL-video lessons/sl-01-stacks/outline.md and docs/stack-languages-video-series-plan.md at 9e4f147 (outline only so
-     far: no stages, narration or video yet). Every Forth line run with X_eTaL-video's scripts/forth.sh on sw-cor24-forth 0f89bc3
-     (forth-from-forth kernel, COR24 emulator); the output is what it printed, ok included.
-     The new series is just front matter (series: "Stack Languages", series_part 1); /series/ lists it once published.
-     Lead image: Mike's block-stacked-dishes.jpg, green keyed out (k=3.0, soft shadows kept), 800px WebP, no-invert.
-     Gutter image: Mike's block-1130-green.jpg, left of "Forth, from 1968" (pinned pos-right, stagger-2), green keyed out only where it
-     reaches the edges (the console's green keys kept), edge despilled; 280px.
-     Gutter image: Mike's block-cor24-violet.jpg, right of "COR24 Forth, in the browser" (stagger-0), violet keyed out where it
-     reaches the edges (the blue capacitor kept), the shadow under the board despilled to gray; 320px.
-     Date 12/20: Mike, the video is uploaded, "being made public later today" (PvKMSWGNJXw, unlisted until then).
-     2026-12-20 recheck against the built lesson (X_eTaL-video 0545780, 21a65b3): outline unchanged; the narration matches the post. FORTH, Inc. given no year (the plan: the sources
-     disagree). Other stack languages named without dates (the plan: dates unchecked).
-     TODO: Mike's go, once the video is public. -->
 
 <img src="{{ '/assets/images/posts/block-stacked-dishes.webp' | relative_url }}" class="post-marker no-invert" alt="Stacks of white dishes: a tall stack of dinner plates, a stack of bowls, cups stacked on one another, and two shorter stacks of smaller plates" style="width: 205px;">
 
