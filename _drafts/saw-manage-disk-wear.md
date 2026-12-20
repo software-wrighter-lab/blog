@@ -53,7 +53,7 @@ I recently learned that certain AI coding agents write huge amounts of data on e
 
 A new repository, manage-disk-wear, does that: it measures the wear on every drive I have and moves the heavy writing to drives that are cheap to replace.
 
-Two tools this week, both started and being worked on today. The second is a Spot The Differences tool, to help me refine the 3D models in console-3D. And a third thing, for music: a Tonnetz, the lattice of chords, as a 2D keyboard and a 3D donut. And a fourth: an APL REPL in Forthlet.
+Four things this week, all works in progress today. Besides the disk wear, a Spot The Differences tool, to help me refine the 3D models in console-3D; a Tonnetz, the lattice of chords, as a 2D keyboard and a 3D donut; and an APL REPL in Forthlet.
 
 <!--more-->
 
