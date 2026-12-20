@@ -17,16 +17,6 @@ repo_urls:
     title: "X_eTaL-video"
 ---
 
-<!-- DRAFT (2026-12-19), Mike: "check -video for starting next video (the last one in the series this year; we are starting a new series after
-     this, tomorrow's, video)"; lead image block-bosch-chutes.jpg; "recheck outline and preview".
-     Written from X_eTaL-video lessons/al-19-errors at d3af246 (outline.md, stages 01-13, ages.xtl = stage 13, ages.txt, bad.txt, old.txt;
-     title "Errors in X_eTaL: Array Languages #23"; rendered out/al-19-errors-youtube). Every block rendered with bin/xetal render; every
-     step run at the pin 530594b8: 01, 03, 06 exit 1; 04 exits 3; 08, 10, 12 recover or clean up then stop with division-by-zero; the
-     rest 0. The @ after a failed check is in the video's panel too (the Unit value, README.md of X_eTaL). ages.xtl: lint clean, 34 lines.
-     Error panels abbreviated after the first of a kind (the 10 and 12 division-by-zero, the no-file panic of ages.xtl).
-     Lead image: Mike's block-bosch-chutes.jpg (Dropbox), a full painting, used as-is (800px WebP), no-invert.
-     Same date as Saw #24 (Sunday 12/20). The new series is named only as "on stack languages", no link until its first post is out.
-     Video 3X-2Z4vrxYw. TODO: Mike's go. -->
 
 <img src="{{ '/assets/images/posts/block-bosch-chutes.webp' | relative_url }}" class="post-marker no-invert" alt="A dark, strange painting of a chutes-and-ladders board in green, cream and orange squares, with long orange chutes sliding down it and wooden ladders up, small odd figures climbing and falling, and eyes on stalks and towers with eyes all around" style="width: 205px;">
 
