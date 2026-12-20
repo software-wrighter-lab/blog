@@ -40,7 +40,12 @@ books:
      Fourth topic (Mike): the APL REPL in Forthlet, from docs/apl-repl.md (00e6671, "planned ... not implemented yet"; agentrail step 050
      pending). Glyph! as designed: a glyph, a monadic and a dyadic verb, _ for none; the parser picks by a value on the left (so a glyph
      with both is ambivalent). Niladic is not a Glyph! form: arity-0 .flt verbs called when named. Operators: a second table onto
-     Reduce!/Scan!/Each!/Outer!/Inner!. Mike's separate demo later today is not mentioned (no forward link). No Spot The Differences repo or code yet: described from its name and console-3D's
+     Reduce!/Scan!/Each!/Outer!/Inner!. Mike's separate demo later today is not mentioned (no forward link).
+     2026-12-20 recheck: music-pipe-rs dac5438 pushed and deployed the Tonnetz page (Three.js torus, 48 piano notes; no Sculta in the
+     pushed page, so "built on Sculta" dropped, ask Mike). Gutters: saw-24-tonnetz-torus (live page, I-V-vi-IV playing) and
+     manage-disk-wear: developed on Arch today (Mike), pulled here later; origin still ece0ee2 at the recheck.
+     saw-24-forthlet-apl (live demo, APL example, Glider 2 Life and a reshape I typed). Spot The Differences: local WIP on :5805
+     (uncommitted), captured for Mike only; its photo is CC BY-SA (Wikimedia), so not used without attribution and Mike's go. No Spot The Differences repo or code yet: described from its name and console-3D's
      refinement workflow (docs/refinement.md, web/compare.html) only; no features claimed. manage-disk-wear still at ece0ee2.
      Lead image now block-spot-differences.jpg (a full drawing, as-is, 800px); block-glass-disk moved to the right gutter of So far.
      The drawing's cartoon characters are not named.
@@ -64,7 +69,7 @@ Four things this week, all works in progress today. Besides the disk wear, a Spo
 | **Repository** | [manage-disk-wear](https://github.com/sw-cli-tools/manage-disk-wear) (just started) |
 | **The plan** | [docs/plan.md](https://github.com/sw-cli-tools/manage-disk-wear/blob/main/docs/plan.md) |
 | **3D models** | [console-3D](https://github.com/softwarewrighter/console-3D), [its live demo](https://softwarewrighter.github.io/console-3D/live/) |
-| **Music** | [music-pipe-rs](https://github.com/softwarewrighter/music-pipe-rs) |
+| **Music** | [music-pipe-rs](https://github.com/softwarewrighter/music-pipe-rs), [the Tonnetz page](https://softwarewrighter.github.io/music-pipe-rs/tonnetz/) |
 | **APL in Forthlet** | [docs/apl-repl.md](https://github.com/sw-vibe-coding/forthlet/blob/main/docs/apl-repl.md), [the live demo](https://sw-vibe-coding.github.io/forthlet/), [Forthlet, Tuplet Lowered to Forth](/2026/12/11/rabbit-hole-forthlet-tuplet-in-forth/) |
 | **The series** | [Sharpen the Saw: every post](/series/#sharpen-the-saw-sundays) |
 | **"Sharpen the Saw"** | [The 7 Habits of Highly Effective People](https://en.wikipedia.org/wiki/The_7_Habits_of_Highly_Effective_People) (Stephen Covey) |
@@ -132,11 +137,15 @@ So a Spot The Differences tool, like the puzzle: a model's render beside the ref
 
 ## Chords on a donut
 
+<figure class="outdent-left">
+<img src="{{ '/assets/images/posts/saw-24-tonnetz-torus.webp' | relative_url }}" class="no-invert" alt="The Tonnetz torus from the live page: a donut tiled in brown major and blue minor triangles, with pitch-class labels such as E, G, C# and Bb on its surface, while a progression plays" style="width: 300px;">
+</figure>
+
 The third is for [music-pipe-rs](https://github.com/softwarewrighter/music-pipe-rs), my music pipeline in Rust: a Tonnetz, the old lattice of notes and chords. Each step to the right is a fifth, and the diagonals are a major third and a minor third. Every triangle is a triad, a major or minor chord, and two triangles that share an edge are chords that share two notes. Moving one note of a chord by a semitone or a tone gets to its neighbors, the three moves music theory calls P, L and R.
 
 With only 12 notes, the lattice wraps around both ways: a step of three major thirds or four minor thirds comes back to the same note. Rolled up, it is a torus, a donut, with all 24 major and minor chords on its surface.
 
-The live page, still in progress, shows both: a flat 2D Tonnetz to play as a keyboard, and the 3D donut. The music theory is an X_eTaL program, compiled to WebAssembly and run in the browser: it answers which notes a chord has, what its neighbors are, the shortest walk from one chord to another, and the mesh of the torus. The page, built on Sculta, only draws the answers and plays the chords, which music-pipe-rs renders ahead of time, one file for each of the 24.
+The [live page](https://softwarewrighter.github.io/music-pipe-rs/tonnetz/), first published this morning and still in progress, shows both: a flat Tonnetz that scrolls without end, played by clicking its triangles (or pressing P, L and R), and the 3D donut, which lights up the chords of a progression as it plays, a preset or your own, such as `C Am F G`. The music theory is an X_eTaL program, compiled to WebAssembly and run in the browser: the notes of each chord, its neighbors, the voice leading from one chord to the next, the shortest P, L and R walk between two chords, and the mesh of the torus. The page only draws the answers, with Three.js, and plays the chords, built from 48 piano notes that music-pipe-rs renders ahead of time.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -144,6 +153,10 @@ The live page, still in progress, shows both: a flat 2D Tonnetz to play as a key
 </div>
 
 ## An APL in Forthlet
+
+<figure class="outdent-right">
+<img src="{{ '/assets/images/posts/saw-24-forthlet-apl.webp' | relative_url }}" class="no-invert" alt="The Forthlet live demo's terminal: Glider 2 Life prints three 8 by 8 boards of dots and hashes as a glider moves, then V[ 2 3 4 ] 24 Iota Reshape Show prints 1 to 24 as two 3 by 4 planes" style="width: 220px;">
+</figure>
 
 The fourth is in [Forthlet](https://github.com/sw-vibe-coding/forthlet), my Forth-based implementation of Tuplet, a tuple-first language. It already has an APL of any rank, but spelled as Forth: postfix, `V[ 1 2 3 ]` for a vector, and a different verb name for each meaning of a glyph. It is in the [live demo](https://sw-vibe-coding.github.io/forthlet/)'s examples. Today's work is an APL REPL: a session that reads ordinary APL lines, such as `+/⍳10` or `(⍳3)∘.×⍳4`, and evaluates and prints them.
 
@@ -165,4 +178,4 @@ The parser, not the stack, chooses: the dyadic meaning when a value stands to th
 
 ## Closing
 
-The point is not to stop using AI coding agents; they have only recently helped me finish many things. It's to let them write where writing is cheap, and to know, from measurements and not guesses, how long each drive has left. For the 3D models it is the same idea: find the differences side by side, not by guessing.
+The point is not to stop using AI coding agents; they have only recently helped me finish many things. It's to let them write where writing is cheap, and to know, from measurements and not guesses, how long each drive has left. For the 3D models it is the same idea: find the differences side by side, not by guessing. The other two are for fun, and for learning: chords you can see on a donut, and APL's glyphs read by a Forth.
