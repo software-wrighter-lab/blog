@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "Saw #24: Saving the Mac's SSD, Spotting the Differences, and Chords on a Donut"
+title: "Saw #24: Saving the Mac's SSD, Spotting the Differences, Chords on a Donut, and an APL in Forthlet"
 categories: [tools]
-tags: [sharpen-the-saw, ssd, disk-wear, smart, smartctl, nvme, ai-coding-agents, macos, apple-silicon, arch-linux, rust, cli, agentrail, console-3d, 3d-models, blender, reference-photos, spot-the-differences, music-pipe-rs, tonnetz, torus, chords, music-theory, x-etal, sculta]
-keywords: "Sharpen the Saw, SSD wear, AI coding agents write too much, premature SSD wear, soldered SSD, Mac SSD not replaceable, S.M.A.R.T., smartctl, NVMe percentage used, data units written, wear forecast, move work to Linux, replaceable drives, Arch Linux, RAM disk, cargo target directory, manage-disk-wear, spot the differences, compare a 3D model with a reference photo, console-3D, refining 3D models, Tonnetz, chords on a torus, neo-Riemannian P L R, music-pipe-rs"
-abstract: "Three things started this week, both works in progress. Some AI coding agents write huge amounts of data on every request, enough to wear out an SSD early; the SSDs in my Macs can't be replaced, and the drives in my Linux machines can. So a new repository, manage-disk-wear, measures the wear on every drive I have and moves the heavy writing from the Macs to Linux where it can, keeping only the work that needs Apple Silicon's GPU on the Macs. And a Spot The Differences tool, to help refine the 3D models of console-3D: it puts a model's render beside the reference photo it is meant to match, so the differences can be found and fixed one at a time; a browser page first, then a desktop app. And maybe a third: a Tonnetz, the lattice of chords, as a 2D keyboard and on a 3D torus, for music-pipe-rs."
+tags: [sharpen-the-saw, ssd, disk-wear, smart, smartctl, nvme, ai-coding-agents, macos, apple-silicon, arch-linux, rust, cli, agentrail, console-3d, 3d-models, blender, reference-photos, spot-the-differences, music-pipe-rs, tonnetz, torus, chords, music-theory, x-etal, sculta, forthlet, apl, apl-repl, glyph-macro, tuplet]
+keywords: "Sharpen the Saw, SSD wear, AI coding agents write too much, premature SSD wear, soldered SSD, Mac SSD not replaceable, S.M.A.R.T., smartctl, NVMe percentage used, data units written, wear forecast, move work to Linux, replaceable drives, Arch Linux, RAM disk, cargo target directory, manage-disk-wear, spot the differences, compare a 3D model with a reference photo, console-3D, refining 3D models, Tonnetz, chords on a torus, neo-Riemannian P L R, music-pipe-rs, APL REPL in Forthlet, Glyph! macro, monadic and dyadic glyphs, ambivalent functions, niladic functions"
+abstract: "Four things started this week, both works in progress. Some AI coding agents write huge amounts of data on every request, enough to wear out an SSD early; the SSDs in my Macs can't be replaced, and the drives in my Linux machines can. So a new repository, manage-disk-wear, measures the wear on every drive I have and moves the heavy writing from the Macs to Linux where it can, keeping only the work that needs Apple Silicon's GPU on the Macs. And a Spot The Differences tool, to help refine the 3D models of console-3D: it puts a model's render beside the reference photo it is meant to match, so the differences can be found and fixed one at a time; a browser page first, then a desktop app. And maybe a third: a Tonnetz, the lattice of chords, as a 2D keyboard and on a 3D torus, for music-pipe-rs. And a fourth: an APL REPL in Forthlet, where a Glyph! macro gives each glyph its monadic and dyadic meanings."
 series: "Sharpen the Saw Sundays"
 series_part: 24
 date: 2026-12-20 00:15:00 -0800
@@ -15,6 +15,8 @@ repo_urls:
     title: "console-3D"
   - url: "https://github.com/softwarewrighter/music-pipe-rs"
     title: "music-pipe-rs"
+  - url: "https://github.com/sw-vibe-coding/forthlet"
+    title: "forthlet"
 books:
   - title: "The 7 Habits of Highly Effective People"
     author: "Stephen R. Covey"
@@ -34,7 +36,11 @@ books:
      "disk wear tool will be worked on today WIP". Goals (Mike): today, a catalog of current wear on running systems; Spot The Differences
      browser-only at first; later, delegating work to less-worn, cheaper-drive systems, and a Rust/Tauri desktop app.
      Third topic ("possible", Mike): the Tonnetz in music-pipe-rs, from its uncommitted live/tonnetz.xtl and examples/tonnetz-chords.py
-     (2026-12-20 morning); described from their header comments only; no link to the files until pushed. Easy to drop. No Spot The Differences repo or code yet: described from its name and console-3D's
+     (2026-12-20 morning); described from their header comments only; no link to the files until pushed. Easy to drop.
+     Fourth topic (Mike): the APL REPL in Forthlet, from docs/apl-repl.md (00e6671, "planned ... not implemented yet"; agentrail step 050
+     pending). Glyph! as designed: a glyph, a monadic and a dyadic verb, _ for none; the parser picks by a value on the left (so a glyph
+     with both is ambivalent). Niladic is not a Glyph! form: arity-0 .flt verbs called when named. Operators: a second table onto
+     Reduce!/Scan!/Each!/Outer!/Inner!. Mike's separate demo later today is not mentioned (no forward link). No Spot The Differences repo or code yet: described from its name and console-3D's
      refinement workflow (docs/refinement.md, web/compare.html) only; no features claimed. manage-disk-wear still at ece0ee2.
      Lead image now block-spot-differences.jpg (a full drawing, as-is, 800px); block-glass-disk moved to the right gutter of So far.
      The drawing's cartoon characters are not named.
@@ -47,7 +53,7 @@ I recently learned that certain AI coding agents write huge amounts of data on e
 
 A new repository, manage-disk-wear, does that: it measures the wear on every drive I have and moves the heavy writing to drives that are cheap to replace.
 
-Two tools this week, both started and being worked on today. The second is a Spot The Differences tool, to help me refine the 3D models in console-3D. And a third thing, for music: a Tonnetz, the lattice of chords, as a 2D keyboard and a 3D donut.
+Two tools this week, both started and being worked on today. The second is a Spot The Differences tool, to help me refine the 3D models in console-3D. And a third thing, for music: a Tonnetz, the lattice of chords, as a 2D keyboard and a 3D donut. And a fourth: an APL REPL in Forthlet.
 
 <!--more-->
 
@@ -59,6 +65,7 @@ Two tools this week, both started and being worked on today. The second is a Spo
 | **The plan** | [docs/plan.md](https://github.com/sw-cli-tools/manage-disk-wear/blob/main/docs/plan.md) |
 | **3D models** | [console-3D](https://github.com/softwarewrighter/console-3D), [its live demo](https://softwarewrighter.github.io/console-3D/live/) |
 | **Music** | [music-pipe-rs](https://github.com/softwarewrighter/music-pipe-rs) |
+| **APL in Forthlet** | [docs/apl-repl.md](https://github.com/sw-vibe-coding/forthlet/blob/main/docs/apl-repl.md), [the live demo](https://sw-vibe-coding.github.io/forthlet/), [Forthlet, Tuplet Lowered to Forth](/2026/12/11/rabbit-hole-forthlet-tuplet-in-forth/) |
 | **The series** | [Sharpen the Saw: every post](/series/#sharpen-the-saw-sundays) |
 | **"Sharpen the Saw"** | [The 7 Habits of Highly Effective People](https://en.wikipedia.org/wiki/The_7_Habits_of_Highly_Effective_People) (Stephen Covey) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
@@ -130,6 +137,26 @@ The third is for [music-pipe-rs](https://github.com/softwarewrighter/music-pipe-
 With only 12 notes, the lattice wraps around both ways: a step of three major thirds or four minor thirds comes back to the same note. Rolled up, it is a torus, a donut, with all 24 major and minor chords on its surface.
 
 The live page, still in progress, shows both: a flat 2D Tonnetz to play as a keyboard, and the 3D donut. The music theory is an X_eTaL program, compiled to WebAssembly and run in the browser: it answers which notes a chord has, what its neighbors are, the shortest walk from one chord to another, and the mesh of the torus. The page, built on Sculta, only draws the answers and plays the chords, which music-pipe-rs renders ahead of time, one file for each of the 24.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## An APL in Forthlet
+
+The fourth is in [Forthlet](https://github.com/sw-vibe-coding/forthlet), my Forth-based implementation of Tuplet, a tuple-first language. It already has an APL of any rank, but spelled as Forth: postfix, `V[ 1 2 3 ]` for a vector, and a different verb name for each meaning of a glyph. It is in the [live demo](https://sw-vibe-coding.github.io/forthlet/)'s examples. Today's work is an APL REPL: a session that reads ordinary APL lines, such as `+/⍳10` or `(⍳3)∘.×⍳4`, and evaluates and prints them.
+
+In APL one glyph has two meanings: `⍴` alone gives a shape, and with a value on its left it reshapes. A `Glyph!` macro mints the table of them. Each line names a glyph, its monadic meaning and its dyadic meaning, `_` for none, and each meaning is an ordinary Forthlet verb, so its arity is checked like any other verb's:
+
+```
+Glyph! ⍴  Shape     Reshape
+Glyph! ⍳  Iota      _
+Glyph! -  Neg       Sub
+Glyph! ×  Sign      Mul
+```
+
+The parser, not the stack, chooses: the dyadic meaning when a value stands to the glyph's left, the monadic one otherwise, and a missing meaning is an error (`⍳ has no dyadic meaning`), never a guess. A glyph with both meanings is what APL calls ambivalent. Niladic functions don't need the macro: a verb with no arguments, such as `Glider`, is called where it is named, and its registered arity of zero settles it. The operators `/ \ ¨ ∘. .` map to macros Forthlet already has, so the first `+.×` in a line mints a new verb, and later lines reuse it. The plan is in [docs/apl-repl.md](https://github.com/sw-vibe-coding/forthlet/blob/main/docs/apl-repl.md); every result is to be checked against a real APL.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
