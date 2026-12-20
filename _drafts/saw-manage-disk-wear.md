@@ -45,6 +45,9 @@ books:
      pushed page, so "built on Sculta" dropped, ask Mike). Gutters: saw-24-tonnetz-torus (live page, I-V-vi-IV playing) and
      manage-disk-wear: developed on Arch today (Mike), pulled here later; origin still ece0ee2 at the recheck.
      saw-24-forthlet-apl (live demo, APL example, Glider 2 Life and a reshape I typed). Spot The Differences: local WIP on :5805
+     Spot gutter (Mike, later): his screenshot of the tool in use (IBM PC, two monitors), zoomable, Spot pinned pos-right; then
+     Chords (stagger-0, fig right) and APL pinned pos-right (fig left). The screenshot's photo: "photographer and license not
+     established" (the page says), Mike's choice.
      (uncommitted), captured for Mike only; its photo is CC BY-SA (Wikimedia), so not used without attribution and Mike's go. No Spot The Differences repo or code yet: described from its name and console-3D's
      refinement workflow (docs/refinement.md, web/compare.html) only; no features claimed. manage-disk-wear still at ece0ee2.
      Lead image now block-spot-differences.jpg (a full drawing, as-is, 800px); block-glass-disk moved to the right gutter of So far.
@@ -125,10 +128,16 @@ Today's goal, still in progress: a catalog of the current wear on every drive of
 </div>
 
 ## Spot the differences
+{: .pos-right}
+
+<figure class="zoomable outdent-left">
+<img src="{{ '/assets/images/posts/saw-24-spot-differences-in-use.webp' | relative_url }}" class="no-invert" alt="The Spot The Differences page: on the left, a photo of an IBM PC with two monitors, a red circle drawn around the bezel beside one screen; on the right, the 3D model from a matching camera; above them the note typed for the circled difference, that the bezel with the logo and knobs should be recessed, not flush with the front" style="width: 300px;">
+<figcaption>The tool in use (click to enlarge): a circle on the photo, and what is wrong there.</figcaption>
+</figure>
 
 The second tool is for [console-3D](https://github.com/softwarewrighter/console-3D), my procedural 3D models of old equipment: IBM terminals and consoles, a keypunch, a TRS-80, an IBM PC, the COR24-TB board and a MacBook Pro, all in [the live demo](https://softwarewrighter.github.io/console-3D/live/). Each model is refined against reference photos, one feature at a time: match the photo's camera, compare the views, keep the change only if it is better and nothing else got worse. The hard part is the looking. A render can be close to its photo and still be wrong in a dozen small places.
 
-So a Spot The Differences tool, like the puzzle: a model's render beside the reference photo it is meant to match, to find what differs and fix it, one difference at a time. It is being planned and built today, as a browser page first. Later it becomes a desktop app, in Rust with Tauri.
+So a Spot The Differences tool, like the puzzle: a model's render beside the reference photo it is meant to match, to find what differs and fix it, one difference at a time. It is being built today, as a browser page first. It already works: press on the photo where the model differs and drag to size a circle, say what is wrong there and how it should be (color, shape, spacing, a part missing or extra), and download it. The model beside it turns, so it can be checked from any side. Later it becomes a desktop app, in Rust with Tauri.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -137,7 +146,7 @@ So a Spot The Differences tool, like the puzzle: a model's render beside the ref
 
 ## Chords on a donut
 
-<figure class="outdent-left">
+<figure class="outdent-right">
 <img src="{{ '/assets/images/posts/saw-24-tonnetz-torus.webp' | relative_url }}" class="no-invert" alt="The Tonnetz torus from the live page: a donut tiled in brown major and blue minor triangles, with pitch-class labels such as E, G, C# and Bb on its surface, while a progression plays" style="width: 300px;">
 </figure>
 
@@ -153,8 +162,9 @@ The [live page](https://softwarewrighter.github.io/music-pipe-rs/tonnetz/), firs
 </div>
 
 ## An APL in Forthlet
+{: .pos-right}
 
-<figure class="outdent-right">
+<figure class="outdent-left">
 <img src="{{ '/assets/images/posts/saw-24-forthlet-apl.webp' | relative_url }}" class="no-invert" alt="The Forthlet live demo's terminal: Glider 2 Life prints three 8 by 8 boards of dots and hashes as a glider moves, then V[ 2 3 4 ] 24 Iota Reshape Show prints 1 to 24 as two 3 by 4 planes" style="width: 220px;">
 </figure>
 
