@@ -2,7 +2,7 @@
 layout: post
 title: "Saw #24: Saving the Mac's SSD, Spotting the Differences, Chords on a Donut, and an APL in Forthlet"
 categories: [tools]
-tags: [sharpen-the-saw, ssd, disk-wear, smart, smartctl, nvme, ai-coding-agents, macos, apple-silicon, arch-linux, rust, cli, agentrail, console-3d, 3d-models, blender, reference-photos, spot-the-differences, music-pipe-rs, tonnetz, torus, chords, music-theory, x-etal, sculta, forthlet, apl, apl-repl, glyph-macro, tuplet]
+tags: [sharpen-the-saw, ssd, disk-wear, smart, smartctl, nvme, ai-coding-agents, macos, apple-silicon, arch-linux, rust, cli, agentrail, console-3d, 3d-models, blender, reference-photos, spot-the-differences, music-pipe-rs, tonnetz, torus, chords, music-theory, x-etal, forthlet, apl, apl-repl, glyph-macro, tuplet]
 keywords: "Sharpen the Saw, SSD wear, AI coding agents write too much, premature SSD wear, soldered SSD, Mac SSD not replaceable, S.M.A.R.T., smartctl, NVMe percentage used, data units written, wear forecast, move work to Linux, replaceable drives, Arch Linux, RAM disk, cargo target directory, manage-disk-wear, spot the differences, compare a 3D model with a reference photo, console-3D, refining 3D models, Tonnetz, chords on a torus, neo-Riemannian P L R, music-pipe-rs, APL REPL in Forthlet, Glyph! macro, monadic and dyadic glyphs, ambivalent functions, niladic functions"
 abstract: "Four things started this week, all works in progress. Some AI coding agents write huge amounts of data on every request, enough to wear out an SSD early; the SSDs in my Macs can't be replaced, and the drives in my Linux machines can. So a new repository, manage-disk-wear, measures the wear on every drive I have and moves the heavy writing from the Macs to Linux where it can, keeping only the work that needs Apple Silicon's GPU on the Macs. And a Spot The Differences tool, to help refine the 3D models of console-3D: it puts a model's render beside the reference photo it is meant to match, so the differences can be found and fixed one at a time; a browser page first, then a desktop app. And a third: a Tonnetz, the lattice of chords, as a keyboard and a 3D torus, for music-pipe-rs. And a fourth: an APL REPL in Forthlet, where a Glyph! macro gives each glyph its monadic and dyadic meanings."
 series: "Sharpen the Saw Sundays"
@@ -43,6 +43,8 @@ books:
      Reduce!/Scan!/Each!/Outer!/Inner!. Mike's separate demo later today is not mentioned (no forward link).
      2026-12-20 recheck: music-pipe-rs dac5438 pushed and deployed the Tonnetz page (Three.js torus, 48 piano notes; no Sculta in the
      pushed page, so "built on Sculta" dropped, ask Mike). Gutters: saw-24-tonnetz-torus (live page, I-V-vi-IV playing), later replaced (Mike) by his screenshot
+     2026-12-20, Mike: "no Sculta mention needed; drop the tag; I am gathering wear info"; closing adds agentrail (renumber, 3c3b1ae, 39d9d37,
+     parallel sagas) and sw-install check (Mike's spec; implemented today, WIP, Mike tests).
      saw-24-tonnetz-page (zoomable; the page reworked at a318353, 54d09be, 94a85ce: piano layout, 88 keys, wireframe torus, 96
      triangles, 84 notes; the section updated to match) and
      manage-disk-wear: developed on Arch today (Mike), pulled here later; origin still ece0ee2 at the recheck.
@@ -195,3 +197,5 @@ The parser, not the stack, chooses: the dyadic meaning when a value stands to th
 ## Closing
 
 The point is not to stop using AI coding agents; they have only recently helped me finish many things. It's to let them write where writing is cheap, and to know, from measurements and not guesses, how long each drive has left. For the 3D models it is the same idea: find the differences side by side, not by guessing. The other two are for fun, and for learning: chords you can see on a donut, and APL's glyphs read by a Forth.
+
+Two smaller saws, too. With several agents now working in parallel, each on a saga of its own, [agentrail](https://github.com/sw-vibe-coding/agentrail-rs) needed new features to keep them apart: when two lanes of work merge into one saga and leave two steps with the same number, `agentrail renumber` finds them and gives one a free number, and steps can now be named by their slug instead of a number that may be shared. And [sw-install](https://github.com/sw-vibe-coding/sw-install), which puts my tools on my PATH, is getting a check for missing updates, a work in progress today: it reads when and at which commit each installed tool was built, asks GitHub for the latest commit of its repository, and flags the tool when that commit is newer than the build.
