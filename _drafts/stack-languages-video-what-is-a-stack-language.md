@@ -24,6 +24,8 @@ repo_urls:
      (forth-from-forth kernel, COR24 emulator); the output is what it printed, ok included.
      The new series is just front matter (series: "Stack Languages", series_part 1); /series/ lists it once published.
      Lead image: Mike's block-stacked-dishes.jpg, green keyed out (k=3.0, soft shadows kept), 800px WebP, no-invert.
+     Gutter image: Mike's block-1130-green.jpg, left of "Forth, from 1968" (pinned pos-right, stagger-2), green keyed out only where it
+     reaches the edges (the console's green keys kept), edge despilled; 280px.
      Date 12/21 (Monday) is my guess: the day after AL #43; nothing else is dated 12/21. FORTH, Inc. given no year (the plan: the sources
      disagree). Other stack languages named without dates (the plan: dates unchecked).
      TODO: the video (video_url, video_title, Video row); recheck the outline when the lesson is built; Mike's go. -->
@@ -166,6 +168,11 @@ Forth is not the only one. HP's calculators took their input in reverse Polish. 
 </div>
 
 ## Forth, from 1968
+{: .pos-right}
+
+<figure class="outdent-left">
+<img src="{{ '/assets/images/posts/block-1130-green.webp' | relative_url }}" class="no-invert" alt="An IBM 1130: a dark gray desk with a panel of lights above a typewriter and a keyboard of blue and colored keys, beside a cabinet with a blue front and a light gray top" style="width: 280px;">
+</figure>
 
 Chuck Moore wrote the first FORTH at Mohasco Industries, on an IBM 1130, in 1968. He meant it as fourth-generation software, but the 1130 kept file names to five letters, so FOURTH became FORTH ([Moore, "Forth - The Early Years"](https://colorforth.github.io/HOPL.html)).
 
