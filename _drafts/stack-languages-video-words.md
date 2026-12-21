@@ -1,0 +1,273 @@
+---
+layout: post
+title: "Stack Languages #2: Words"
+categories: [programming-languages, stack-languages, forth, video]
+tags: [stack-languages, forth, cor24, cor24-forth, forthlet, dictionary, colon-definition, stack-effect, words, see, rot, nip, tuck, pick, factoring, video, teaching]
+keywords: "Forth words, Forth dictionary, WORDS, colon definition, : ;, stack effect comment, SEE, ROT NIP TUCK, PICK, ?DUP, 2DUP 2DROP 2SWAP 2OVER, 1+ 1- 2* 2/, NEGATE ABS MAX MIN /MOD, factoring, redefining a word, interpreting and compiling, COR24 Forth, Forthlet, stack languages video series"
+abstract: "Second in the Stack Languages series: words. Forth keeps its words in a dictionary, and WORDS lists them; a colon definition adds a new one, used like any other; a comment in parentheses gives its stack effect, and SEE shows what it was compiled from. Then more words for the stack (ROT, NIP, TUCK, PICK, ?DUP and the pair words), short ones for arithmetic, and the Forth habit of factoring: many small words, built from one another. Every line is run on COR24 Forth, or on Forthlet where noted, with what it printed."
+series: "Stack Languages"
+series_part: 2
+date: 2026-12-22 00:15:00 -0800
+repo_urls:
+  - url: "https://github.com/sw-embed/sw-cor24-forth"
+    title: "sw-cor24-forth"
+  - url: "https://github.com/sw-embed/web-sw-cor24-forth"
+    title: "web-sw-cor24-forth"
+  - url: "https://github.com/sw-vibe-coding/forthlet"
+    title: "forthlet"
+  - url: "https://github.com/softwarewrighter/X_eTaL-video"
+    title: "X_eTaL-video"
+---
+
+<!-- DRAFT (2026-12-21), Mike: "start the stack languages 2 draft". From X_eTaL-video lessons/sl-02-words/outline.md (saga step
+     033-sl-02-words; the lesson was still uncommitted, at 1e4aff6, when this was drafted) and docs/stack-languages-video-series-plan.md.
+     Every COR24 Forth line here was rerun with X_eTaL-video scripts/forth.sh on sw-cor24-forth 0f89bc3 (forth-from-forth kernel):
+     outputs match the outline, and the exercise answer prints 7. The four Forthlet lines (2SWAP, 2OVER, 2*, 2/) are the outline's,
+     from Forthlet df1bfc1, not rerun here.
+     Lead image: Mike's block-stack-majong-tiles.jpg (2026-12-21), teal background keyed out, 600px.
+     Before publishing: the date is a guess (12/22); add video_url,
+     video_title and the Video row once the video is public; recheck against the committed lesson (title.txt, description.txt);
+     the lesson link in the links box points at lessons/sl-02-words, which exists on GitHub only once the lesson is committed. -->
+
+<img src="{{ '/assets/images/posts/block-stack-mahjong-tiles.webp' | relative_url }}" class="post-marker no-invert" alt="Mahjong tiles stacked in a pyramid, cream tiles with green bases, carved with characters, dots, bamboo, flowers and birds" style="width: 205px;">
+
+The second episode of the stack languages series is about words. Everything in Forth is a word, and Forth keeps them in a dictionary. This episode lists the dictionary, adds new words to it, and looks inside them. Then it adds more words for moving values around the stack, a few short ones for arithmetic, and the habit Forth programmers are known for: building a program from many small words.
+
+<!--more-->
+
+<div class="resource-box" markdown="1">
+
+| Resource | Link |
+|----------|------|
+| **Try it** | [COR24 Forth in the browser](https://sw-embed.github.io/web-sw-cor24-forth/) |
+| **Code** | [sw-cor24-forth](https://github.com/sw-embed/sw-cor24-forth), [web-sw-cor24-forth](https://github.com/sw-embed/web-sw-cor24-forth), [Forthlet](https://github.com/sw-vibe-coding/forthlet), [the lesson](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/sl-02-words) |
+| **Related posts** | [What Is a Stack Language?](/2026/12/20/stack-languages-video-what-is-a-stack-language/), [forth-from-forth, a Forth Kernel That Rebuilds Itself](/2026/10/24/embedded-forth-from-forth/) |
+| **The series** | [Stack Languages: every post](/series/#stack-languages) |
+| **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
+
+</div>
+
+## Last time, and today
+
+[The first episode](/2026/12/20/stack-languages-video-what-is-a-stack-language/) covered a stack, postfix, and the first words: `+ - * / MOD . .S DUP DROP SWAP OVER`. This one is about words themselves: listing the ones Forth knows, and defining new ones.
+
+The words of this episode are `: ; ( \ WORDS SEE ROT NIP TUCK PICK ?DUP 2DUP 2DROP 2SWAP 2OVER 1+ 1- 2* 2/ NEGATE ABS MAX MIN /MOD`. Every line below was typed into COR24 Forth, and what follows it is what Forth printed. Four lines ran on [Forthlet](https://github.com/sw-vibe-coding/forthlet) instead, and are marked.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## The dictionary
+
+Forth keeps its words in a dictionary. `WORDS` lists them, the newest first. In Forth everything is a word, even `:` and `IF`, and a word Forth does not know gets a question mark:
+
+```
+FOO              ?  ok
+```
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## A new word
+
+A colon starts a definition: the new word's name, then the words it runs. A semicolon ends it. The new word is used like any other:
+
+```
+: SQUARE DUP * ;      ok
+5 SQUARE .        25  ok
+```
+
+After it, `WORDS` lists `SQUARE` first.
+
+A comment in parentheses, `( n -- n*n )`, is by custom the word's stack effect: what it takes, then `--`, then what it leaves. A backslash comments to the end of the line.
+
+```
+: SQUARE ( n -- n*n ) DUP * ;      ok
+6 SQUARE .        36  ok
+```
+
+`SEE` shows what a word was compiled from:
+
+```
+SEE SQUARE        DUP * ;
+SEE IF            LIT 0BRANCH , HERE @ LIT 0 , ;
+```
+
+`IF` is itself a Forth word, defined in Forth: COR24 Forth's forth-from-forth kernel [builds most of its words in Forth](/2026/10/24/embedded-forth-from-forth/).
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## More stack words
+
+`ROT`, `NIP` and `TUCK` move the top three items:
+
+```
+1 2 3 ROT .S      <3 >2 3 1  ok
+1 2 NIP .S        <1 >2  ok
+1 2 TUCK .S       <3 >2 1 2  ok
+```
+
+`ROT` brings the third item to the top, `NIP` drops the second, and `TUCK` copies the top under the second.
+
+`PICK` copies the item n down, where 0 is the top. `?DUP` copies the top only when it is not zero:
+
+```
+10 20 30 2 PICK .S    <4 >10 20 30 10  ok
+5 ?DUP .S             <2 >5 5  ok
+0 ?DUP .S             <1 >0  ok
+```
+
+The words that start with 2 treat two items as one:
+
+```
+1 2 2DUP .S           <4 >1 2 1 2  ok
+1 2 3 4 2DROP .S      <2 >1 2  ok
+\ on Forthlet
+1 2 3 4 2SWAP .S      <4 >3 4 1 2
+1 2 3 4 2OVER .S      <6 >1 2 3 4 1 2
+```
+
+`2SWAP` and `2OVER` ran on Forthlet because COR24 Forth's, at the commit used here, leave the items in a different order.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Small arithmetic
+
+Short words for common steps:
+
+```
+5 1+ .  5 1- .        6 4  ok
+5 NEGATE .  -7 ABS .  -5 7  ok
+3 8 MAX .  3 8 MIN .  8 3  ok
+17 5 /MOD .S          <2 >2 3  ok
+\ on Forthlet
+5 2* .  9 2/ .        10 4
+```
+
+`/MOD` leaves the remainder, then the quotient on top: 17 is 3 fives and 2 over. `2*` and `2/` double and halve; COR24 Forth does not have them, so they ran on Forthlet.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Factoring
+
+Forth programs are built from short words, each built from other short words:
+
+```
+: CUBE DUP SQUARE * ;      ok
+3 CUBE .              27  ok
+```
+
+That is the Forth idiom: many small definitions, each keeping only two or three items on the stack. A word can also be a formula. The sum of two squares:
+
+```
+: HYPOT2 ( a b -- a*a+b*b ) SQUARE SWAP SQUARE + ;
+3 4 HYPOT2 .          25  ok
+```
+
+Its stack, a word at a time:
+
+| Word | The stack after |
+|------|-----------------|
+| `3` | `3` |
+| `4` | `3 4` |
+| `SQUARE` | `3 16` |
+| `SWAP` | `16 3` |
+| `SQUARE` | `16 9` |
+| `+` | `25` |
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Redefining
+
+A new definition of a name hides the old one. Words defined before it keep using the old one:
+
+```
+: SQUARE DUP + ;      ok
+3 SQUARE .            6  ok
+3 CUBE .              27  ok
+```
+
+The new `SQUARE` doubles, but `CUBE` was compiled against the first `SQUARE`, and still cubes.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Interpreting and compiling
+
+The same words either run at once, or, between a colon and a semicolon, are compiled to run later:
+
+```
+2 3 + .               5  ok
+: FIVE 2 3 + ;        ok
+FIVE .                5  ok
+SEE FIVE              LIT 2 LIT 3 + ;
+```
+
+Typed at the prompt, `2 3 +` adds at once. Inside a definition, the numbers are compiled as `LIT 2` and `LIT 3`, and `+` as a call to `+`, all to run when `FIVE` does.
+
+The episode ends on the [live page](https://sw-embed.github.io/web-sw-cor24-forth/), defining `SQUARE` and using it. Every line above can be typed there.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## In short
+
+A colon definition adds a word to the dictionary, and the new word is used like any other. A comment gives its stack effect, and `SEE` shows what it was compiled from. `ROT`, `NIP`, `TUCK`, `PICK`, `?DUP` and the pair words rearrange the stack, and short words like `1+` and `/MOD` do common arithmetic. Forth programs are many small words, built from one another.
+
+Before the next episode, define `AVERAGE ( a b -- n )`, the average of two numbers, and try `4 10 AVERAGE .`; it should print 7. One answer:
+
+```
+: AVERAGE ( a b -- n ) + 2 / ;      ok
+4 10 AVERAGE .        7  ok
+```
+
+The next episode takes up flags and decisions: comparisons, true and false, and `IF ELSE THEN`.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Takeaways
+
+- Everything in Forth is a word, kept in a dictionary; `WORDS` lists it, newest first.
+- `: NAME ... ;` defines a word; a `( before -- after )` comment gives its stack effect.
+- `SEE` shows what a word was compiled from; `IF` is a Forth word too.
+- A redefined word hides the old one, but words compiled earlier keep the old one.
+- Between `:` and `;`, words are compiled to run later; outside, they run at once.
+
+| Word | Stack effect | What it does |
+|------|--------------|--------------|
+| `ROT` | `( a b c -- b c a )` | bring the third to the top |
+| `NIP` | `( a b -- b )` | drop the second |
+| `TUCK` | `( a b -- b a b )` | copy the top under the second |
+| `PICK` | `( ... n -- ... x )` | copy the item n down (0 is the top) |
+| `?DUP` | `( a -- a a \| 0 )` | copy the top if it is not zero |
+| `2DUP` | `( a b -- a b a b )` | copy the top pair |
+| `2DROP` | `( a b -- )` | drop the top pair |
+| `2SWAP` | `( a b c d -- c d a b )` | trade the top two pairs |
+| `2OVER` | `( a b c d -- a b c d a b )` | copy the second pair over the top |
+| `1+` `1-` | `( n -- n' )` | add or subtract 1 |
+| `2*` `2/` | `( n -- n' )` | double, halve |
+| `NEGATE` `ABS` | `( n -- n' )` | change the sign, the absolute value |
+| `MAX` `MIN` | `( a b -- n )` | the larger, the smaller |
+| `/MOD` | `( a b -- remainder quotient )` | divide, keeping both |
