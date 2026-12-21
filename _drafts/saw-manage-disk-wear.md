@@ -24,49 +24,6 @@ books:
     url: "https://en.wikipedia.org/wiki/The_7_Habits_of_Highly_Effective_People"
 ---
 
-<!-- DRAFT (2026-12-16), Mike: "let's work on the Saw draft for Sunday, new repo manage-disk-wear is a result of me learning that
-     certain AI coding agents write huge amounts of data on every request, causing excessive premature wear to SSDs. Since my Macs do
-     not have removable SSDs, this is concerning. My Linux systems all have replaceable hard drives and SSDs; it makes more sense to
-     manage the wear by moving work from Mac to Linux where possible, keeping Apple Silicon GPU-related work tied to Macs."
-     Written from sw-cli-tools/manage-disk-wear at ece0ee2 (docs/plan.md; Saga 1, step 1 of 6 done). Agents are not named (Mike's
-     "certain AI coding agents"); no write volumes are quoted until Mike measures them. Hostnames from the plan left out.
-     Lead image: Mike's block-glass-disk.jpg (Dropbox), green keyed to transparency, no-invert.
-     2026-12-20, Mike: "for today's saw: two topics, the planned disk wear management tool and a new Spot The Differences tool to help
-     refine 3D modeles in console-3D. use block-spot-differences.jpg"; "spot the differences tool being planned/implemented today, WIP";
-     "disk wear tool will be worked on today WIP". Goals (Mike): today, a catalog of current wear on running systems; Spot The Differences
-     browser-only at first; later, delegating work to less-worn, cheaper-drive systems, and a Rust/Tauri desktop app.
-     Third topic ("possible", Mike): the Tonnetz in music-pipe-rs, from its uncommitted live/tonnetz.xtl and examples/tonnetz-chords.py
-     (2026-12-20 morning); described from their header comments only; no link to the files until pushed. Easy to drop.
-     Fourth topic (Mike): the APL REPL in Forthlet, from docs/apl-repl.md (00e6671, "planned ... not implemented yet"; agentrail step 050
-     pending). Glyph! as designed: a glyph, a monadic and a dyadic verb, _ for none; the parser picks by a value on the left (so a glyph
-     with both is ambivalent). Niladic is not a Glyph! form: arity-0 .flt verbs called when named. Operators: a second table onto
-     Reduce!/Scan!/Each!/Outer!/Inner!. Mike's separate demo later today is not mentioned (no forward link).
-     2026-12-20 recheck: music-pipe-rs dac5438 pushed and deployed the Tonnetz page (Three.js torus, 48 piano notes; no Sculta in the
-     pushed page, so "built on Sculta" dropped, ask Mike). Gutters: saw-24-tonnetz-torus (live page, I-V-vi-IV playing), later replaced (Mike) by his screenshot
-     APL gutter (Mike: "hard to read and does not show a larger pop up"): recaptured from the live demo at full resolution (896x1343),
-     my three glyph lines typed after the APL example (outputs as printed), cropped to them; zoomable, 300px, with a figcaption.
-     Spot screenshot replaced (Mike): his 7:37:53 PM capture, the 2741 with a circle; its photo CC BY-SA 4.0 (console-3D
-     references/licensed/photos.json), credited in the caption as the license asks; the old capture's unlicensed PC photo is gone.
-     Spot (console-3D 27f0c7a, dd7a87d, a12ffe7): Mike, "do not include a link to spot the differences app, just describe the tool (it is
-     for me and my contractor to use, not for end-users)". No link; the contractor not mentioned.
-     2026-12-20 evening, Mike: "look at manage-disk-wear docs/<hosts>/*.md and docs/*.md; update the draft". So far rewritten from
-     origin/main e7553b4: docs/wear-summary.md (as of adac70f), docs/issues.md ISSUE-1, the four host docs, agentrail status (8 of 13
-     steps done, 009-fleet-wear-baseline in progress). Host names kept out of the prose (described by machine type).
-     2026-12-20, Mike: "no Sculta mention needed; drop the tag; I am gathering wear info"; closing adds agentrail (renumber, 3c3b1ae, 39d9d37,
-     parallel sagas) and sw-install --check (Mike's spec; done today, sw-vibe-coding/sw-install 1bed029, PR #1; installed).
-     saw-24-tonnetz-page (zoomable; the page reworked at a318353, 54d09be, 94a85ce: piano layout, 88 keys, wireframe torus, 96
-     triangles, 84 notes; the section updated to match) and
-     manage-disk-wear: developed on Arch today (Mike), pulled here later; origin still ece0ee2 at the recheck.
-     saw-24-forthlet-apl (live demo, APL example, Glider 2 Life and a reshape I typed). Spot The Differences: local WIP on :5805
-     Spot gutter (Mike, later): his screenshot of the tool in use (IBM PC, two monitors), zoomable, Spot pinned pos-right; then
-     Chords (stagger-0, fig right) and APL pinned pos-right (fig left). The screenshot's photo: "photographer and license not
-     established" (the page says), Mike's choice.
-     (uncommitted), captured for Mike only; its photo is CC BY-SA (Wikimedia), so not used without attribution and Mike's go. No Spot The Differences repo or code yet: described from its name and console-3D's
-     refinement workflow (docs/refinement.md, web/compare.html) only; no features claimed. manage-disk-wear still at ece0ee2.
-     Lead image now block-spot-differences.jpg (a full drawing, as-is, 800px); block-glass-disk moved to the right gutter of So far.
-     The drawing's cartoon characters are not named.
-     TODO: any measured numbers (bytes written per request, a drive's wear rate); other saws this
-     week, if any; re-check the repo's progress before Sunday; Mike's go. -->
 
 <img src="{{ '/assets/images/posts/block-spot-differences.webp' | relative_url }}" class="post-marker no-invert" alt="A spot-the-differences puzzle drawn as an old black-and-white cartoon: two nearly matching panels of a woman sawing a disk drive in half on a workbench, a puppy at her feet, posters on the wall, and five small differences between them" style="width: 205px;">
 
