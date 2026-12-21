@@ -3,8 +3,8 @@ layout: post
 title: "Stack Languages #2: Words"
 categories: [programming-languages, stack-languages, forth, video]
 tags: [stack-languages, forth, cor24, cor24-forth, forthlet, dictionary, colon-definition, stack-effect, words, see, rot, nip, tuck, pick, factoring, video, teaching]
-keywords: "Forth words, Forth dictionary, WORDS, colon definition, : ;, stack effect comment, SEE, ROT NIP TUCK, PICK, ?DUP, 2DUP 2DROP 2SWAP 2OVER, 1+ 1- 2* 2/, NEGATE ABS MAX MIN /MOD, factoring, redefining a word, interpreting and compiling, COR24 Forth, Forthlet, stack languages video series"
-abstract: "Second in the Stack Languages series: words. Forth keeps its words in a dictionary, and WORDS lists them; a colon definition adds a new one, used like any other; a comment in parentheses gives its stack effect, and SEE shows what it was compiled from. Then more words for the stack (ROT, NIP, TUCK, PICK, ?DUP and the pair words), short ones for arithmetic, and the Forth habit of factoring: many small words, built from one another. Every line is run on COR24 Forth, or on Forthlet where noted, with what it printed."
+keywords: "Forth words, Forth dictionary, WORDS, colon definition, : ;, stack effect comment, SEE, ROT NIP TUCK, PICK, ?DUP, 2DUP 2DROP 2SWAP 2OVER, 1+ 1- 2* 2/, NEGATE ABS MAX MIN /MOD, factoring, redefining a word, fixing a word, FORGET, MARKER, interpreting and compiling, COR24 Forth, Forthlet, stack languages video series"
+abstract: "Second in the Stack Languages series: words. Forth keeps its words in a dictionary, and WORDS lists them; a colon definition adds a new one, used like any other; a comment in parentheses gives its stack effect, and SEE shows what it was compiled from. Then more words for the stack (ROT, NIP, TUCK, PICK, ?DUP and the pair words), short ones for arithmetic, and the Forth habit of factoring: many small words, built from one another; and redefining a word, or fixing one. Every line is run on COR24 Forth, or on Forthlet where noted, with what it printed."
 series: "Stack Languages"
 series_part: 2
 date: 2026-12-22 00:15:00 -0800
@@ -20,14 +20,14 @@ repo_urls:
 ---
 
 <!-- DRAFT (2026-12-21), Mike: "start the stack languages 2 draft". From X_eTaL-video lessons/sl-02-words/outline.md (saga step
-     033-sl-02-words; the lesson was still uncommitted, at 1e4aff6, when this was drafted) and docs/stack-languages-video-series-plan.md.
+     033-sl-02-words; drafted at 1e4aff6, updated 2026-12-21 to ce5eaa7: HYPOT2 renamed SUMSQ, scene 17 Fixing a word added; SUMSQ,
+     the refixed SQUARE (9) and FORGET (?) rerun on COR24 Forth; Forthlet-WORDS.txt has no FORGET or MARKER; Reva's root context has hide) and docs/stack-languages-video-series-plan.md.
      Every COR24 Forth line here was rerun with X_eTaL-video scripts/forth.sh on sw-cor24-forth 0f89bc3 (forth-from-forth kernel):
      outputs match the outline, and the exercise answer prints 7. The four Forthlet lines (2SWAP, 2OVER, 2*, 2/) are the outline's,
      from Forthlet df1bfc1, not rerun here.
      Lead image: Mike's block-stack-majong-tiles.jpg (2026-12-21), teal background keyed out, 600px.
      Before publishing: the date is a guess (12/22); add video_url,
-     video_title and the Video row once the video is public; recheck against the committed lesson (title.txt, description.txt);
-     the lesson link in the links box points at lessons/sl-02-words, which exists on GitHub only once the lesson is committed. -->
+     video_title and the Video row once the video is public. The video title is "Words: Stack Languages #2" (title.txt, still untracked at ce5eaa7). -->
 
 <img src="{{ '/assets/images/posts/block-stack-mahjong-tiles.webp' | relative_url }}" class="post-marker no-invert" alt="Mahjong tiles stacked in a pyramid, cream tiles with green bases, carved with characters, dots, bamboo, flowers and birds" style="width: 205px;">
 
@@ -172,8 +172,8 @@ Forth programs are built from short words, each built from other short words:
 That is the Forth idiom: many small definitions, each keeping only two or three items on the stack. A word can also be a formula. The sum of two squares:
 
 ```
-: HYPOT2 ( a b -- a*a+b*b ) SQUARE SWAP SQUARE + ;
-3 4 HYPOT2 .          25  ok
+: SUMSQ ( a b -- a*a+b*b ) SQUARE SWAP SQUARE + ;
+3 4 SUMSQ .           25  ok
 ```
 
 Its stack, a word at a time:
@@ -203,6 +203,23 @@ A new definition of a name hides the old one. Words defined before it keep using
 ```
 
 The new `SQUARE` doubles, but `CUBE` was compiled against the first `SQUARE`, and still cubes.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Fixing a word
+
+A word defined wrong is fixed by defining it again, correctly. The newest definition wins, and the wrong one stays in the dictionary, hidden:
+
+```
+: SQUARE DUP + ;      ok
+: SQUARE DUP * ;      ok
+3 SQUARE .            9  ok
+```
+
+Standard Forth can also take words out. `FORGET SQUARE`, from Forth-79 and Forth-83 and obsolescent now, removes the newest `SQUARE` and everything defined after it. `MARKER`, since ANS Forth in 1994, defines a word that, when run, removes everything defined after it. COR24 Forth and Forthlet have neither: to COR24 Forth, `FORGET` is an unknown word, `?`. Reva has `hide`, which makes the newest definition invisible, so the one before it is found again. The best habit is to keep words in a file, fix the file, and load it again from a fresh start.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
