@@ -7,7 +7,9 @@ keywords: "Forth words, Forth dictionary, WORDS, colon definition, : ;, stack ef
 abstract: "Second in the Stack Languages series: words. Forth keeps its words in a dictionary, and WORDS lists them; a colon definition adds a new one, used like any other; a comment in parentheses gives its stack effect, and SEE shows what it was compiled from. Then more words for the stack (ROT, NIP, TUCK, PICK, ?DUP and the pair words), short ones for arithmetic, and the Forth habit of factoring: many small words, built from one another; and redefining a word, or fixing one. Every line is run on COR24 Forth, or on Forthlet where noted, with what it printed."
 series: "Stack Languages"
 series_part: 2
-date: 2026-12-22 00:15:00 -0800
+date: 2026-12-21 00:15:00 -0800
+video_url: "https://www.youtube.com/watch?v=B0ollnRcz8Q"
+video_title: "Words: Stack Languages #2"
 repo_urls:
   - url: "https://github.com/sw-embed/sw-cor24-forth"
     title: "sw-cor24-forth"
@@ -19,15 +21,6 @@ repo_urls:
     title: "X_eTaL-video"
 ---
 
-<!-- DRAFT (2026-12-21), Mike: "start the stack languages 2 draft". From X_eTaL-video lessons/sl-02-words/outline.md (saga step
-     033-sl-02-words; drafted at 1e4aff6, updated 2026-12-21 to ce5eaa7: HYPOT2 renamed SUMSQ, scene 17 Fixing a word added; SUMSQ,
-     the refixed SQUARE (9) and FORGET (?) rerun on COR24 Forth; Forthlet-WORDS.txt has no FORGET or MARKER; Reva's root context has hide; the stale CUBE example (18, 9, 18, then 27) rerun, Mike's note 2026-12-21) and docs/stack-languages-video-series-plan.md.
-     Every COR24 Forth line here was rerun with X_eTaL-video scripts/forth.sh on sw-cor24-forth 0f89bc3 (forth-from-forth kernel):
-     outputs match the outline, and the exercise answer prints 7. The four Forthlet lines (2SWAP, 2OVER, 2*, 2/) are the outline's,
-     from Forthlet df1bfc1, not rerun here.
-     Lead image: Mike's block-stack-majong-tiles.jpg (2026-12-21), teal background keyed out, 600px.
-     Before publishing: the date is a guess (12/22); add video_url,
-     video_title and the Video row once the video is public. The video title is "Words: Stack Languages #2" (title.txt, still untracked at ce5eaa7). -->
 
 <img src="{{ '/assets/images/posts/block-stack-mahjong-tiles.webp' | relative_url }}" class="post-marker no-invert" alt="Mahjong tiles stacked in a pyramid, cream tiles with green bases, carved with characters, dots, bamboo, flowers and birds" style="width: 205px;">
 
@@ -39,6 +32,7 @@ The second episode of the stack languages series is about words. Everything in F
 
 | Resource | Link |
 |----------|------|
+| **Video** | [Words: Stack Languages #2](https://www.youtube.com/watch?v=B0ollnRcz8Q)<br>[![Video](https://img.youtube.com/vi/B0ollnRcz8Q/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=B0ollnRcz8Q) |
 | **Try it** | [COR24 Forth in the browser](https://sw-embed.github.io/web-sw-cor24-forth/) |
 | **Code** | [sw-cor24-forth](https://github.com/sw-embed/sw-cor24-forth), [web-sw-cor24-forth](https://github.com/sw-embed/web-sw-cor24-forth), [Forthlet](https://github.com/sw-vibe-coding/forthlet), [the lesson](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/sl-02-words) |
 | **Related posts** | [What Is a Stack Language?](/2026/12/20/stack-languages-video-what-is-a-stack-language/), [forth-from-forth, a Forth Kernel That Rebuilds Itself](/2026/10/24/embedded-forth-from-forth/) |
