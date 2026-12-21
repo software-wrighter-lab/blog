@@ -43,6 +43,8 @@ books:
      Reduce!/Scan!/Each!/Outer!/Inner!. Mike's separate demo later today is not mentioned (no forward link).
      2026-12-20 recheck: music-pipe-rs dac5438 pushed and deployed the Tonnetz page (Three.js torus, 48 piano notes; no Sculta in the
      pushed page, so "built on Sculta" dropped, ask Mike). Gutters: saw-24-tonnetz-torus (live page, I-V-vi-IV playing), later replaced (Mike) by his screenshot
+     Spot (console-3D 27f0c7a, dd7a87d, a12ffe7): Mike, "do not include a link to spot the differences app, just describe the tool (it is
+     for me and my contractor to use, not for end-users)". No link; the contractor not mentioned.
      2026-12-20 evening, Mike: "look at manage-disk-wear docs/<hosts>/*.md and docs/*.md; update the draft". So far rewritten from
      origin/main e7553b4: docs/wear-summary.md (as of adac70f), docs/issues.md ISSUE-1, the four host docs, agentrail status (8 of 13
      steps done, 009-fleet-wear-baseline in progress). Host names kept out of the prose (described by machine type).
@@ -157,7 +159,9 @@ So the first move is clear: Rust `target/` trees and caches come off the two Mac
 
 The second tool is for [console-3D](https://github.com/softwarewrighter/console-3D), my procedural 3D models of old equipment: IBM terminals and consoles, a keypunch, a TRS-80, an IBM PC, the COR24-TB board and a MacBook Pro, all in [the live demo](https://softwarewrighter.github.io/console-3D/live/). Each model is refined against reference photos, one feature at a time: match the photo's camera, compare the views, keep the change only if it is better and nothing else got worse. The hard part is the looking. A render can be close to its photo and still be wrong in a dozen small places.
 
-So a Spot The Differences tool, like the puzzle: a model's render beside the reference photo it is meant to match, to find what differs and fix it, one difference at a time. It is being built today, as a browser page first. It already works: press on the photo where the model differs and drag to size a circle, say what is wrong there and how it should be (color, shape, spacing, a part missing or extra), and download it. The model beside it turns, so it can be checked from any side. Later it becomes a desktop app, in Rust with Tauri.
+So a Spot The Differences tool, like the puzzle: a model's render beside the reference photo it is meant to match, to find what differs and fix it, one difference at a time. It was built today, as a browser page, a working tool for refining the models rather than a demo. Press on the photo where the model differs and drag to size a circle, say what is wrong there and how it should be (color, shape, spacing, a part missing or extra), and save it as a short text file: which photo, where the circle is, and the note. The model beside it is the real 3D model, opening at the photo's camera, and it turns, so it can be checked from any side; a comparison can crop the photo, or hide or frame parts of the model. The photos are openly licensed ones, each credited beside it, and the IBM 1130 and IBM 5100 models joined the comparisons this evening.
+
+It is already paying off: the first notes from it fixed the 3279's keyboard, the pin headers and USB connector of the COR24 board, and the recessed fronts of the PC's two monitors. Later it becomes a desktop app, in Rust with Tauri.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
