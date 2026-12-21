@@ -4,7 +4,7 @@ title: "Saw #24: Saving the Mac's SSD, Spotting the Differences, Chords on a Don
 categories: [tools]
 tags: [sharpen-the-saw, ssd, disk-wear, smart, smartctl, nvme, ai-coding-agents, macos, apple-silicon, arch-linux, rust, cli, agentrail, console-3d, 3d-models, blender, reference-photos, spot-the-differences, music-pipe-rs, tonnetz, torus, chords, music-theory, x-etal, forthlet, apl, apl-repl, glyph-macro, tuplet]
 keywords: "Sharpen the Saw, SSD wear, AI coding agents write too much, premature SSD wear, soldered SSD, Mac SSD not replaceable, S.M.A.R.T., smartctl, NVMe percentage used, data units written, wear forecast, move work to Linux, replaceable drives, Arch Linux, RAM disk, cargo target directory, manage-disk-wear, spot the differences, compare a 3D model with a reference photo, console-3D, refining 3D models, Tonnetz, chords on a torus, neo-Riemannian P L R, music-pipe-rs, APL REPL in Forthlet, Glyph! macro, monadic and dyadic glyphs, ambivalent functions, niladic functions"
-abstract: "Four things started this week, all works in progress. Some AI coding agents write huge amounts of data on every request, enough to wear out an SSD early; the SSDs in my Macs can't be replaced, and the drives in my Linux machines can. So a new repository, manage-disk-wear, measures the wear on every drive I have and moves the heavy writing from the Macs to Linux where it can, keeping only the work that needs Apple Silicon's GPU on the Macs. And a Spot The Differences tool, to help refine the 3D models of console-3D: it puts a model's render beside the reference photo it is meant to match, so the differences can be found and fixed one at a time; a browser page first, then a desktop app. And a third: a Tonnetz, the lattice of chords, as a keyboard and a 3D torus, for music-pipe-rs. And a fourth: an APL REPL in Forthlet, where a Glyph! macro gives each glyph its monadic and dyadic meanings."
+abstract: "Four things started this week, all works in progress. Some AI coding agents write huge amounts of data on every request, enough to wear out an SSD early; the SSDs in my Macs can't be replaced, and the drives in my Linux machines can. So a new repository, manage-disk-wear, measures the wear on every drive I have and moves the heavy writing from the Macs to Linux where it can, keeping only the work that needs Apple Silicon's GPU on the Macs. Its first catalog, of four machines, shows the two Macs taking almost all the writing. And a Spot The Differences tool, to help refine the 3D models of console-3D: it puts a model's render beside the reference photo it is meant to match, so the differences can be found and fixed one at a time; a browser page first, then a desktop app. And a third: a Tonnetz, the lattice of chords, as a keyboard and a 3D torus, for music-pipe-rs. And a fourth: an APL REPL in Forthlet, where a Glyph! macro gives each glyph its monadic and dyadic meanings."
 series: "Sharpen the Saw Sundays"
 series_part: 24
 date: 2026-12-20 00:15:00 -0800
@@ -43,6 +43,9 @@ books:
      Reduce!/Scan!/Each!/Outer!/Inner!. Mike's separate demo later today is not mentioned (no forward link).
      2026-12-20 recheck: music-pipe-rs dac5438 pushed and deployed the Tonnetz page (Three.js torus, 48 piano notes; no Sculta in the
      pushed page, so "built on Sculta" dropped, ask Mike). Gutters: saw-24-tonnetz-torus (live page, I-V-vi-IV playing), later replaced (Mike) by his screenshot
+     2026-12-20 evening, Mike: "look at manage-disk-wear docs/<hosts>/*.md and docs/*.md; update the draft". So far rewritten from
+     origin/main e7553b4: docs/wear-summary.md (as of adac70f), docs/issues.md ISSUE-1, the four host docs, agentrail status (8 of 13
+     steps done, 009-fleet-wear-baseline in progress). Host names kept out of the prose (described by machine type).
      2026-12-20, Mike: "no Sculta mention needed; drop the tag; I am gathering wear info"; closing adds agentrail (renumber, 3c3b1ae, 39d9d37,
      parallel sagas) and sw-install --check (Mike's spec; done today, sw-vibe-coding/sw-install 1bed029, PR #1; installed).
      saw-24-tonnetz-page (zoomable; the page reworked at a318353, 54d09be, 94a85ce: piano layout, 88 keys, wireframe torus, 96
@@ -73,7 +76,8 @@ Four things this week, all works in progress today. Besides the disk wear, a Spo
 
 | Resource | Link |
 |----------|------|
-| **Repository** | [manage-disk-wear](https://github.com/sw-cli-tools/manage-disk-wear) (just started) |
+| **Repository** | [manage-disk-wear](https://github.com/sw-cli-tools/manage-disk-wear) (in progress) |
+| **Fleet wear** | [docs/wear-summary.md](https://github.com/sw-cli-tools/manage-disk-wear/blob/main/docs/wear-summary.md), [docs/issues.md](https://github.com/sw-cli-tools/manage-disk-wear/blob/main/docs/issues.md) |
 | **The plan** | [docs/plan.md](https://github.com/sw-cli-tools/manage-disk-wear/blob/main/docs/plan.md) |
 | **3D models** | [console-3D](https://github.com/softwarewrighter/console-3D), [its live demo](https://softwarewrighter.github.io/console-3D/live/) |
 | **Music** | [music-pipe-rs](https://github.com/softwarewrighter/music-pipe-rs) |
@@ -123,9 +127,20 @@ The repository is written in Rust and built in five stages, each a saga of small
 <img src="{{ '/assets/images/posts/block-glass-disk.webp' | relative_url }}" class="no-invert" alt="A hard disk drive made of clear glass: its platter, the hub with six holes, and the arm that reaches across the platter, all transparent" style="width: 260px;">
 </figure>
 
-The first step of the first saga is done: the scaffold of the wear-telemetry component, with its four crates (a probe, a store, a forecast and the `wearctl` command) and its configuration, a list of machines and the wear thresholds to alert on. The next step reads a drive's wear with `smartctl` and turns the different formats of NVMe, SATA and USB-attached drives into one report.
+Eight steps of the first saga are done, and the ninth, a baseline of every machine, is under way. The `smartctl` probe reads NVMe, SATA and USB-attached drives; a store keeps each drive's history; and `wearctl capture` records a drive's wear on Linux and on macOS alike. Today it caught up with four machines: two Macs and two Arch Linux servers.
 
-Today's goal, still in progress: a catalog of the current wear on every drive of the systems now running. After that comes the point of the tool: handing work to the systems whose drives have the least wear and are the cheapest to replace.
+| Machine | Drive | Wear | Written | GB per hour on |
+|---------|-------|------|---------|----------------|
+| MacBook Pro, M1 Max | 1 TB internal, soldered | 12% | 142.5 TB | 23.3 |
+| Mac Studio, M1 Ultra | 1 TB internal, proprietary | 2% | 36.9 TB | 23.2 |
+| Arch server, dual Xeon | 2 TB NVMe, replaceable | 0% | 0.99 TB | 0.52 |
+| Arch workstation | 2 TB NVMe, replaceable | 0% | 0.42 TB | not reported |
+
+The writing lands almost entirely on the two drives that can't be replaced. Both Macs write about 23 GB for every hour they are on, about 45 times the busier Arch NVMe drive; together the two Arch NVMe drives have taken under 1.5 TB, against 179 TB on the Macs. The MacBook Pro's drive is the most worn: 12% after 142.5 TB, which points to a rated life near 1.2 PB. The Mac Studio's 2% is still too coarse to estimate from.
+
+The first captures said the opposite: the Arch drives looked heavily written, 211 TB and 494 TB. The code counted an NVMe data unit as 256 MB; the NVMe spec makes it 512,000 bytes, so every NVMe figure was 500 times too high. It was caught by checking against the total that `smartctl` itself prints, and a test-first fix corrected the probe and the records. The baseline turned up other things to watch, too: the Arch server's two SAS hard drives run hot, 60 °C and 55 °C, after about 6.7 years powered on, which makes them the first to retire, though they show no defects yet.
+
+So the first move is clear: Rust `target/` trees and caches come off the two Macs' internal SSDs and onto the Arch NVMe drives. Still to come in this saga: forecasting each drive's wear from repeated captures, SAS drive support, the full `wearctl` command, and scheduled collection on an Arch machine. Then the point of the tool: handing work to the machines whose drives have the least wear and are the cheapest to replace.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
