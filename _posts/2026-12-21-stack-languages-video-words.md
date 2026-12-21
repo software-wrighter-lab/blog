@@ -257,15 +257,17 @@ The episode ends on the [live page](https://sw-embed.github.io/web-sw-cor24-fort
 
 ## Three Forths and the standard
 
-The series uses three Forths: COR24 Forth, [reva-fork](https://github.com/softwarewrighter/reva-fork) (my fork of Reva Forth) and Forthlet. Each repository now lists the words a fresh start has:
+The series uses three Forths: COR24 Forth, [reva-fork](https://github.com/softwarewrighter/reva-fork) (my fork of Reva Forth) and Forthlet. Each repository now lists the words a fresh start has, and the standard lists its own:
 
 | Forth | Its word list |
 |-------|---------------|
+| ANS Forth (1994) | [CORE](https://www.taygeta.com/forth/dpans6.htm#6.1) and [CORE EXT](https://www.taygeta.com/forth/dpans6.htm#6.2), sections 6.1 and 6.2 |
+| Forth 2012 | [CORE](https://forth-standard.org/standard/core#section.6.1) and [CORE EXT](https://forth-standard.org/standard/core#section.6.2), sections 6.1 and 6.2 |
 | COR24 Forth | [cor24-forth-WORDS.txt](https://github.com/sw-embed/web-sw-cor24-forth/blob/main/docs/cor24-forth-WORDS.txt), each tab of the live page |
 | Reva-fork | [Reva-fork-WORDS.txt](https://github.com/softwarewrighter/reva-fork/blob/dev/docs/Reva-fork-WORDS.txt), by context |
 | Forthlet | [Forthlet-WORDS.txt](https://github.com/sw-vibe-coding/forthlet/blob/main/docs/Forthlet-WORDS.txt) |
 
-The standard is ANS Forth, from 1994 ([section 6, the core words](https://www.taygeta.com/forth/dpans6.htm)), now [Forth 2012](https://forth-standard.org/standard/core): 133 CORE words, which every standard Forth has, and 49 CORE EXT words, which it may have. Here is how many of them each Forth has:
+The standard is ANS Forth, from 1994, now Forth 2012: 133 CORE words, which every standard Forth has, and 49 CORE EXT words, which it may have. Here is how many of them each Forth has:
 
 | | COR24 Forth | Reva-fork | Forthlet |
 |---|--:|--:|--:|
@@ -525,3 +527,7 @@ The next episode takes up flags and decisions: comparisons, true and false, and 
 | `NEGATE` `ABS` | `( n -- n' )` | change the sign, the absolute value |
 | `MAX` `MIN` | `( a b -- n )` | the larger, the smaller |
 | `/MOD` | `( a b -- remainder quotient )` | divide, keeping both |
+
+---
+
+<p class="ed-note" style="font-size: 0.85em;"><em>[Ed. 2026/12/21: Links to the standard's word lists added to the word-list table, CORE and CORE EXT in ANS Forth (1994) and Forth 2012 (<a href="https://github.com/software-wrighter-lab/blog/commits/main/_posts/2026-12-21-stack-languages-video-words.md">history</a>).]</em></p>
