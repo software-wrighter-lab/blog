@@ -43,6 +43,8 @@ books:
      Reduce!/Scan!/Each!/Outer!/Inner!. Mike's separate demo later today is not mentioned (no forward link).
      2026-12-20 recheck: music-pipe-rs dac5438 pushed and deployed the Tonnetz page (Three.js torus, 48 piano notes; no Sculta in the
      pushed page, so "built on Sculta" dropped, ask Mike). Gutters: saw-24-tonnetz-torus (live page, I-V-vi-IV playing), later replaced (Mike) by his screenshot
+     Spot screenshot replaced (Mike): his 7:37:53 PM capture, the 2741 with a circle; its photo CC BY-SA 4.0 (console-3D
+     references/licensed/photos.json), credited in the caption as the license asks; the old capture's unlicensed PC photo is gone.
      Spot (console-3D 27f0c7a, dd7a87d, a12ffe7): Mike, "do not include a link to spot the differences app, just describe the tool (it is
      for me and my contractor to use, not for end-users)". No link; the contractor not mentioned.
      2026-12-20 evening, Mike: "look at manage-disk-wear docs/<hosts>/*.md and docs/*.md; update the draft". So far rewritten from
@@ -153,8 +155,8 @@ So the first move is clear: Rust `target/` trees and caches come off the two Mac
 {: .pos-right}
 
 <figure class="zoomable outdent-left">
-<img src="{{ '/assets/images/posts/saw-24-spot-differences-in-use.webp' | relative_url }}" class="no-invert" alt="The Spot The Differences page: on the left, a photo of an IBM PC with two monitors, a red circle drawn around the bezel beside one screen; on the right, the 3D model from a matching camera; above them the note typed for the circled difference, that the bezel with the logo and knobs should be recessed, not flush with the front" style="width: 300px;">
-<figcaption>The tool in use (click to enlarge): a circle on the photo, and what is wrong there.</figcaption>
+<img src="{{ '/assets/images/posts/saw-24-spot-differences-2741.webp' | relative_url }}" class="no-invert" alt="The Spot The Differences page for the IBM 2741 APL terminal: on the left, a photo of a real 2741 with a red circle drawn around the left side of its keyboard; on the right, the 3D model from a matching camera; above them the note typed for the circled difference, Keyboards look different" style="width: 300px;">
+<figcaption>The tool in use (click to enlarge): a circle on the photo, and what is wrong there. Photo: <a href="https://commons.wikimedia.org/wiki/File:IBM_2741_Communications_Terminal.jpg">IBM 2741 Communications Terminal</a> by Oscar.nierstrasz, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via Wikimedia Commons; resized, shown in a screenshot.</figcaption>
 </figure>
 
 The second tool is for [console-3D](https://github.com/softwarewrighter/console-3D), my procedural 3D models of old equipment: IBM terminals and consoles, a keypunch, a TRS-80, an IBM PC, the COR24-TB board and a MacBook Pro, all in [the live demo](https://softwarewrighter.github.io/console-3D/live/). Each model is refined against reference photos, one feature at a time: match the photo's camera, compare the views, keep the change only if it is better and nothing else got worse. The hard part is the looking. A render can be close to its photo and still be wrong in a dozen small places.
