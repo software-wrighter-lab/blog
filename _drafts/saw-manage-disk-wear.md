@@ -43,6 +43,8 @@ books:
      Reduce!/Scan!/Each!/Outer!/Inner!. Mike's separate demo later today is not mentioned (no forward link).
      2026-12-20 recheck: music-pipe-rs dac5438 pushed and deployed the Tonnetz page (Three.js torus, 48 piano notes; no Sculta in the
      pushed page, so "built on Sculta" dropped, ask Mike). Gutters: saw-24-tonnetz-torus (live page, I-V-vi-IV playing), later replaced (Mike) by his screenshot
+     APL gutter (Mike: "hard to read and does not show a larger pop up"): recaptured from the live demo at full resolution (896x1343),
+     my three glyph lines typed after the APL example (outputs as printed), cropped to them; zoomable, 300px, with a figcaption.
      Spot screenshot replaced (Mike): his 7:37:53 PM capture, the 2741 with a circle; its photo CC BY-SA 4.0 (console-3D
      references/licensed/photos.json), credited in the caption as the license asks; the old capture's unlicensed PC photo is gone.
      Spot (console-3D 27f0c7a, dd7a87d, a12ffe7): Mike, "do not include a link to spot the differences app, just describe the tool (it is
@@ -193,11 +195,12 @@ The music theory is an X_eTaL program, compiled to WebAssembly and run in the br
 ## An APL in Forthlet
 {: .pos-right}
 
-<figure class="outdent-left">
-<img src="{{ '/assets/images/posts/saw-24-forthlet-apl.webp' | relative_url }}" class="no-invert" alt="The Forthlet live demo's terminal: Glider 2 Life prints three 8 by 8 boards of dots and hashes as a glider moves, then V[ 2 3 4 ] 24 Iota Reshape Show prints 1 to 24 as two 3 by 4 planes" style="width: 220px;">
+<figure class="zoomable outdent-left">
+<img src="{{ '/assets/images/posts/saw-24-forthlet-apl-glyphs.webp' | relative_url }}" class="no-invert" alt="The Forthlet live demo's terminal after its APL example: three glyph lines, V[ 2 3 4 ] 24 ⍳ ⍴ ⎕ printing 1 to 24 as two 3 by 4 planes, 3 ⍳ 3 ⍳ ∘.= ⎕ printing a 3 by 3 identity matrix, and V[ 3 1 4 1 5 9 2 6 ] ⍋ ⎕ printing 2 4 7 1 3 5 8 6" style="width: 300px;">
+<figcaption>Postfix APL glyphs in the live demo (click to enlarge): a reshape, an outer product and a grade.</figcaption>
 </figure>
 
-The fourth is in [Forthlet](https://github.com/sw-vibe-coding/forthlet), my Forth-based implementation of Tuplet, a tuple-first language. It already has an APL of any rank, but spelled as Forth: postfix, `V[ 1 2 3 ]` for a vector, and a different verb name for each meaning of a glyph. It is in the [live demo](https://sw-vibe-coding.github.io/forthlet/)'s examples. Today's work is an APL REPL: a session that reads ordinary APL lines, such as `+/⍳10` or `(⍳3)∘.×⍳4`, and evaluates and prints them.
+The fourth is in [Forthlet](https://github.com/sw-vibe-coding/forthlet), my Forth-based implementation of Tuplet, a tuple-first language. It already has an APL of any rank, but spelled as Forth: postfix, `V[ 1 2 3 ]` for a vector, and a different verb name for each meaning of a glyph. Its example also gives glyphs as postfix Forth aliases, one meaning each: `V[ 2 3 4 ] 24 ⍳ ⍴ ⎕` reshapes 1 to 24 into two 3 by 4 planes, and `3 ⍳ 3 ⍳ ∘.= ⎕` is the 3 by 3 identity matrix. It is in the [live demo](https://sw-vibe-coding.github.io/forthlet/)'s examples. Today's work is an APL REPL: a session that reads ordinary APL lines, such as `+/⍳10` or `(⍳3)∘.×⍳4`, and evaluates and prints them.
 
 In APL one glyph has two meanings: `⍴` alone gives a shape, and with a value on its left it reshapes. A `Glyph!` macro mints the table of them. Each line names a glyph, its monadic meaning and its dyadic meaning, `_` for none, and each meaning is an ordinary Forthlet verb, so its arity is checked like any other verb's:
 
