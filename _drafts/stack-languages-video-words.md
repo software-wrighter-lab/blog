@@ -229,6 +229,234 @@ The episode ends on the [live page](https://sw-embed.github.io/web-sw-cor24-fort
 <img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
 </div>
 
+## Three Forths and the standard
+
+The series uses three Forths: COR24 Forth, [reva-fork](https://github.com/softwarewrighter/reva-fork) (my fork of Reva Forth) and Forthlet. Each repository now lists the words a fresh start has:
+
+| Forth | Its word list |
+|-------|---------------|
+| COR24 Forth | [cor24-forth-WORDS.txt](https://github.com/sw-embed/web-sw-cor24-forth/blob/main/docs/cor24-forth-WORDS.txt), each tab of the live page |
+| Reva-fork | [Reva-fork-WORDS.txt](https://github.com/softwarewrighter/reva-fork/blob/dev/docs/Reva-fork-WORDS.txt), by context |
+| Forthlet | [Forthlet-WORDS.txt](https://github.com/sw-vibe-coding/forthlet/blob/main/docs/Forthlet-WORDS.txt) |
+
+The standard is ANS Forth, from 1994 ([section 6, the core words](https://www.taygeta.com/forth/dpans6.htm)), now [Forth 2012](https://forth-standard.org/standard/core): 133 CORE words, which every standard Forth has, and 49 CORE EXT words, which it may have. Here is how many of them each Forth has:
+
+| | COR24 Forth | Reva-fork | Forthlet |
+|---|--:|--:|--:|
+| Words at start | 126 | 601 | 261 |
+| CORE (of 133) | 80 | 93 | 98 |
+| CORE EXT (of 49) | 10 | 21 | 16 |
+| Words not in either | 36 | 487 | 147 |
+
+COR24 Forth counts the default tab, forth-from-forth. Reva-fork counts every context but its x86 assembler (367 of its words are in the root context, searched first). Names are compared without case, since Reva's are lowercase.
+
+- **All three** have 76 of the standard words. None has pictured number output (`<# # #S #> HOLD SIGN`), double-cell arithmetic (`S>D M* UM* UM/MOD FM/MOD`), `U.`, `+LOOP`, `ABORT"` or `WITHIN`: 44 standard words in all. All three add `.S`, `SEE`, `WORDS`, `-ROT`, `>NAME`, `RP@` and `BYE`.
+- **COR24 Forth** is the smallest, a kernel built up from a few primitives such as `NAND`, `SP@` and `RP@`. It has no strings or text output yet (`." TYPE S"`), and no `DOES>`, `POSTPONE`, `LITERAL`, `LEAVE` or `CELLS`. Its own words are the kernel's tools, like `SEE` and `DUMP-ALL`, and the board's switch and LED, `SW?` and `LED!`.
+- **Reva-fork** has the most words, many under its own names: no `BEGIN UNTIL`, `0=`, `EXIT`, `RECURSE`, `IMMEDIATE` or `POSTPONE`, but `again`, `while` and `repeat`, `0if`, `0;`, `not`, `;;` and `macro`. Only it has `CASE OF ENDOF ENDCASE`, `TRUE FALSE`, `LEAVE`, `FILL`, `SPACES`, `.R` and `*/`. It adds files, strings, contexts, packages and an assembler.
+- **Forthlet** has the most of the standard. Only it has `POSTPONE`, `COMPILE,`, `EVALUATE`, `S"`, `CHAR`, `[CHAR]`, `>BODY`, `LSHIFT` and `RSHIFT`. It lacks `INVERT`, `*/`, `LEAVE`, `+LOOP` and `CASE`, and adds `CATCH THROW`, files, `INCLUDE` and tuples.
+
+<details markdown="1">
+<summary>Every CORE and CORE EXT word, in each Forth (✓ has it, · does not; a Reva word outside the root context names its context)</summary>
+
+#### CORE
+
+| Word | COR24 Forth | Reva-fork | Forthlet |
+|---|:-:|:-:|:-:|
+| `!` | ✓ | ✓ | ✓ |
+| `#` | · | · | · |
+| `#>` | · | · | · |
+| `#S` | · | · | · |
+| `'` | ✓ | ✓ | ✓ |
+| `(` | ✓ | ✓ | ✓ |
+| `*` | ✓ | ✓ | ✓ |
+| `*/` | · | ✓ | · |
+| `*/MOD` | · | · | · |
+| `+` | ✓ | ✓ | ✓ |
+| `+!` | · | ✓ | ✓ |
+| `+LOOP` | · | · | · |
+| `,` | ✓ | ✓ | ✓ |
+| `-` | ✓ | ✓ | ✓ |
+| `.` | ✓ | ✓ | ✓ |
+| `."` | · | ✓ | ✓ |
+| `/` | ✓ | ✓ | ✓ |
+| `/MOD` | ✓ | ✓ | ✓ |
+| `0<` | ✓ | · | ✓ |
+| `0=` | ✓ | · | ✓ |
+| `1+` | ✓ | ✓ | ✓ |
+| `1-` | ✓ | ✓ | ✓ |
+| `2!` | · | ✓ | · |
+| `2*` | · | ✓ | ✓ |
+| `2/` | · | ✓ | ✓ |
+| `2@` | · | ✓ | · |
+| `2DROP` | ✓ | ✓ | ✓ |
+| `2DUP` | ✓ | ✓ | ✓ |
+| `2OVER` | ✓ | ✓ | ✓ |
+| `2SWAP` | ✓ | ✓ | ✓ |
+| `:` | ✓ | ✓ | ✓ |
+| `;` | ✓ | ✓ | ✓ |
+| `<` | ✓ | ✓ | ✓ |
+| `<#` | · | · | · |
+| `=` | ✓ | ✓ | ✓ |
+| `>` | ✓ | ✓ | ✓ |
+| `>BODY` | · | · | ✓ |
+| `>IN` | · | ✓ (~sys) | · |
+| `>NUMBER` | · | · | · |
+| `>R` | ✓ | ✓ | ✓ |
+| `?DUP` | ✓ | ✓ | ✓ |
+| `@` | ✓ | ✓ | ✓ |
+| `ABORT` | · | · | · |
+| `ABORT"` | · | · | · |
+| `ABS` | ✓ | ✓ | ✓ |
+| `ACCEPT` | · | ✓ (~io) | · |
+| `ALIGN` | · | ✓ | · |
+| `ALIGNED` | · | ✓ | · |
+| `ALLOT` | ✓ | ✓ | ✓ |
+| `AND` | ✓ | ✓ | ✓ |
+| `BASE` | ✓ | ✓ | ✓ |
+| `BEGIN` | ✓ | · | ✓ |
+| `BL` | · | · | · |
+| `C!` | ✓ | ✓ | ✓ |
+| `C,` | ✓ | · | ✓ |
+| `C@` | ✓ | ✓ | ✓ |
+| `CELL+` | · | ✓ | ✓ |
+| `CELLS` | · | ✓ | ✓ |
+| `CHAR` | · | · | ✓ |
+| `CHAR+` | · | · | · |
+| `CHARS` | · | · | · |
+| `CONSTANT` | ✓ | ✓ | ✓ |
+| `COUNT` | · | ✓ (~strings) | ✓ |
+| `CR` | ✓ | ✓ (~io) | ✓ |
+| `CREATE` | ✓ | ✓ | ✓ |
+| `DECIMAL` | ✓ | ✓ | ✓ |
+| `DEPTH` | ✓ | ✓ (~util) | ✓ |
+| `DO` | ✓ | ✓ | ✓ |
+| `DOES>` | · | ✓ | ✓ |
+| `DROP` | ✓ | ✓ | ✓ |
+| `DUP` | ✓ | ✓ | ✓ |
+| `ELSE` | ✓ | ✓ | ✓ |
+| `EMIT` | ✓ | ✓ (~io) | ✓ |
+| `ENVIRONMENT?` | · | · | · |
+| `EVALUATE` | · | · | ✓ |
+| `EXECUTE` | ✓ | ✓ | ✓ |
+| `EXIT` | ✓ | · | ✓ |
+| `FILL` | · | ✓ | · |
+| `FIND` | ✓ | ✓ | ✓ |
+| `FM/MOD` | · | · | · |
+| `HERE` | ✓ | ✓ | ✓ |
+| `HOLD` | · | · | · |
+| `I` | ✓ | ✓ | ✓ |
+| `IF` | ✓ | ✓ | ✓ |
+| `IMMEDIATE` | ✓ | · | ✓ |
+| `INVERT` | ✓ | ✓ | · |
+| `J` | ✓ | ✓ | ✓ |
+| `KEY` | ✓ | ✓ (~io) | ✓ |
+| `LEAVE` | · | ✓ | · |
+| `LITERAL` | · | ✓ | ✓ |
+| `LOOP` | ✓ | ✓ | ✓ |
+| `LSHIFT` | · | · | ✓ |
+| `M*` | · | · | · |
+| `MAX` | ✓ | ✓ | ✓ |
+| `MIN` | ✓ | ✓ | ✓ |
+| `MOD` | ✓ | ✓ | ✓ |
+| `MOVE` | · | ✓ | ✓ |
+| `NEGATE` | ✓ | ✓ | ✓ |
+| `OR` | ✓ | ✓ | ✓ |
+| `OVER` | ✓ | ✓ | ✓ |
+| `POSTPONE` | · | · | ✓ |
+| `QUIT` | ✓ | · | ✓ |
+| `R>` | ✓ | ✓ | ✓ |
+| `R@` | ✓ | ✓ | ✓ |
+| `RECURSE` | ✓ | · | ✓ |
+| `REPEAT` | ✓ | ✓ | ✓ |
+| `ROT` | ✓ | ✓ | ✓ |
+| `RSHIFT` | · | · | ✓ |
+| `S"` | · | · | ✓ |
+| `S>D` | · | · | · |
+| `SIGN` | · | · | · |
+| `SM/REM` | · | ✓ | · |
+| `SOURCE` | · | · | · |
+| `SPACE` | ✓ | ✓ (~io) | ✓ |
+| `SPACES` | · | ✓ (~io) | · |
+| `STATE` | ✓ | ✓ (~sys) | ✓ |
+| `SWAP` | ✓ | ✓ | ✓ |
+| `THEN` | ✓ | ✓ | ✓ |
+| `TYPE` | · | ✓ (~io) | ✓ |
+| `U.` | · | · | · |
+| `U<` | · | ✓ | · |
+| `UM*` | · | · | · |
+| `UM/MOD` | · | · | · |
+| `UNLOOP` | ✓ | ✓ | ✓ |
+| `UNTIL` | ✓ | · | ✓ |
+| `VARIABLE` | ✓ | ✓ | ✓ |
+| `WHILE` | ✓ | ✓ | ✓ |
+| `WORD` | ✓ | · | ✓ |
+| `XOR` | ✓ | ✓ | ✓ |
+| `[` | ✓ | ✓ | ✓ |
+| `[']` | ✓ | ✓ | ✓ |
+| `[CHAR]` | · | · | ✓ |
+| `]` | ✓ | ✓ | ✓ |
+
+#### CORE EXT
+
+| Word | COR24 Forth | Reva-fork | Forthlet |
+|---|:-:|:-:|:-:|
+| `.(` | · | · | ✓ |
+| `.R` | · | ✓ | · |
+| `0<>` | · | · | · |
+| `0>` | · | · | · |
+| `2>R` | · | · | · |
+| `2R>` | · | · | · |
+| `2R@` | · | · | · |
+| `:NONAME` | ✓ | · | ✓ |
+| `<>` | ✓ | ✓ | ✓ |
+| `?DO` | ✓ | ✓ | ✓ |
+| `ACTION-OF` | · | · | · |
+| `AGAIN` | ✓ | ✓ | ✓ |
+| `BUFFER:` | · | · | · |
+| `C"` | · | · | · |
+| `CASE` | · | ✓ | · |
+| `COMPILE,` | · | · | ✓ |
+| `DEFER` | · | ✓ | ✓ |
+| `DEFER!` | · | · | · |
+| `DEFER@` | · | · | · |
+| `ENDCASE` | · | ✓ | · |
+| `ENDOF` | · | ✓ | · |
+| `ERASE` | · | · | · |
+| `FALSE` | · | ✓ | · |
+| `HEX` | ✓ | ✓ | ✓ |
+| `HOLDS` | · | · | · |
+| `IS` | · | ✓ | ✓ |
+| `MARKER` | · | · | · |
+| `NIP` | ✓ | ✓ | ✓ |
+| `OF` | · | ✓ | · |
+| `PAD` | · | ✓ | · |
+| `PARSE` | · | ✓ | · |
+| `PARSE-NAME` | · | · | · |
+| `PICK` | ✓ | ✓ | ✓ |
+| `REFILL` | · | · | · |
+| `RESTORE-INPUT` | · | · | · |
+| `ROLL` | ✓ | · | ✓ |
+| `S\"` | · | · | · |
+| `SAVE-INPUT` | · | · | · |
+| `SOURCE-ID` | · | · | · |
+| `TO` | · | ✓ | ✓ |
+| `TRUE` | · | ✓ | · |
+| `TUCK` | ✓ | ✓ | ✓ |
+| `U.R` | · | · | · |
+| `U>` | · | ✓ | · |
+| `UNUSED` | · | · | · |
+| `VALUE` | · | ✓ | ✓ |
+| `WITHIN` | · | · | · |
+| `[COMPILE]` | · | · | · |
+| `\` | ✓ | · | ✓ |
+
+</details>
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
 ## In short
 
 A colon definition adds a word to the dictionary, and the new word is used like any other. A comment gives its stack effect, and `SEE` shows what it was compiled from. `ROT`, `NIP`, `TUCK`, `PICK`, `?DUP` and the pair words rearrange the stack, and short words like `1+` and `/MOD` do common arithmetic. Forth programs are many small words, built from one another.
