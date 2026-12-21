@@ -21,7 +21,7 @@ repo_urls:
 
 <!-- DRAFT (2026-12-21), Mike: "start the stack languages 2 draft". From X_eTaL-video lessons/sl-02-words/outline.md (saga step
      033-sl-02-words; drafted at 1e4aff6, updated 2026-12-21 to ce5eaa7: HYPOT2 renamed SUMSQ, scene 17 Fixing a word added; SUMSQ,
-     the refixed SQUARE (9) and FORGET (?) rerun on COR24 Forth; Forthlet-WORDS.txt has no FORGET or MARKER; Reva's root context has hide) and docs/stack-languages-video-series-plan.md.
+     the refixed SQUARE (9) and FORGET (?) rerun on COR24 Forth; Forthlet-WORDS.txt has no FORGET or MARKER; Reva's root context has hide; the stale CUBE example (18, 9, 18, then 27) rerun, Mike's note 2026-12-21) and docs/stack-languages-video-series-plan.md.
      Every COR24 Forth line here was rerun with X_eTaL-video scripts/forth.sh on sw-cor24-forth 0f89bc3 (forth-from-forth kernel):
      outputs match the outline, and the exercise answer prints 7. The four Forthlet lines (2SWAP, 2OVER, 2*, 2/) are the outline's,
      from Forthlet df1bfc1, not rerun here.
@@ -218,6 +218,21 @@ A word defined wrong is fixed by defining it again, correctly. The newest defini
 : SQUARE DUP * ;      ok
 3 SQUARE .            9  ok
 ```
+
+A word that uses the bad word keeps using it, though. Each word is compiled against the definitions it finds when it is defined, so a fix changes only the words defined after it. Here `CUBE` was built on the bad `SQUARE`:
+
+```
+: SQUARE DUP + ;      ok
+: CUBE DUP SQUARE * ;      ok
+3 CUBE .              18  ok
+: SQUARE DUP * ;      ok
+3 SQUARE .            9  ok
+3 CUBE .              18  ok
+: CUBE DUP SQUARE * ;      ok
+3 CUBE .              27  ok
+```
+
+Fixing `SQUARE` does not fix `CUBE`: every word that uses a bad word has to be defined again too, after the fix.
 
 Standard Forth can also take words out. `FORGET SQUARE`, from Forth-79 and Forth-83 and obsolescent now, removes the newest `SQUARE` and everything defined after it. `MARKER`, since ANS Forth in 1994, defines a word that, when run, removes everything defined after it. COR24 Forth and Forthlet have neither: to COR24 Forth, `FORGET` is an unknown word, `?`. Reva has `hide`, which makes the newest definition invisible, so the one before it is found again. The best habit is to keep words in a file, fix the file, and load it again from a fresh start.
 
