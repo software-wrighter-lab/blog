@@ -8,6 +8,8 @@ abstract: "Third in the Stack Languages series: flags and decisions. A compariso
 series: "Stack Languages"
 series_part: 3
 date: 2026-12-22 00:15:00 -0800
+video_url: "https://www.youtube.com/watch?v=OLVGui9NxAs"
+video_title: "Flags and Decisions: Stack Languages #3"
 repo_urls:
   - url: "https://github.com/sw-embed/sw-cor24-forth"
     title: "sw-cor24-forth"
@@ -22,7 +24,7 @@ repo_urls:
 ---
 
 <!-- DRAFT (2026-12-22), Mike: "use it for the SL#3 draft". From X_eTaL-video lessons/sl-03-flags/outline.md at 9a9f7b7 (saga step
-     034-sl-03-flags), updated to d30272c plus its uncommitted narration edits at 11:48: ANS Forth named TRUE and FALSE; BIG? leaves nothing; then 5cb6fb4 (12:19): both ways should leave the same number of items, unchecked. Video title (title.txt): "Flags and Decisions: Stack Languages #3" and docs/stack-languages-video-series-plan.md.
+     034-sl-03-flags), updated to d30272c plus its uncommitted narration edits at 11:48: ANS Forth named TRUE and FALSE; BIG? leaves nothing; then 5cb6fb4 (12:19): both ways should leave the same number of items, unchecked. Video title (title.txt): "Flags and Decisions: Stack Languages #3"; scene 20 final at c5a7be5; video OLVGui9NxAs (oembed title matches) and docs/stack-languages-video-series-plan.md.
      Rerun here: every COR24 Forth line with X_eTaL-video scripts/forth.sh (sw-cor24-forth 0f89bc3, forth-from-forth): all match the
      outline; ." and U< are unknown to it (?). Forthlet lines with forthlet/forth/target/release/forthlet (forthlet b9cb556): ?NEG
      prints "negative" for -5 and nothing for 5; TRUE and U< unknown. Reva lines with ~/.cargo/bin/reva: -1 1 u< . 1 -1 u< .
@@ -41,6 +43,7 @@ The third episode of the stack languages series is about flags and decisions. A 
 
 | Resource | Link |
 |----------|------|
+| **Video** | [Flags and Decisions: Stack Languages #3](https://www.youtube.com/watch?v=OLVGui9NxAs)<br>[![Video](https://img.youtube.com/vi/OLVGui9NxAs/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=OLVGui9NxAs) |
 | **Try it** | [COR24 Forth in the browser](https://sw-embed.github.io/web-sw-cor24-forth/) |
 | **Code** | [sw-cor24-forth](https://github.com/sw-embed/sw-cor24-forth), [web-sw-cor24-forth](https://github.com/sw-embed/web-sw-cor24-forth), [Forthlet](https://github.com/sw-vibe-coding/forthlet), [reva-fork](https://github.com/softwarewrighter/reva-fork), [the lesson](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/sl-03-flags) |
 | **Related posts** | [What Is a Stack Language?](/2026/12/20/stack-languages-video-what-is-a-stack-language/), [Words](/2026/12/21/stack-languages-video-words/) |
