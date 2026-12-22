@@ -22,7 +22,7 @@ repo_urls:
 ---
 
 <!-- DRAFT (2026-12-22), Mike: "use it for the SL#3 draft". From X_eTaL-video lessons/sl-03-flags/outline.md at 9a9f7b7 (saga step
-     034-sl-03-flags), updated to d30272c plus its uncommitted narration edits at 11:48: ANS Forth named TRUE and FALSE; BIG? leaves nothing and docs/stack-languages-video-series-plan.md.
+     034-sl-03-flags), updated to d30272c plus its uncommitted narration edits at 11:48: ANS Forth named TRUE and FALSE; BIG? leaves nothing; then 5cb6fb4 (12:19): both ways should leave the same number of items, unchecked. Video title (title.txt): "Flags and Decisions: Stack Languages #3" and docs/stack-languages-video-series-plan.md.
      Rerun here: every COR24 Forth line with X_eTaL-video scripts/forth.sh (sw-cor24-forth 0f89bc3, forth-from-forth): all match the
      outline; ." and U< are unknown to it (?). Forthlet lines with forthlet/forth/target/release/forthlet (forthlet b9cb556): ?NEG
      prints "negative" for -5 and nothing for 5; TRUE and U< unknown. Reva lines with ~/.cargo/bin/reva: -1 1 u< . 1 -1 u< .
@@ -183,7 +183,7 @@ For 7, `0<` leaves false, 0, and `IF` skips to `THEN`, leaving 7 as it was.
 
 ## IF ELSE THEN
 
-With `ELSE`, one of two ways runs. `BIG?` prints Y for a number over 100, and N otherwise. `EMIT` prints a character by its code: 89 is Y and 78 is N. Each way leaves one code on the stack, and `EMIT` takes it, so `BIG?` as a whole leaves nothing, as its stack effect says.
+With `ELSE`, one of two ways runs. `BIG?` prints Y for a number over 100, and N otherwise. `EMIT` prints a character by its code: 89 is Y and 78 is N. Each way leaves one code on the stack, and `EMIT` takes it, so `BIG?` as a whole leaves nothing, as its stack effect says. Both ways of an `IF` should leave the same number of items on the stack; Forth does not check it, and a word whose two ways differ leaves the stack different depending on its input.
 
 ```
 : BIG? ( n -- ) 100 > IF 89 ELSE 78 THEN EMIT ;      ok
