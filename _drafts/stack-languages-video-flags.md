@@ -23,15 +23,6 @@ repo_urls:
     title: "X_eTaL-video"
 ---
 
-<!-- DRAFT (2026-12-22), Mike: "use it for the SL#3 draft". From X_eTaL-video lessons/sl-03-flags/outline.md at 9a9f7b7 (saga step
-     034-sl-03-flags), updated to d30272c plus its uncommitted narration edits at 11:48: ANS Forth named TRUE and FALSE; BIG? leaves nothing; then 5cb6fb4 (12:19): both ways should leave the same number of items, unchecked. Video title (title.txt): "Flags and Decisions: Stack Languages #3"; scene 20 final at c5a7be5; video OLVGui9NxAs (oembed title matches) and docs/stack-languages-video-series-plan.md.
-     Rerun here: every COR24 Forth line with X_eTaL-video scripts/forth.sh (sw-cor24-forth 0f89bc3, forth-from-forth): all match the
-     outline; ." and U< are unknown to it (?). Forthlet lines with forthlet/forth/target/release/forthlet (forthlet b9cb556): ?NEG
-     prints "negative" for -5 and nothing for 5; TRUE and U< unknown. Reva lines with ~/.cargo/bin/reva: -1 1 u< . 1 -1 u< .
-     true . false . print 0 -1 -1 0. The exercise answer (ROT MIN MAX) prints 10 0 7 for 15, -5 and 7.
-     Lead image: Mike's block-a-forth-blocks.jpg (2026-12-22), green background keyed out, 600px.
-     Before publishing: the date is a guess (12/22); add video_url, video_title and the Video row once the video is public; recheck
-     against the lesson once narrated (title.txt, description.txt). -->
 
 <img src="{{ '/assets/images/posts/block-a-forth-blocks.webp' | relative_url }}" class="post-marker no-invert" alt="Wooden toy blocks spelling FORTH, with an A block on top, among wooden toys: a boy in a cap, a girl in a polka-dot dress, a bird, a dog, a tulip and a train" style="width: 205px;">
 
