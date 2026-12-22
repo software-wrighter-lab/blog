@@ -22,7 +22,7 @@ repo_urls:
 ---
 
 <!-- DRAFT (2026-12-22), Mike: "use it for the SL#3 draft". From X_eTaL-video lessons/sl-03-flags/outline.md at 9a9f7b7 (saga step
-     034-sl-03-flags; narration under way, uncommitted, when drafted) and docs/stack-languages-video-series-plan.md.
+     034-sl-03-flags), updated to d30272c plus its uncommitted narration edits at 11:48: ANS Forth named TRUE and FALSE; BIG? leaves nothing and docs/stack-languages-video-series-plan.md.
      Rerun here: every COR24 Forth line with X_eTaL-video scripts/forth.sh (sw-cor24-forth 0f89bc3, forth-from-forth): all match the
      outline; ." and U< are unknown to it (?). Forthlet lines with forthlet/forth/target/release/forthlet (forthlet b9cb556): ?NEG
      prints "negative" for -5 and nothing for 5; TRUE and U< unknown. Reva lines with ~/.cargo/bin/reva: -1 1 u< . 1 -1 u< .
@@ -64,7 +64,7 @@ The words of this episode are `= <> < > 0= 0< U< TRUE FALSE AND OR XOR INVERT IF
 
 `3 4 <` asks: is 3 less than 4? 3 goes on the stack, then 4, and `<` takes both and leaves a flag. Here it is true, which Forth writes as -1. `4 3 <` is false, 0.
 
-Why -1? It is the number with every bit set, and false, 0, has every bit clear. Forth-79 used 1 for true; Forth-83 changed it to -1, and the standard kept it. The reason shows up below, when flags meet `AND` and `OR`.
+Why -1? It is the number with every bit set, and false, 0, has every bit clear. Forth-79 used 1 for true; Forth-83 changed it to -1. ANS Forth kept it, and named the two values `TRUE` and `FALSE`. The reason shows up below, when flags meet `AND` and `OR`.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -101,7 +101,7 @@ Each comparison takes two numbers and leaves a flag: `=` equal, `<>` not equal, 
 
 ## TRUE and FALSE
 
-Standard Forth names the two flags `TRUE` and `FALSE`. COR24 Forth does not have them, but two short definitions make them. Reva has them, in lower case:
+COR24 Forth does not have them, but two short definitions make them. Reva has them, in lower case:
 
 ```
 : TRUE -1 ;      ok
@@ -183,7 +183,7 @@ For 7, `0<` leaves false, 0, and `IF` skips to `THEN`, leaving 7 as it was.
 
 ## IF ELSE THEN
 
-With `ELSE`, one of two ways runs. `BIG?` prints Y for a number over 100, and N otherwise. `EMIT` prints a character by its code: 89 is Y and 78 is N. Both ways leave the same on the stack, one code for `EMIT`.
+With `ELSE`, one of two ways runs. `BIG?` prints Y for a number over 100, and N otherwise. `EMIT` prints a character by its code: 89 is Y and 78 is N. Each way leaves one code on the stack, and `EMIT` takes it, so `BIG?` as a whole leaves nothing, as its stack effect says.
 
 ```
 : BIG? ( n -- ) 100 > IF 89 ELSE 78 THEN EMIT ;      ok
