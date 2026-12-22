@@ -30,6 +30,7 @@ repo_urls:
      COR24 Forth 0f89bc3, forthlet b9cb556 (forth/target/release/forthlet) and ~/.cargo/bin/reva; limits found by bisection.
      LEAVE and +LOOP: absent from cor24-forth-WORDS.txt and Forthlet-WORDS.txt; Reva has leave, not +loop.
      Lead image: Mike's block-recursive-stacks.jpg (2026-12-22), a full scene, used as is, 600px.
+     Trampoline gutter: Mike's goat-on-trampoline.mp4 (2026-12-22), 12 fps at 320px, played forward then back for a seamless loop, animated WebP.
      Before publishing: recheck against the narrated lesson (scenes, title.txt, description.txt); video_url, video_title and the
      Video row. Date: 12/23, as Mike planned. -->
 
@@ -189,6 +190,11 @@ The stack of `3 FACT`: `3`, `3 2`, `3 2 1` (the last call stops), `3 2` (2 times
 </div>
 
 ## Mutual recursion, with a trampoline
+
+<figure class="outdent-left">
+<img src="{{ '/assets/images/posts/sl-04-goat-trampoline.webp' | relative_url }}" class="no-invert" alt="A white goat with curved horns bouncing on a small round blue trampoline, landing and springing up again" style="width: 260px;">
+<figcaption>Bounce, land, bounce again: nothing waits.</figcaption>
+</figure>
 
 A number is even when one less is odd, and odd when one less is even. But a Forth word must be defined before it is used, so `EVEN?` and `ODD?` cannot simply call each other. One way around it is a trampoline: each step does one piece of work and returns a tag naming the next step, and one loop runs the step the tag names, until the tag is 0.
 
