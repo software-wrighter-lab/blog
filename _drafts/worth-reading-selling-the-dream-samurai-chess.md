@@ -118,4 +118,4 @@ It taught me to use these principles when playing other games, too, like real-ti
 
 ## Closing
 
-Mike: TODO, a closing in your words: what these books have in common, or where they disagree.
+These books taught me to think more strategically before applying tactics.
