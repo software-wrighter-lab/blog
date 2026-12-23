@@ -31,7 +31,7 @@ books:
 
 <img src="{{ '/assets/images/posts/block-selling-chess.webp' | relative_url }}" class="post-marker no-invert" alt="Samurai chess pieces on a board, between an ink-painted mountain waterfall and a neon city at night" style="width: 205px;">
 
-The [prior post](/2026/12/16/worth-reading-7-habits-gtd/) in this series was about principles and a system for getting things done. Mike: TODO, an intro in your words for these books.
+The [prior post](/2026/12/16/worth-reading-7-habits-gtd/) in this series was about principles and a system for getting things done. While the first book here is focused on persuasion, its value to me is in aligning capabilities with goals and plans. The second helped me consider a system of principles that applies to any decision-making process.
 
 <!--more-->
 
