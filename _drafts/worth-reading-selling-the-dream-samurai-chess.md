@@ -25,7 +25,7 @@ books:
      he has not given. Links point only to published posts that already cite the book or its subject. Lead image: Mike's block-selling-chess (Downloads, 2026-11-03), no-invert. Book images: Mike's block-selling-dream.jpg and block-samauri-chess.jpg (2026-12-22), green backgrounds keyed out, 300px, floated left at 90px as in #7.
      The concepts (Mike, 2026-12-22: "show the concepts ... in the order they are developed from the prior one"): Kawasaki's plan,
      Mission (why), Objectives (what), Strategies (how), one page, from Mike's note on chapter 5, Planning Your Evangelism, p. 61; the
-     twelve-level hierarchy is Mike's extension, given as such, not as Kawasaki's. -->
+     twelve-level hierarchy is Mike's, from software requirements analysis, framed as questions (Mike, 2026-12-22), not Kawasaki's. -->
 
 <img src="{{ '/assets/images/posts/block-selling-chess.webp' | relative_url }}" class="post-marker no-invert" alt="Samurai chess pieces on a board, between an ink-painted mountain waterfall and a neon city at night" style="width: 205px;">
 
@@ -60,7 +60,7 @@ Kawasaki treats evangelism as selling a cause, a vision of a better future, rath
 | **Objectives** | What? | names the outcomes to accomplish |
 | **Strategies** | How? | decides how to reach those outcomes |
 
-Carried on from the cause down to engineering, the same idea gives a hierarchy from purpose to measured results, each level answering a question the one above it leaves open:
+I broke this down further, with ideas from software requirements analysis. I see it as a framework built on answering questions: what change do we want to see in the world, what are we good at, what are we capable of, and on down to how we know we succeeded. Each level answers a question the one above it leaves open:
 
 | | Level | Question |
 |--:|-------|----------|
