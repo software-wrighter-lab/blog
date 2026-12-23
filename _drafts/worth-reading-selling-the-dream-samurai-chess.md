@@ -118,4 +118,4 @@ It taught me to use these principles when playing other games, too, like real-ti
 
 ## Closing
 
-These books taught me to think more strategically before applying tactics. That ties into [The 7 Habits of Highly Effective People](/2026/12/16/worth-reading-7-habits-gtd/), and into what I learned as a programmer at IBM: the "-ilities", functionality, usability, performance, reliability, installability and maintainability, with more besides, such as availability and serviceability. I want to be able to follow through on the vision, and produce something of quality.
+These books taught me to think more strategically before applying tactics. That ties into [The 7 Habits of Highly Effective People](/2026/12/16/worth-reading-7-habits-gtd/), and into what I learned as a programmer at IBM: the "-ilities", functionality, usability, performance, reliability, installability and maintainability, with more besides, such as availability and serviceability. I want to be able to follow through on the vision, and produce something of quality. I like to have a systems view, and to create traceable requirements that inform tests, which validate implementations.
