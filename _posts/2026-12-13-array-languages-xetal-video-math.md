@@ -159,10 +159,10 @@ The shear slides each corner right by half its height: the floor stays put, and 
 
 <figure class="zoomable" style="float: right; width: 34%; margin: 0.2em 0 0.8em 1.5em;">
 <img src="{{ '/assets/images/posts/xetal-math-forma-tensor-rank3.webp' | relative_url }}" alt="A rank-3 tensor of shape 2 3 4 as a 3D model in four views (front, right, top, isometric): two layers of 3 by 4 colored blocks, labeled shape 2 3 4, rank 3, 24 elements, strides 12 4 1, with each axis drawn as an arrow">
-<figcaption>A rank-3 tensor, shape 2 3 4, strides 12 4 1, as a 3D model: X_eTaL works out the blocks, and Sculta builds them. <a href="https://softwarewrighter.github.io/try-sculta/xetal.html#tensor_rank3">See it live, with its program</a>.</figcaption>
+<figcaption>A rank-3 tensor, shape 2 3 4, strides 12 4 1, as a 3D model: X_eTaL works out the blocks, and Sculta builds them. <a href="https://softwarewrighter.github.io/try-3D-modelling-engines/xetal.html#tensor_rank3">See it live, with its program</a>.</figcaption>
 </figure>
 
-[X_eTaL-tensors](https://softwarewrighter.github.io/X_eTaL-tensors/) are tensors in the machine learning sense, with no new type. Dot, outer, matrix product, einsum and tensordot are one idea: multiply along paired axes and sum them away. A tensor is one flat row of numbers with a stride for each axis, so a transpose moves no data, only the strides; the [tensor playground](https://softwarewrighter.github.io/X_eTaL-tensors/play/#playground) shows it. And in try-sculta, [tensors are built as blocks](https://softwarewrighter.github.io/try-sculta/xetal.html#g-tensors), as 3D models: a rank-3 tensor, its layouts under reshape and transpose, and a matrix product.
+[X_eTaL-tensors](https://softwarewrighter.github.io/X_eTaL-tensors/) are tensors in the machine learning sense, with no new type. Dot, outer, matrix product, einsum and tensordot are one idea: multiply along paired axes and sum them away. A tensor is one flat row of numbers with a stride for each axis, so a transpose moves no data, only the strides; the [tensor playground](https://softwarewrighter.github.io/X_eTaL-tensors/play/#playground) shows it. And in try-3D-modelling-engines, [tensors are built as blocks](https://softwarewrighter.github.io/try-3D-modelling-engines/xetal.html#g-tensors), as 3D models: a rank-3 tensor, its layouts under reshape and transpose, and a matrix product.
 
 | Repository | What it holds |
 |---|---|
@@ -182,3 +182,5 @@ Next time: flow-based programming and microservices.
 ---
 
 <p class="ed-note" style="font-size: 0.85em;"><em>[Ed. 2026/12/15: Forma, the 3D modeling engine, was renamed Sculta, and try-forma became try-sculta (<a href="https://github.com/softwarewrighter/try-sculta/commit/fd9efc5">fd9efc5</a>); names and links updated, since the old try-forma pages no longer load. <a href="https://github.com/software-wrighter-lab/blog/commits/main/_posts/2026-12-13-array-languages-xetal-video-math.md">Post history</a>.]</em></p>
+
+<p class="ed-note" style="font-size: 0.85em;"><em>[Ed. 2026/12/23: try-sculta was renamed try-3D-modelling-engines (<a href="https://github.com/softwarewrighter/try-3D-modelling-engines/commit/7f944ba">7f944ba</a>); its name and links updated, since the old try-sculta pages no longer load. <a href="https://github.com/software-wrighter-lab/blog/commits/main/_posts/2026-12-13-array-languages-xetal-video-math.md">Post history</a>.]</em></p>
