@@ -8,6 +8,8 @@ abstract: "Fourth in the Stack Languages series: loops and recursion. BEGIN UNTI
 series: "Stack Languages"
 series_part: 4
 date: 2026-12-23 00:15:00 -0800
+video_url: "https://www.youtube.com/watch?v=WGztEMcdhZ4"
+video_title: "Loops and Recursion: Stack Languages #4"
 repo_urls:
   - url: "https://github.com/sw-embed/sw-cor24-forth"
     title: "sw-cor24-forth"
@@ -44,8 +46,9 @@ The fourth episode of the stack languages series is about loops and recursion: w
 
 | Resource | Link |
 |----------|------|
+| **Video** | [Loops and Recursion: Stack Languages #4](https://www.youtube.com/watch?v=WGztEMcdhZ4)<br>[![Video](https://img.youtube.com/vi/WGztEMcdhZ4/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=WGztEMcdhZ4) |
 | **Try it** | [COR24 Forth in the browser](https://sw-embed.github.io/web-sw-cor24-forth/) |
-| **Code** | [sw-cor24-forth](https://github.com/sw-embed/sw-cor24-forth), [web-sw-cor24-forth](https://github.com/sw-embed/web-sw-cor24-forth), [reva-fork](https://github.com/softwarewrighter/reva-fork), [the lesson](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/sl-04-loops) |
+| **Code** | [sw-cor24-forth](https://github.com/sw-embed/sw-cor24-forth), [web-sw-cor24-forth](https://github.com/sw-embed/web-sw-cor24-forth), [Forthlet](https://github.com/sw-vibe-coding/forthlet), [reva-fork](https://github.com/softwarewrighter/reva-fork), [the lesson](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/sl-04-loops) |
 | **Related posts** | [What Is a Stack Language?](/2026/12/20/stack-languages-video-what-is-a-stack-language/), [Words](/2026/12/21/stack-languages-video-words/), [Flags and Decisions](/2026/12/22/stack-languages-video-flags/) |
 | **The series** | [Stack Languages: every post](/series/#stack-languages) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
