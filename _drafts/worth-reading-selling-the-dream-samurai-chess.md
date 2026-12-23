@@ -25,7 +25,10 @@ books:
      he has not given. Links point only to published posts that already cite the book or its subject. Lead image: Mike's block-selling-chess (Downloads, 2026-11-03), no-invert. Book images: Mike's block-selling-dream.jpg and block-samauri-chess.jpg (2026-12-22), green backgrounds keyed out, 300px, floated left at 90px as in #7.
      The concepts (Mike, 2026-12-22: "show the concepts ... in the order they are developed from the prior one"): Kawasaki's plan,
      Mission (why), Objectives (what), Strategies (how), one page, from Mike's note on chapter 5, Planning Your Evangelism, p. 61; the
-     twelve-level hierarchy is Mike's, from software requirements analysis, framed as questions (Mike, 2026-12-22), not Kawasaki's. -->
+     twelve-level hierarchy is Mike's, from software requirements analysis, framed as questions (Mike, 2026-12-22), not Kawasaki's.
+     Samurai Chess principles: seven (Google Books blurb, "the seven samurai principles"); five names and their order from a Scribd
+     upload's table of contents seen in search results (initiative, follow-through, impenetrable defense "No Openings", timing,
+     distance); the last two only suggested by the catalog description (surprise and deception, artful surrender): Mike to confirm. -->
 
 <img src="{{ '/assets/images/posts/block-selling-chess.webp' | relative_url }}" class="post-marker no-invert" alt="Samurai chess pieces on a board, between an ink-painted mountain waterfall and a neon city at night" style="width: 205px;">
 
@@ -93,6 +96,16 @@ Mike: TODO, what it taught you.
 </figure>
 
 Michael J. Gelb and Raymond Keene, *Samurai Chess: Mastering Strategic Thinking Through the Martial Art of the Mind* (1997). An aikido teacher and a chess grandmaster apply the principles of the martial arts to chess, and chess to strategic thinking.
+
+Its Part Four, "The Seven Samurai Principles", gives each principle a chapter:
+
+1. **Initiative**: attack, taking the initiative.
+2. **Follow-through**
+3. **Impenetrable defense**: no openings.
+4. **Timing**
+5. **Distance**
+6. Mike: TODO, from your copy (surprise and deception?)
+7. Mike: TODO, from your copy (artful surrender?)
 
 Mike: TODO, what it taught you.
 
