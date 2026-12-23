@@ -26,9 +26,8 @@ books:
      The concepts (Mike, 2026-12-22: "show the concepts ... in the order they are developed from the prior one"): Kawasaki's plan,
      Mission (why), Objectives (what), Strategies (how), one page, from Mike's note on chapter 5, Planning Your Evangelism, p. 61; the
      twelve-level hierarchy is Mike's, from software requirements analysis, framed as questions (Mike, 2026-12-22), not Kawasaki's.
-     Samurai Chess principles: seven (Google Books blurb, "the seven samurai principles"); five names and their order from a Scribd
-     upload's table of contents seen in search results (initiative, follow-through, impenetrable defense "No Openings", timing,
-     distance); the last two only suggested by the catalog description (surprise and deception, artful surrender): Mike to confirm. -->
+     Samurai Chess concepts: Mike's list from his copy (2026-12-22), eight paraphrased chapter headings, chapters 13 to 20 (pp. 175,
+     180, 187, 192, 198, 205, 210, 216). The blurb speaks of "the seven samurai principles"; the eighth, The Seamless Web, is as Mike gave it. -->
 
 <img src="{{ '/assets/images/posts/block-selling-chess.webp' | relative_url }}" class="post-marker no-invert" alt="Samurai chess pieces on a board, between an ink-painted mountain waterfall and a neon city at night" style="width: 205px;">
 
@@ -97,15 +96,18 @@ Mike: TODO, what it taught you.
 
 Michael J. Gelb and Raymond Keene, *Samurai Chess: Mastering Strategic Thinking Through the Martial Art of the Mind* (1997). An aikido teacher and a chess grandmaster apply the principles of the martial arts to chess, and chess to strategic thinking.
 
-Its Part Four, "The Seven Samurai Principles", gives each principle a chapter:
+Its strategic concepts each have a chapter of their own, in this order (the chapter headings, paraphrased):
 
-1. **Initiative**: attack, taking the initiative.
-2. **Follow-through**
-3. **Impenetrable defense**: no openings.
-4. **Timing**
-5. **Distance**
-6. Mike: TODO, from your copy (surprise and deception?)
-7. Mike: TODO, from your copy (artful surrender?)
+| | Strategic principle | Chapter |
+|--:|---------------------|--------:|
+| 1 | Seize the initiative through attack | 13 |
+| 2 | Follow through decisively | 14 |
+| 3 | Maintain an impenetrable defense | 15 |
+| 4 | Timing: control the tempo | 16 |
+| 5 | Distance: control the position | 17 |
+| 6 | Master surprise and deception | 18 |
+| 7 | Gain advantage through sacrifice | 19 |
+| 8 | The seamless web | 20 |
 
 Mike: TODO, what it taught you.
 
