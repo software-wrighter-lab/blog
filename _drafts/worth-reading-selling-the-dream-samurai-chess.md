@@ -22,7 +22,7 @@ books:
      Mike's request: Loosely Coupled (Doug Kaye, RDS Press, 2003), The Timeless Way of Building (Alexander, 1979), Gödel, Escher, Bach
      (Hofstadter, 1979); SICP (Abelson and Sussman, 1985), 2026-11-03, when the languages post split into logic (GEB, Mockingbird) and building languages (Loeliger, SICP, AMOP); Flow-Based Programming (Morrison, VNR 1994, first edition), added to #4 on 2026-11-05; Design Thinking (Rowe, 1987), placeholder in #2 on 2026-11-05; Your Code as a Crime Scene (Tornhill, 2015) and Design Patterns for Object-Oriented Software Development (Pree, 1995), both 2026-11-03, when #3 split into the pattern books and the coupling books; The Art of the Metaobject Protocol (Kiczales, des Rivières, Bobrow, 1991), added to the languages post 2026-11-03; Alexander's two books split from Design Patterns and Loosely Coupled. Within each post the books are in order
      of first publication until Mike reorders them by when he read them. What each book taught him is Mike: TODO; do not add reasons
-     he has not given. Links point only to published posts that already cite the book or its subject. Lead image: Mike's block-selling-chess (Downloads, 2026-11-03), no-invert. -->
+     he has not given. Links point only to published posts that already cite the book or its subject. Lead image: Mike's block-selling-chess (Downloads, 2026-11-03), no-invert. Book images: Mike's block-selling-dream.jpg and block-samauri-chess.jpg (2026-12-22), green backgrounds keyed out, 300px, floated left at 90px as in #7. -->
 
 <img src="{{ '/assets/images/posts/block-selling-chess.webp' | relative_url }}" class="post-marker no-invert" alt="Samurai chess pieces on a board, between an ink-painted mountain waterfall and a neon city at night" style="width: 205px;">
 
@@ -43,6 +43,10 @@ The [prior post](/2026/12/16/worth-reading-7-habits-gtd/) in this series was abo
 
 ## Selling the Dream
 
+<figure class="zoomable" style="float: left; width: 90px; margin: 0.3em 1.2em 0.4em 0;">
+<img src="{{ '/assets/images/posts/block-selling-dream-book.webp' | relative_url }}" class="no-invert" alt="Selling the Dream by Guy Kawasaki: the author, smiling, seated on a stool against a sky of clouds turning from blue to pink, the title in tall yellow letters, the subtitle in black and his name in red">
+</figure>
+
 Guy Kawasaki, *Selling the Dream: How to Promote Your Product, Company, or Ideas --- and Make a Difference --- Using Everyday Evangelism* (1991). Evangelism as a way to sell a product or an idea, from the man who was Apple's Macintosh evangelist.
 
 Mike: TODO, what it taught you.
@@ -53,6 +57,10 @@ Mike: TODO, what it taught you.
 </div>
 
 ## Samurai Chess
+
+<figure class="zoomable" style="float: left; width: 90px; margin: 0.3em 1.2em 0.4em 0;">
+<img src="{{ '/assets/images/posts/block-samurai-chess-book.webp' | relative_url }}" class="no-invert" alt="Samurai Chess by Michael J. Gelb and Raymond Keene: a white top with a tan chess rook carrying the subtitle, a red band down the right with the title, and a dark chessboard below, its squares set with crests and pieces">
+</figure>
 
 Michael J. Gelb and Raymond Keene, *Samurai Chess: Mastering Strategic Thinking Through the Martial Art of the Mind* (1997). An aikido teacher and a chess grandmaster apply the principles of the martial arts to chess, and chess to strategic thinking.
 
