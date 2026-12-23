@@ -183,7 +183,7 @@ The stack of `3 FACT`: `3`, `3 2`, `3 2 1` (the last call stops), `3 2` (2 times
 ## Mutual recursion, with a trampoline
 
 <figure class="outdent-left">
-<img src="{{ '/assets/images/posts/sl-04-goat-trampoline.webp' | relative_url }}" class="no-invert" alt="A white goat with curved horns bouncing on a small round blue trampoline, landing and springing up again" style="width: 260px;">
+<img src="{{ '/assets/images/posts/sl-04-goat-trampolines-pair.webp' | relative_url }}" class="no-invert" alt="Two white goats with curved horns on two small round blue trampolines, facing each other and bouncing out of step: one goes up as the other comes down" style="width: 520px;">
 <figcaption>Bounce, land, bounce again: nothing waits.</figcaption>
 </figure>
 
