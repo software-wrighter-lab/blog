@@ -109,7 +109,7 @@ Its strategic concepts each have a chapter of their own, in this order (the chap
 | 7 | Gain advantage through sacrifice | 19 |
 | 8 | The seamless web | 20 |
 
-It taught me to use these principles when playing other games, too, like real-time strategy (RTS) and tower defense (TD) games.
+It taught me to use these principles when playing other games, too, like real-time strategy (RTS) and tower defense (TD) games. I find these principles apply during my decision-making process, to give perspective and justification to my choices.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
