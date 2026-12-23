@@ -23,18 +23,6 @@ repo_urls:
     title: "X_eTaL-video"
 ---
 
-<!-- DRAFT (2026-12-22), Mike: "for next sl video 1st para: .../block-recursive-stacks.jpg (for tomorrow's planned post)", then
-     "check video repo outline". From X_eTaL-video lessons/sl-04-loops/outline.md at 9ab579c (saga step sl-04-loops; the lesson itself
-     not yet built at first; updated to the final lesson 5c3bb7b: stack pictures, base case, trampoline, SUM3/BAD3, all rerun) and docs/stack-languages-video-series-plan.md.
-     Rerun here: every COR24 Forth line with X_eTaL-video scripts/forth.sh (sw-cor24-forth 0f89bc3, forth-from-forth): all match the
-     outline. Reva's leave line with ~/.cargo/bin/reva: 0 1 2 3 4. The exercise answer prints 8 for 6 COLLATZ.
-     Beyond the video (Mike: trampolines, mutual recursion without RECURSE, no TCO, deep recursion, per implementation): measured here on
-     COR24 Forth 0f89bc3, forthlet b9cb556 (forth/target/release/forthlet) and ~/.cargo/bin/reva; limits found by bisection.
-     LEAVE and +LOOP: absent from cor24-forth-WORDS.txt and Forthlet-WORDS.txt; Reva has leave, not +loop.
-     Lead image: Mike's block-recursive-stacks.jpg (2026-12-22), a full scene, used as is, 600px.
-     Trampoline gutter: Mike's goat-on-trampoline.mp4 (2026-12-22), 12 fps at 320px, played forward then back for a seamless loop, animated WebP.
-     Before publishing: recheck against the narrated lesson (scenes, title.txt, description.txt); video_url, video_title and the
-     Video row. Date: 12/23, as Mike planned. -->
 
 <img src="{{ '/assets/images/posts/block-recursive-stacks.webp' | relative_url }}" class="post-marker no-invert" alt="A dreamlike scene of stacks within stacks: towers of carved blocks with doorways opening onto more stairs and doorways, stacks of cards and poker chips, and glowing spirals rising from a coiled purple form, with a teacup, an eye, a moth and a crystal caught in the loops" style="width: 205px;">
 

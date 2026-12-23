@@ -7,7 +7,7 @@ keywords: "books worth reading, Selling the Dream, Guy Kawasaki, evangelism, Sam
 abstract: "Eighth in the series on books worth reading. Guy Kawasaki's Selling the Dream (1991), on evangelism as a way to sell a product or an idea, and Michael Gelb and Raymond Keene's Samurai Chess (1997), martial-arts principles applied to chess and strategic thinking."
 series: "Worth Reading"
 series_part: 8
-date: 2026-12-23 00:15:00 -0800
+date: 2026-12-23 00:10:00 -0800
 books:
   - title: "Selling the Dream"
     author: "Guy Kawasaki"
@@ -17,17 +17,6 @@ books:
     year: 1997
 ---
 
-<!-- DRAFT (2026-11-02), Mike: "start a new blog post for thursday 11/5, influential books", then "maybe a new series, worth reading".
-     Split into posts of 2 to 4 books, about 3 on average, one a week; more books coming (Mike, 2026-11-02). Added the same day at
-     Mike's request: Loosely Coupled (Doug Kaye, RDS Press, 2003), The Timeless Way of Building (Alexander, 1979), Gödel, Escher, Bach
-     (Hofstadter, 1979); SICP (Abelson and Sussman, 1985), 2026-11-03, when the languages post split into logic (GEB, Mockingbird) and building languages (Loeliger, SICP, AMOP); Flow-Based Programming (Morrison, VNR 1994, first edition), added to #4 on 2026-11-05; Design Thinking (Rowe, 1987), placeholder in #2 on 2026-11-05; Your Code as a Crime Scene (Tornhill, 2015) and Design Patterns for Object-Oriented Software Development (Pree, 1995), both 2026-11-03, when #3 split into the pattern books and the coupling books; The Art of the Metaobject Protocol (Kiczales, des Rivières, Bobrow, 1991), added to the languages post 2026-11-03; Alexander's two books split from Design Patterns and Loosely Coupled. Within each post the books are in order
-     of first publication until Mike reorders them by when he read them. What each book taught him is in Mike's words (2026-12-22/23); do not add reasons
-     he has not given. Links point only to published posts that already cite the book or its subject. Lead image: Mike's block-selling-chess (Downloads, 2026-11-03), no-invert. Book images: Mike's block-selling-dream.jpg and block-samauri-chess.jpg (2026-12-22), green backgrounds keyed out, 300px, floated left at 90px as in #7.
-     The concepts (Mike, 2026-12-22: "show the concepts ... in the order they are developed from the prior one"): Kawasaki's plan,
-     Mission (why), Objectives (what), Strategies (how), one page, from Mike's note on chapter 5, Planning Your Evangelism, p. 61; the
-     twelve-level hierarchy is Mike's, from software requirements analysis, framed as questions (Mike, 2026-12-22), not Kawasaki's.
-     Samurai Chess concepts: Mike's list from his copy (2026-12-22), eight paraphrased chapter headings, chapters 13 to 20 (pp. 175,
-     180, 187, 192, 198, 205, 210, 216). The blurb speaks of "the seven samurai principles"; the eighth, The Seamless Web, is as Mike gave it. -->
 
 <img src="{{ '/assets/images/posts/block-selling-chess.webp' | relative_url }}" class="post-marker no-invert" alt="Samurai chess pieces on a board, between an ink-painted mountain waterfall and a neon city at night" style="width: 205px;">
 
