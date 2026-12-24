@@ -23,13 +23,6 @@ repo_urls:
     title: "X_eTaL-video"
 ---
 
-<!-- DRAFT (2026-12-23, for Thursday 12/24). Mike: "start next SL draft for tomorrows -video repo on SL 5, use
-     block-defier-stacks.jpg". From X_eTaL-video lessons/sl-05-memory/outline.md at 2b0efca (lesson built; title.txt and
-     description.txt at 800e601 checked: they match, outline unchanged). Every COR24 line rerun with scripts/forth.sh (sw-cor24-forth 0f89bc3), each section in a fresh
-     session, as the outline ran them: all output matched, addresses included. Reva (reva-fork 14e9ccb) FILL/MOVE and Forthlet
-     (50073ab) CREATE and 2 CELLS rerun: matched. The SUM exercise answer is ours, run on COR24 (60; DATA 2 SUM gives 30).
-     Lead image: Mike's block-defier-stacks.jpg (2026-12-23), 600px, as is, no-invert. Dated 00:20 so it sits above TBT #16 (00:15).
-     Video gguaE702F9M added 2026-12-24. -->
 
 <img src="{{ '/assets/images/posts/block-defier-stacks.webp' | relative_url }}" class="post-marker no-invert" alt="A floating island village at night under a full moon like a wheel of cheese: stone cottages with lit windows, stacks of teacups and bowls, piles of gold coins, and a trail of coins rising toward the moon, with roots dripping from the island's underside" style="width: 300px;">
 
