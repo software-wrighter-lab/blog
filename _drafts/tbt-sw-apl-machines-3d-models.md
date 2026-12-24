@@ -43,7 +43,7 @@ Last time in this series, the 1970 stop on my [APL timeline](https://sw-apl.soft
 | **Timeline** | [APL timeline](https://sw-apl.softwarewrighter.com/) |
 | **Live demos** | [<u>A</u>'70](https://sw-apl.softwarewrighter.com/demo.html?mode=A), [<u>U</u>'74](https://sw-apl.softwarewrighter.com/demo.html?mode=U), [<u>B</u>'75](https://sw-apl.softwarewrighter.com/demo.html?mode=B), [<u>C</u>'80](https://sw-apl.softwarewrighter.com/demo.html?mode=C), [<u>D</u>'83](https://sw-apl.softwarewrighter.com/demo.html?mode=D), [<u>E</u>'95](https://sw-apl.softwarewrighter.com/demo.html?mode=E) |
 | **Models** | [console-3D live](https://softwarewrighter.github.io/console-3D/live/), [try-3D-modelling-engines](https://softwarewrighter.github.io/try-3D-modelling-engines/) |
-| **Code** | [sw-apl](https://github.com/sw-vibe-coding/sw-apl), [console-3D](https://github.com/softwarewrighter/console-3D), [try-3D-modelling-engines](https://github.com/softwarewrighter/try-3D-modelling-engines), [the video's outline](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/apl-timeline) |
+| **Code** | [sw-apl](https://github.com/sw-vibe-coding/sw-apl), [console-3D](https://github.com/softwarewrighter/console-3D), [try-3D-modelling-engines](https://github.com/softwarewrighter/try-3D-modelling-engines), [the lesson](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/apl-timeline) |
 | **Prior post** | [TBT #15: APL\360 on an IBM 2741, Printing on Green-Bar Paper](/2026/11/19/tbt-apl-2741-green-bar/) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
 
