@@ -8,6 +8,8 @@ abstract: "Fifth in the Stack Languages series: memory and data. VARIABLE names 
 series: "Stack Languages"
 series_part: 5
 date: 2026-12-24 00:20:00 -0800
+video_url: "https://www.youtube.com/watch?v=gguaE702F9M"
+video_title: "Memory and Data: Stack Languages #5"
 repo_urls:
   - url: "https://github.com/sw-embed/sw-cor24-forth"
     title: "sw-cor24-forth"
@@ -27,7 +29,7 @@ repo_urls:
      session, as the outline ran them: all output matched, addresses included. Reva (reva-fork 14e9ccb) FILL/MOVE and Forthlet
      (50073ab) CREATE and 2 CELLS rerun: matched. The SUM exercise answer is ours, run on COR24 (60; DATA 2 SUM gives 30).
      Lead image: Mike's block-defier-stacks.jpg (2026-12-23), 600px, as is, no-invert. Dated 00:20 so it sits above TBT #16 (00:15).
-     Still needed: video_url, video_title and the Video row. -->
+     Video gguaE702F9M added 2026-12-24. -->
 
 <img src="{{ '/assets/images/posts/block-defier-stacks.webp' | relative_url }}" class="post-marker no-invert" alt="A floating island village at night under a full moon like a wheel of cheese: stone cottages with lit windows, stacks of teacups and bowls, piles of gold coins, and a trail of coins rising toward the moon, with roots dripping from the island's underside" style="width: 300px;">
 
@@ -39,6 +41,7 @@ The fifth episode of the stack languages series is about memory and data. Until 
 
 | Resource | Link |
 |----------|------|
+| **Video** | [Memory and Data: Stack Languages #5](https://www.youtube.com/watch?v=gguaE702F9M)<br>[![Video](https://img.youtube.com/vi/gguaE702F9M/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=gguaE702F9M) |
 | **Try it** | [COR24 Forth in the browser](https://sw-embed.github.io/web-sw-cor24-forth/) |
 | **Code** | [sw-cor24-forth](https://github.com/sw-embed/sw-cor24-forth), [web-sw-cor24-forth](https://github.com/sw-embed/web-sw-cor24-forth), [Forthlet](https://github.com/sw-vibe-coding/forthlet), [reva-fork](https://github.com/softwarewrighter/reva-fork), [the lesson](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/sl-05-memory) |
 | **Related posts** | [What Is a Stack Language?](/2026/12/20/stack-languages-video-what-is-a-stack-language/), [Words](/2026/12/21/stack-languages-video-words/), [Flags and Decisions](/2026/12/22/stack-languages-video-flags/), [Loops and Recursion](/2026/12/23/stack-languages-video-loops/) |
