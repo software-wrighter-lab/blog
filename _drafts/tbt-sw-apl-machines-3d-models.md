@@ -1,0 +1,118 @@
+---
+layout: post
+title: "TBT #16: Truer Machines for the APL Timeline's 3D Demos"
+categories: [tbt, programming-history, retrocomputing, languages]
+tags: [throwback-thursday, apl, sw-apl, ibm-2741, ibm-029, ibm-5100, trs-80, ibm-pc, ibm-3279, console-3d, 3d-models, gltf, three-js, sculta, timeline]
+keywords: "sw-apl, APL timeline, APL in the browser, IBM 2741, IBM 029 keypunch, IBM 5100, TRS-80 Model I, IBM PC, IBM 3279, console-3D, 3D models, glTF, baked ambient occlusion, try-3D-modelling-engines, Sculta, X_eTaL"
+abstract: "Every live demo on my APL timeline now opens in 3D, on more accurate models of its machine from console-3D: the 2741 prints on real continuous form from column 1, the 029's card moves a column per punch, and the 5100, TRS-80, PC and 3279 put each session on a measured screen. The models are built as programs, and try-3D-modelling-engines builds the same kind of models with one engine after another."
+series: "Throwback Thursday"
+series_part: 16
+date: 2026-12-24 00:15:00 -0800
+repo_urls:
+  - url: "https://github.com/sw-vibe-coding/sw-apl"
+    title: "sw-apl"
+  - url: "https://github.com/softwarewrighter/console-3D"
+    title: "console-3D"
+  - url: "https://github.com/softwarewrighter/try-3D-modelling-engines"
+    title: "try-3D-modelling-engines"
+---
+
+<!-- DRAFT (2026-12-23, for Thursday 12/24). Mike: "start a tbt draft for tomorrow, subject sw-vibe-coding/sw-apl repo's recent
+     updates to more accurate models for the interactive 3D demos, -video repo agent is working on outline"; "mention console-3D
+     repo and try-3D-modelling-engines repo". Sources: sw-apl at 198db2d (step 074 machines-refresh, parts 1-5, 2026-12-23:
+     986b876, 378df1c, 9e5e3ca, 3cb687a, 2b36c8e; steps 058-066, 2026-12-14/15: 2741 baked and lit, baked-AO machines, B/C/D in 3D,
+     U and E open in 3D; plan a0f9b6d: U's printer with or without the APL print bar, still to come); console-3D at 95a43fd; the
+     try-3D-modelling-engines README. All six demo URLs return 200. Lead image: placeholder until Mike supplies one.
+     Video: the outline is in progress in the video repo; add video_url, video_title and the Video row when it is up, and recheck
+     the post against the outline. Mike: TODOs for the intro and closing in his words. No bob links (Mike, 2026-12-23, for older
+     posts; kept out here too until he says). -->
+
+<img src="{{ '/assets/images/posts/placeholder-tbt-sw-apl-machines-3d-models.webp' | relative_url }}" class="post-marker no-invert" alt="" style="width: 205px;">
+
+Last time in this series, the 1970 stop on my [APL timeline](https://sw-apl.softwarewrighter.com/), <u>A</u>'70, had just begun printing on an [IBM 2741 in 3D](/2026/11/19/tbt-apl-2741-green-bar/). Since then every live demo on the timeline has opened in 3D, on its own machine, and this week those machines were replaced with more accurate models. Mike: TODO, a line in your words on why getting the machines right matters to you.
+
+<!--more-->
+
+<div class="resource-box" markdown="1">
+
+| Resource | Link |
+|----------|------|
+| **Timeline** | [APL timeline](https://sw-apl.softwarewrighter.com/) |
+| **Live demos** | [<u>A</u>'70](https://sw-apl.softwarewrighter.com/demo.html?mode=A), [<u>U</u>'74](https://sw-apl.softwarewrighter.com/demo.html?mode=U), [<u>B</u>'75](https://sw-apl.softwarewrighter.com/demo.html?mode=B), [<u>C</u>'80](https://sw-apl.softwarewrighter.com/demo.html?mode=C), [<u>D</u>'83](https://sw-apl.softwarewrighter.com/demo.html?mode=D), [<u>E</u>'95](https://sw-apl.softwarewrighter.com/demo.html?mode=E) |
+| **Models** | [console-3D live](https://softwarewrighter.github.io/console-3D/live/), [try-3D-modelling-engines](https://softwarewrighter.github.io/try-3D-modelling-engines/) |
+| **Code** | [sw-apl](https://github.com/sw-vibe-coding/sw-apl), [console-3D](https://github.com/softwarewrighter/console-3D), [try-3D-modelling-engines](https://github.com/softwarewrighter/try-3D-modelling-engines) |
+| **Prior post** | [TBT #15: APL\360 on an IBM 2741, Printing on Green-Bar Paper](/2026/11/19/tbt-apl-2741-green-bar/) |
+| **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
+
+</div>
+
+## Six machines, six demos
+
+Each mode of sw-apl is modeled on an APL that shipped, and each demo runs on the machine people used it on:
+
+| Demo | APL | Machine |
+|---|---|---|
+| <u>A</u>'70 | APL\360 | IBM 2741 terminal, printing on paper |
+| <u>U</u>'74 | University of Maryland APL, a batch job on a UNIVAC 1110 | IBM 029 keypunch, which has no APL characters |
+| <u>B</u>'75 | the APL of the IBM 5100 family | IBM 5100, its small screen |
+| <u>C</u>'80 | APL80 | TRS-80 Model I |
+| <u>D</u>'83 | IBM Personal Computer APL | IBM PC with both the monochrome and the color display |
+| <u>E</u>'95 | APL2 under VM/CMS | IBM 3279 color display |
+
+By mid-December all six opened in 3D, with the session on the machine's own screen or paper, and lit with baked ambient occlusion (shadows worked out once, when the model is made, and stored with it). This week's change is the models themselves.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## The models come from console-3D
+
+[console-3D](https://github.com/softwarewrighter/console-3D) is where the machines are built. Each one is a program, not a hand-made mesh: X_eTaL's Blender extension and a set of construction helpers build it from measurements and reference photos, then export it to glTF (and Blender, OBJ and test renders). Its [live page](https://softwarewrighter.github.io/console-3D/live/) shows all nine: the IBM 2741, 1053, 5471, 3279 and 029, the dual-monitor IBM PC, the TRS-80 Model I, the COR24-TB board and a MacBook Pro.
+
+sw-apl copies console-3D's published models byte for byte, so when a model improves there, the demo picks it up. The timeline's thumbnails are console-3D's renders too.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## What changed, machine by machine
+
+| Machine | What's more accurate now |
+|---|---|
+| 2741 | Real 14 7/8 inch continuous form wrapped on the platen, and the model says where its print area is, so column 1 prints just right of the pin holes and the newest line sits on the strike line. One of the paper bail's rollers sat over columns 6 to 11 and hid the start of each line; the page slides it along its rod, as an operator would. |
+| 029 | IBM's size for the keypunch, and the card now sits in the punch station. As you punch, the card moves one column to the left while the punch stays still, so the punched columns pile up to its left, as on the machine. The holes fall on a real card's grid: columns 0.087 inch apart on a 7.375 inch card. |
+| 5100 | The screen's glass is 35 mm further forward than before, and the views (Closeup, Half, Full) are aimed at its measured center. |
+| TRS-80 | The screen's position is measured, and the views moved to it; Half is drawn back so the monitor's top shows. |
+| PC | Both monitors moved in the new model, and the views follow them. |
+| 3279 | The glass is now 332 by 246 mm, so the screen's texture is 1280 by 948, with its 80 by 32 character cells resized to fit. |
+
+Still to come for <u>U</u>'74: a choice of printer, with or without the APL print bar, so a listing can come back with the glyphs or without them.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Where the models are going
+
+[try-3D-modelling-engines](https://github.com/softwarewrighter/try-3D-modelling-engines) is the experiment beside console-3D: headless 3D modeling engines driven by text, for AI agents. The same models, mostly written as [X_eTaL](https://github.com/softwarewrighter/X_eTaL) programs, are built by one engine after another and compared. The repo's name has followed the engines: it was try-forma, then try-sculta, after [Sculta](https://github.com/wrong-nebula/sculta), a small 3D modeling engine written in Rust. Its [live pages](https://softwarewrighter.github.io/try-3D-modelling-engines/) show the models, the [X_eTaL programs](https://softwarewrighter.github.io/try-3D-modelling-engines/xetal.html) behind them, and an [animation](https://softwarewrighter.github.io/try-3D-modelling-engines/anim.html) whose poses X_eTaL works out in the page.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Try it
+
+Open the [timeline](https://sw-apl.softwarewrighter.com/) and pick a machine, or go straight to one: [<u>A</u>'70](https://sw-apl.softwarewrighter.com/demo.html?mode=A) to watch the 2741 print from column 1, or [<u>U</u>'74](https://sw-apl.softwarewrighter.com/demo.html?mode=U) to see the 029's card move as you punch.
+
+<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
+<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
+<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
+</div>
+
+## Closing
+
+Mike: TODO, the closing in your words.
