@@ -7,6 +7,8 @@ keywords: "sw-apl, APL timeline, APL in the browser, IBM 2741, IBM 029 keypunch,
 abstract: "Every live demo on my APL timeline now opens in 3D, on more accurate models of its machine from console-3D: the 2741 prints on real continuous form from column 1, the 029's card moves a column per punch, and the 5100, TRS-80, PC and 3279 put each session on a measured screen. The models are built as programs, and try-3D-modelling-engines builds the same kind of models with one engine after another."
 series: "Throwback Thursday"
 series_part: 16
+video_url: "https://www.youtube.com/watch?v=R723VnKqBRQ"
+video_title: "A Timeline of APL, Live: from APL\\360 to X_eTaL"
 date: 2026-12-24 00:15:00 -0800
 repo_urls:
   - url: "https://github.com/sw-vibe-coding/sw-apl"
@@ -37,10 +39,11 @@ Last time in this series, the 1970 stop on my [APL timeline](https://sw-apl.soft
 
 | Resource | Link |
 |----------|------|
+| **Video** | [A Timeline of APL, Live: from APL\360 to X_eTaL](https://www.youtube.com/watch?v=R723VnKqBRQ)<br>[![Video](https://img.youtube.com/vi/R723VnKqBRQ/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=R723VnKqBRQ) |
 | **Timeline** | [APL timeline](https://sw-apl.softwarewrighter.com/) |
 | **Live demos** | [<u>A</u>'70](https://sw-apl.softwarewrighter.com/demo.html?mode=A), [<u>U</u>'74](https://sw-apl.softwarewrighter.com/demo.html?mode=U), [<u>B</u>'75](https://sw-apl.softwarewrighter.com/demo.html?mode=B), [<u>C</u>'80](https://sw-apl.softwarewrighter.com/demo.html?mode=C), [<u>D</u>'83](https://sw-apl.softwarewrighter.com/demo.html?mode=D), [<u>E</u>'95](https://sw-apl.softwarewrighter.com/demo.html?mode=E) |
 | **Models** | [console-3D live](https://softwarewrighter.github.io/console-3D/live/), [try-3D-modelling-engines](https://softwarewrighter.github.io/try-3D-modelling-engines/) |
-| **Code** | [sw-apl](https://github.com/sw-vibe-coding/sw-apl), [console-3D](https://github.com/softwarewrighter/console-3D), [try-3D-modelling-engines](https://github.com/softwarewrighter/try-3D-modelling-engines) |
+| **Code** | [sw-apl](https://github.com/sw-vibe-coding/sw-apl), [console-3D](https://github.com/softwarewrighter/console-3D), [try-3D-modelling-engines](https://github.com/softwarewrighter/try-3D-modelling-engines), [the video's outline](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/apl-timeline) |
 | **Prior post** | [TBT #15: APL\360 on an IBM 2741, Printing on Green-Bar Paper](/2026/11/19/tbt-apl-2741-green-bar/) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
 
