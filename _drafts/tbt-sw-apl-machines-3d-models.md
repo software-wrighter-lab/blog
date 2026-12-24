@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "TBT #16: Truer Machines for the APL Timeline's 3D Demos"
+title: "TBT #16: APL Timeline"
 categories: [tbt, programming-history, retrocomputing, languages]
 tags: [throwback-thursday, apl, sw-apl, ibm-2741, ibm-029, ibm-5100, trs-80, ibm-pc, ibm-3279, console-3d, 3d-models, gltf, three-js, sculta, timeline]
 keywords: "sw-apl, APL timeline, APL in the browser, IBM 2741, IBM 029 keypunch, IBM 5100, TRS-80 Model I, IBM PC, IBM 3279, console-3D, 3D models, glTF, baked ambient occlusion, try-3D-modelling-engines, Sculta, X_eTaL"
