@@ -22,12 +22,12 @@ repo_urls:
      repo and try-3D-modelling-engines repo". Sources: sw-apl at 198db2d (step 074 machines-refresh, parts 1-5, 2026-12-23:
      986b876, 378df1c, 9e5e3ca, 3cb687a, 2b36c8e; steps 058-066, 2026-12-14/15: 2741 baked and lit, baked-AO machines, B/C/D in 3D,
      U and E open in 3D; plan a0f9b6d: U's printer with or without the APL print bar, still to come); console-3D at 95a43fd; the
-     try-3D-modelling-engines README. All six demo URLs return 200. Lead image: placeholder until Mike supplies one.
+     try-3D-modelling-engines README. All six demo URLs return 200. Lead image: Mike's block-apl-fruit.jpg (2026-12-23), slate background keyed out, 600px, no-invert.
      Video: the outline is in progress in the video repo; add video_url, video_title and the Video row when it is up, and recheck
      the post against the outline. Mike: TODOs for the intro and closing in his words. No bob links (Mike, 2026-12-23, for older
      posts; kept out here too until he says). -->
 
-<img src="{{ '/assets/images/posts/placeholder-tbt-sw-apl-machines-3d-models.webp' | relative_url }}" class="post-marker no-invert" alt="" style="width: 205px;">
+<img src="{{ '/assets/images/posts/block-apl-fruit.webp' | relative_url }}" class="post-marker no-invert" alt="The letters APL made of fruit: lemons, oranges, watermelon slices, apples, figs, grapes, kiwis, pears, bananas, a pomegranate and blueberries" style="width: 300px;">
 
 Last time in this series, the 1970 stop on my [APL timeline](https://sw-apl.softwarewrighter.com/), <u>A</u>'70, had just begun printing on an [IBM 2741 in 3D](/2026/11/19/tbt-apl-2741-green-bar/). Since then every live demo on the timeline has opened in 3D, on its own machine, and this week those machines were replaced with more accurate models. Mike: TODO, a line in your words on why getting the machines right matters to you.
 
