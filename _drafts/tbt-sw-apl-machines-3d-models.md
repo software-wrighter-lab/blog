@@ -19,15 +19,6 @@ repo_urls:
     title: "try-3D-modelling-engines"
 ---
 
-<!-- DRAFT (2026-12-23, for Thursday 12/24). Mike: "start a tbt draft for tomorrow, subject sw-vibe-coding/sw-apl repo's recent
-     updates to more accurate models for the interactive 3D demos, -video repo agent is working on outline"; "mention console-3D
-     repo and try-3D-modelling-engines repo". Sources: sw-apl at 198db2d (step 074 machines-refresh, parts 1-5, 2026-12-23:
-     986b876, 378df1c, 9e5e3ca, 3cb687a, 2b36c8e; steps 058-066, 2026-12-14/15: 2741 baked and lit, baked-AO machines, B/C/D in 3D,
-     U and E open in 3D; plan a0f9b6d: U's printer with or without the APL print bar, still to come); console-3D at 95a43fd; the
-     try-3D-modelling-engines README. All six demo URLs return 200. Lead image: Mike's block-apl-fruit.jpg (2026-12-23), slate background keyed out, 600px, no-invert.
-     Video: the outline is in progress in the video repo; add video_url, video_title and the Video row when it is up, and recheck
-     the post against the outline. Intro and closing in Mike's words (2026-12-23/24). The video section: lines from the outline, rerun in sw-apl (target/release, modes 70 75 80 83 74) and sw-apl2, and X_eTaL with the pinned bin/xetal; cor24-apl and sw-MLPL described, not run; Mike's dates as the outline gives them. No bob links (Mike, 2026-12-23, for older
-     posts; kept out here too until he says). -->
 
 <img src="{{ '/assets/images/posts/block-apl-fruit.webp' | relative_url }}" class="post-marker no-invert" alt="The letters APL made of fruit: lemons, oranges, watermelon slices, apples, figs, grapes, kiwis, pears, bananas, a pomegranate and blueberries" style="width: 300px;">
 
