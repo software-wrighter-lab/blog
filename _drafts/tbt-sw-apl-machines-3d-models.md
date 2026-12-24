@@ -115,4 +115,4 @@ Open the [timeline](https://sw-apl.softwarewrighter.com/) and pick a machine, or
 
 ## Closing
 
-Mike: TODO, the closing in your words.
+This is ongoing work toward building my virtual computer history museum. Still to come: APL on the IBM 1130.
