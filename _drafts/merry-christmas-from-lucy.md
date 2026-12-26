@@ -118,7 +118,7 @@ The rest of the family doesn't live in the rack, so they don't have bee names; t
 <img src="{{ '/assets/images/posts/lucy-xmas-holiday-reindeer.webp' | relative_url }}" class="no-invert" alt="A 3D model of a reindeer with antlers and a collar of bells, standing in the snow" style="float: right; width: 160px; margin: 0.2em 0 0.8em 1.2em; border-radius: 6px;">
 
 - **A new voice.** Aunt Large12 now has a Velvet Voice, a new text-to-speech voice.
-- **New models.** Qwen4 is pretty good at coding, and Inklings 2 and Dora 2 are capable when running on smaller GPUs.
+- **New models.** Qwen4 is pretty good at coding, and looping models Inklings 2 and Dora 2 are capable when running on smaller GPUs.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
