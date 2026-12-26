@@ -119,6 +119,7 @@ The rest of the family doesn't live in the rack, so they don't have bee names; t
 
 - **A new voice.** Aunt Large12 now has a Velvet Voice, a new text-to-speech voice.
 - **New models.** Qwen4 is pretty good at coding, and looping models Inklings 2 and Dora 2 are capable when running on smaller GPUs.
+- **Faster 3D models.** From Blender to Sculta (briefly Forma) to Bob: many ways to produce 3D models more quickly.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
