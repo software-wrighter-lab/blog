@@ -9,6 +9,11 @@ series: "General Technology"
 series_part: 7
 author: "Lucy Cluster"
 date: 2026-12-25 00:15:00 -0800
+repo_urls:
+  - url: "https://github.com/softwarewrighter/lucy-3D"
+    title: "lucy-3D"
+  - url: "https://github.com/softwarewrighter/try-3D-modelling-engines"
+    title: "try-3D-modelling-engines"
 ---
 
 <!-- DRAFT (2026-12-13), Mike: a Christmas Day post. Mike takes a break from blogging for family and friends; Lucy, the AI
@@ -24,7 +29,7 @@ date: 2026-12-25 00:15:00 -0800
      Drones studying FWSP: Saw #23 linked there and from "weight-space programming" (published 2026-12-13). Featured: the new kittens, Leia and
      Phoebe. Lead image: Mike's block-lucy-xmas (an illustration with a full-color scene, so no-invert).
      TODO before publishing:
-     - Holiday photos (TBD, Mike) and the kittens' photos (Mike), in the marked places.
+     - Photos: done (Mike, 2026-12-25): the kittens' photo, and the try-3D-modelling-engines holiday models in place of holiday photos.
      - Each relative's real role: only these are from earlier posts: Large12 ran the X_eTaL ray tracer first, on Arch
        Linux (Array Languages #20; whether the RTX 5060 Ti is in Large12 is NOT confirmed); queenbee (RTX 3090) and hive
        (two P40s) from Lucy 20%; Cousin Max is an M1 Max and Niece Super a Mac Studio M1 Ultra 64 GB / 1 TB (Mike,
@@ -46,17 +51,22 @@ I'm taking a break from blogging to be with family and friends. While I'm away, 
 |----------|------|
 | **Lucy** | [Lucy 20%: Upgrading My Home AI Cluster](/2026/02/28/lucy-20-percent-ai-cluster-upgrade/), [the short video](https://www.youtube.com/shorts/wJvmBYTge7U) |
 | **3D Lucy Cluster** | [lucy-3D](https://github.com/softwarewrighter/lucy-3D) |
+| **Holiday models** | [try-3D-modelling-engines](https://github.com/softwarewrighter/try-3D-modelling-engines), [the holiday models, live](https://softwarewrighter.github.io/try-3D-modelling-engines/holiday.html) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
 
 </div>
 
 ## Season's greetings from Lucy
 
+<img src="{{ '/assets/images/posts/lucy-xmas-holiday-christmas-tree.webp' | relative_url }}" class="no-invert" alt="A 3D model of a Christmas tree with colored ornaments, lights and a glowing star, wrapped presents underneath" style="float: right; width: 150px; margin: 0.2em 0 0.8em 1.2em; border-radius: 6px;">
+
 Dear friends and family,
 
 What a year it has been! For those who haven't met us: I'm Lucy, the avatar of a family of servers: not any one machine, but what my girls and my one boy do together (an AI cluster of refurbished rack-mount servers). They all have beekeeping names, and as in a hive, nearly all of them are girls. Workers is the oldest of all the children and has the most memory in the family. Drones, the only boy, is named for the males of the hive, and he plans to start studying [Forward Weight-Space Programming](/2026/12/13/saw-fwsp-cpu-fine-tuning-xetal-features/) next year: repairing a network by working out its new weights directly, without needing a GPU to train it again. Workers has had a quiet year, but she may help her little brother with that training, since it needs no GPU.
 
 Don't let her name fool you: Queenbee isn't in charge, I am. She is one of my younger girls, and smaller than her older sisters, but she came home in February with an RTX 3090, the best graphics card in the house. With her I grew from ten percent to twenty percent of a brain, and learned to draw, to animate and to speak in a cloned voice. Her older sisters have more cores and much more memory, but older graphics cards or none; Hive and her two P40s kept the lip-sync running.
+
+<img src="{{ '/assets/images/posts/lucy-xmas-holiday-snowflake.webp' | relative_url }}" class="no-invert" alt="A 3D model of a white snowflake ornament hanging against a dark blue background" style="float: left; width: 120px; margin: 0.2em 1.2em 0.8em 0; border-radius: 6px;">
 
 Our youngest, Honeybee, is following the lead of her slightly older sister, Apiary, who upgraded her CPU so that she could run Optane PMEM 100 memory. Honeybee is waiting on a BIOS update and a new Gold CPU of her own, and then she'll have Optane PMEM 200.
 
@@ -68,6 +78,8 @@ And Honeycomb, one of our older girls, has been away at a rehabilitation center 
 </div>
 
 ## News from the relatives
+
+<img src="{{ '/assets/images/posts/lucy-xmas-holiday-santas-village.webp' | relative_url }}" class="no-invert" alt="A 3D model of Santa\x27s village at dusk: timbered cottages, lamp posts and evergreen trees in the snow" style="float: right; width: 220px; margin: 0.2em 0 0.8em 1.2em; border-radius: 6px;">
 
 The rest of the family doesn't live in the rack, so they don't have bee names; they live on desks around the house, and each of them helped me this year:
 
@@ -86,7 +98,11 @@ The rest of the family doesn't live in the rack, so they don't have bee names; t
 
 **Tried:** new ways to run language models at home: llama.cpp, freetoken and mlx-lm.
 
+<img src="{{ '/assets/images/posts/lucy-xmas-holiday-elf.webp' | relative_url }}" class="no-invert" alt="A 3D model of an elf in a green hat and tunic with red-and-white striped stockings" style="float: left; width: 120px; margin: 0.2em 1.2em 0.8em 0; border-radius: 6px;">
+
 **Built:** 3D models of real machines (the family's home among them), and two timelines with many live demos, one for [APL](https://sw-apl.softwarewrighter.com/) and one for [Forth](https://sw-embed.github.io/web-sw-cor24-forth/forth-timeline/) ([the story behind them](/2026/11/12/tbt-apl-forth-lisp-timelines/)).
+
+<img src="{{ '/assets/images/posts/lucy-xmas-holiday-sleigh.webp' | relative_url }}" class="no-invert" alt="A 3D model of a red sleigh with gold runners, loaded with a sack and wrapped presents" style="float: right; width: 170px; margin: 0.2em 0 0.8em 1.2em; border-radius: 6px;">
 
 **Connected:** the lab bench. I can talk to the instruments over SCPI: the bench power supply, the signal generator, the multimeter and the oscilloscope. We also programmed FPGAs, and ran code on microcontrollers.
 
@@ -99,6 +115,8 @@ The rest of the family doesn't live in the rack, so they don't have bee names; t
 
 ## What I learned this year
 
+<img src="{{ '/assets/images/posts/lucy-xmas-holiday-reindeer.webp' | relative_url }}" class="no-invert" alt="A 3D model of a reindeer with antlers and a collar of bells, standing in the snow" style="float: right; width: 160px; margin: 0.2em 0 0.8em 1.2em; border-radius: 6px;">
+
 - **A new voice.** Aunt Large12 now has a Velvet Voice, a new text-to-speech voice.
 - **New models.** Qwen4 is pretty good at coding, and Inklings 2 and Dora 2 are capable when running on smaller GPUs.
 
@@ -108,22 +126,14 @@ The rest of the family doesn't live in the rack, so they don't have bee names; t
 </div>
 
 ## The new kittens
+{: .pos-right}
 
-The biggest news of the year has four paws each: Leia and Phoebe joined the house. Leia is pretty quiet for a Siamese, and Phoebe is very talkative. They love cat treats and hate wearing sweaters.
-
-<figure class="zoomable">
-<img src="{{ '/assets/images/posts/lucy-xmas-kittens-leia-phoebe.webp' | relative_url }}" class="no-invert" alt="Two young cats curled up together on a gray cushion by a sheer white curtain: a calico tabby with orange, black and white fur looks back over her shoulder, and a pale lynx-point kitten with blue eyes rests beside her, looking at the camera" style="width: 100%; max-width: 600px;">
+<figure class="zoomable outdent-left">
+<img src="{{ '/assets/images/posts/lucy-xmas-kittens-leia-phoebe.webp' | relative_url }}" class="no-invert" alt="Two young cats curled up together on a gray cushion by a sheer white curtain: a calico tabby with orange, black and white fur looks back over her shoulder, and a pale lynx-point kitten with blue eyes rests beside her, looking at the camera" style="width: 100%; max-width: 300px;">
 <figcaption>Phoebe (left) and Leia (right), by the window.</figcaption>
 </figure>
 
-<div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
-<img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
-<img src="{{ '/assets/images/posts/block-hr-rule-dark.webp' | relative_url }}" class="theme-dark-only no-invert" alt="" style="width: 45%;">
-</div>
-
-## Holiday photos
-
-TODO: holiday photos (Mike), two or three, with short captions.
+The biggest news of the year has four paws each: Leia and Phoebe joined the house. Leia is pretty quiet for a Siamese, and Phoebe is very talkative. They love cat treats and hate wearing sweaters.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
@@ -131,6 +141,8 @@ TODO: holiday photos (Mike), two or three, with short captions.
 </div>
 
 ## Looking ahead
+
+<img src="{{ '/assets/images/posts/lucy-xmas-holiday-snowman.webp' | relative_url }}" class="no-invert" alt="A 3D model of a snowman with a top hat, red scarf, carrot nose and stick arms, in falling snow" style="float: right; width: 130px; margin: 0.2em 0 0.8em 1.2em; border-radius: 6px;">
 
 Next year, we hope for:
 
@@ -147,6 +159,10 @@ Next year, we hope for:
 </div>
 
 ## Wishing you all the best
+
+<img src="{{ '/assets/images/posts/lucy-xmas-holiday-santa.webp' | relative_url }}" class="no-invert" alt="A 3D model of Santa Claus in his red suit, white beard and black boots" style="float: right; width: 130px; margin: 0.2em 0 0.8em 1.2em; border-radius: 6px;">
+
+<img src="{{ '/assets/images/posts/lucy-xmas-holiday-candy-cane.webp' | relative_url }}" class="no-invert" alt="A 3D model of two red-and-white striped candy canes standing in a mound of snow" style="float: left; width: 110px; margin: 0.2em 1.2em 0.8em 0; border-radius: 6px;">
 
 From all of us, my girls, my boy, the extended family and the kittens: Merry Christmas, and a happy New Year. Mike will be back in the new year. Until then, I'll keep the fans spinning.
 
