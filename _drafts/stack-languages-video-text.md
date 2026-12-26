@@ -8,6 +8,8 @@ abstract: "Sixth in the Stack Languages series: text and numbers. EMIT, CR and S
 series: "Stack Languages"
 series_part: 6
 date: 2026-12-26 00:15:00 -0800
+video_url: "https://www.youtube.com/watch?v=XYX9f8wLiaM"
+video_title: "Text and Numbers: Stack Languages #6"
 repo_urls:
   - url: "https://github.com/sw-embed/sw-cor24-forth"
     title: "sw-cor24-forth"
@@ -40,6 +42,7 @@ The sixth episode of the stack languages series is about text and numbers: print
 
 | Resource | Link |
 |----------|------|
+| **Video** | [Text and Numbers: Stack Languages #6](https://www.youtube.com/watch?v=XYX9f8wLiaM)<br>[![Video](https://img.youtube.com/vi/XYX9f8wLiaM/mqdefault.jpg){: .video-thumb}](https://www.youtube.com/watch?v=XYX9f8wLiaM) |
 | **Try it** | [COR24 Forth in the browser](https://sw-embed.github.io/web-sw-cor24-forth/) |
 | **Code** | [sw-cor24-forth](https://github.com/sw-embed/sw-cor24-forth), [web-sw-cor24-forth](https://github.com/sw-embed/web-sw-cor24-forth), [Forthlet](https://github.com/sw-vibe-coding/forthlet), [reva-fork](https://github.com/softwarewrighter/reva-fork), [the lesson](https://github.com/softwarewrighter/X_eTaL-video/tree/main/lessons/sl-06-text) |
 | **Related posts** | [What Is a Stack Language?](/2026/12/20/stack-languages-video-what-is-a-stack-language/), [Words](/2026/12/21/stack-languages-video-words/), [Flags and Decisions](/2026/12/22/stack-languages-video-flags/), [Loops and Recursion](/2026/12/23/stack-languages-video-loops/), [Memory and Data](/2026/12/24/stack-languages-video-memory/) |
