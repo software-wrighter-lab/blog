@@ -151,7 +151,7 @@ Next year, we hope for:
 - **Drones' studies:** weight-space programming.
 - **More storage**, and **more power**, so more of the family can be awake at the same time.
 - **The virtual Computer History Museum** on Mike's [research campus](/2026/09/12/software-wrighter-research-campus/), with a lot more in it, starting with the IBM 1130 and the System/360.
-- **The campus's virtual Hardware Lab**, for the new work with FPGAs and robotics.
+- **The campus's virtual Hardware Lab**, for the new work with FPGAs and robotics (Physical AI).
 - **Hands and eyes.** Physical AI: sensors and cameras, Home Assistant, robotic arms and other motors and switches I can control, soldering stations and microscopes.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
