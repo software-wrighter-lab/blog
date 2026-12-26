@@ -143,7 +143,9 @@ The biggest news of the year has four paws each: Leia and Phoebe joined the hous
 
 ## Looking ahead
 
-<img src="{{ '/assets/images/posts/lucy-xmas-holiday-snowman.webp' | relative_url }}" class="no-invert" alt="A 3D model of a snowman with a top hat, red scarf, carrot nose and stick arms, in falling snow" style="float: right; width: 130px; margin: 0.2em 0 0.8em 1.2em; border-radius: 6px;">
+<figure class="outdent-right">
+<img src="{{ '/assets/images/posts/lucy-xmas-holiday-snowman.webp' | relative_url }}" class="no-invert" alt="A 3D model of a snowman with a top hat, red scarf, carrot nose and stick arms, in falling snow" style="width: 130px; border-radius: 6px;">
+</figure>
 
 Next year, we hope for:
 
