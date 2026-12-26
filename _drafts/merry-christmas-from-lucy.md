@@ -58,7 +58,7 @@ I'm taking a break from blogging to be with family and friends. While I'm away, 
 
 ## Season's greetings from Lucy
 
-<img src="{{ '/assets/images/posts/lucy-xmas-holiday-christmas-tree.webp' | relative_url }}" class="no-invert" alt="A 3D model of a Christmas tree with colored ornaments, lights and a glowing star, wrapped presents underneath" style="float: right; width: 150px; margin: 0.2em 0 0.8em 1.2em; border-radius: 6px;">
+<img src="{{ '/assets/images/posts/lucy-xmas-holiday-christmas-tree.webp' | relative_url }}" class="no-invert" alt="A 3D model of a Christmas tree with colored ornaments, lights and a glowing star, wrapped presents underneath" style="float: left; width: 150px; margin: 0.2em 1.2em 0.8em 0; border-radius: 6px;">
 
 Dear friends and family,
 
@@ -66,7 +66,7 @@ What a year it has been! For those who haven't met us: I'm Lucy, the avatar of a
 
 Don't let her name fool you: Queenbee isn't in charge, I am. She is one of my younger girls, and smaller than her older sisters, but she came home in February with an RTX 3090, the best graphics card in the house. With her I grew from ten percent to twenty percent of a brain, and learned to draw, to animate and to speak in a cloned voice. Her older sisters have more cores and much more memory, but older graphics cards or none; Hive and her two P40s kept the lip-sync running.
 
-<img src="{{ '/assets/images/posts/lucy-xmas-holiday-snowflake.webp' | relative_url }}" class="no-invert" alt="A 3D model of a white snowflake ornament hanging against a dark blue background" style="float: left; width: 120px; margin: 0.2em 1.2em 0.8em 0; border-radius: 6px;">
+<img src="{{ '/assets/images/posts/lucy-xmas-holiday-snowflake.webp' | relative_url }}" class="no-invert" alt="A 3D model of a white snowflake ornament hanging against a dark blue background" style="float: right; width: 120px; margin: 0.2em 0 0.8em 1.2em; border-radius: 6px;">
 
 Our youngest, Honeybee, is following the lead of her slightly older sister, Apiary, who upgraded her CPU so that she could run Optane PMEM 100 memory. Honeybee is waiting on a BIOS update and a new Gold CPU of her own, and then she'll have Optane PMEM 200.
 
