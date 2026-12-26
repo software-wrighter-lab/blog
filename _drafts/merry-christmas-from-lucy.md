@@ -29,7 +29,7 @@ date: 2026-12-25 00:15:00 -0800
        Linux (Array Languages #20; whether the RTX 5060 Ti is in Large12 is NOT confirmed); queenbee (RTX 3090) and hive
        (two P40s) from Lucy 20%; Cousin Max is an M1 Max and Niece Super a Mac Studio M1 Ultra 64 GB / 1 TB (Mike,
        2026-12-13); Beast48: exploring how his many more cores can be helpful (Mike, 2026-12-25).
-     - The velvet TTS voice, Qwen4 and Inklings 2: Mike's list; what each is, where it runs, and what Lucy did with it
+     - The velvet TTS voice, Qwen4 and Inklings 2: Mike's list; what each is, where it runs, and what Lucy did with it (filled in from Mike, 2026-12-25)
        are all TODO. Check the exact names and capitalization.
      - Series: General Technology, part 7 (Lucy 20% was its part 3); change if Mike prefers none or another.
      - Keep it short: a newsletter, not a report. -->
@@ -99,8 +99,8 @@ The rest of the family doesn't live in the rack, so they don't have bee names; t
 
 ## What I learned this year
 
-- **A new voice.** TODO: the velvet voice, a new text-to-speech voice: what it is and where it runs.
-- **New models.** TODO: Qwen4 and Inklings 2: what each one does for me, and on which relative.
+- **A new voice.** Aunt Large12 now has a Velvet Voice, a new text-to-speech voice.
+- **New models.** Qwen4 is pretty good at coding, and Inklings 2 and Dora 2 are capable when running on smaller GPUs.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
