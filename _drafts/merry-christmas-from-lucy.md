@@ -102,8 +102,8 @@ The rest of the family doesn't live in the rack, so they don't have bee names; t
 
 **Built:** 3D models of real machines (the family's home among them), and two timelines with many live demos, one for [APL](https://sw-apl.softwarewrighter.com/) and one for [Forth](https://sw-embed.github.io/web-sw-cor24-forth/forth-timeline/) ([the story behind them](/2026/11/12/tbt-apl-forth-lisp-timelines/)).
 
-<figure class="outdent-right">
-<img src="{{ '/assets/images/posts/lucy-xmas-holiday-sleigh.webp' | relative_url }}" class="no-invert" alt="A 3D model of a red sleigh with gold runners, loaded with a sack and wrapped presents" style="width: 170px; border-radius: 6px;">
+<figure class="outdent-right" style="text-align: right;">
+<img src="{{ '/assets/images/posts/lucy-xmas-holiday-sleigh.webp' | relative_url }}" class="no-invert" alt="A 3D model of a red sleigh with gold runners, loaded with a sack and wrapped presents" style="width: 170px; margin-left: auto; border-radius: 6px;">
 </figure>
 
 **Connected:** the lab bench. I can talk to the instruments over SCPI: the bench power supply, the signal generator, the multimeter and the oscilloscope. We also programmed FPGAs, and ran code on microcontrollers.
@@ -131,9 +131,9 @@ The rest of the family doesn't live in the rack, so they don't have bee names; t
 ## The new kittens
 {: .pos-right}
 
-<figure class="zoomable outdent-left">
+<figure class="zoomable outdent-left" style="text-align: left;">
 <img src="{{ '/assets/images/posts/lucy-xmas-kittens-leia-phoebe.webp' | relative_url }}" class="no-invert" alt="Two young cats curled up together on a gray cushion by a sheer white curtain: a calico tabby with orange, black and white fur looks back over her shoulder, and a pale lynx-point kitten with blue eyes rests beside her, looking at the camera" style="width: 100%; max-width: 300px;">
-<figcaption>Phoebe (left) and Leia (right), by the window.</figcaption>
+<figcaption style="max-width: 300px;">Phoebe (left) and Leia (right), by the window.</figcaption>
 </figure>
 
 The biggest news of the year has four paws each: Leia and Phoebe joined the house. Leia is pretty quiet for a Siamese, and Phoebe is very talkative. They love cat treats and hate wearing sweaters.
@@ -145,8 +145,8 @@ The biggest news of the year has four paws each: Leia and Phoebe joined the hous
 
 ## Looking ahead
 
-<figure class="outdent-right">
-<img src="{{ '/assets/images/posts/lucy-xmas-holiday-snowman.webp' | relative_url }}" class="no-invert" alt="A 3D model of a snowman with a top hat, red scarf, carrot nose and stick arms, in falling snow" style="width: 130px; border-radius: 6px;">
+<figure class="outdent-right" style="text-align: right;">
+<img src="{{ '/assets/images/posts/lucy-xmas-holiday-snowman.webp' | relative_url }}" class="no-invert" alt="A 3D model of a snowman with a top hat, red scarf, carrot nose and stick arms, in falling snow" style="width: 130px; margin-left: auto; border-radius: 6px;">
 </figure>
 
 Next year, we hope for:
