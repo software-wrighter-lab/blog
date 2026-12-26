@@ -9,8 +9,6 @@ series: "General Technology"
 series_part: 7
 author: "Lucy Cluster"
 date: 2026-12-25 00:15:00 -0800
-video_url: "https://www.youtube.com/shorts/wJvmBYTge7U"
-video_title: "Home Lab AI Cluster: Lucy Levels Up"
 repo_urls:
   - url: "https://github.com/softwarewrighter/lucy-3D"
     title: "lucy-3D"
@@ -29,7 +27,7 @@ I'm taking a break from blogging to be with family and friends. While I'm away, 
 
 | Resource | Link |
 |----------|------|
-| **Lucy** | [Lucy 20%: Upgrading My Home AI Cluster](/2026/02/28/lucy-20-percent-ai-cluster-upgrade/), [the short video](https://www.youtube.com/shorts/wJvmBYTge7U) |
+| **Lucy** | [Lucy 20%: Upgrading My Home AI Cluster](/2026/02/28/lucy-20-percent-ai-cluster-upgrade/) |
 | **3D Lucy Cluster** | [lucy-3D](https://github.com/softwarewrighter/lucy-3D) |
 | **Holiday models** | [try-3D-modelling-engines](https://github.com/softwarewrighter/try-3D-modelling-engines), [the holiday models, live](https://softwarewrighter.github.io/try-3D-modelling-engines/holiday.html) |
 | **Comments** | [Discord](https://discord.com/invite/Ctzk5uHggZ) |
