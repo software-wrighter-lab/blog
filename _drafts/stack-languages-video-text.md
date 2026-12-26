@@ -23,14 +23,6 @@ repo_urls:
     title: "X_eTaL-video"
 ---
 
-<!-- DRAFT (2026-12-24, for Saturday 12/26). Mike: "sl6 is in two days ... I want a corresponding sl6 draft post to also be
-     published in 2 days"; lead image (and abstract): an animated image from sl-text-numbers-yawn-dragon.mp4, looped forward
-     then back (block-text-numbers-yawn-dragon.webp, 300px, 10 fps, 1.06 MB). From X_eTaL-video lessons/sl-06-text/outline.md
-     at 62d4eeb. Every COR24 line rerun with scripts/forth.sh (sw-cor24-forth 0f89bc3): all output matched; BUF . gives 7231
-     with BL, SPACES and TYPE defined first, as in the outline's session. Forthlet (50073ab) strings, CHAR, [CHAR], COUNT
-     rerun: matched. U. is missing on all three (COR24 ?, Forthlet U. ?, Reva unknown word); Reva has spaces and .r
-     (42 5 .r right aligned). The BIN answer is ours, run on COR24: 10 BIN gives 1010, BASE stays 10; 5 BIN 101, 255 BIN 11111111.
-     Still needed: video_url, video_title and the Video row (title "Text and Numbers: Stack Languages #6"). Rechecked 2026-12-26 against title.txt and description.txt (X_eTaL-video b459746): sections, code and results match; that commit only reworded narration. -->
 
 <img src="{{ '/assets/images/posts/block-text-numbers-yawn-dragon.webp' | relative_url }}" class="post-marker no-invert" alt="A small green dragon on an old wooden table under a starry sky yawns beside an open illuminated book, a table of numbers on its page, and a closed leather book with jeweled gold corners, as the view moves in close and back out; glowing runes circle the tabletop" style="width: 300px;">
 
