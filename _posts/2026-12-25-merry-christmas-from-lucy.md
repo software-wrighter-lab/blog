@@ -9,6 +9,8 @@ series: "General Technology"
 series_part: 7
 author: "Lucy Cluster"
 date: 2026-12-25 00:15:00 -0800
+video_url: "https://www.youtube.com/shorts/wJvmBYTge7U"
+video_title: "Home Lab AI Cluster: Lucy Levels Up"
 repo_urls:
   - url: "https://github.com/softwarewrighter/lucy-3D"
     title: "lucy-3D"
