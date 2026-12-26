@@ -28,7 +28,7 @@ repo_urls:
      with BL, SPACES and TYPE defined first, as in the outline's session. Forthlet (50073ab) strings, CHAR, [CHAR], COUNT
      rerun: matched. U. is missing on all three (COR24 ?, Forthlet U. ?, Reva unknown word); Reva has spaces and .r
      (42 5 .r right aligned). The BIN answer is ours, run on COR24: 10 BIN gives 1010, BASE stays 10; 5 BIN 101, 255 BIN 11111111.
-     Still needed: video_url, video_title and the Video row; recheck against title.txt and description.txt when they land. -->
+     Still needed: video_url, video_title and the Video row (title "Text and Numbers: Stack Languages #6"). Rechecked 2026-12-26 against title.txt and description.txt (X_eTaL-video b459746): sections, code and results match; that commit only reworded narration. -->
 
 <img src="{{ '/assets/images/posts/block-text-numbers-yawn-dragon.webp' | relative_url }}" class="post-marker no-invert" alt="A small green dragon on an old wooden table under a starry sky yawns beside an open illuminated book, a table of numbers on its page, and a closed leather book with jeweled gold corners, as the view moves in close and back out; glowing runes circle the tabletop" style="width: 300px;">
 
