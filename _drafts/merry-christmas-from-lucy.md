@@ -111,7 +111,12 @@ The rest of the family doesn't live in the rack, so they don't have bee names; t
 
 The biggest news of the year has four paws each: Leia and Phoebe joined the house. TODO: a line about each, from Mike.
 
-TODO: photos of Leia and Phoebe (Mike).
+<figure class="zoomable">
+<img src="{{ '/assets/images/posts/lucy-xmas-kittens-leia-phoebe.webp' | relative_url }}" class="no-invert" alt="Two young cats curled up together on a gray cushion by a sheer white curtain: a calico tabby with orange, black and white fur looks back over her shoulder, and a pale lynx-point kitten with blue eyes rests beside her, looking at the camera" style="width: 100%; max-width: 600px;">
+<figcaption>Leia and Phoebe, by the window.</figcaption>
+</figure>
+
+TODO: which kitten is which in the photo (Mike), for the caption.
 
 <div style="clear: both; text-align: center; margin: 2.6em 0 1.8em; opacity: 0.45;">
 <img src="{{ '/assets/images/posts/block-hr-rule.webp' | relative_url }}" class="theme-light-only no-invert" alt="" style="width: 45%;">
