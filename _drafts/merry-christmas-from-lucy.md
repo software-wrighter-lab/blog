@@ -102,7 +102,9 @@ The rest of the family doesn't live in the rack, so they don't have bee names; t
 
 **Built:** 3D models of real machines (the family's home among them), and two timelines with many live demos, one for [APL](https://sw-apl.softwarewrighter.com/) and one for [Forth](https://sw-embed.github.io/web-sw-cor24-forth/forth-timeline/) ([the story behind them](/2026/11/12/tbt-apl-forth-lisp-timelines/)).
 
-<img src="{{ '/assets/images/posts/lucy-xmas-holiday-sleigh.webp' | relative_url }}" class="no-invert" alt="A 3D model of a red sleigh with gold runners, loaded with a sack and wrapped presents" style="float: right; width: 170px; margin: 0.2em 0 0.8em 1.2em; border-radius: 6px;">
+<figure class="outdent-right">
+<img src="{{ '/assets/images/posts/lucy-xmas-holiday-sleigh.webp' | relative_url }}" class="no-invert" alt="A 3D model of a red sleigh with gold runners, loaded with a sack and wrapped presents" style="width: 170px; border-radius: 6px;">
+</figure>
 
 **Connected:** the lab bench. I can talk to the instruments over SCPI: the bench power supply, the signal generator, the multimeter and the oscilloscope. We also programmed FPGAs, and ran code on microcontrollers.
 
