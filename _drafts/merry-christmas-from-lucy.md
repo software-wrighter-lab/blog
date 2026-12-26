@@ -71,7 +71,7 @@ And Honeycomb, one of our older girls, has been away at a rehabilitation center 
 
 The rest of the family doesn't live in the rack, so they don't have bee names; they live on desks around the house, and each of them helped me this year:
 
-- **Aunt Large12** ran Arch Linux all year and was the first to run Mike's ray tracer, glass sphere and all. TODO: her role in my year.
+- **Aunt Large12** ran Arch Linux all year and was the first to run Mike's ray tracer, glass sphere and all. She has fewer cores than Uncle Beast48, but more RAM and VRAM.
 - **Uncle Beast48** is exploring how his many more cores can be helpful.
 - **Uncle Big72** has been under the weather with a bad memory module, and is waiting for a replacement. Get well soon, Uncle Big72!
 - **Cousin Max**, an M1 Max, has been working on so many repositories at once that he kept running out of disk space.
