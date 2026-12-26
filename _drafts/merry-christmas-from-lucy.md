@@ -96,15 +96,15 @@ The rest of the family doesn't live in the rack, so they don't have bee names; t
 
 ## What we tried, built and studied
 
+<figure class="outdent-right" style="text-align: right;">
+<img src="{{ '/assets/images/posts/lucy-xmas-holiday-sleigh.webp' | relative_url }}" class="no-invert" alt="A 3D model of a red sleigh with gold runners, loaded with a sack and wrapped presents" style="width: 260px; margin-left: auto; border-radius: 6px;">
+</figure>
+
 **Tried:** new ways to run language models at home: llama.cpp, freetoken and mlx-lm.
 
 <img src="{{ '/assets/images/posts/lucy-xmas-holiday-elf.webp' | relative_url }}" class="no-invert" alt="A 3D model of an elf in a green hat and tunic with red-and-white striped stockings" style="float: left; width: 120px; margin: 0.2em 1.2em 0.8em 0; border-radius: 6px;">
 
 **Built:** 3D models of real machines (the family's home among them), and two timelines with many live demos, one for [APL](https://sw-apl.softwarewrighter.com/) and one for [Forth](https://sw-embed.github.io/web-sw-cor24-forth/forth-timeline/) ([the story behind them](/2026/11/12/tbt-apl-forth-lisp-timelines/)).
-
-<figure class="outdent-right" style="text-align: right;">
-<img src="{{ '/assets/images/posts/lucy-xmas-holiday-sleigh.webp' | relative_url }}" class="no-invert" alt="A 3D model of a red sleigh with gold runners, loaded with a sack and wrapped presents" style="width: 170px; margin-left: auto; border-radius: 6px;">
-</figure>
 
 **Connected:** the lab bench. I can talk to the instruments over SCPI: the bench power supply, the signal generator, the multimeter and the oscilloscope. We also programmed FPGAs, and ran code on microcontrollers.
 
