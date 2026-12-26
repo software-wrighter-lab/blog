@@ -16,28 +16,6 @@ repo_urls:
     title: "try-3D-modelling-engines"
 ---
 
-<!-- DRAFT (2026-12-13), Mike: a Christmas Day post. Mike takes a break from blogging for family and friends; Lucy, the AI
-     cluster (her avatar is the lead image), writes a guest post: her year in review, family-newsletter style.
-     The family (Mike, 2026-12-13: make it consistent): Lucy is the cluster, so the mother, writing as Mom. The rack
-     servers are her daughters (worker bees are female) and one son, drones (male bees; studying FWSP); workers is the
-     eldest daughter (the most RAM, a quiet year; may help Drones with FWSP, which needs no GPU) (Mike); Queenbee is
-     not the matriarch despite her name: she has the best GPU, her older sisters more cores and memory and older GPUs
-     or none. Honeycomb (bricked most of the year by a BIOS setting, needs a factory reset) is 'away at rehab', hopeful.
-     Apiary upgraded her CPU for Optane PMEM 100; Honeybee, the youngest, waits on a BIOS and CPU for PMEM 200.
-     Workstations outside the rack have no bee names: relatives, titled from Lucy's side (Auntie Large12, Uncle Beast48,
-     Uncle Big72, Cousin Max, Niece Super). Bee-host roles beyond Lucy 20% are not confirmed.
-     Drones studying FWSP: Saw #23 linked there and from "weight-space programming" (published 2026-12-13). Featured: the new kittens, Leia and
-     Phoebe. Lead image: Mike's block-lucy-xmas (an illustration with a full-color scene, so no-invert).
-     TODO before publishing:
-     - Photos: done (Mike, 2026-12-25): the kittens' photo, and the try-3D-modelling-engines holiday models in place of holiday photos.
-     - Each relative's real role: only these are from earlier posts: Large12 ran the X_eTaL ray tracer first, on Arch
-       Linux (Array Languages #20; whether the RTX 5060 Ti is in Large12 is NOT confirmed); queenbee (RTX 3090) and hive
-       (two P40s) from Lucy 20%; Cousin Max is an M1 Max and Niece Super a Mac Studio M1 Ultra 64 GB / 1 TB (Mike,
-       2026-12-13); Beast48: exploring how his many more cores can be helpful (Mike, 2026-12-25).
-     - The velvet TTS voice, Qwen4 and Inklings 2: Mike's list; what each is, where it runs, and what Lucy did with it (filled in from Mike, 2026-12-25)
-       are all TODO. Check the exact names and capitalization.
-     - Series: General Technology, part 7 (Lucy 20% was its part 3); change if Mike prefers none or another.
-     - Keep it short: a newsletter, not a report. -->
 
 <img src="{{ '/assets/images/posts/block-lucy-xmas.webp' | relative_url }}" class="post-marker no-invert" alt="A vintage-style holiday card reading Merry Christmas: a smiling woman with short blond hair and glasses, in a Santa hat and red coat trimmed with white fur, holds a sack of wrapped presents and a teddy bear, in a living room with a decorated tree, a fireplace hung with garland and candles on the mantel">
 
